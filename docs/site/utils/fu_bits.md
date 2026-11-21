@@ -26,13 +26,13 @@ Which prints
 host's byte order. The reading is `0xF9C`, and bit 11, the sign bit of a
 12-bit field, is set. {c:func}`fu_sext` copies that bit into the upper bits
 and gives -100. {c:func}`fu_store_le32` writes `0xDEADBEEF` lowest byte
-first, so `out[0]` is `0xEF`, and `0xF0F0` has 8 bits set.
+first, leaving `0xEF` in `out[0]`, and `0xF0F0` has 8 bits set.
 
 ## Counting and reversing bits
 
 {c:func}`fu_clz` and {c:func}`fu_ctz` count the leading and trailing zero
-bits. A zero input gives the full width, 32, so you do not need a special
-case for it. The 64-bit forms {c:func}`fu_clz64` and {c:func}`fu_ctz64` give
+bits. A zero input gives the full width, 32, and needs no special
+case. The 64-bit forms {c:func}`fu_clz64` and {c:func}`fu_ctz64` give
 64 for zero. {c:func}`fu_popcount` counts the set bits, and
 {c:func}`fu_is_pow2` tells you whether exactly one bit is set.
 

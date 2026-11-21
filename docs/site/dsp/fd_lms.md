@@ -43,7 +43,7 @@ saturated, and the error $e = d - y$ is saturated too.
 
 The step for each sample is mu e (normalised: mu e over the window's x'x, at
 most 1 - 2^-15; sign-error: mu sign(e)), rounded once. The q15 plain step
-also carries what the last rounding left off, so small steps are not lost.
+also carries what the last rounding left off, and small steps are not lost.
 Each weight then takes step × x exactly and saturates.
 
 To save a pass over the taps, the update for one sample runs in the same

@@ -5,7 +5,7 @@ into libgcc: a multiply takes {cy}`float multiply` cycles and a divide
 {cy}`float divide`, and newlib's `sinf` takes {cy}`sinf`. flexmath gives you
 two ways around that. The fixed-point functions work on fractions held in
 integers, in Q15, Q31 and Q16.16. The float functions take and return
-`float` as usual, but compute with integer operations inside, so code
+`float` as usual, but compute with integer operations inside. Code
 written with floats runs several times faster without changing its types.
 
 ## Conventions

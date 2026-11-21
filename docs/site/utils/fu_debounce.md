@@ -44,7 +44,7 @@ assert.
 
 {c:func}`fu_debounce32` is a vertical counter. It keeps a 2-bit count for
 each of 32 inputs in two words and updates them all with a few logic
-operations, so 32 buttons cost about as much as one. It returns the bits
+operations: 32 buttons cost about as much as one. It returns the bits
 that changed in this tick.
 
 ## How it was checked

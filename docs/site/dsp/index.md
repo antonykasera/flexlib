@@ -5,7 +5,7 @@ on blocks of samples, FIR and biquad filters, windows, tone detection,
 noise, FFTs, correlation, adaptive filters and sample-rate conversion. It
 works in q15 and q31 on flexmath's fixed-point core, and the FIR, biquad,
 FFT, convolution, correlation and sums also come in float, computed on the
-same integer kernels so they need no FPU either.
+same integer kernels and need no FPU either.
 
 ## Conventions
 
@@ -20,7 +20,7 @@ correlations go further: they compute each output as the exact sum of its
 products and round once, for any coefficients. The FFTs round with ties
 down and never saturate. The float forms give their error in ulp.
 
-Filters keep their state in buffers you pass to their init function, so
+Filters keep their state in buffers you pass to their init function:
 nothing allocates. Init and design functions return an `FD_Status` or stop
 at an assert; processing functions return nothing. The kernels are the same
 C on every Cortex-M and give the same bits on each.

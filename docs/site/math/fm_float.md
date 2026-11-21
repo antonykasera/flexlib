@@ -26,7 +26,7 @@ The sine of 10^6 rad matches `double`'s to every printed digit. A large
 argument is the hard case: reducing it to one turn needs many more bits than
 a float has, and newlib's `sinf` takes {cy}`sinf, |x| pi/4 .. 2^22` cycles
 for arguments from $pi/4$ to 2^22.
-{c:func}`fm_sinf` reduces any finite argument exactly, so 10^6 rad costs
+{c:func}`fm_sinf` reduces any finite argument exactly, and 10^6 rad costs
 the same as 1.
 
 ## Accuracy

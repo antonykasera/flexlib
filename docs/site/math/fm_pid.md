@@ -27,7 +27,7 @@ The voltage settles at 1.6500 V, and its peak is 1.6500 V: there is no
 overshoot. At the start the controller asks for more than full duty, and
 the output is clamped at 1. A plain PI would keep growing its integral term
 during that time and overshoot once the voltage arrives. Here the
-integrator stops at the value that puts the output on the limit, so there
+integrator stops at the value that puts the output on the limit, and there
 is nothing to unwind.
 
 ## Gains
@@ -38,8 +38,8 @@ Q16.16.
 
 ## Derivative and limits
 
-The derivative acts on the measurement, not on the error, so a step in the
-setpoint does not make the output jump. The output is clamped to
+The derivative acts on the measurement, not on the error. A step in the
+setpoint then does not make the output jump. The output is clamped to
 $[out_min, out_max]$, and while it is clamped the integrator holds still,
 as the example shows. $out_min > out_max$ stops at an assert.
 
@@ -48,7 +48,7 @@ as the example shows. $out_min > out_max$ stops at an assert.
 {c:func}`fm_pid_q16` sums exactly in 64 bits and rounds the output once,
 ties up. {c:func}`fm_pid_f32` keeps the integrator and the output each within
 0.5 ULP + 2^-32 of the sum of their |terms|. A NaN or inf input gives NaN and
-leaves the controller's state unchanged, so one bad sample does not spoil
+leaves the controller's state unchanged: one bad sample does not spoil
 the loop.
 
 ## How it was checked

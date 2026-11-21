@@ -26,8 +26,8 @@ three ways to deal with that:
 - Use an accumulator wide enough for any partial sum. Nothing is lost, and
   the only error is the final rounding.
 
-flexlib does the third, and picks the narrowest accumulator that is safe so
-that it costs as little as possible.
+flexlib does the third, and picks the narrowest accumulator that is safe, to
+keep the cost as low as possible.
 
 ## How wide is wide enough
 
@@ -44,7 +44,7 @@ Most filters fall in the left column: a lowpass with a gain of 1 has
 $sum |h|$ a little above 1. Filters with more gain take the wider
 accumulator, at about twice the cycles.
 
-The bound depends only on the coefficients, so it is worked out once, when
+The bound depends only on the coefficients. It is worked out once, when
 you set the filter up:
 
 - {c:func}`fd_fir_init_q15` and {c:func}`fd_fir_init_q31` compute $sum |h|$
@@ -66,7 +66,7 @@ four products per output.
 In q31, each product is a 64-bit integer, and four of them can add up past
 the int64 range. The implementation keeps a separate sum of the products'
 high words to notice when that happens. A sum outside the int64 range is at
-least 2 in magnitude, outside q31 anyway, so the result saturates.
+least 2 in magnitude, outside q31 anyway, and the result saturates.
 
 In float, each mantissa becomes an integer, and the products are aligned to
 the largest exponent and added in 64 bits. The error is at most
@@ -110,7 +110,7 @@ Cortex-M3:
 - `arm_fir_q15` sums in 64 bits, truncates and saturates.
 - `arm_fir_q31` sums in 64 bits and truncates, but does not saturate: a
   result outside q31 wraps.
-- `arm_dot_prod_q31` shifts each product right by 14 bits before adding, so
+- `arm_dot_prod_q31` shifts each product right by 14 bits before adding, and
   its error grows with the number of terms.
 - `arm_mat_mult_q31` sums in 64 bits without saturating the partial sums.
   Its documentation asks you to scale the inputs down by $log2(n)$ bits to

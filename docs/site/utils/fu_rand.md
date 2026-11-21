@@ -32,13 +32,13 @@ xorshift32 has a period of 2^32 - 1 and weak low bits. Use it when you need
 speed and do not look closely at the numbers, such as jitter or filler
 data. xoshiro128** has a period of 2^128 - 1 and passes the usual
 statistical tests. Use it for simulations and for anything that splits into
-streams. Any seed works. xorshift32 cannot run from 0, so it maps a seed of
-0 to 2463534242.
+streams. Any seed works. xorshift32 cannot run from 0, and a seed of
+0 becomes 2463534242.
 
 ## Draws in a range
 
 Taking `x % 6` of a 32-bit random number is slightly biased: 2^32 is not a
-multiple of 6, so some results come up once more often than others. The
+multiple of 6, and some results come up once more often than others. The
 `_below` functions use Lemire's method, which removes the bias and needs a
 division only in rare cases. `n` of 0 stops at an assert.
 

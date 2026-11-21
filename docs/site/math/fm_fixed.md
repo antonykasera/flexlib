@@ -4,7 +4,7 @@
 
 Fixed point keeps a fraction in an integer with an agreed scale. In Q15 the
 integer 16384 means 16384 / 2^15, which is 0.5. Adding two Q15 values is an
-integer add, and multiplying them is an integer multiply and a shift, so on
+integer add, and multiplying them is an integer multiply and a shift. On
 a part without an FPU the arithmetic costs a few cycles instead of a call
 into libgcc. `fm_fixed.h` has the three formats flexlib uses, saturating
 add, subtract and multiply, an accumulator for long sums of products, and

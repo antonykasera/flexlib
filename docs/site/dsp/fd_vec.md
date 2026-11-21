@@ -24,13 +24,13 @@ Which prints
 ```
 
 The largest |value| is 16384, first found at index 0. The RMS of a square
-wave equals its amplitude, so it is 16384 as well: 0.5 in Q15.
+wave equals its amplitude, which makes it 16384 as well: 0.5 in Q15.
 {c:func}`fd_db_q15` turns that into a level, $20 log10(0.5)$, which is
 -6.0206 dB.
 
 ## Rounding and exact results
 
-Results round to nearest, ties up, and saturate, so they are within 0.5 LSB
+Results round to nearest, ties up, and saturate. They are within 0.5 LSB
 unless the function says otherwise. Many results are exact: the sums, the
 q15 dot products and powers, {c:func}`fd_cdot_q15` and
 {c:func}`fd_cmag2_q15`. The RMS, variance and standard deviation are
@@ -42,8 +42,8 @@ deviation divide by n - 1, the sample form.
 Some results need more range than their inputs. The q31 dot product and
 power return Q16.48, the format CMSIS-DSP uses, and saturate past 2^15
 (power: 2^16) instead of wrapping. {c:func}`fd_cmag_q15` and
-{c:func}`fd_cmag_q31` return UQ1.15 and UQ1.31, so a magnitude up to
-$sqrt 2$ fits.
+{c:func}`fd_cmag_q31` return UQ1.15 and UQ1.31, which hold a magnitude up to
+$sqrt 2$.
 
 ## Float
 

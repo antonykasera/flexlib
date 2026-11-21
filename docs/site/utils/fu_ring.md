@@ -24,7 +24,7 @@ Which prints
 :language: text
 ```
 
-The DMA's count register reads 11 out of 16, so it has written 5 bytes.
+The DMA's count register reads 11 out of 16: it has written 5 bytes.
 {c:func}`fu_ring_from_dma` copies the bytes between `pos` and that point
 into the ring and moves `pos` to 5, ready for the next call.
 {c:func}`fu_ring_read` then takes `hello` out, and the ring is empty again.

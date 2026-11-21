@@ -31,7 +31,7 @@ multiply it into the block with {c:func}`fd_mul_q15` or
 ## Periodic or symmetric
 
 Periodic windows are the form for spectra: a periodic window of n points is
-the symmetric window of n + 1 points without its last point, so windows of
+the symmetric window of n + 1 points without its last point, and windows of
 consecutive blocks join without a seam. Symmetric windows are the
 form for filter design. Each function takes a flag that picks one.
 

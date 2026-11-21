@@ -133,7 +133,7 @@ The float filter converts its coefficients once, at the smallest exponent
 with $sum |h| < 2$, and runs the narrow q31 kernel. Inputs are held as q31
 values at one exponent E. E rises at once with a louder chunk and falls
 after ntaps - 1 inputs without one. When E changes, the history is
-converted again from the float copy, so each held input is rounded once.
+converted again from the float copy, and each held input is rounded once.
 Each output is the exact 64-bit sum, rounded once to float.
 
 ## API

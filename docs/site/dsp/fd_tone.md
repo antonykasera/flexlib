@@ -24,7 +24,7 @@ Which prints
 :language: text
 ```
 
-The 770 Hz detector sees 25.2 dB more power than the 852 Hz one, so the key
+The 770 Hz detector sees 25.2 dB more power than the 852 Hz one: the key
 is in the 770 Hz row. 205 samples is the block length DTMF decoders usually
 use at 8 kHz.
 
@@ -38,7 +38,7 @@ DFT bin.
 ## Goertzel
 
 The detector keeps a 32-bit state. The inputs enter it as $x 2^shift$ in
-q15 or $x / 2^shift$ in q31, and the state wraps past 2^31, so choose
+q15 or $x / 2^shift$ in q31, and the state wraps past 2^31. Choose
 `shift` to keep $n |x| / |sin(w)| < 2^31$ in state units. Low frequencies,
 where $sin(w)$ is small, need the most room. {c:func}`fd_goertzel_dft`
 gives the DFT term at the end of the block, and {c:func}`fd_goertzel_power`

@@ -4,13 +4,13 @@
 
 Tone generators, mixers and motor control all need sine and cosine of an
 angle that keeps advancing. `fm_trig.h` computes them for binary angles in
-Q15 and Q31. In a binary angle a full turn is 2^16 (Q15) or 2^32 (Q31), so an
-unsigned phase variable wraps round at exactly one turn by itself, and you
+Q15 and Q31. In a binary angle a full turn is 2^16 (Q15) or 2^32 (Q31). An
+unsigned phase variable then wraps round at exactly one turn by itself, and you
 never reduce the angle.
 
 ## A 1 kHz oscillator
 
-At 48 kHz a 1 kHz tone advances by 1000 / 48000 of a turn per sample, so the
+At 48 kHz a 1 kHz tone advances by 1000 / 48000 of a turn per sample, and the
 Q31 phase steps by $2^32 1000 / 48000$:
 
 ```{literalinclude} ../examples/fm_trig.c
@@ -27,7 +27,7 @@ Over ten periods the sine and cosine stay within 1 LSB of `double`'s, the
 `1.000` in the output, inside the 1.11 LSB bound.
 {c:func}`fm_sincos_q31` gives both from one call. The last line takes the
 Q15 sine of a quarter turn, 0x4000. The answer is 1, which Q15 cannot hold,
-so it saturates to 32767.
+and it saturates to 32767.
 
 ## Accuracy
 

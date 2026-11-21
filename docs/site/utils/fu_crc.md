@@ -5,8 +5,8 @@
 A CRC lets the receiver of a frame, or the code reading back stored data,
 check that the bytes have not changed. `fu_crc.h` has the five you are most
 likely to meet: CRC-8/SMBUS, CRC-8/MAXIM, CRC-16/CCITT-FALSE, CRC-16/MODBUS,
-and CRC-32 as zlib computes it. Each call takes the running CRC, so a
-message can arrive in pieces.
+and CRC-32 as zlib computes it. Each call takes the running CRC, which lets a
+message arrive in pieces.
 
 ## Sealing a Modbus frame
 
@@ -25,7 +25,7 @@ Which prints
 ```
 
 The six-byte request gets the CRC bytes `C5 CD`, and the check on the
-receiving side comes out 0, so `ok` is 1. The CRC-32 is fed `12345` and then
+receiving side comes out 0, which makes `ok` 1. The CRC-32 is fed `12345` and then
 `6789`, and gives `CBF43926`: the published check value of CRC-32 for
 `123456789` in one piece.
 
@@ -33,7 +33,7 @@ receiving side comes out 0, so `ok` is 1. The CRC-32 is fed `12345` and then
 
 Pass the `_INIT` value with the first piece and the previous result with
 each later one. The result is the same as one call over the whole message.
-{c:func}`fu_crc32` applies zlib's starting and final XOR inside, so its
+{c:func}`fu_crc32` applies zlib's starting and final XOR inside. Its
 result is both the finished CRC and the value to continue from.
 
 The data may sit at any address. A NULL pointer with a nonzero length stops

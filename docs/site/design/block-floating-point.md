@@ -23,7 +23,7 @@ int32_t e = fd_cfft_q15(x, 256);
 The result is the plain DFT sum, with no factor $1 / n$. The inverse
 transforms include the $1 / n$. A block of zeros gives zeros and $e = 0$.
 
-So a value v in the result stands for $v 2^e$. With $e = 3$, a bin holding
+A value v in the result then stands for $v 2^e$. With $e = 3$, a bin holding
 1000 means 8000 input LSBs. Two spectra can only be compared at the same
 exponent; the last section shows how.
 
@@ -31,9 +31,9 @@ exponent; the last section shows how.
 
 Before each stage, a scan finds b, the number of bits the largest magnitude
 in the block needs. A block whose largest value is 1000 needs 10 bits plus
-the sign, so in q15 it has 5 bits of headroom ({c:func}`fd_headroom_q15`
+the sign, which leaves it 5 bits of headroom in q15 ({c:func}`fd_headroom_q15`
 returns that number). Each kind of stage can grow its largest value by a
-known factor, so the stage shifts its input by just enough to keep the
+known factor, and the stage shifts its input by just enough to keep the
 output inside the integer type:
 
 | stage | growth bound | q15 shift | q31 shift |
@@ -65,7 +65,7 @@ Rounding ties down is what keeps every stage inside its bound. Take the
 first radix-4 stage in q15 with the inputs 32767, -32768, 32767, -32768.
 Their sum is 131070, and the stage divides by 4, which gives 32767.5.
 Rounded up, that tie would be 32768, which does not fit an `int16_t`.
-Rounded down it is 32767. So no stage output ever saturates or wraps.
+Rounded down it is 32767. That is why no stage output ever saturates or wraps.
 
 The price is a small negative bias that grows with the number of stages.
 Over 2000 blocks of white noise, the mean error of {c:func}`fd_cfft_q15` at
@@ -76,7 +76,7 @@ largest mean error at any other bin is
 
 ## Differences from CMSIS-DSP
 
-`arm_cfft_q15` and `arm_cfft_q31` scale every stage by a fixed amount, so
+`arm_cfft_q15` and `arm_cfft_q31` scale every stage by a fixed amount, and
 their output format is fixed for each size, for example 9.7 at 256 points.
 That discards the low bits of a quiet input. On white noise 40 dB below full
 scale at 256 points, the SNR is
@@ -96,8 +96,8 @@ at other sizes.
 - {c:func}`fd_fft_rescale_q15` moves bins to another exponent, rounded and
   saturated. Rescaling to $log2 n$ gives $X / n$, CMSIS-DSP's scaling, if
   you want results in that form.
-- {c:func}`fd_fft_db_q15` returns $10 log10 |X|^2$ with e already included,
-  so 0 dB is full scale whatever scaling the transform chose.
+- {c:func}`fd_fft_db_q15` returns $10 log10 |X|^2$ with e already included:
+  0 dB is full scale whatever scaling the transform chose.
 - To compare two transforms, bring them to the same exponent: rescale the
   one with the smaller e to the larger e.
 - {c:func}`fd_corr_fft_q15` returns an exponent in the same way, and

@@ -34,7 +34,7 @@ by about 5 parts in 10^7.
 Each section takes b0, b1, b2, a1 and a2, with
 $y = b0 x + b1 x1 + b2 x2 + a1 y1 + a2 y2$: the order and signs CMSIS-DSP
 uses. They are Q2.30 in q31 and Q2.14 in q15. A section with a large gain
-stores its b coefficients divided by 2^bshift, so the gain costs only the b
+stores its b coefficients divided by 2^bshift. The gain then costs only the b
 part, and the feedback keeps full precision.
 
 The design functions hold the poles as $d1 = 2 - a1$ and $d2 = a2 + 1$, which

@@ -12,7 +12,7 @@ a Levinson-Durbin solver for linear prediction.
 ## Finding a delay
 
 In this example `b` is a burst of noise, and `a` holds the same burst again,
-delayed by 37.25 samples. The delay is not a whole number of samples, so
+delayed by 37.25 samples. The delay is not a whole number of samples, and
 `a` is built by mixing the copies delayed by 37 and by 38:
 
 ```{literalinclude} ../examples/fd_corr.c
@@ -44,7 +44,7 @@ $na + nb - 1$ lags. This gives the same values in the same order as
 CMSIS-DSP's `arm_correlate_q15`.
 
 Each output is the exact sum of its products, rounded once. A sum of 256
-products can be far larger than one q15 value, so you choose `shift`: the
+products can be far larger than one q15 value, which is why you choose `shift`: the
 sum is divided by $2^shift$ before it is rounded and saturated. The example
 uses 8, because $2^8 = 256$ is the number of terms. In general
 $shift = ceil(log2 min(na, nb))$ can never saturate. If you know your signals
@@ -189,7 +189,7 @@ with $sum |h| < 2$ or 12-bit data always does. Otherwise the sums widen to
 
 The float forms hold the longer input at its own exponent, every
 $|q| < 2^31$, and the shorter one at the smallest exponent found with
-$sum |q| < 2^32$. Each pair of indices meets in one output at most, so every
+$sum |q| < 2^32$. Each pair of indices meets in one output at most. Every
 partial sum stays under $2^63$ and the 64-bit kernels stay exact.
 
 ## API

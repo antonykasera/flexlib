@@ -23,8 +23,8 @@ Which prints
 :language: text
 ```
 
-`%.1q` is the conversion for Q16.16. `1546650 / 65536` is 23.6000061..., so
-one decimal gives `23.6`. {c:func}`fu_fmt_q16` with 4 digits gives `23.6000`:
+`%.1q` is the conversion for Q16.16. `1546650 / 65536` is 23.6000061...,
+and one decimal gives `23.6`. {c:func}`fu_fmt_q16` with 4 digits gives `23.6000`:
 the same digits `printf("%.4f")` would print for that exact value.
 {c:func}`fu_snprintf` returns 25, the length of the whole line, as `snprintf`
 does.
@@ -41,7 +41,7 @@ byte. NaN prints as `nan`. Up to 9 fraction digits are allowed.
 Each `fu_fmt_` function has a `_SIZE` macro for its largest output,
 terminating NUL included, such as `FU_FMT_Q16_SIZE`. Give it a buffer of
 that size and it cannot overflow. The function returns the length of the
-text without the NUL, so you can append to the same buffer.
+text without the NUL. You can append at that offset in the same buffer.
 
 ## fu_snprintf
 

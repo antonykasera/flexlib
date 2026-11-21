@@ -9,7 +9,7 @@ pick when you design a filter.
 ## Complex samples
 
 A complex sample is an interleaved `{re, im}` pair, the layout CMSIS-DSP
-uses, so buffers can pass between the two libraries. `fd_cq15` holds two
+uses, and buffers can pass between the two libraries. `fd_cq15` holds two
 `fm_q15` values in one aligned 32-bit word, `fd_cq31` two `fm_q31`, and
 `fd_cf32` two floats. A complex FFT of n points works on n of them in place.
 

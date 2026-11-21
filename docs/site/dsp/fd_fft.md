@@ -5,7 +5,7 @@
 An FFT turns a block of samples into its spectrum: which frequencies are in
 it, and how strong each one is. `fd_fft.h` has complex and real FFTs and
 their inverses in q15, q31 and float, in place. The fixed-point transforms
-use block floating point, so a quiet signal keeps its precision instead of
+use block floating point: a quiet signal keeps its precision instead of
 losing bits to fixed scaling.
 
 ## The spectrum of a sine
@@ -26,7 +26,7 @@ Which prints
 The peak is in bin 32, at 42.14 dB. A full-scale sine reads
 $20 log10(n / 2)$ dB, 48.16 dB at 512 points, less the window's coherent
 gain of 6.02 dB ({c:func}`fd_window_gains_q15`). {c:func}`fd_fft_db_q15`
-folds the transform's exponent into the result, so 0 dB is full scale
+folds the transform's exponent into the result. 0 dB is then full scale,
 whatever scaling the FFT chose.
 
 ## Scaling and the exponent

@@ -3,14 +3,14 @@
 The module pages give two kinds of numbers: how many cycles a function
 takes, and how far its results are from the exact answer. Cycles are
 measured on the board, and errors on the host. Both go into generated files,
-and the pages read every number from those files, so nothing on the site is
+and the pages read every number from those files. Nothing on the site is
 typed by hand:
 
 - `docs/results/f103.md`, written by `make bench-run`
 - `docs/accuracy.md`, written by `make accuracy`
 
 This page explains how each is measured, and what the numbers do and do not
-include, so you can judge how they apply to your own code.
+include, for you to judge how they apply to your own code.
 
 ## Counting cycles
 
@@ -24,7 +24,7 @@ each case like this:
    the flash cache.
 2. Interrupts are disabled.
 3. The function is called once for each of 256 inputs. The inputs come from
-   a generator with a fixed seed, so every run times the same work.
+   a generator with a fixed seed: every run times the same work.
 4. Each call is timed by reading the counter before and after it, and the
    cost of the two reads is subtracted.
 5. The minimum, median and maximum are recorded. The module pages show the
@@ -32,7 +32,7 @@ each case like this:
    move.
 
 The firmware is built with `-O2` and newlib-nano, without link-time
-optimisation, so a library function is timed as a real call, as your code
+optimisation. A library function is timed as a real call, as your code
 would make it. Rows marked "(inline)" time the function inlined into the
 timing loop.
 
@@ -67,8 +67,8 @@ for code that runs rarely.
 
 The module pages show warm numbers: the untimed first call has already
 loaded the function's code and tables into the cache. Cold rows flush the
-cache before each sample by reading 32 KB through it, so the function's code
-and tables come from flash:
+cache before each sample by reading 32 KB through it. The function's code
+and tables then come from flash:
 
 | function | cycles | cold, cycles |
 |---|--:|--:|
@@ -107,5 +107,5 @@ $2^32$ inputs: every 32-bit argument, or every pair of q15 arguments.
 Errors are given in LSB of the function's own output format, or in ULP for
 float results: the gap between a float and the next one of the same sign.
 The bias is the mean signed error. Each header states its functions' error
-bound, and the tests fail if any result passes it, so the measured maxima on
-the module pages are at or below the bound.
+bound, and the tests fail if any result passes it. The measured maxima on
+the module pages are therefore at or below the bound.

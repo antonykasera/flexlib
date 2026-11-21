@@ -24,7 +24,7 @@ Which prints
 The first call reads `12.5` as Q16.16, which is 819200. Because the example
 passes `used`, the number may be followed by other text: parsing stops at
 `V` and `used` says 4 characters were read. The second call has no `used`,
-so the whole string must be a number. It is, but it is one more than
+and the whole string must be a number. It is, but it is one more than
 `UINT32_MAX`. The result saturates to 4294967295 and the status is
 `FU_PARSE_RANGE`, which prints as 2.
 
@@ -33,7 +33,7 @@ so the whole string must be a number. It is, but it is one more than
 The text is `s[0]` to `s[len - 1]`. It needs no NUL, and spaces are not
 skipped. If you pass `used` as NULL, all of it must be the number, and
 anything else returns `FU_PARSE_SYNTAX`. If you pass a pointer, the number
-may be a prefix, and `*used` tells you where it ended so you can go on with
+may be a prefix, and `*used` tells you where it ended, for you to go on with
 the rest. On `FU_PARSE_SYNTAX` neither `out` nor `used` is changed.
 
 ## Rounding and range
@@ -41,7 +41,7 @@ the rest. On `FU_PARSE_SYNTAX` neither `out` nor `used` is changed.
 {c:func}`fu_parse_q16` reads any number of decimal digits and rounds the
 exact value to the nearest 2^-16, ties to even. Everything
 {c:func}`fu_fmt_q16` prints reads back as the same value. A number too large
-for its type saturates and returns `FU_PARSE_RANGE`, so you get both the
+for its type saturates and returns `FU_PARSE_RANGE`: you get both the
 closest value and the fact that it did not fit.
 
 ## How it was checked

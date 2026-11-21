@@ -4,7 +4,7 @@
 
 Noise is a test signal, a dither, and a model of the real world.
 `fd_noise.h` generates uniform, Gaussian and triangular noise in q15 and
-q31, from flexutils' `xoshiro128**` generator, so a seed always gives the
+q31, from flexutils' `xoshiro128**` generator. A seed always gives the
 same block.
 
 ## Gaussian noise at a set level

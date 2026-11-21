@@ -37,11 +37,11 @@ towards x and never passes it. {c:func}`fd_onepole_coef_q15` gives the a for
 a -3 dB corner frequency, which must lie in $(0, 0.5)$.
 
 The moving average is the mean of the last n inputs, with zeros before the
-first one. It keeps an exact running sum, so it does not drift, and a
+first one. Its running sum is exact and does not drift, and a
 power-of-two n divides by a shift. In q15 the window can be up to 65536
 samples.
 
-The medians {c:func}`fd_median3` and `fd_median5` are branchless, so they
+The medians {c:func}`fd_median3` and `fd_median5` are branchless and
 take the same time whatever the input.
 
 Every output is rounded once, within 0.5 LSB, and saturated, and `y` may be

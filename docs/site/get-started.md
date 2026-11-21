@@ -38,7 +38,7 @@ brings flexutils. `FLEXLIB_SRCS` lists the `.c` files of the libraries named,
 and your own compiler flags apply to them.
 
 Compile with `-ffunction-sections -fdata-sections` and link with
-`--gc-sections`, so functions you do not call are left out of the image.
+`--gc-sections`. Functions you do not call are then left out of the image.
 
 In a [flex](https://github.com/antonykasera/STM32F1-HAL) project (v1.1.2 or
 later), set `FLEXLIB_LIBS` in the project Makefile. The template does the
