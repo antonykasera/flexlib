@@ -125,6 +125,22 @@ void test_fd_nco(void) {
   }
   ASSERT_EQ(a.phase, ph);
   ASSERT_EQ(a.inc, inc);
+
+  static fm_q31 so[300], co[300];
+  static fm_q15 sb[300], cb[300];
+  FD_Nco g, h, k;
+  fd_nco_init(&g, 0x12345678U, 0x0ABCDEF1U, -12345);
+  h = g;
+  k = g;
+  fd_nco_q31(&g, so, NULL, 300U);
+  fd_nco_q31(&h, NULL, co, 300U);
+  fd_nco_q15(&k, sb, cb, 300U);
+  unsigned bad = 0U;
+  for (uint32_t i = 0U; i < 300U; i++) {
+    bad += so[i] != s[i] || co[i] != c[i] || sb[i] != s15[i] || cb[i] != c15[i];
+  }
+  ASSERT_EQ(bad, 0U);
+  ASSERT_TRUE(g.phase == ph && h.phase == ph && k.phase == ph);
 }
 
 void test_fd_osc(void) {
