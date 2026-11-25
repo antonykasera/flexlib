@@ -88,6 +88,14 @@ void test_fm_quat(void) {
   ASSERT_EQ(f2u(r.x), 0U);
   FM_Quat bad = {1.0f, INFINITY, 0.0f, 0.0f};
   FM_Quat one = {1.0f, 0.0f, 0.0f, 0.0f};
+  {
+    const float v[3] = {1.0f, 2.0f, 3.0f}, vn[3] = {1.0f, NAN, 3.0f};
+    float o[3];
+    fm_quat_rotate(o, &bad, v);
+    ASSERT_TRUE(isnan(o[0]) && isnan(o[1]) && isnan(o[2]));
+    fm_quat_rotate(o, &one, vn);
+    ASSERT_TRUE(isnan(o[0]) && isnan(o[1]) && isnan(o[2]));
+  }
   fm_quat_mul(&r, &one, &bad);
   ASSERT_TRUE(isnan(r.w) && isnan(r.z));
   fm_quat_normalize(&r, &bad);
