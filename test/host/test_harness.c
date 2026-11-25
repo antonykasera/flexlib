@@ -6,6 +6,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+#include "fx_arch.h"
 #include "test_stats.h"
 #include <math.h>
 
@@ -52,4 +53,18 @@ void test_ulp_err_f32(void) {
   ASSERT_TRUE(isinf(ulp_err_f32(1.0f, (double)NAN)));
   ASSERT_TRUE(isinf(ulp_err_f32(INFINITY, 1.0)));
   ASSERT_TRUE(isinf(ulp_err_f32(-INFINITY, HUGE_VAL)));
+}
+
+static int checked(int v) {
+  FX_ASSERT(v >= 0);
+  return v;
+}
+
+void test_harness_traps(void) {
+  unsigned before = checks_failed;
+  ASSERT_TRAPS((void)checked(-1));
+  ASSERT_EQ(checks_failed, before);
+  ASSERT_TRAPS((void)checked(1));
+  ASSERT_EQ(checks_failed, before + 1U);
+  checks_failed = before;
 }

@@ -3,7 +3,8 @@
 HOST_BUILD  = $(BUILD)/host-$(HOST_CC)
 HOST_CFLAGS = $(STD) $(WARN) $(WERROR) -O2 -g \
               -fsanitize=address,undefined -fno-sanitize-recover=undefined \
-              -fno-omit-frame-pointer $(LIB_INC) $(LIB_PRIV) -Itest/host
+              -fno-omit-frame-pointer $(LIB_INC) $(LIB_PRIV) -Itest/host \
+              -include test/host/test_trap.h
 TEST_SRCS   = $(wildcard test/host/*.c) $(LIB_SRCS)
 
 HOST_RUNNERS           = all crc_small dsp fft4096 round_away round_gemmlowp round_tflite

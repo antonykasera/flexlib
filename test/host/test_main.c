@@ -7,12 +7,23 @@
  */
 
 #include "test_assert.h"
+#include <stdlib.h>
 
 const char *test_filter = NULL;
 unsigned test_shard = 0U, test_shards = 1U, tests_seen = 0U;
 unsigned tests_run = 0;
 unsigned tests_failed = 0;
 unsigned checks_failed = 0;
+jmp_buf *test_trap_at = NULL;
+
+void test_trap(const char *file, int line) {
+  if (test_trap_at != NULL) {
+    longjmp(*test_trap_at, 1);
+  }
+  printf("FX_ASSERT failed at %s:%d\n", file, line);
+  fflush(stdout);
+  abort();
+}
 
 int test_summary(void) {
   printf("\n%u tests, %u failed, %u checks failed\n", tests_run, tests_failed,
@@ -23,6 +34,7 @@ int test_summary(void) {
 /* --- harness (test_harness.c) --- */
 void test_rng_reproducible(void);
 void test_stats_tracks_max_mean_bias(void);
+void test_harness_traps(void);
 void test_ulp_err_f32(void);
 
 /* --- DSP references (test_ref_dsp.c) --- */
@@ -343,6 +355,7 @@ int main(int argc, char **argv) {
   }
   TEST_RUN(test_rng_reproducible);
   TEST_RUN(test_stats_tracks_max_mean_bias);
+  TEST_RUN(test_harness_traps);
   TEST_RUN(test_ulp_err_f32);
   TEST_RUN(test_snr_stats);
   TEST_RUN(test_ref_fir_conv_corr);

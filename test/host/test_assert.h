@@ -9,6 +9,7 @@
 #ifndef TEST_ASSERT_H
 #define TEST_ASSERT_H
 
+#include "test_trap.h"
 #include <math.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -77,5 +78,19 @@ extern unsigned checks_failed;
 #define TEST_SUMMARY() test_summary()
 
 int test_summary(void);
+
+/* Passes when stmt fails an FX_ASSERT. */
+#define ASSERT_TRAPS(stmt)                                                     \
+  do {                                                                         \
+    jmp_buf _j;                                                                \
+    jmp_buf *_o = test_trap_at;                                                \
+    test_trap_at = &_j;                                                        \
+    if (setjmp(_j) == 0) {                                                     \
+      stmt;                                                                    \
+      checks_failed++;                                                         \
+      printf("  FAIL %s:%d: no assert in %s\n", __FILE__, __LINE__, #stmt);    \
+    }                                                                          \
+    test_trap_at = _o;                                                         \
+  } while (0)
 
 #endif /* TEST_ASSERT_H */
