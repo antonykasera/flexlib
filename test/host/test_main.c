@@ -107,6 +107,7 @@ void test_fd_fft_db(void);
 
 /* --- fd_corr (test_fd_corr.c) --- */
 void test_fd_corr_q15(void);
+void test_fd_corr_windows(void);
 void test_fd_corr_q31(void);
 void test_fd_corr_sum_rule(void);
 void test_fd_corr_long(void);
@@ -411,6 +412,7 @@ int main(int argc, char **argv) {
   TEST_RUN(test_fd_fft_rescale);
   TEST_RUN(test_fd_fft_db);
   TEST_RUN(test_fd_corr_q15);
+  TEST_RUN(test_fd_corr_windows);
   TEST_RUN(test_fd_corr_q31);
   TEST_RUN(test_fd_corr_sum_rule);
   TEST_RUN(test_fd_corr_long);
