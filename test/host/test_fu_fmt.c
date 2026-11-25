@@ -227,6 +227,11 @@ void test_fu_snprintf(void) {
   CHECK_PRINTF("[%08x][%8X][%-8x][%01x]", 0xABCU, 0xABCU, 0xABCU, 0U);
   CHECK_PRINTF("[%d][%d][%u]", INT32_MIN, INT32_MAX, UINT32_MAX);
   CHECK_PRINTF("[%ld][%lu][%lx]", -5L, 5UL, 0xFFUL);
+  {
+    char lq[16];
+    ASSERT_EQ(fu_snprintf(lq, sizeof lq, "%.2lq", -98304L), 5U);
+    ASSERT_TRUE(strcmp(lq, "-1.50") == 0);
+  }
   CHECK_PRINTF("[%*d][%-*d][%*d]", 6, 12, 6, 12, -6, 12);
   CHECK_PRINTF("[%10s][%-10s][%.3s][%.*s][%5c]", "ab", "ab", "abcdef", 2,
                "abcdef", 'q');
