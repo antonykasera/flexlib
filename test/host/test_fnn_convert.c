@@ -229,3 +229,19 @@ void test_fnn_dequantize_f32(void) {
   }
   ASSERT_EQ(bad, 0U);
 }
+
+void test_fnn_convert_zero_point(void) {
+  static const int32_t bad[] = {128, -129, 300, INT32_MAX, INT32_MIN};
+  int16_t q15 = 0, y15 = 0;
+  int32_t q31 = 0;
+  float f = 1.0f, yf = 0.0f;
+  int8_t x = 0, y = 0;
+  for (unsigned i = 0U; i < sizeof bad / sizeof bad[0]; i++) {
+    int32_t z = bad[i];
+    ASSERT_TRAPS(fnn_quantize_q15_s8(&q15, &y, 1U, 1 << 30, 0, z));
+    ASSERT_TRAPS(fnn_quantize_q31_s8(&q31, &y, 1U, 1 << 30, 0, z));
+    ASSERT_TRAPS(fnn_quantize_f32_s8(&f, &y, 1U, 1 << 30, 0, z));
+    ASSERT_TRAPS(fnn_dequantize_s8_q15(&x, &y15, 1U, 1 << 30, 0, z));
+    ASSERT_TRAPS(fnn_dequantize_s8_f32(&x, &yf, 1U, 1.5f, z));
+  }
+}

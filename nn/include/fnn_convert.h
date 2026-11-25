@@ -5,7 +5,8 @@
  * Your sensor data arrives as q15, q31 or float, and a model's first layer
  * takes int8: the quantise functions convert it, $round(x / s) + z$ for the
  * input's scale s and zero point z. The dequantise functions turn the last
- * layer's int8 outputs back into $s (q - z)$.
+ * layer's int8 outputs back into $s (q - z)$. Zero points are in
+ * $[-128, 127]$.
  *
  * The scale reaches the integer functions as a multiplier from
  * fnn_quant_from_scale(): for a q15 input pass $2^{-15} / s$, for q31
@@ -49,7 +50,7 @@ void fnn_dequantize_s8_q15(const int8_t *x, int16_t *y, uint32_t n,
  * @param y  n floats
  * @param n  any count
  * @param s  the scale, $> 0$ and finite
- * @param zp the zero point
+ * @param zp the zero point, $[-128, 127]$
  */
 void fnn_dequantize_s8_f32(const int8_t *x, float *y, uint32_t n, float s,
                            int32_t zp);

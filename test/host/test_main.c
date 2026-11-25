@@ -301,6 +301,7 @@ void test_fnn_quantize_q31(void);
 void test_fnn_quantize_f32(void);
 void test_fnn_dequantize_q15(void);
 void test_fnn_dequantize_f32(void);
+void test_fnn_convert_zero_point(void);
 
 /* --- fnn_conv (test_fnn_conv.c) --- */
 void test_fnn_conv_random(void);
@@ -560,6 +561,7 @@ int main(int argc, char **argv) {
   TEST_RUN(test_fnn_quantize_f32);
   TEST_RUN(test_fnn_dequantize_q15);
   TEST_RUN(test_fnn_dequantize_f32);
+  TEST_RUN(test_fnn_convert_zero_point);
   TEST_RUN(test_fnn_conv_random);
   TEST_RUN(test_fnn_conv_shapes);
   TEST_RUN(test_fnn_conv_check);

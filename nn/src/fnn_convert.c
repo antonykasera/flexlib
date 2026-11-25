@@ -12,6 +12,7 @@
 
 void fnn_quantize_q15_s8(const int16_t *x, int8_t *y, uint32_t n, int32_t mult,
                          int32_t rsh, int32_t zp) {
+  FX_ASSERT(zp >= -128 && zp <= 127);
   for (uint32_t i = 0U; i < n; i++) {
     y[i] = fnn_clamp_s8(fnn_requant(x[i], mult, rsh), zp, -128, 127);
   }
@@ -19,6 +20,7 @@ void fnn_quantize_q15_s8(const int16_t *x, int8_t *y, uint32_t n, int32_t mult,
 
 void fnn_quantize_q31_s8(const int32_t *x, int8_t *y, uint32_t n, int32_t mult,
                          int32_t rsh, int32_t zp) {
+  FX_ASSERT(zp >= -128 && zp <= 127);
   for (uint32_t i = 0U; i < n; i++) {
     y[i] = fnn_clamp_s8(fnn_requant(x[i], mult, rsh), zp, -128, 127);
   }
@@ -33,6 +35,7 @@ static FX_COLD int32_t huge(uint32_t b, int32_t mult) {
 
 void fnn_quantize_f32_s8(const float *x, int8_t *y, uint32_t n, int32_t mult,
                          int32_t rsh, int32_t zp) {
+  FX_ASSERT(zp >= -128 && zp <= 127);
   for (uint32_t i = 0U; i < n; i++) {
     uint32_t b;
     memcpy(&b, &x[i], 4U);
@@ -59,6 +62,7 @@ FX_INLINE int16_t sat16(int32_t v) {
 
 void fnn_dequantize_s8_q15(const int8_t *x, int16_t *y, uint32_t n,
                            int32_t mult, int32_t rsh, int32_t zp) {
+  FX_ASSERT(zp >= -128 && zp <= 127);
   if (rsh < 0 && rsh >= -23) {
     /* A multiplier of 1/2 or more moves its shift onto the 9-bit input. */
     uint32_t up = (uint32_t)-rsh;
@@ -87,6 +91,7 @@ static FX_COLD void dequantize_slow(const int8_t *x, float *y, uint32_t n,
 
 void fnn_dequantize_s8_f32(const int8_t *x, float *y, uint32_t n, float s,
                            int32_t zp) {
+  FX_ASSERT(zp >= -128 && zp <= 127);
   uint32_t b;
   memcpy(&b, &s, 4U);
   uint32_t es = b >> 23;
