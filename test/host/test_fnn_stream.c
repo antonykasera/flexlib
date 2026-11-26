@@ -14,6 +14,7 @@
 #include "test_stats.h"
 #include <math.h>
 #include <stddef.h>
+#include <string.h>
 
 #define TMAX 80U
 #define CMAX 9U
@@ -40,11 +41,19 @@ static unsigned stream(const FNN_Conv *l, uint32_t len, uint32_t t) {
   hist[len * l->in.c] = 55;
   y[co] = 55;
   for (uint32_t i = 0U; i < t; i++) {
-    if (fnn_stream_conv1d_s8(l, &s, x + i * l->in.c, y) == 0U) {
+    static int8_t col[OMAX + CMAX];
+    const int8_t *in = x + i * l->in.c;
+    int8_t *out = y;
+    if (i % 2U != 0U) {
+      memcpy(col, in, l->in.c);
+      in = col;
+      out = col;
+    }
+    if (fnn_stream_conv1d_s8(l, &s, in, out) == 0U) {
       continue;
     }
     for (uint32_t k = 0U; k < co; k++) {
-      bad += got < l->out.w && y[k] != want[got * co + k];
+      bad += got < l->out.w && out[k] != want[got * co + k];
     }
     got++;
   }
