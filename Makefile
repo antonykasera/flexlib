@@ -27,6 +27,8 @@ WERROR ?= -Werror
 M3_FLAGS = -mcpu=cortex-m3 -mthumb -mfloat-abi=soft
 M4_FLAGS = -mcpu=cortex-m4 -mthumb -mfloat-abi=hard -mfpu=fpv4-sp-d16
 M7_FLAGS = -mcpu=cortex-m7 -mthumb -mfloat-abi=hard -mfpu=fpv5-d16
+M0P_FLAGS = -mcpu=cortex-m0plus -mthumb -mfloat-abi=soft
+M33_FLAGS = -mcpu=cortex-m33 -mthumb -mfloat-abi=hard -mfpu=fpv5-sp-d16
 
 all: check
 
@@ -48,7 +50,7 @@ help:
 	@echo "make host-test       host tests, ASan + UBSan (HOST_CC=clang for the other compiler)"
 	@echo "make exhaustive      every 32-bit input (exhaustive-slow: the text checks, ~13 min)"
 	@echo "make accuracy        flexmath, flexdsp and CMSIS-DSP errors -> docs/accuracy.md"
-	@echo "make cross           -Werror builds for Cortex-M3, M4, M7"
+	@echo "make cross           -Werror builds for Cortex-M0+, M3, M4, M7, M33"
 	@echo "make lint            -Wpedantic everywhere, each header on its own"
 	@echo "make asm-audit       the M3 / M4 disassembly against test/asm/audit*.txt"
 	@echo "make docs-check      Doxygen over the documented headers, warnings as errors"

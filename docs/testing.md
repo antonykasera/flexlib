@@ -1,6 +1,6 @@
 # Testing
 
-`make` runs the host tests, the Cortex-M3 / M4 / M7 builds, the lint pass and
+`make` runs the host tests, the Cortex-M0+ / M3 / M4 / M7 / M33 builds, the lint pass and
 the disassembly checks. CI runs them with GCC 13, and the host tests again
 with clang.
 

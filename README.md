@@ -135,7 +135,7 @@ the per-library changelogs.
 ## Testing
 
 ```sh
-make                       # host tests, Cortex-M3/M4/M7 builds, lint, asm-audit
+make                       # host tests, Cortex-M0+/M3/M4/M7/M33 builds, lint, asm-audit
 make host-test HOST_CC=clang
 ```
 

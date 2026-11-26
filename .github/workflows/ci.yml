@@ -66,7 +66,7 @@ jobs:
           gcc --version | head -n 1
           doxygen --version
 
-      - name: Cross-build M3 / M4 / M7 (-Werror)
+      - name: Cross-build M0+ / M3 / M4 / M7 / M33 (-Werror)
         run: make cross
 
       - name: Lint (-Wpedantic, headers standalone)
