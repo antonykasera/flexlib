@@ -228,6 +228,15 @@ void test_fd_f32_biquad(void) {
       h[S][0] = v;
       bad += memcmp(&y, &v, sizeof y) != 0;
     }
+    float xb[64], yb[64];
+    for (unsigned i = 0U; i < 64U; i++) {
+      xb[i] = unif(&r, -10);
+    }
+    fd_biquad_reset_f32(&f);
+    fd_biquad_f32(&f, xb, yb, 64U);
+    fd_biquad_reset_f32(&f);
+    fd_biquad_f32(&f, xb, xb, 64U);
+    bad += memcmp(xb, yb, sizeof xb) != 0;
   }
   ASSERT_EQ(bad, 0);
 }

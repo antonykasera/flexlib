@@ -660,3 +660,97 @@ void test_fd_vec_wide(void) {
     ASSERT_TRUE(got == a / v && rem == (uint32_t)(a % v));
   }
 }
+
+#define NI 37U
+#define FILL(a, rnd)                                                           \
+  for (uint32_t i_ = 0U; i_ < sizeof(a) / sizeof(a[0]); i_++)                  \
+  a[i_] = rnd
+#define SAME(a, b) (memcmp((a), (b), sizeof(a)) != 0)
+
+void test_fd_vec_in_place(void) {
+  static fm_q15 a15[NI], b15[NI], y15[NI], t15[NI];
+  static fm_q31 a31[NI], b31[NI], y31[NI], t31[NI];
+  static float af[NI], bf[NI], yf[NI], tf[NI];
+  static fd_cq15 c15[NI], d15[NI], z15[NI], u15[NI];
+  static fd_cq31 c31[NI], d31[NI], z31[NI], u31[NI];
+  uint64_t r = 0x1A7EU;
+  unsigned bad = 0U;
+  for (int rep = 0; rep < 20; rep++) {
+    FILL(a15, (fm_q15)test_rng_u32(&r));
+    FILL(b15, (fm_q15)test_rng_u32(&r));
+    FILL(a31, (fm_q31)test_rng_u32(&r));
+    FILL(b31, (fm_q31)test_rng_u32(&r));
+    FILL(af, (float)(int32_t)test_rng_u32(&r) * 0x1p-20f);
+    FILL(bf, (float)(int32_t)test_rng_u32(&r) * 0x1p-20f);
+    FILL(c15, ((fd_cq15){(fm_q15)test_rng_u32(&r), (fm_q15)test_rng_u32(&r)}));
+    FILL(d15, ((fd_cq15){(fm_q15)test_rng_u32(&r), (fm_q15)test_rng_u32(&r)}));
+    FILL(c31, ((fd_cq31){(fm_q31)test_rng_u32(&r), (fm_q31)test_rng_u32(&r)}));
+    FILL(d31, ((fd_cq31){(fm_q31)test_rng_u32(&r), (fm_q31)test_rng_u32(&r)}));
+
+#define BIN(fn, a, b, y, t)                                                    \
+  fn(a, b, y, NI);                                                             \
+  memcpy(t, a, sizeof t);                                                      \
+  fn(t, b, t, NI);                                                             \
+  bad += SAME(y, t);                                                           \
+  memcpy(t, b, sizeof t);                                                      \
+  fn(a, t, t, NI);                                                             \
+  bad += SAME(y, t)
+    BIN(fd_add_q15, a15, b15, y15, t15);
+    BIN(fd_sub_q15, a15, b15, y15, t15);
+    BIN(fd_mul_q15, a15, b15, y15, t15);
+    BIN(fd_add_q31, a31, b31, y31, t31);
+    BIN(fd_sub_q31, a31, b31, y31, t31);
+    BIN(fd_mul_q31, a31, b31, y31, t31);
+    BIN(fd_add_f32, af, bf, yf, tf);
+    BIN(fd_sub_f32, af, bf, yf, tf);
+    BIN(fd_mul_f32, af, bf, yf, tf);
+    BIN(fd_cmul_q15, c15, d15, z15, u15);
+    BIN(fd_cmul_q31, c31, d31, z31, u31);
+#undef BIN
+
+#define UN(call_y, call_t, a, y, t)                                            \
+  call_y;                                                                      \
+  memcpy(t, a, sizeof t);                                                      \
+  call_t;                                                                      \
+  bad += SAME(y, t)
+    UN(fd_scale_q15(a15, 12345, 2, y15, NI),
+       fd_scale_q15(t15, 12345, 2, t15, NI), a15, y15, t15);
+    UN(fd_scale_q31(a31, 123456789, -3, y31, NI),
+       fd_scale_q31(t31, 123456789, -3, t31, NI), a31, y31, t31);
+    UN(fd_shift_q15(a15, -3, y15, NI), fd_shift_q15(t15, -3, t15, NI), a15, y15,
+       t15);
+    UN(fd_shift_q31(a31, 5, y31, NI), fd_shift_q31(t31, 5, t31, NI), a31, y31,
+       t31);
+    UN(fd_offset_q15(a15, 1000, y15, NI), fd_offset_q15(t15, 1000, t15, NI),
+       a15, y15, t15);
+    UN(fd_offset_q31(a31, 100000, y31, NI), fd_offset_q31(t31, 100000, t31, NI),
+       a31, y31, t31);
+    UN(fd_negate_q15(a15, y15, NI), fd_negate_q15(t15, t15, NI), a15, y15, t15);
+    UN(fd_negate_q31(a31, y31, NI), fd_negate_q31(t31, t31, NI), a31, y31, t31);
+    UN(fd_abs_q15(a15, y15, NI), fd_abs_q15(t15, t15, NI), a15, y15, t15);
+    UN(fd_abs_q31(a31, y31, NI), fd_abs_q31(t31, t31, NI), a31, y31, t31);
+    UN(fd_clip_q15(a15, -1000, 2000, y15, NI),
+       fd_clip_q15(t15, -1000, 2000, t15, NI), a15, y15, t15);
+    UN(fd_clip_q31(a31, -9, 9, y31, NI), fd_clip_q31(t31, -9, 9, t31, NI), a31,
+       y31, t31);
+    UN(fd_copy_q15(a15, y15, NI), fd_copy_q15(t15, t15, NI), a15, y15, t15);
+    UN(fd_copy_q31(a31, y31, NI), fd_copy_q31(t31, t31, NI), a31, y31, t31);
+    UN(fd_scale_f32(af, 1.5f, yf, NI), fd_scale_f32(tf, 1.5f, tf, NI), af, yf,
+       tf);
+    UN(fd_offset_f32(af, 2.5f, yf, NI), fd_offset_f32(tf, 2.5f, tf, NI), af, yf,
+       tf);
+    UN(fd_negate_f32(af, yf, NI), fd_negate_f32(tf, tf, NI), af, yf, tf);
+    UN(fd_abs_f32(af, yf, NI), fd_abs_f32(tf, tf, NI), af, yf, tf);
+    UN(fd_clip_f32(af, -100.0f, 50.0f, yf, NI),
+       fd_clip_f32(tf, -100.0f, 50.0f, tf, NI), af, yf, tf);
+    UN(fd_copy_f32(af, yf, NI), fd_copy_f32(tf, tf, NI), af, yf, tf);
+    UN(fd_conj_q15(c15, z15, NI), fd_conj_q15(u15, u15, NI), c15, z15, u15);
+    UN(fd_conj_q31(c31, z31, NI), fd_conj_q31(u31, u31, NI), c31, z31, u31);
+    UN(fd_cmul_real_q15(c15, b15, z15, NI), fd_cmul_real_q15(u15, b15, u15, NI),
+       c15, z15, u15);
+    UN(fd_cmul_real_q31(c31, b31, z31, NI), fd_cmul_real_q31(u31, b31, u31, NI),
+       c31, z31, u31);
+#undef UN
+  }
+  ASSERT_EQ(bad, 0U);
+}

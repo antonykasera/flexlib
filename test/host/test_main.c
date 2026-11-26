@@ -46,6 +46,7 @@ void test_ref_window_resample(void);
 
 /* --- fd_vec (test_fd_vec.c) --- */
 void test_fd_vec_binary(void);
+void test_fd_vec_in_place(void);
 void test_fd_vec_unary(void);
 void test_fd_vec_convert(void);
 void test_fd_vec_db(void);
@@ -366,6 +367,7 @@ int main(int argc, char **argv) {
   TEST_RUN(test_ref_dft);
   TEST_RUN(test_ref_window_resample);
   TEST_RUN(test_fd_vec_binary);
+  TEST_RUN(test_fd_vec_in_place);
   TEST_RUN(test_fd_vec_unary);
   TEST_RUN(test_fd_vec_convert);
   TEST_RUN(test_fd_vec_db);
