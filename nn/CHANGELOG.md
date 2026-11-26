@@ -7,6 +7,7 @@
 - `FNN_LAYOUT_VERSION` is 2 and all C from `fnn_tflite.py` checks it, because C from earlier converters gave wrong softmax outputs in `FNN_ROUND_GEMMLOWP` and `FNN_ROUND_TFLITE` without an error. Models must be converted again.
 - `fnn_softmax_s8` asserts that the table was built in the same rounding mode.
 - `fnn_tflite.py` refuses a model name that matches a flexlib header, whose generated header shadowed the library's.
+- `fnn_tflite.py`'s requirements install on Python 3.10 and 3.11. The pinned numpy needed 3.12.
 
 ## 0.4.1 (2026-11-26)
 

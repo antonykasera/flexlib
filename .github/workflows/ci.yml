@@ -37,6 +37,9 @@ jobs:
       - name: flexnn against the TFLite interpreter's reference kernels
         run: make nn-check
 
+      - name: The converter on Python 3.10
+        run: make nn-oldest
+
       - name: CMSIS-NN
         run: git submodule update --init --checkout third_party/cmsis-nn
 

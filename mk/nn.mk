@@ -24,7 +24,17 @@ nn-check: $(NN_DONE) $(NN_LIBS)
 nn-models: $(NN_DONE)
 	$(NN_PY) test/nn/bench_models.py bench/models
 
-.PHONY: nn-check nn-models
+# nn-oldest runs the converter's --check on the oldest Python the README states.
+NN_OLD    ?= 3.10
+NN_OLD_ENV = $(BUILD)/nn-py$(NN_OLD)
+
+nn-oldest:
+	uv venv -q --allow-existing --python $(NN_OLD) $(NN_OLD_ENV)
+	VIRTUAL_ENV=$(NN_OLD_ENV) uv pip install -q -r nn/tools/requirements.txt
+	$(NN_OLD_ENV)/bin/python nn/tools/fnn_tflite.py test/nn/models/cnn_keras.tflite \
+		-o $(NN_OLD_ENV)/out --check
+
+.PHONY: nn-check nn-models nn-oldest
 
 # nn-cmsis runs flexnn in FNN_ROUND_GEMMLOWP against CMSIS-NN built for the host.
 NN_CMSIS_DIR  ?= third_party/cmsis-nn
