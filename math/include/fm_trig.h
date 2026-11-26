@@ -2,8 +2,8 @@
  * @file fm_trig.h
  * @brief Sine and cosine of binary angles in Q15 and Q31
  *
- * A full turn is 2^16 for the Q15 functions and 2^32 for Q31, so angle sums
- * wrap the way angles do. A result of 1 saturates to the largest value.
+ * A full turn is 2^16 for the Q15 functions and 2^32 for Q31, and angle sums
+ * wrap modulo a turn. A result of 1 saturates to the largest value.
  *
  * Copyright (c) 2026 Antony Kasera
  * SPDX-License-Identifier: Apache-2.0

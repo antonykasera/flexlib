@@ -2,7 +2,7 @@
  * @file fm_linalg.h
  * @brief Vectors and 3x3 / 4x4 matrices in q31 and float
  *
- * Matrices are row-major arrays. Every output is one exact sum of products,
+ * Matrices are row-major arrays. The outputs are exact sums of products,
  * rounded once. `r` must not overlap an input.
  *
  * Copyright (c) 2026 Antony Kasera

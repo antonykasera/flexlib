@@ -92,7 +92,7 @@ FX_INLINE fm_q15 fm_mul_q15(fm_q15 a, fm_q15 b) {
 /** $a b$. */
 FX_INLINE fm_q31 fm_mul_q31(fm_q31 a, fm_q31 b) {
   int64_t p = (int64_t)a * b + 0x40000000;
-  /* p >> 62 is 1 only for -1 * -1 */
+  /* p >> 62 is 1 for -1 * -1 and 0 or -1 otherwise */
   return (p >> 62) == 1 ? INT32_MAX : (int32_t)(p >> 31);
 }
 
@@ -112,8 +112,8 @@ FX_INLINE fm_q16 fm_mul_q16(fm_q16 a, fm_q16 b) {
  * @{
  */
 
-/** $acc + a b$, exact, with acc in Q62. Nothing saturates: the sum must stay
- * in $[-2, 2)$. */
+/** $acc + a b$, exact, with acc in Q62. The sum does not saturate and must
+ * stay in $[-2, 2)$. */
 FX_INLINE int64_t fm_mac_q31(int64_t acc, fm_q31 a, fm_q31 b) {
   return acc + (int64_t)a * b;
 }

@@ -21,7 +21,7 @@ typedef struct {
  * |products|; r may alias an input; inf or NaN in gives NaN. */
 void fm_quat_mul(FM_Quat *r, const FM_Quat *a, const FM_Quat *b);
 
-/** $r = q / |q|$ within 0.6 ULP, any finite q; zero gives the identity. */
+/** $r = q / |q|$ within 0.6 ULP for finite q; zero gives the identity. */
 void fm_quat_normalize(FM_Quat *r, const FM_Quat *q);
 
 /** $r = q v q*$ for a unit q, within $2^-22 |v|$. */
