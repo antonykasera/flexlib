@@ -1258,12 +1258,16 @@ def case_convert_errors(out_dir):
     c = n.conv(8, 1, 1, src=n.x)
     n.concat([a, c], 3)
     cases.append(("concat of two scales", n.build(), "must have the scale"))
+    n = Net([1, 4], rng)
+    n.softmax()
+    cases.append(("a library header's name", n.build(), "taken by a flexlib header",
+                  "fnn_softmax"))
     wrong = []
-    for name, blob, words in cases:
+    for name, blob, words, *model in cases:
         path = Path(out_dir) / "refused.tflite"
         path.write_bytes(blob)
         try:
-            fnn_tflite.convert(path, out_dir)
+            fnn_tflite.convert(path, out_dir, name=model[0] if model else None)
             wrong.append(f"{name}: converted")
         except fnn_tflite.ConvertError as e:
             if words not in str(e):

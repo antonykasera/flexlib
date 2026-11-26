@@ -1331,6 +1331,8 @@ def convert(path, out_dir, name=None, tflite_tables=False, stream=False):
             verify(tensors, tail, x, outputs, tp)
         step = (head, tail, tp)
     name = ident(name or Path(path).stem)
+    if any((d / f"{name}.h").exists() for d in [ROOT / "arch"] + list(ROOT.glob("*/include"))):
+        raise ConvertError(f"the name '{name}' is taken by a flexlib header (pass another with --name)")
     h, c, sizes = emit(name, Path(path).name, tensors, layers, p, inputs, outputs,
                        step and (lowered,) + step)
     out = Path(out_dir)
