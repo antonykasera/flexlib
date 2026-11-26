@@ -2,8 +2,8 @@
  * @file fx_arch.h
  * @brief Single-instruction wrappers (Arm on target, plain C on host)
  *
- * Each wrapper is one instruction on a Cortex-M3 or later. Also the attribute
- * macros and the assert that the libraries use.
+ * Each wrapper is one instruction on a Cortex-M3 or later. The header also
+ * defines the attribute macros and the assert the libraries use.
  *
  * Copyright (c) 2026 Antony Kasera
  * SPDX-License-Identifier: Apache-2.0
@@ -66,7 +66,7 @@
 /** @endcond */
 
 /** @cond */
-/* GCC 13: no ACLE bit intrinsics, and a zero check before every CLZ */
+/* GCC 13 lacks the ACLE bit intrinsics and adds a zero check before CLZ */
 #if FX_ARM && defined(__thumb2__) && !defined(__clang__) && __GNUC__ < 14
 #define FX_OLD_GCC 1
 #else
@@ -79,7 +79,7 @@
  * @{
  */
 
-/** static inline, always inlined. */
+/** static inline with the always_inline attribute. */
 #define FX_INLINE static inline __attribute__((always_inline))
 
 /** 32-byte alignment, an M7 cache line: for tables of 64 bytes or more. */
@@ -332,7 +332,7 @@ FX_INLINE int64_t fx_smlald(int64_t acc, int32_t a, int32_t b) {
 #endif
 }
 
-/** SMUAD: $a_lo b_lo + a_hi b_hi$; wraps only when all four are -32768. */
+/** SMUAD: $a_lo b_lo + a_hi b_hi$, which wraps when all four are -32768. */
 FX_INLINE int32_t fx_smuad(int32_t a, int32_t b) {
 #if FX_HAVE_DSP
   return __smuad(a, b);
@@ -370,7 +370,7 @@ FX_INLINE int32_t fx_qsub16(int32_t a, int32_t b) {
 #endif
 }
 
-/** SHADD16: $(a + b) / 2$ per half, rounded down; never overflows. */
+/** SHADD16: $(a + b) / 2$ per half, rounded down, without overflow. */
 FX_INLINE int32_t fx_shadd16(int32_t a, int32_t b) {
 #if FX_HAVE_DSP
   return __shadd16(a, b);
@@ -451,8 +451,8 @@ FX_INLINE float fx_fmaf(float a, float b, float c) {
  * @{
  */
 
-/** Orders accesses in the compiler only: enough between an interrupt and the
- * main loop on one core. */
+/** Orders accesses in the compiler, not in the hardware. That suffices between
+ * an interrupt and the main loop on one core. */
 FX_INLINE void fx_compiler_barrier(void) { __asm__ volatile("" ::: "memory"); }
 
 #if FX_ARM
