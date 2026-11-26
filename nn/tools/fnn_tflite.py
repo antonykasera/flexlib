@@ -24,7 +24,7 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
-LAYOUT_VERSION = 1
+LAYOUT_VERSION = 2
 
 
 def _mod(name):
@@ -1258,10 +1258,9 @@ def emit(name, src, tensors, layers, p, inputs, outputs, step=None):
          f"void {name}_run(const int8_t *in, int8_t *out, uint8_t *arena);\n\n",
          f"#endif /* {up}_H */\n"]
     c = [banner, f'#include "{name}.h"\n#include "fnn.h"\n\n']
-    if any(L.packed for L in layers):
-        c.append(f"_Static_assert(FNN_LAYOUT_VERSION == {LAYOUT_VERSION},\n"
-                 '               "these weights are packed for another version of flexnn: "\n'
-                 '               "convert the model again");\n\n')
+    c.append(f"_Static_assert(FNN_LAYOUT_VERSION == {LAYOUT_VERSION},\n"
+             '               "the model was converted for another version of flexnn. "\n'
+             '               "Convert it again.");\n\n')
     run = []
 
     def buf(t, const):

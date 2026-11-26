@@ -38,7 +38,7 @@ error that names the operator.
 
 Weights, biases and multipliers are emitted as `const` arrays. The arena holds
 the intermediate tensors, and tensors with disjoint lifetimes share memory.
-Weights are emitted in the packed order of the flexnn release, and the
+Weights and tables are emitted in the layout of the flexnn release, and the
 generated C checks `FNN_LAYOUT_VERSION` at compile time.
 
 ## Example

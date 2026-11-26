@@ -1271,6 +1271,25 @@ def case_convert_errors(out_dir):
     return len(cases), wrong
 
 
+def case_layout(out_dir):
+    """Models without packed weights, whose C must still check FNN_LAYOUT_VERSION."""
+    rng = np.random.default_rng(8)
+    want = f"FNN_LAYOUT_VERSION == {fnn_tflite.LAYOUT_VERSION}"
+    missing = []
+    for name, op in (("softmax", None), ("tanh", "TANH")):
+        n = Net([1, 6], rng)
+        if op:
+            n.table(op, 1.0 / 128.0, 0)
+        else:
+            n.softmax()
+        path = Path(out_dir) / f"layout_{name}.tflite"
+        path.write_bytes(n.build())
+        cname, _ = fnn_tflite.convert(path, out_dir)
+        if want not in (Path(out_dir) / f"{cname}.c").read_text():
+            missing.append(name)
+    return 2, missing
+
+
 def case_table(lib, op, s_in, zx, s_out, zy, f, seed, **options):
     """A one-input operator, as an exact table and as one read back from TFLite."""
     m = tfl.Model()
@@ -1565,6 +1584,9 @@ def main():
     for w in wrong:
         print("  " + w)
     failed |= bool(wrong)
+    n, missing = case_layout(models)
+    print(f"{'models without packed weights, layout checked':58} {n:8}  {len(missing):8} unchecked")
+    failed |= bool(missing)
     print("\nmismatches per rounding mode: fully connected layers must match"
           "\nFNN_ROUND_AWAY, as must the models built from them; convolutions, means"
           "\nand adds FNN_ROUND_GEMMLOWP, the interpreter's rules; FNN_ROUND_TFLITE"

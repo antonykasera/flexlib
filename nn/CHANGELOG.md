@@ -4,6 +4,7 @@
 
 - `fnn_quantize_*` and `fnn_dequantize_*` take zero points in [-128, 127] and assert the range. Zero points outside it gave wrong results.
 - `fnn_dense_s8` asserts that `packed` is 0 or 1 and that `y` is not `x`. A sub-byte format or an in-place call gave wrong outputs.
+- `FNN_LAYOUT_VERSION` is 2 and all C from `fnn_tflite.py` checks it, because C from earlier converters gave wrong softmax outputs in `FNN_ROUND_GEMMLOWP` and `FNN_ROUND_TFLITE` without an error. Models must be converted again.
 
 ## 0.4.1 (2026-11-26)
 

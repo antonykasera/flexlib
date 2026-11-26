@@ -2,9 +2,9 @@
 #include "r3.h"
 #include "fnn.h"
 
-_Static_assert(FNN_LAYOUT_VERSION == 1,
-               "these weights are packed for another version of flexnn: "
-               "convert the model again");
+_Static_assert(FNN_LAYOUT_VERSION == 2,
+               "the model was converted for another version of flexnn. "
+               "Convert it again.");
 
 static _Alignas(4) const int8_t w0[2560] = {
     19, 29, 40, -87, -119, -33, 8, 79, -102, -45, -106, 117, -24, -84, 112, 85,
