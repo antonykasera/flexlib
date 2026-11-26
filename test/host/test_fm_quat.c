@@ -166,9 +166,11 @@ void test_fm_quat(void) {
       }
       stats_add(&em, (double)lr[i], excess(c[i], lr[i], sabs));
     }
-    FM_Quat a2 = a; /* r aliasing a */
+    FM_Quat a2 = a, b2 = b;
     fm_quat_mul(&a2, &a2, &b);
+    fm_quat_mul(&b2, &a, &b2);
     ASSERT_EQ(memcmp(&a2, &r, sizeof r), 0);
+    ASSERT_EQ(memcmp(&b2, &r, sizeof r), 0);
 
     FM_Quat g = rand_quat(&st, 60U);
     ld lg[4];
