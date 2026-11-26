@@ -282,6 +282,7 @@ void test_fnn_dense_random(void);
 void test_fnn_dense_extremes(void);
 void test_fnn_dense_wrap(void);
 void test_fnn_dense_edges(void);
+void test_fnn_dense_misuse(void);
 void test_fnn_dense_pack(void);
 
 /* --- fnn_lut (test_fnn_lut.c) --- */
@@ -549,6 +550,7 @@ int main(int argc, char **argv) {
   TEST_RUN(test_fnn_dense_extremes);
   TEST_RUN(test_fnn_dense_wrap);
   TEST_RUN(test_fnn_dense_edges);
+  TEST_RUN(test_fnn_dense_misuse);
   TEST_RUN(test_fnn_dense_pack);
   TEST_RUN(test_fnn_lut_build);
   TEST_RUN(test_fnn_lut_build_edges);

@@ -99,7 +99,8 @@ FX_INLINE void dense(const FNN_Dense *l, const int8_t *x, int8_t *y, int mode) {
   uint32_t packed = l->packed;
   int32_t zp = l->o.zp, lo = l->o.lo, hi = l->o.hi;
   FX_ASSERT(l->q.n == 1U || l->q.n == m);
-  FX_ASSERT(!packed || ((uintptr_t)w & 3U) == 0U);
+  FX_ASSERT(packed <= 1U && (!packed || ((uintptr_t)w & 3U) == 0U));
+  FX_ASSERT(x != y);
   for (uint32_t o = 0U; o < m;) {
     uint32_t rows = m - o >= 8U && packed ? 8U : (m - o >= 4U ? 4U : 1U);
     Rows *k = rows == 8U   ? dense_r8

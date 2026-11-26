@@ -26,12 +26,13 @@ typedef struct {
   const int32_t *b; /**< `n_out` biases from fnn_fold_bias_s8() */
   uint32_t n_in;    /**< inputs */
   uint32_t n_out;   /**< outputs */
-  uint32_t packed;  /**< 1 when w comes from fnn_dense_pack_s8() */
+  uint32_t packed;  /**< 1 when w comes from fnn_dense_pack_s8(), else 0 */
   FNN_Quant q;      /**< one multiplier, or one per output */
   FNN_Out o;        /**< output zero point and clamp */
 } FNN_Dense;
 
-/** Run the layer on `n_in` inputs, writing `n_out` outputs. */
+/** Run the layer on `n_in` inputs, writing `n_out` outputs to y, which must
+ * not be x. */
 void fnn_dense_s8(const FNN_Dense *l, const int8_t *x, int8_t *y);
 
 /**

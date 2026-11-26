@@ -6,6 +6,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+#include "fnn_conv.h"
 #include "fnn_dense.h"
 #include "fnn_quant.h"
 #include "ref_nn.h"
@@ -157,4 +158,14 @@ void test_fnn_dense_pack(void) {
   ASSERT_EQ(p[25], 27); /* row 9, input 0 */
   ASSERT_EQ(p[36], 36); /* row 12 as it was */
   ASSERT_EQ(p[38], 38);
+}
+
+void test_fnn_dense_misuse(void) {
+  static int8_t v[8];
+  static const int32_t m1[1] = {1 << 30};
+  static const int8_t r1[1] = {0};
+  FNN_Dense l = {wp, NULL, 8U, 8U, FNN_PACK_S4, {m1, r1, 1U}, {0, -128, 127}};
+  ASSERT_TRAPS(fnn_dense_s8(&l, v, y));
+  l.packed = 0U;
+  ASSERT_TRAPS(fnn_dense_s8(&l, v, v));
 }
