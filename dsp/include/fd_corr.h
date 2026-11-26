@@ -2,7 +2,7 @@
  * @file fd_corr.h
  * @brief Convolution and correlation of q15 / q31 / float blocks
  *
- * Direct forms: every output is an exact sum over $2^(15 + shift)$ (q31:
+ * The direct forms' outputs are exact sums over $2^(15 + shift)$ (q31:
  * $2^(31 + shift)$), rounded once (ties up) and saturated. $shift <= 16$
  * (q31: 32), and $shift = ceil(log2 min(na, nb))$ rules out saturation.
  * $na, nb >= 1$; y overlaps neither input.
@@ -47,12 +47,12 @@ void fd_corr_q31(const fm_q31 *a, uint32_t na, const fm_q31 *b, uint32_t nb,
 
 /**
  * @name Float
- * Each input goes to q31 at one exponent and every output is one exact sum
+ * Each input goes to q31 at one exponent, and the outputs are exact sums
  * rounded once, within 0.5 ulp + $2^-31 S (M + W)$ of the exact result: S
  * is the sum of |values| of the shorter input (b when $na = nb$), M the
  * largest |value| of the longer and W the sum of the longer's |values| in
- * that output. work holds $na + nb$ values. Neither y nor work overlaps
- * anything. A NaN or inf in a or b: every output NaN.
+ * that output. work holds $na + nb$ values. y and work overlap no other
+ * buffer. A NaN or inf in a or b makes all outputs NaN.
  * @{
  */
 
@@ -117,7 +117,7 @@ fm_q16 fd_peak_q31(const fm_q31 *y, uint32_t n, fm_q31 *peak);
  *                         coefficient reaches 1)
  * @retval FD_ERR_RANGE    a coefficient passes $2^ashift$
  *
- * On an error a, k and err hold nothing useful.
+ * On an error the values in a, k and err are undefined.
  */
 FD_Status fd_levinson_q31(const fm_q31 *r, uint32_t order, uint32_t ashift,
                           fm_q31 *a, fm_q31 *k, fm_q31 *err);

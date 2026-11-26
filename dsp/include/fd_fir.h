@@ -2,11 +2,11 @@
  * @file fd_fir.h
  * @brief FIR filters, decimators, interpolators and windowed-sinc design
  *
- * `h[0]` multiplies the newest sample. Every output is the exact sum rounded
- * once (0.5 LSB) and saturated, for any coefficients: init picks 32-bit (q15)
- * or 64-bit (q31) sums when $sum |h| < 2$ (an interpolator: each branch's),
- * wider ones otherwise. The state
- * holds the history plus a chunk of any size; a block runs in chunk-sized
+ * `h[0]` multiplies the newest sample. The outputs are exact sums rounded
+ * once (0.5 LSB) and saturated, with no restriction on the coefficients. Init
+ * picks 32-bit (q15) or 64-bit (q31) sums when $sum |h| < 2$ (for an
+ * interpolator, each branch's sum), and wider ones otherwise. The state holds
+ * the history plus a chunk of arbitrary size. A block runs in chunk-sized
  * pieces, and a larger chunk moves the history less often.
  *
  * Copyright (c) 2026 Antony Kasera
@@ -95,7 +95,7 @@ typedef struct {
  * Set up a float filter with zero history.
  *
  * @param f         state
- * @param h         ntaps coefficients, finite; read only here
+ * @param h         ntaps coefficients, finite; not kept
  * @param hq        ntaps words for the converted coefficients; must outlive f
  * @param ntaps     $>= 1$
  * @param xs        state_len floats of history; must outlive f
@@ -115,7 +115,7 @@ float fd_fir_sample_f32(FD_FirF32 *f, float x);
 
 /**
  * @name Decimators
- * Every m-th output of the FIR, for any n.
+ * The FIR's outputs at steps of m, for n of arbitrary size.
  * @{
  */
 

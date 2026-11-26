@@ -15,9 +15,9 @@
 #include "fu_rand.h"
 #include <stdint.h>
 
-/** Uniform over the full scale: every value equally likely. */
+/** Uniform over the full scale: all values equally likely. */
 void fd_noise_uniform_q15(FU_Xoshiro128 *r, fm_q15 *y, uint32_t n);
-/** Uniform over the full scale: every value equally likely. */
+/** Uniform over the full scale: all values equally likely. */
 void fd_noise_uniform_q31(FU_Xoshiro128 *r, fm_q31 *y, uint32_t n);
 
 /** Gaussian, zero mean, standard deviation $sigma$, saturated; tails reach

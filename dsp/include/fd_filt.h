@@ -45,7 +45,7 @@ void fd_dcblock_q31(FD_DcBlockQ31 *d, const fm_q31 *x, fm_q31 *y, uint32_t n);
 
 /**
  * @name One-pole smoother
- * $y += a (x - y)$, $a >= 0$; y never passes x.
+ * $y += a (x - y)$, $a >= 0$; y does not pass x.
  * @{
  */
 

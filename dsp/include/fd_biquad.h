@@ -5,8 +5,8 @@
  * Each section holds b0 b1 b2 a1 a2 with
  * $y = b0 x + b1 x1 + b2 x2 + a1 y1 + a2 y2$ (the CMSIS-DSP order and signs),
  * in Q2.30 (q31) or Q2.14 (q15); the b are stored divided by 2^bshift. Each
- * section's output is its exact sum rounded once (0.5 LSB) and saturated, for
- * any coefficients.
+ * section's output is its exact sum rounded once (0.5 LSB) and saturated, with
+ * no restriction on the coefficients.
  *
  * Copyright (c) 2026 Antony Kasera
  * SPDX-License-Identifier: Apache-2.0
@@ -75,8 +75,8 @@ void fd_biquad_q15(FD_BiquadQ15 *f, const fm_q15 *x, fm_q15 *y, uint32_t n);
 /**
  * @name Float
  * Each section's output is its exact sum of the held floats, rounded once:
- * within 0.5 ulp + $2^-32 sum |p|$. A NaN or inf, in or out, makes every later
- * output NaN until reset.
+ * within 0.5 ulp + $2^-32 sum |p|$. A NaN or inf, in or out, makes all later
+ * outputs NaN until reset.
  * @{
  */
 
@@ -96,7 +96,7 @@ typedef struct {
  * Set up a float cascade with zero history.
  *
  * @param f     state
- * @param c     5 nsec coefficients, finite; read only here
+ * @param c     5 nsec coefficients, finite; not kept
  * @param cu    10 nsec words for them unpacked; must outlive f
  * @param nsec  $>= 1$
  * @param state `FD_BIQUAD_F32_STATE_LEN(nsec)` words; must outlive f

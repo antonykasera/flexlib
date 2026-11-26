@@ -4,7 +4,7 @@
  *
  * The transforms work in place and return an exponent e: the result is
  * $x[k] 2^e$ in integer units. Each stage scales by what its growth needs and
- * rounds its exact result once (to nearest, ties down); nothing saturates or
+ * rounds its exact result once (to nearest, ties down); no value saturates or
  * wraps. An all-zero block gives zeros and $e = 0$.
  *
  * Copyright (c) 2026 Antony Kasera
@@ -52,7 +52,7 @@ int32_t fd_irfft_q31(fm_q31 *x, uint32_t n);
 /**
  * @name Float
  * Through the q31 transforms on block floating point. work holds the q31
- * copy and must not overlap x. A NaN or inf in x: every output NaN.
+ * copy and must not overlap x. A NaN or inf in x makes all outputs NaN.
  * @{
  */
 

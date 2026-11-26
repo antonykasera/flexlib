@@ -3,7 +3,7 @@
  * @brief Mel bands, their logs and the DCT-II, in integer arithmetic
  *
  * The bands are triangles linear in mel. The design is integer too and gives
- * the same tables on every target.
+ * the same tables on all targets.
  *
  * Copyright (c) 2026 Antony Kasera
  * SPDX-License-Identifier: Apache-2.0
@@ -43,7 +43,7 @@ FD_Status fd_mel_init(FD_Mel *m, uint16_t *cnt, uint16_t *w, uint32_t n,
                       uint32_t f_hi);
 
 /** Sum the power of fd_rfft_q15()'s bins x, exponent e, into the bands
- * exactly. Band b is $y_b 2^r$, r the value returned. */
+ * without rounding. Band b is $y_b 2^r$, r the value returned. */
 int32_t fd_mel_q15(const FD_Mel *m, const fm_q15 *x, int32_t e, uint64_t *y);
 
 /** $ln(x 2^e)$ in Q16.16 within 0.51 LSB, saturated. x = 0 counts as 1. */

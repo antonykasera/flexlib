@@ -17,9 +17,9 @@
 
 /**
  * @name Goertzel
- * One DFT term at any frequency. Inputs enter the 32-bit state as $x 2^shift$
- * (q15) or $x / 2^shift$ (q31). Keep $n |x| / |sin(w)| < 2^31$ in state
- * units: past it the state wraps.
+ * One DFT term at an arbitrary frequency. Inputs enter the 32-bit state as
+ * $x 2^shift$ (q15) or $x / 2^shift$ (q31). Keep $n |x| / |sin(w)| < 2^31$ in
+ * state units: past it the state wraps.
  * @{
  */
 
@@ -42,8 +42,8 @@ void fd_goertzel_q15(FD_Goertzel *g, const fm_q15 *x, uint32_t n);
 /** Feed n samples. */
 void fd_goertzel_q31(FD_Goertzel *g, const fm_q31 *x, uint32_t n);
 
-/** $sum x[k] e^(j w (N - 1 - k))$ over the N inputs so far, in state
- * units. */
+/** $sum x[k] e^(j w (N - 1 - k))$ over the N inputs since init or reset, in
+ * state units. */
 void fd_goertzel_dft(const FD_Goertzel *g, int64_t *re, int64_t *im);
 
 /** Squared magnitude of fd_goertzel_dft(), saturated. */
@@ -61,7 +61,7 @@ uint64_t fd_goertzel_power(const FD_Goertzel *g);
 typedef struct {
   uint32_t phase; /**< the next sample's phase */
   uint32_t inc;   /**< phase step */
-  int32_t dinc;   /**< added to inc every sample: a linear chirp */
+  int32_t dinc;   /**< added to inc at each sample, for a linear chirp */
 } FD_Nco;
 
 /** Set up an NCO; dinc 0 for a fixed frequency. */

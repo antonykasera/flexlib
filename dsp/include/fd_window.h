@@ -1,6 +1,6 @@
 /**
  * @file fd_window.h
- * @brief Window functions, generated at run time for any length
+ * @brief Window functions of arbitrary length, generated at run time
  *
  * `periodic` gives the DFT's form, for spectra; otherwise the window is
  * symmetric, for filter design. Apply one with fd_mul_q15() or fd_mul_q31().
