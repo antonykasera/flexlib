@@ -1,4 +1,4 @@
-# -Wpedantic over everything, each header compiled on their own
+# -Wpedantic over all sources, each header compiled on its own
 
 LINT_FLAGS   = $(STD) $(WARN) -Wpedantic -Werror -fsyntax-only
 LINT_HEADERS = $(wildcard arch/*.h utils/include/*.h math/include/*.h \

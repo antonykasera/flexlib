@@ -13,7 +13,7 @@ ARM_SIZE    = arm-none-eabi-size
 HOST_CC    ?= gcc
 PYTHON     ?= python3
 
-# every library, through the same fragment consumers use
+# all libraries, through the fragment consumers use
 include flexlib.mk
 LIB_SRCS = $(patsubst ./%,%,$(FLEXLIB_SRCS))
 LIB_INC  = $(patsubst -I./%,-I%,$(FLEXLIB_CFLAGS))
@@ -48,10 +48,10 @@ include mk/nn.mk
 help:
 	@echo "make [check]         host-test, cross, lint, asm-audit"
 	@echo "make host-test       host tests, ASan + UBSan (HOST_CC=clang for the other compiler)"
-	@echo "make exhaustive      every 32-bit input (exhaustive-slow: the text checks, ~13 min)"
+	@echo "make exhaustive      all 32-bit inputs (exhaustive-slow: the text checks, ~13 min)"
 	@echo "make accuracy        flexmath, flexdsp and CMSIS-DSP errors -> docs/accuracy.md"
 	@echo "make cross           -Werror builds for Cortex-M0+, M3, M4, M7, M33"
-	@echo "make lint            -Wpedantic everywhere, each header on its own"
+	@echo "make lint            -Wpedantic on all sources, each header on its own"
 	@echo "make asm-audit       the M3 / M4 disassembly against test/asm/audit*.txt"
 	@echo "make docs-check      Doxygen over the documented headers, warnings as errors"
 	@echo "make size            flash / RAM per library object (M3, -O2)"
@@ -67,7 +67,7 @@ help:
 	@echo "make nn-check        flexnn against the TFLite interpreter (needs uv)"
 	@echo "make nn-models       rewrite bench/models/ after a converter change (needs uv)"
 	@echo "make nn-oldest       the converter's --check on Python 3.10 (needs uv)"
-	@echo "make nn-cmsis        flexnn against CMSIS-NN, bit for bit (needs make deps)"
+	@echo "make nn-cmsis        flexnn against CMSIS-NN, identical outputs (needs make deps)"
 	@echo "make clean"
 
 # compile_commands.json for clangd (needs bear)

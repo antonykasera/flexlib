@@ -2,8 +2,8 @@
 #
 #     include lib/flexlib/flexutils.mk
 #
-#     CFLAGS += $(FLEXLIB_CFLAGS)   # include paths only; your MCU flags apply
-#     SRCS   += $(FU_SRCS)          # $(FLEXLIB_SRCS): every flexlib library included
+#     CFLAGS += $(FLEXLIB_CFLAGS)   # include paths; the project's MCU flags apply
+#     SRCS   += $(FU_SRCS)          # $(FLEXLIB_SRCS): all flexlib libraries included
 #
 # Build with -ffunction-sections -fdata-sections and link with --gc-sections.
 

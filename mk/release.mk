@@ -1,5 +1,5 @@
 # deps: the submodules for the bench and accuracy
-# dist: the release archive, only what you need
+# dist: the release archive, with the files a project builds from
 # consumer: a blank project builds against that archive (flex's template, host gcc)
 
 DIST_NAME  = flexlib-$(FLEXLIB_VERSION)

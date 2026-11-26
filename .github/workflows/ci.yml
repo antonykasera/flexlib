@@ -22,7 +22,7 @@ jobs:
       - name: Host tests (ASan + UBSan)
         run: make host-test HOST_CC=${{ matrix.cc }}
 
-      - name: Exhaustive checks (every 32-bit input)
+      - name: Exhaustive checks (all 32-bit inputs)
         if: matrix.cc == 'gcc'
         run: make exhaustive
 
@@ -43,7 +43,7 @@ jobs:
       - name: CMSIS-NN
         run: git submodule update --init --checkout third_party/cmsis-nn
 
-      - name: flexnn against CMSIS-NN, bit for bit
+      - name: flexnn against CMSIS-NN, identical outputs
         run: make nn-cmsis
 
   arm:
