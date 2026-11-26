@@ -97,7 +97,7 @@ cycles, against 1,445,717 for the full window, with identical outputs.
 | Header | Layers | Case | Cycles | CMSIS-NN |
 | --- | --- | --- | --: | --: |
 | `fnn_dense.h` | Fully connected | 64 -> 12, weights in the cache | 4156 | 5492 |
-| | | 256 -> 64, weights from flash | 131903 | 164891 |
+| | | 256 -> 64, weights from flash | 131790 | 165095 |
 | `fnn_conv.h` | Convolution, 1-D and 2-D | 1 x 1, 64 -> 64 channels, 5 x 5 | 520209 | 591662 |
 | | | 3 x 3, 8 -> 16 channels, 12 x 12 | 902863 | 1135991 |
 | `fnn_dwconv.h` | Depthwise convolution | 3 x 3, 64 channels, 5 x 5 | 257137 | 470046 |
@@ -112,7 +112,7 @@ cycles, against 1,445,717 for the full window, with identical outputs.
 
 The layers are C functions that take int8 tensors and a `const` layer
 description, and can be used without the converter. Weights reordered by
-`fnn_dense_pack_s8` reduce fully connected and convolution cycles by 14 to 27%.
+`fnn_dense_pack_s8` reduce fully connected and convolution cycles by 13 to 21%.
 
 ## Sub-byte weights
 
