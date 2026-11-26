@@ -1,5 +1,9 @@
 # flexutils changelog
 
+## Unreleased
+
+- `fu_ring.c` compiles without warnings when `FX_DISABLE_ASSERT` is defined. Builds with `-Werror` failed on an unused helper.
+
 ## 0.1.2 (2026-11-12)
 
 - Licensed under Apache-2.0 (was MIT; earlier releases are granted under Apache-2.0 too). No code change.
