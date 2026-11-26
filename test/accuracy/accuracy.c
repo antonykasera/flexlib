@@ -154,8 +154,8 @@ static void sqrt_q31(void) {
     stats_add(&f, x, (double)((long double)fm_sqrt_q31(x) - exact));
     stats_add(&c, x, (double)((long double)out - exact));
   }
-  row(&f, "flexmath", "10^7 random, every magnitude");
-  row(&c, "CMSIS-DSP", "10^7 random, every magnitude");
+  row(&f, "flexmath", "10^7 random, all magnitudes");
+  row(&c, "CMSIS-DSP", "10^7 random, all magnitudes");
 }
 
 /* CMSIS returns a quotient and a shift */
@@ -283,8 +283,8 @@ static void atan2_q31(void) {
               ang_err(out / 536870912.0 * (4294967296.0 / 6.283185307179586),
                       ref, 4294967296.0));
   }
-  row(&f, "flexmath", "10^7 random, every magnitude, not (0, 0)");
-  row(&c, "CMSIS-DSP", "10^7 random, every magnitude, not (0, 0)");
+  row(&f, "flexmath", "10^7 random, all magnitudes, not (0, 0)");
+  row(&c, "CMSIS-DSP", "10^7 random, all magnitudes, not (0, 0)");
 }
 
 /* natural log: ours is Q16.16 in and out */
@@ -307,8 +307,8 @@ static void ln_rows(void) {
     arm_vlog_q15(&in, &out, 1U);
     stats_add(&c15, x, out - log(x / 32768.0) * 2048.0);
   }
-  row(&f, "flexmath", "10^7 random Q16.16, every magnitude");
-  row(&c31, "CMSIS-DSP", "10^7 random q31, every magnitude");
+  row(&f, "flexmath", "10^7 random Q16.16, all magnitudes");
+  row(&c31, "CMSIS-DSP", "10^7 random q31, all magnitudes");
   row(&c15, "CMSIS-DSP", "all 32767 positive q15");
 }
 
@@ -348,7 +348,7 @@ static void sincos_f32(void) {
 /* float atan2 in ULPs and absolute, on +-1 pairs and on any magnitudes */
 static void atan2_f32(void) {
   static const char *const range[2] = {"10^7 random pairs in [-1, 1]",
-                                       "10^7 random pairs, any magnitudes"};
+                                       "10^7 random pairs, all magnitudes"};
   for (int w = 0; w < 2; w++) {
     ErrStats st[4];
     stats_init(&st[0], "atan2f", "ulp");
@@ -600,7 +600,7 @@ static void fd_moment_rows(void) {
   q15_t x[BLK];
   for (int b = 0; b < NBLK; b++) {
     fill_q15(&st, x, BLK);
-    unsigned sh = test_rng_u32(&st) % 8U; /* every amplitude */
+    unsigned sh = test_rng_u32(&st) % 8U; /* all amplitudes */
     double s1 = 0.0, s2 = 0.0;
     for (unsigned i = 0U; i < BLK; i++) {
       x[i] = (q15_t)(x[i] >> sh);
@@ -621,12 +621,12 @@ static void fd_moment_rows(void) {
     stats_add(&sf, b, fd_std_q15(x, BLK) - clampd(sd, 0.0, 32767.0));
     stats_add(&sc, b, c - clampd(sd, 0.0, 32767.0));
   }
-  row(&rf, "flexdsp", "10^5 blocks of 64, every amplitude");
-  row(&rc, "CMSIS-DSP", "10^5 blocks of 64, every amplitude");
-  row(&vf, "flexdsp", "10^5 blocks of 64, every amplitude");
-  row(&vc, "CMSIS-DSP", "10^5 blocks of 64, every amplitude");
-  row(&sf, "flexdsp", "10^5 blocks of 64, every amplitude");
-  row(&sc, "CMSIS-DSP", "10^5 blocks of 64, every amplitude");
+  row(&rf, "flexdsp", "10^5 blocks of 64, all amplitudes");
+  row(&rc, "CMSIS-DSP", "10^5 blocks of 64, all amplitudes");
+  row(&vf, "flexdsp", "10^5 blocks of 64, all amplitudes");
+  row(&vc, "CMSIS-DSP", "10^5 blocks of 64, all amplitudes");
+  row(&sf, "flexdsp", "10^5 blocks of 64, all amplitudes");
+  row(&sc, "CMSIS-DSP", "10^5 blocks of 64, all amplitudes");
 }
 
 static void fd_complex_rows(void) {

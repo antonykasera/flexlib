@@ -22,16 +22,36 @@ jobs:
       - name: Host tests (ASan + UBSan)
         run: make host-test HOST_CC=${{ matrix.cc }}
 
-      - name: Exhaustive checks (every 32-bit input)
+      - name: Exhaustive checks (all 32-bit inputs)
         if: matrix.cc == 'gcc'
         run: make exhaustive
+
+  nn-check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: uv
+        run: pipx install uv
+
+      - name: flexnn against the TFLite interpreter's reference kernels
+        run: make nn-check
+
+      - name: The converter on Python 3.10
+        run: make nn-oldest
+
+      - name: CMSIS-NN
+        run: git submodule update --init --checkout third_party/cmsis-nn
+
+      - name: flexnn against CMSIS-NN, identical outputs
+        run: make nn-cmsis
 
   arm:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
 
-      - name: Submodules (flex, CMSIS-DSP)
+      - name: Submodules (flex, CMSIS-DSP, CMSIS-NN)
         run: make deps
 
       - name: Install toolchain
@@ -46,7 +66,7 @@ jobs:
           gcc --version | head -n 1
           doxygen --version
 
-      - name: Cross-build M3 / M4 / M7 (-Werror)
+      - name: Cross-build M0+ / M3 / M4 / M7 / M33 (-Werror)
         run: make cross
 
       - name: Lint (-Wpedantic, headers standalone)
@@ -76,6 +96,9 @@ jobs:
 
       - name: Release archive, built into a blank project (flex template, host gcc)
         run: make consumer
+
+      - name: Release archive, built by a CMake project (host and Cortex-M3)
+        run: make cmake-check
 
       - uses: actions/upload-artifact@v4
         with:

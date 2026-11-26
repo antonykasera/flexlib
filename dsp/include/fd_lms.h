@@ -4,7 +4,7 @@
  *
  * Weights are Q30 in 32 bits for both formats. The output is the exact sum
  * of the taps times the samples, rounded once and saturated; $e = d - y$,
- * saturated. The state holds the history plus a chunk of any size.
+ * saturated. The state holds the history plus a chunk of arbitrary size.
  *
  * Copyright (c) 2026 Antony Kasera
  * SPDX-License-Identifier: Apache-2.0

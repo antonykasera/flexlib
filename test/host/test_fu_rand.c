@@ -81,4 +81,26 @@ void test_fu_rand_below(void) {
     threes += v % 3U == 0U ? 1U : 0U;
   }
   ASSERT_TRUE(threes > 330000U && threes < 337000U);
+
+  /* n just above 2^31 rejects half the draws */
+  const uint32_t n = 0x80000001U, t = (0U - n) % n;
+  FU_Xorshift32 a, ac;
+  FU_Xoshiro128 b, bc;
+  fu_xorshift32_seed(&a, 11U);
+  fu_xoshiro128_seed(&b, 11U);
+  ac = a;
+  bc = b;
+  unsigned bad = 0U;
+  for (int i = 0; i < 10000; i++) {
+    uint64_t m;
+    do {
+      m = (uint64_t)fu_xorshift32(&ac) * n;
+    } while ((uint32_t)m < t);
+    bad += fu_xorshift32_below(&a, n) != (uint32_t)(m >> 32);
+    do {
+      m = (uint64_t)fu_xoshiro128ss(&bc) * n;
+    } while ((uint32_t)m < t);
+    bad += fu_xoshiro128_below(&b, n) != (uint32_t)(m >> 32);
+  }
+  ASSERT_EQ(bad, 0U);
 }

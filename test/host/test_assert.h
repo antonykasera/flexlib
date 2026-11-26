@@ -9,12 +9,15 @@
 #ifndef TEST_ASSERT_H
 #define TEST_ASSERT_H
 
+#include "test_trap.h"
 #include <math.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <string.h>
 
 extern const char *test_filter; /* argv[1]: run only tests whose name has it */
+extern unsigned test_shard, test_shards;
+extern unsigned tests_seen;
 extern unsigned tests_run;
 extern unsigned tests_failed;
 extern unsigned checks_failed;
@@ -57,6 +60,9 @@ extern unsigned checks_failed;
     if (test_filter != NULL && strstr(#fn, test_filter) == NULL) {             \
       break;                                                                   \
     }                                                                          \
+    if (tests_seen++ % test_shards != test_shard) {                            \
+      break;                                                                   \
+    }                                                                          \
     unsigned _before = checks_failed;                                          \
     tests_run++;                                                               \
     printf("RUN  %s\n", #fn);                                                  \
@@ -72,5 +78,19 @@ extern unsigned checks_failed;
 #define TEST_SUMMARY() test_summary()
 
 int test_summary(void);
+
+/* Passes when stmt fails an FX_ASSERT. */
+#define ASSERT_TRAPS(stmt)                                                     \
+  do {                                                                         \
+    jmp_buf _j;                                                                \
+    jmp_buf *volatile _o = test_trap_at;                                       \
+    test_trap_at = &_j;                                                        \
+    if (setjmp(_j) == 0) {                                                     \
+      stmt;                                                                    \
+      checks_failed++;                                                         \
+      printf("  FAIL %s:%d: no assert in %s\n", __FILE__, __LINE__, #stmt);    \
+    }                                                                          \
+    test_trap_at = _o;                                                         \
+  } while (0)
 
 #endif /* TEST_ASSERT_H */

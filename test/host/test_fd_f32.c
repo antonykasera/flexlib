@@ -228,6 +228,15 @@ void test_fd_f32_biquad(void) {
       h[S][0] = v;
       bad += memcmp(&y, &v, sizeof y) != 0;
     }
+    float xb[64], yb[64];
+    for (unsigned i = 0U; i < 64U; i++) {
+      xb[i] = unif(&r, -10);
+    }
+    fd_biquad_reset_f32(&f);
+    fd_biquad_f32(&f, xb, yb, 64U);
+    fd_biquad_reset_f32(&f);
+    fd_biquad_f32(&f, xb, xb, 64U);
+    bad += memcmp(xb, yb, sizeof xb) != 0;
   }
   ASSERT_EQ(bad, 0);
 }
@@ -270,4 +279,26 @@ void test_fd_f32_elementwise(void) {
   fd_fill_f32(7.0f, z, 4U);
   fd_copy_f32(z, x, 4U);
   ASSERT_TRUE(x[3] == 7.0f);
+
+  float u[64], v[64], d[64];
+  uint64_t r = 0x5B1U;
+  for (uint32_t i = 0U; i < 64U; i++) {
+    u[i] = (float)(int32_t)test_rng_u32(&r) * 0x1p-20f;
+    v[i] = (float)(int32_t)test_rng_u32(&r) * 0x1p-27f;
+  }
+  v[0] = u[0];
+  fd_sub_f32(u, v, d, 64U);
+  unsigned bad = 0U;
+  for (uint32_t i = 0U; i < 64U; i++) {
+    bad += d[i] != u[i] - v[i];
+  }
+  fd_sub_f32(u, v, u, 64U);
+  for (uint32_t i = 0U; i < 64U; i++) {
+    bad += u[i] != d[i];
+  }
+  ASSERT_EQ(bad, 0U);
+  ASSERT_TRUE(d[0] == 0.0f && signbit(d[0]) == 0);
+  x[0] = INFINITY;
+  fd_sub_f32(x, x, z, 1U);
+  ASSERT_TRUE(isnan(z[0]));
 }

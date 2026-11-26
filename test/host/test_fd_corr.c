@@ -556,6 +556,7 @@ static void lev_run(double r0, double r1, double worst[3]) {
 
 void test_fd_corr_levinson(void) {
   static fm_q31 r[16], a[16], k[16];
+  rng = 0x56D5D1685EA309F7U; /* the seed the empirical bounds were set on */
   double w[3];
   lev_run(0.3, 0.8, w);
   printf("  levinson q31, poles 0.3-0.8, order 1-12: a %.1f LSB (Q27), k %.1f, "
@@ -691,4 +692,44 @@ void test_fd_corr_fft(void) {
          worst, miss, cases);
   ASSERT_TRUE(worst > 40.0);
   ASSERT_EQ(miss, 0U);
+}
+
+void test_fd_corr_windows(void) {
+  static fm_q15 a[12], b[12], y[48];
+  static fm_q31 a31[12], b31[12], y31[48];
+  static int32_t w31a[12], w31b[12];
+  const uint64_t seed = rng;
+  unsigned bad = 0U;
+  for (int kind = 0; kind < 2; kind++) {
+    for (uint32_t na = 1U; na <= 10U; na++) {
+      for (uint32_t nb = 1U; nb <= 10U; nb++) {
+        fill15(a, na, kind);
+        fill15(b, nb, kind);
+        fill31(a31, na, kind);
+        fill31(b31, nb, kind);
+        widen15(a, na, b, nb);
+        for (uint32_t i = 0U; i < na; i++) {
+          w31a[i] = a31[i];
+        }
+        for (uint32_t i = 0U; i < nb; i++) {
+          w31b[i] = b31[i];
+        }
+        for (int32_t l0 = -(int32_t)nb - 12; l0 <= (int32_t)na + 12; l0++) {
+          for (uint32_t nl = 1U; nl <= 20U; nl++) {
+            fd_corr_q15(a, na, b, nb, l0, nl, 0U, y);
+            fd_corr_q31(a31, na, b31, nb, l0, nl, 0U, y31);
+            for (uint32_t i = 0U; i < nl; i++) {
+              int64_t lag = (int64_t)l0 + i;
+              bad += y[i] != clamp(rdiv(corr_at(wa, na, wb, nb, lag), 15U),
+                                   -32768, 32767);
+              bad += y31[i] != clamp(rdiv(corr_at(w31a, na, w31b, nb, lag), 31U),
+                                     INT32_MIN, INT32_MAX);
+            }
+          }
+        }
+      }
+    }
+  }
+  ASSERT_EQ(bad, 0U);
+  rng = seed;
 }

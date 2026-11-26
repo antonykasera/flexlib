@@ -2,6 +2,10 @@
 
 BUILD = build
 
+ifeq ($(filter -j%,$(MAKEFLAGS)),)
+MAKEFLAGS += -j$(shell nproc)
+endif
+
 ARM_CC      = arm-none-eabi-gcc
 ARM_OBJCOPY = arm-none-eabi-objcopy
 ARM_OBJDUMP = arm-none-eabi-objdump
@@ -9,7 +13,7 @@ ARM_SIZE    = arm-none-eabi-size
 HOST_CC    ?= gcc
 PYTHON     ?= python3
 
-# every library, through the same fragment consumers use
+# all libraries, through the fragment consumers use
 include flexlib.mk
 LIB_SRCS = $(patsubst ./%,%,$(FLEXLIB_SRCS))
 LIB_INC  = $(patsubst -I./%,-I%,$(FLEXLIB_CFLAGS))
@@ -23,6 +27,8 @@ WERROR ?= -Werror
 M3_FLAGS = -mcpu=cortex-m3 -mthumb -mfloat-abi=soft
 M4_FLAGS = -mcpu=cortex-m4 -mthumb -mfloat-abi=hard -mfpu=fpv4-sp-d16
 M7_FLAGS = -mcpu=cortex-m7 -mthumb -mfloat-abi=hard -mfpu=fpv5-d16
+M0P_FLAGS = -mcpu=cortex-m0plus -mthumb -mfloat-abi=soft
+M33_FLAGS = -mcpu=cortex-m33 -mthumb -mfloat-abi=hard -mfpu=fpv5-sp-d16
 
 all: check
 
@@ -36,25 +42,32 @@ include mk/docs.mk
 include mk/bench.mk
 include mk/tables.mk
 include mk/release.mk
+include mk/cmake.mk
+include mk/nn.mk
 
 help:
 	@echo "make [check]         host-test, cross, lint, asm-audit"
 	@echo "make host-test       host tests, ASan + UBSan (HOST_CC=clang for the other compiler)"
-	@echo "make exhaustive      every 32-bit input (exhaustive-slow: the text checks, ~13 min)"
+	@echo "make exhaustive      all 32-bit inputs (exhaustive-slow: the text checks, ~13 min)"
 	@echo "make accuracy        flexmath, flexdsp and CMSIS-DSP errors -> docs/accuracy.md"
-	@echo "make cross           -Werror builds for Cortex-M3, M4, M7"
-	@echo "make lint            -Wpedantic everywhere, each header on its own"
+	@echo "make cross           -Werror builds for Cortex-M0+, M3, M4, M7, M33"
+	@echo "make lint            -Wpedantic on all sources, each header on its own"
 	@echo "make asm-audit       the M3 / M4 disassembly against test/asm/audit*.txt"
 	@echo "make docs-check      Doxygen over the documented headers, warnings as errors"
 	@echo "make size            flash / RAM per library object (M3, -O2)"
 	@echo "make golden          bench hashes on the host -> bench/core/golden.c"
-	@echo "make bench           the bench images (BENCH_SET=utils|math|struct|dsp|dsp2|dsp3|dsp4|dsp5)"
+	@echo "make bench           the bench images (BENCH_SET=utils|math|struct|dsp|dsp2|...|dsp6|nn)"
 	@echo "make bench-run       flash and read each image -> docs/results/f103.md"
 	@echo "make bench-windows   the instructions each bench case times"
 	@echo "make tables          regenerate the CRC and math tables"
-	@echo "make deps            fetch flex and CMSIS-DSP (bench, accuracy, examples)"
+	@echo "make deps            fetch flex, CMSIS-DSP and CMSIS-NN (bench, accuracy)"
 	@echo "make dist            the release archive -> build/dist/flexlib-<version>.tar.gz"
 	@echo "make consumer        a blank project builds against that archive"
+	@echo "make cmake-check     a CMake project builds against it, host and Cortex-M3"
+	@echo "make nn-check        flexnn against the TFLite interpreter (needs uv)"
+	@echo "make nn-models       rewrite bench/models/ after a converter change (needs uv)"
+	@echo "make nn-oldest       the converter's --check on Python 3.10 (needs uv)"
+	@echo "make nn-cmsis        flexnn against CMSIS-NN, identical outputs (needs make deps)"
 	@echo "make clean"
 
 # compile_commands.json for clangd (needs bear)

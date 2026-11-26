@@ -1,10 +1,61 @@
 # Changelog
 
 Repository releases. Per library: [utils/CHANGELOG.md](utils/CHANGELOG.md),
-[math/CHANGELOG.md](math/CHANGELOG.md), [dsp/CHANGELOG.md](dsp/CHANGELOG.md).
+[math/CHANGELOG.md](math/CHANGELOG.md), [dsp/CHANGELOG.md](dsp/CHANGELOG.md),
+[nn/CHANGELOG.md](nn/CHANGELOG.md).
 
 ## Unreleased
 
+- `FLEXLIB_REQUIRE` stops the Make and CMake builds when its value is not a version such as 0.11.1. Values such as `v1.0` passed the check.
+- `flexutils.mk` reads `fx_version.h` with CRLF line endings, which put carriage returns in `FLEXLIB_VERSION`.
+
+## v0.11.1 (2026-11-26)
+
+flexnn 0.4.1.
+
+- flexnn: softmax in `FNN_ROUND_GEMMLOWP` and `FNN_ROUND_TFLITE` builds uses TFLite's fixed-point arithmetic and matches the TFLite interpreter and CMSIS-NN ([nn/CHANGELOG.md](nn/CHANGELOG.md)).
+
+## v0.11.0 (2026-11-25)
+
+flexnn 0.4.0.
+
+- flexnn: convolution weights in 4 bits or ternary, with the same outputs as int8 and 14 to 26% fewer cycles than packed int8. The converter writes them when a model's weights fit ([nn/CHANGELOG.md](nn/CHANGELOG.md)).
+
+## v0.10.1 (2026-11-24)
+
+flexnn 0.3.1.
+
+- flexnn: packed fully connected and convolution layers gave wrong outputs in builds with link-time optimisation. Builds without it compile to the same code as before ([nn/CHANGELOG.md](nn/CHANGELOG.md)).
+
+## v0.10.0 (2026-11-23)
+
+flexnn 0.3.0, flexdsp 0.6.0.
+
+- flexnn: a depthwise layer and its 1 x 1 convolution, and a convolution and its max pool, run as one pass, and `fnn_tflite.py` fuses them when that shrinks the arena. 1-D layers run one input column at a time (`fnn_stream.h`), and `fnn_tflite.py --stream` writes a step function for a whole model. `fnn_dwconv_s8` is 6-14% faster ([nn/CHANGELOG.md](nn/CHANGELOG.md)).
+- flexdsp: mel bands, their logs and the DCT-II for speech features, all integer (`fd_mfcc.h`, [dsp/CHANGELOG.md](dsp/CHANGELOG.md)).
+- Bench: the keyword-spotting model R3 converted, the fused pairs, R2 streamed and MFCC frames against CMSIS-DSP's.
+
+## v0.9.0 (2026-11-23)
+
+flexnn 0.2.0.
+
+- flexnn: `fnn_tflite.py` converts a full-integer int8 `.tflite` model to C, with a memory plan that writes layers in place where it can, packed weights, and `--check` against the TFLite interpreter. `FNN_ROUND_TFLITE` gives the interpreter's integers for a whole model. Pools can write over their input ([nn/CHANGELOG.md](nn/CHANGELOG.md)).
+- Tests: nn-check converts reference models, TensorFlow's own exports and random graphs, and runs them against the interpreter.
+- Bench: an eleventh image, `nn2`, with two converted models against CMSIS-NN.
+
+## v0.8.0 (2026-11-22)
+
+flexnn 0.1.0.
+
+- flexnn (`fnn_`), a new library: int8 inference with TFLite's arithmetic. Fully connected, convolution, depthwise, pooling, mean, add and concatenation layers, activation tables, softmax, argmax, and conversions in and out of int8, in three rounding modes, one of them matching the outputs of TFLite Micro and CMSIS-NN ([nn/CHANGELOG.md](nn/CHANGELOG.md)). `flexnn.mk`, the `flexlib::nn` CMake target, and `nn` in the default `FLEXLIB_LIBS`.
+- Tests: `make nn-check` runs flexnn against the TFLite interpreter, and `make nn-cmsis` against CMSIS-NN built for the host. CMSIS-NN 8.0.0 is a new submodule.
+- Bench: a tenth image, `nn`, with CMSIS-NN baselines and three whole models.
+
+## v0.7.0 (2026-11-21)
+
+flexdsp 0.5.0.
+
+- CMake: `flexlib::utils`, `flexlib::math` and `flexlib::dsp` targets through `add_subdirectory`, with `FLEXLIB_REQUIRE` and `FLEXLIB_DEFINES`. The release archive includes `CMakeLists.txt`.
 - flexdsp: float convolution and correlation ([dsp/CHANGELOG.md](dsp/CHANGELOG.md)).
 
 ## v0.6.0 (2026-11-21)
@@ -24,7 +75,7 @@ flexdsp 0.3.0, flexmath 0.2.4 and flexutils 0.1.2.
 
 - License: Apache-2.0, with a NOTICE file for products that ship flexlib. Earlier releases (MIT) are granted under Apache-2.0 too.
 - flexdsp: faster q31 FFTs and real inverse FFTs ([dsp/CHANGELOG.md](dsp/CHANGELOG.md)).
-- Bench: rows for every FFT kernel the board had not run (odd sizes, quiet input, q31 inverses).
+- Bench: rows for the FFT kernels the board had not run (odd sizes, quiet input, q31 inverses).
 - flexdsp: convolution, correlation, autocorrelation, Levinson-Durbin and LMS adaptive filters ([dsp/CHANGELOG.md](dsp/CHANGELOG.md)).
 - Bench: a seventh image, `dsp4`, for them.
 - flexdsp: sample-rate conversion: rational l / m, half-band by 2, CIC decimation ([dsp/CHANGELOG.md](dsp/CHANGELOG.md)).
@@ -52,16 +103,16 @@ flexdsp 0.1.0 (first release), flexmath 0.2.2 and flexutils 0.1.1.
 - flexdsp (`dsp/`, `flexdsp.mk`, prefix `fd_`): the library's folder, fragment and shared types; `FLEXLIB_LIBS` includes it by default. Modules: `fd_vec.h`, `fd_fir.h`, `fd_biquad.h`, `fd_filt.h`, `fd_window.h`, `fd_tone.h`, `fd_noise.h`.
 - flex's template compiles flexdsp from v1.1.2; utils and math work with v1.1.0 and later.
 - Bench: the flexdsp cases in two images, `dsp` and `dsp2`.
-- `fx_arch.h`: packed halfword-pair wrappers (`fx_smlad`, `fx_smlald`, `fx_smuad`, `fx_smusdx`, `fx_qadd16`, `fx_qsub16`, `fx_shadd16`, `fx_sxtb16`, `FX_SSAT16`, `fx_pkhbt`, `fx_pkhtb`, `fx_smmulr`, `fx_smulwb`, `fx_smlawb`): one instruction each on Cortex-M4/M7, plain C with the same results elsewhere.
+- `fx_arch.h`: packed halfword-pair wrappers (`fx_smlad`, `fx_smlald`, `fx_smuad`, `fx_smusdx`, `fx_qadd16`, `fx_qsub16`, `fx_shadd16`, `fx_sxtb16`, `FX_SSAT16`, `fx_pkhbt`, `fx_pkhtb`, `fx_smmulr`, `fx_smulwb`, `fx_smlawb`): single instructions on Cortex-M4/M7, plain C with the same results elsewhere.
 - `fx_arch.h`: `FX_HAVE_FPU`, `FX_DSP_PATH` (`FX_EMULATE_DSP` runs the DSP-extension paths on the C versions), `FX_RESTRICT`, `FX_LIKELY` / `FX_UNLIKELY`, `FX_ALIGN`, `FX_UNROLL`.
 
 ## v0.2.0 (2026-11-10)
 
 flexutils 0.1.1 and flexmath 0.2.1, and the first release archive.
 
-- Each library has its own `include/` and `src/`; use `$(FLEXLIB_CFLAGS)` for include paths.
+- The libraries have their own `include/` and `src/`, and use `$(FLEXLIB_CFLAGS)` for include paths.
 - `flexlib.mk`: all libraries named in `FLEXLIB_LIBS` in one include.
-- The fragments can be included in any order and more than once.
+- The fragments can be included in arbitrary order and more than once.
 - Release archive (`make dist`): the libraries, fragments and docs, about 70 KB.
 - `fx_version.h` (`FLEXLIB_VERSION`, `FLEXLIB_VERSION_NUM`); the fragments set `FLEXLIB_VERSION`, and `FLEXLIB_REQUIRE` stops the build on an older copy.
 - GCC 13: `fx_clz`, `fx_ctz` and `fx_rev16` compile to single instructions with no zero checks; the float functions are 5-23 instructions shorter.

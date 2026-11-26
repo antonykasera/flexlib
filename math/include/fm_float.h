@@ -2,8 +2,8 @@
  * @file fm_float.h
  * @brief Float functions on integer internals, for cores without an FPU
  *
- * Integer operations only. Subnormals are handled; a NaN input comes back
- * quieted with its payload. Errors are in ULP of the result.
+ * Subnormals are handled; a NaN input comes back quieted with its payload.
+ * Errors are in ULP of the result.
  *
  * Copyright (c) 2026 Antony Kasera
  * SPDX-License-Identifier: Apache-2.0
@@ -35,9 +35,9 @@ float fm_rsqrtf(float x);
  * @{
  */
 
-/** $sin(x)$ for any finite x, within 0.515 ULP; inf gives the default NaN. */
+/** $sin(x)$ for finite x, within 0.515 ULP; inf gives the default NaN. */
 float fm_sinf(float x);
-/** $cos(x)$ for any finite x, within 0.515 ULP; inf gives the default NaN. */
+/** $cos(x)$ for finite x, within 0.515 ULP; inf gives the default NaN. */
 float fm_cosf(float x);
 /** fm_sinf() and fm_cosf() in one call, the same bits. */
 void fm_sincosf(float x, float *s, float *c);

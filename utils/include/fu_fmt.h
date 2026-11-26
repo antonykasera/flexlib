@@ -27,7 +27,7 @@
 #define FU_FMT_FRAC_MAX 9U
 /** Buffer size for fu_fmt_q16(). */
 #define FU_FMT_Q16_SIZE 17U
-/** Buffer size for fu_fmt_f32(), any float. */
+/** Buffer size for fu_fmt_f32(), enough for the largest float. */
 #define FU_FMT_F32_SIZE 51U
 
 /** Decimal digits in v; 1 for 0. */
@@ -49,8 +49,8 @@ size_t fu_fmt_i32(char *buf, int32_t v);
 size_t fu_fmt_hex32(char *buf, uint32_t v, uint32_t min_digits, bool upper);
 
 /**
- * A Q16.16 value exactly as `printf("%.*f", frac_digits, v / 65536.0)`
- * prints it.
+ * A Q16.16 value as the text that
+ * `printf("%.*f", frac_digits, v / 65536.0)` prints.
  *
  * @param buf         `FU_FMT_Q16_SIZE` bytes
  * @param v           Q16.16
@@ -59,11 +59,11 @@ size_t fu_fmt_hex32(char *buf, uint32_t v, uint32_t min_digits, bool upper);
 size_t fu_fmt_q16(char *buf, int32_t v, uint32_t frac_digits);
 
 /**
- * x exactly as `printf("%.*f", frac_digits, (double)x)` prints it, except
- * that every NaN prints `nan`.
+ * x as the text that `printf("%.*f", frac_digits, (double)x)` prints, except
+ * that all NaNs print `nan`.
  *
  * @param buf         `FU_FMT_F32_SIZE` bytes
- * @param x           any float
+ * @param x           a float, infinities and NaN included
  * @param frac_digits 0 to `FU_FMT_FRAC_MAX`
  */
 size_t fu_fmt_f32(char *buf, float x, uint32_t frac_digits);

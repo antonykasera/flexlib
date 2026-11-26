@@ -41,7 +41,7 @@ FX_INLINE void copy(uint8_t *d, const uint8_t *s, size_t n) {
   }
 }
 
-static bool pow2(size_t n) { return n != 0U && (n & (n - 1U)) == 0U; }
+FX_INLINE bool pow2(size_t n) { return n != 0U && (n & (n - 1U)) == 0U; }
 
 void fu_ring_init(FU_Ring *r, void *buf, size_t size) {
   FX_ASSERT(buf != NULL && pow2(size) && size <= 0x80000000U);

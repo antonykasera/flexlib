@@ -35,7 +35,7 @@ _Static_assert(sizeof(fd_cq15) == 4U, "fd_cq15 is one word");
 _Static_assert(sizeof(fd_cq31) == 8U, "fd_cq31 is two words");
 
 /** Result of the init and design functions; processing functions return
- * nothing. */
+ * void. */
 typedef enum {
   FD_OK = 0,       /**< done */
   FD_ERR_GAIN,     /**< the coefficients' gain exceeds the kernel's headroom */

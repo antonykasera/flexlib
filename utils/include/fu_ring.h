@@ -3,9 +3,10 @@
  * @brief Lock-free SPSC rings: bytes, fixed-size elements, DMA receive
  *
  * One producer and one consumer on one core; either may be an interrupt.
- * Only compiler barriers order the accesses, so two cores need more. The
- * producer calls `put`, `write`, `from_dma` and `push`; the consumer `get`,
- * `read`, `peek`, `skip`, `span` and `pop`; the counts work from either side.
+ * Compiler barriers order the accesses. Two cores also need memory barriers.
+ * The producer calls `put`, `write`, `from_dma` and `push`; the consumer
+ * `get`, `read`, `peek`, `skip`, `span` and `pop`; the counts work from either
+ * side.
  *
  * Copyright (c) 2026 Antony Kasera
  * SPDX-License-Identifier: Apache-2.0
@@ -24,8 +25,8 @@ typedef struct {
   /** @privatesection */
   uint8_t *buf;
   uint32_t mask;          /* size - 1 */
-  volatile uint32_t head; /* producer only */
-  volatile uint32_t tail; /* consumer only */
+  volatile uint32_t head; /* written by the producer */
+  volatile uint32_t tail; /* written by the consumer */
 } FU_Ring;
 
 /**

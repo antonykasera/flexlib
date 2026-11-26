@@ -7,11 +7,23 @@
  */
 
 #include "test_assert.h"
+#include <stdlib.h>
 
 const char *test_filter = NULL;
+unsigned test_shard = 0U, test_shards = 1U, tests_seen = 0U;
 unsigned tests_run = 0;
 unsigned tests_failed = 0;
 unsigned checks_failed = 0;
+jmp_buf *test_trap_at = NULL;
+
+void test_trap(const char *file, int line) {
+  if (test_trap_at != NULL) {
+    longjmp(*test_trap_at, 1);
+  }
+  printf("FX_ASSERT failed at %s:%d\n", file, line);
+  fflush(stdout);
+  abort();
+}
 
 int test_summary(void) {
   printf("\n%u tests, %u failed, %u checks failed\n", tests_run, tests_failed,
@@ -22,6 +34,7 @@ int test_summary(void) {
 /* --- harness (test_harness.c) --- */
 void test_rng_reproducible(void);
 void test_stats_tracks_max_mean_bias(void);
+void test_harness_traps(void);
 void test_ulp_err_f32(void);
 
 /* --- DSP references (test_ref_dsp.c) --- */
@@ -33,6 +46,7 @@ void test_ref_window_resample(void);
 
 /* --- fd_vec (test_fd_vec.c) --- */
 void test_fd_vec_binary(void);
+void test_fd_vec_in_place(void);
 void test_fd_vec_unary(void);
 void test_fd_vec_convert(void);
 void test_fd_vec_db(void);
@@ -64,6 +78,13 @@ void test_fd_window(void);
 void test_fd_window_param(void);
 void test_fd_window_gains(void);
 
+/* --- fd_mfcc (test_fd_mfcc.c) --- */
+void test_fd_mel_design(void);
+void test_fd_mel_init_range(void);
+void test_fd_mel_sums(void);
+void test_fd_log(void);
+void test_fd_dct2(void);
+
 /* --- fd_tone, fd_noise (test_fd_tone.c) --- */
 void test_fd_goertzel(void);
 void test_fd_nco(void);
@@ -87,6 +108,7 @@ void test_fd_fft_db(void);
 
 /* --- fd_corr (test_fd_corr.c) --- */
 void test_fd_corr_q15(void);
+void test_fd_corr_windows(void);
 void test_fd_corr_q31(void);
 void test_fd_corr_sum_rule(void);
 void test_fd_corr_long(void);
@@ -248,10 +270,97 @@ void test_fm_quat(void);
 void test_fm_pid_q16(void);
 void test_fm_pid_f32(void);
 
+/* --- fnn_quant (test_fnn_quant.c) --- */
+void test_fnn_requant_grid(void);
+void test_fnn_requant_ties(void);
+void test_fnn_requant_block(void);
+void test_fnn_clamp(void);
+void test_fnn_quant_from_scale(void);
+void test_fnn_quant_from_tflite(void);
+
+/* --- fnn_dense (test_fnn_dense.c) --- */
+void test_fnn_dense_random(void);
+void test_fnn_dense_extremes(void);
+void test_fnn_dense_wrap(void);
+void test_fnn_dense_edges(void);
+void test_fnn_dense_misuse(void);
+void test_fnn_dense_pack(void);
+
+/* --- fnn_lut (test_fnn_lut.c) --- */
+void test_fnn_lut_build(void);
+void test_fnn_lut_build_edges(void);
+void test_fnn_lut_apply(void);
+
+/* --- fnn_softmax (test_fnn_softmax.c) --- */
+void test_fnn_softmax_build(void);
+void test_fnn_softmax_random(void);
+void test_fnn_softmax_edges(void);
+void test_fnn_softmax_ties(void);
+void test_fnn_softmax_misuse(void);
+void test_fnn_argmax(void);
+
+/* --- fnn_convert (test_fnn_convert.c) --- */
+void test_fnn_quantize_q15(void);
+void test_fnn_quantize_q31(void);
+void test_fnn_quantize_f32(void);
+void test_fnn_dequantize_q15(void);
+void test_fnn_dequantize_f32(void);
+void test_fnn_convert_zero_point(void);
+
+/* --- fnn_conv (test_fnn_conv.c) --- */
+void test_fnn_conv_random(void);
+void test_fnn_conv_shapes(void);
+void test_fnn_conv_check(void);
+
+/* --- sub-byte fnn_conv (test_fnn_conv_sub.c) --- */
+void test_fnn_conv_s4_random(void);
+void test_fnn_conv_s2_random(void);
+void test_fnn_conv_pack_sub(void);
+
+/* --- fnn_dwconv (test_fnn_dwconv.c) --- */
+void test_fnn_dwconv_random(void);
+void test_fnn_dwconv_shapes(void);
+void test_fnn_dwconv_check(void);
+
+/* --- fnn_fused (test_fnn_fused.c) --- */
+void test_fnn_dwpw_random(void);
+void test_fnn_dwpw_check(void);
+void test_fnn_convpool_random(void);
+void test_fnn_convpool_check(void);
+
+/* --- fnn_stream (test_fnn_stream.c) --- */
+void test_fnn_stream_random(void);
+void test_fnn_stream_push(void);
+void test_fnn_stream_conv1d_check(void);
+
+/* --- fnn_pool (test_fnn_pool.c) --- */
+void test_fnn_pool_random(void);
+void test_fnn_pool_shapes(void);
+void test_fnn_pool_check(void);
+void test_fnn_mean_random(void);
+void test_fnn_mean_shapes(void);
+
+/* --- fnn_elem, fnn_shape (test_fnn_elem.c) --- */
+void test_fnn_add_pairs(void);
+void test_fnn_add_random(void);
+void test_fnn_add_ties(void);
+void test_fnn_add_init(void);
+void test_fnn_concat(void);
+
 int main(int argc, char **argv) {
-  test_filter = argc > 1 ? argv[1] : NULL;
+  for (int i = 1; i < argc; i++) {
+    if (sscanf(argv[i], "--shard=%u/%u", &test_shard, &test_shards) == 2) {
+      if (test_shards == 0U || test_shard >= test_shards) {
+        printf("bad shard %s\n", argv[i]);
+        return 2;
+      }
+    } else {
+      test_filter = argv[i];
+    }
+  }
   TEST_RUN(test_rng_reproducible);
   TEST_RUN(test_stats_tracks_max_mean_bias);
+  TEST_RUN(test_harness_traps);
   TEST_RUN(test_ulp_err_f32);
   TEST_RUN(test_snr_stats);
   TEST_RUN(test_ref_fir_conv_corr);
@@ -259,6 +368,7 @@ int main(int argc, char **argv) {
   TEST_RUN(test_ref_dft);
   TEST_RUN(test_ref_window_resample);
   TEST_RUN(test_fd_vec_binary);
+  TEST_RUN(test_fd_vec_in_place);
   TEST_RUN(test_fd_vec_unary);
   TEST_RUN(test_fd_vec_convert);
   TEST_RUN(test_fd_vec_db);
@@ -288,6 +398,11 @@ int main(int argc, char **argv) {
   TEST_RUN(test_fd_osc);
   TEST_RUN(test_fd_noise);
   TEST_RUN(test_fd_window_edges);
+  TEST_RUN(test_fd_mel_design);
+  TEST_RUN(test_fd_mel_init_range);
+  TEST_RUN(test_fd_mel_sums);
+  TEST_RUN(test_fd_log);
+  TEST_RUN(test_fd_dct2);
   TEST_RUN(test_fd_tone_edges);
   TEST_RUN(test_fd_fft_scan);
   TEST_RUN(test_fd_fft_twiddles);
@@ -301,6 +416,7 @@ int main(int argc, char **argv) {
   TEST_RUN(test_fd_fft_rescale);
   TEST_RUN(test_fd_fft_db);
   TEST_RUN(test_fd_corr_q15);
+  TEST_RUN(test_fd_corr_windows);
   TEST_RUN(test_fd_corr_q31);
   TEST_RUN(test_fd_corr_sum_rule);
   TEST_RUN(test_fd_corr_long);
@@ -427,6 +543,59 @@ int main(int argc, char **argv) {
   TEST_RUN(test_fm_quat);
   TEST_RUN(test_fm_pid_q16);
   TEST_RUN(test_fm_pid_f32);
+  TEST_RUN(test_fnn_requant_grid);
+  TEST_RUN(test_fnn_requant_ties);
+  TEST_RUN(test_fnn_requant_block);
+  TEST_RUN(test_fnn_clamp);
+  TEST_RUN(test_fnn_quant_from_scale);
+  TEST_RUN(test_fnn_quant_from_tflite);
+  TEST_RUN(test_fnn_dense_random);
+  TEST_RUN(test_fnn_dense_extremes);
+  TEST_RUN(test_fnn_dense_wrap);
+  TEST_RUN(test_fnn_dense_edges);
+  TEST_RUN(test_fnn_dense_misuse);
+  TEST_RUN(test_fnn_dense_pack);
+  TEST_RUN(test_fnn_lut_build);
+  TEST_RUN(test_fnn_lut_build_edges);
+  TEST_RUN(test_fnn_lut_apply);
+  TEST_RUN(test_fnn_softmax_build);
+  TEST_RUN(test_fnn_softmax_random);
+  TEST_RUN(test_fnn_softmax_edges);
+  TEST_RUN(test_fnn_softmax_ties);
+  TEST_RUN(test_fnn_softmax_misuse);
+  TEST_RUN(test_fnn_argmax);
+  TEST_RUN(test_fnn_quantize_q15);
+  TEST_RUN(test_fnn_quantize_q31);
+  TEST_RUN(test_fnn_quantize_f32);
+  TEST_RUN(test_fnn_dequantize_q15);
+  TEST_RUN(test_fnn_dequantize_f32);
+  TEST_RUN(test_fnn_convert_zero_point);
+  TEST_RUN(test_fnn_conv_random);
+  TEST_RUN(test_fnn_conv_shapes);
+  TEST_RUN(test_fnn_conv_check);
+  TEST_RUN(test_fnn_conv_s4_random);
+  TEST_RUN(test_fnn_conv_s2_random);
+  TEST_RUN(test_fnn_conv_pack_sub);
+  TEST_RUN(test_fnn_dwconv_random);
+  TEST_RUN(test_fnn_dwconv_shapes);
+  TEST_RUN(test_fnn_dwconv_check);
+  TEST_RUN(test_fnn_dwpw_random);
+  TEST_RUN(test_fnn_dwpw_check);
+  TEST_RUN(test_fnn_convpool_random);
+  TEST_RUN(test_fnn_convpool_check);
+  TEST_RUN(test_fnn_stream_random);
+  TEST_RUN(test_fnn_stream_push);
+  TEST_RUN(test_fnn_stream_conv1d_check);
+  TEST_RUN(test_fnn_pool_random);
+  TEST_RUN(test_fnn_pool_shapes);
+  TEST_RUN(test_fnn_pool_check);
+  TEST_RUN(test_fnn_mean_random);
+  TEST_RUN(test_fnn_mean_shapes);
+  TEST_RUN(test_fnn_add_pairs);
+  TEST_RUN(test_fnn_add_random);
+  TEST_RUN(test_fnn_add_ties);
+  TEST_RUN(test_fnn_add_init);
+  TEST_RUN(test_fnn_concat);
 
   return TEST_SUMMARY();
 }

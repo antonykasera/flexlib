@@ -175,9 +175,9 @@ float fd_mean_f32(const float *x, uint32_t n);
 /** Root mean square, within 1 ulp; $n >= 1$. */
 float fd_rms_f32(const float *x, uint32_t n);
 
-/** Spare sign bits h: every value fits $16 - h$ bits. */
+/** Spare sign bits h: all values fit $16 - h$ bits. */
 uint32_t fd_headroom_q15(const fm_q15 *x, uint32_t n);
-/** Spare sign bits h: every value fits $32 - h$ bits. */
+/** Spare sign bits h: all values fit $32 - h$ bits. */
 uint32_t fd_headroom_q31(const fm_q31 *x, uint32_t n);
 
 /** Least value, $n >= 1$; index (may be NULL) gets its first position. */
@@ -221,9 +221,9 @@ void fd_conj_q15(const fd_cq15 *x, fd_cq15 *y, uint32_t n);
 /** Complex conjugate. */
 void fd_conj_q31(const fd_cq31 *x, fd_cq31 *y, uint32_t n);
 
-/** $|x|$ in UQ1.15; never saturates. */
+/** $|x|$ in UQ1.15, without saturation. */
 void fd_cmag_q15(const fd_cq15 *x, uint16_t *y, uint32_t n);
-/** $|x|$ in UQ1.31; never saturates. */
+/** $|x|$ in UQ1.31, without saturation. */
 void fd_cmag_q31(const fd_cq31 *x, uint32_t *y, uint32_t n);
 
 /** $|x|^2$ in UQ2.30, exact. */

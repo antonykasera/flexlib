@@ -70,8 +70,8 @@ FX_INLINE void fu_debounce32_init(FU_Debounce32 *d, uint32_t state) {
   d->ct1 = UINT32_MAX;
 }
 
-/** Feed 32 samples; returns the bits that flipped. The inputs that just
- * turned on are the result & `d->state`. */
+/** Feed 32 samples; returns the bits that flipped. The inputs that turned
+ * on in this call are the result & `d->state`. */
 FX_INLINE uint32_t fu_debounce32(FU_Debounce32 *d, uint32_t raw) {
   uint32_t diff = raw ^ d->state;
   uint32_t ct0 = ~(d->ct0 & diff); /* a matching sample resets to 3 */

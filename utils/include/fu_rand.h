@@ -40,7 +40,7 @@ typedef struct {
   uint32_t s[4];
 } FU_Xoshiro128;
 
-/** Seed through splitmix64; any seed, 0 included. */
+/** Seed through splitmix64; 0 is a valid seed. */
 void fu_xoshiro128_seed(FU_Xoshiro128 *r, uint64_t seed);
 
 /** Next value. */

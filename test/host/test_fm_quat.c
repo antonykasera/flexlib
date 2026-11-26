@@ -88,6 +88,14 @@ void test_fm_quat(void) {
   ASSERT_EQ(f2u(r.x), 0U);
   FM_Quat bad = {1.0f, INFINITY, 0.0f, 0.0f};
   FM_Quat one = {1.0f, 0.0f, 0.0f, 0.0f};
+  {
+    const float v[3] = {1.0f, 2.0f, 3.0f}, vn[3] = {1.0f, NAN, 3.0f};
+    float o[3];
+    fm_quat_rotate(o, &bad, v);
+    ASSERT_TRUE(isnan(o[0]) && isnan(o[1]) && isnan(o[2]));
+    fm_quat_rotate(o, &one, vn);
+    ASSERT_TRUE(isnan(o[0]) && isnan(o[1]) && isnan(o[2]));
+  }
   fm_quat_mul(&r, &one, &bad);
   ASSERT_TRUE(isnan(r.w) && isnan(r.z));
   fm_quat_normalize(&r, &bad);
@@ -158,9 +166,11 @@ void test_fm_quat(void) {
       }
       stats_add(&em, (double)lr[i], excess(c[i], lr[i], sabs));
     }
-    FM_Quat a2 = a; /* r aliasing a */
+    FM_Quat a2 = a, b2 = b;
     fm_quat_mul(&a2, &a2, &b);
+    fm_quat_mul(&b2, &a, &b2);
     ASSERT_EQ(memcmp(&a2, &r, sizeof r), 0);
+    ASSERT_EQ(memcmp(&b2, &r, sizeof r), 0);
 
     FM_Quat g = rand_quat(&st, 60U);
     ld lg[4];

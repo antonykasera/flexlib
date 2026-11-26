@@ -273,7 +273,7 @@ void test_fd_fir_interp_gain2(void) {
 
 /* windowed sinc in double, written independently of fd_fir_design */
 static void ref_design(double *h, uint32_t n, FD_Band band, double f1,
-                       double f2, const double w[4]) {
+                       double f2, const double w[5]) {
   const double pi = 3.14159265358979323846;
   double c = (n - 1U) / 2.0, g = 0.0;
   double f0 = band == FD_HIGHPASS   ? 0.5
@@ -289,7 +289,10 @@ static void ref_design(double *h, uint32_t n, FD_Band band, double f1,
                : band == FD_BANDPASS ? l2 - l1
                                      : d - (l2 - l1);
     double t = n > 1U ? 2.0 * pi * k / (n - 1U) : 0.0;
-    h[k] = v * (w[0] - w[1] * cos(t) + w[2] * cos(2 * t) - w[3] * cos(3 * t));
+    double win = w != NULL ? w[0] - w[1] * cos(t) + w[2] * cos(2 * t) -
+                                 w[3] * cos(3 * t) + w[4] * cos(4 * t)
+                           : 1.0 - fabs(2.0 * k - (n - 1.0)) / (n - 1.0);
+    h[k] = v * win;
     g += h[k] * cos(2.0 * pi * f0 * m);
   }
   for (uint32_t k = 0U; k < n; k++) {
@@ -298,11 +301,14 @@ static void ref_design(double *h, uint32_t n, FD_Band band, double f1,
 }
 
 void test_fd_fir_design(void) {
-  static const double win[5][4] = {{1, 0, 0, 0},
-                                   {0.5, 0.5, 0, 0},
-                                   {0.54, 0.46, 0, 0},
-                                   {0.42, 0.5, 0.08, 0},
-                                   {0.35875, 0.48829, 0.14128, 0.01168}};
+  static const double win[7][5] = {
+      {1, 0, 0, 0, 0},
+      {0.5, 0.5, 0, 0, 0},
+      {0.54, 0.46, 0, 0, 0},
+      {0.42, 0.5, 0.08, 0, 0},
+      {0.35875, 0.48829, 0.14128, 0.01168, 0},
+      {0.355768, 0.487396, 0.144232, 0.012604, 0},
+      {0.21557895, 0.41663158, 0.277263158, 0.083578947, 0.006947368}};
   static const double sidelobe_db[5] = {-20, -43, -52, -73, -90};
   float h[101];
   double d[101];
@@ -339,6 +345,19 @@ void test_fd_fir_design(void) {
       if (w != 0) {
         ASSERT_TRUE(worst < sidelobe_db[w] + 3.0);
       }
+    }
+  }
+  for (int w = 5; w <= (int)FD_WIN_BARTLETT; w++) {
+    for (int b = 0; b < 4; b++) {
+      ASSERT_EQ(fd_fir_design(h, 101U, (FD_Band)b, 0.15f, 0.3f, (FD_Window)w),
+                FD_OK);
+      ref_design(d, 101U, (FD_Band)b, 0.15, 0.3,
+                 w == (int)FD_WIN_BARTLETT ? NULL : win[w]);
+      unsigned bad = 0U;
+      for (uint32_t k = 0U; k < 101U; k++) {
+        bad += fabs((double)h[k] - d[k]) > 2e-6;
+      }
+      ASSERT_EQ(bad, 0U);
     }
   }
   /* the window's ends: at f1 = 0.105 the sinc peaks there (sin 10.5 pi) */

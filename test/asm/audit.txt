@@ -329,6 +329,11 @@ fd_fft_db_q31      !udiv
 fd_headroom_q15    no-calls  clz
 fd_headroom_q31    no-calls  clz
 
+# fd_mfcc: one multiply into a 64-bit product per bin, SMLAL per DCT term
+fd_mel_q15         no-calls umull !udiv
+fd_log_q16         clz umull !udiv
+fd_dct2_q31        smlal !udiv !call=memcpy
+
 # fd_corr: narrow q15 sums are MLA, wide ones SMLAL; no divides, no copies
 fd_conv_part_q15   mla smlal ssat !udiv !call=memcpy !call=memset
 fd_corr_q15        mla smlal ssat !udiv !call=memcpy !call=memset
@@ -374,3 +379,50 @@ div_acc           calls-ok !call=__aeabi_fmul !call=__aeabi_fadd !call=__aeabi_f
 fft_run           !call=__aeabi_fmul !call=__aeabi_fadd
 fd_cfft_f32       !call=__aeabi_fmul !call=__aeabi_fadd
 fd_biquad_f32     smull !call=__aeabi_fmul !call=__aeabi_fadd !udiv
+
+# fnn_quant: one SMLAL per output, 64-bit shifts inline (no libgcc calls)
+fnn_requant_s8     smlal
+fnn_requant_wide_up       no-calls smlal
+fnn_requant_wide_away     no-calls smlal
+fnn_requant_wide_gemmlowp no-calls smlal
+
+# fnn_dense: one MLA per product, the packed kernels' weights split by SBFX
+dense_r8           no-calls mla sbfx !udiv
+dense_r4p          no-calls mla sbfx !udiv
+dense_r4           no-calls mla !udiv
+fnn_dense_s8       smlal !udiv
+
+# fnn_lut: byte loads and stores, none merged into unaligned words
+fnn_lut_s8         no-calls ldrb strb !ldrsb !bfi !str
+
+# fnn_softmax: one UDIV per output, and the 64-bit check kept out of the loop
+fnn_softmax_s8     udiv !umull
+exact              no-calls umull
+fnn_argmax_s8      no-calls
+
+# fnn_convert: SMLAL per value; the float multiply only in the cold fallback
+fnn_quantize_q15_s8   smlal !udiv
+fnn_quantize_q31_s8   smlal !udiv
+fnn_quantize_f32_s8   smlal !udiv
+fnn_dequantize_s8_q15 smlal !udiv
+fnn_dequantize_s8_f32 clz mul !udiv
+
+# fnn_dwconv: one MLA per product (the general path divides for the channel)
+fnn_dwconv_s8         mla
+
+# fnn_pool: the max pool compares four bytes a word; one division per average
+fnn_maxpool_s8        bic
+fnn_avgpool_s8        sdiv
+fnn_mean_s8           smlal !sdiv !udiv
+
+# fnn_elem: two SMLALs per add; patches and concatenation copy by word, with no
+# memcpy or memset call
+fnn_add_s8            smlal !udiv !sdiv
+fnn_concat_s8         no-calls ldr str
+conv_s8               !call=memset !call=memcpy
+conv_sub              !call=memset !call=memcpy
+sum_s4                no-calls mla !udiv
+sum_s2                no-calls mla !udiv
+fnn_dwpw_s8           !call=memmove
+fnn_convpool_s8       !call=memmove !udiv
+fnn_stream_push       !call=memcpy !call=memmove !udiv

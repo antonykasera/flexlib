@@ -18,8 +18,8 @@
 /**
  * @name Rational l / m
  * h is a lowpass at l times the input rate with gain l. Outputs within
- * 0.5 LSB, the same bits as fd_fir_interp_q15() by l and then every m-th
- * output.
+ * 0.5 LSB, the same bits as fd_fir_interp_q15() by l and then one output
+ * in m.
  * @{
  */
 
@@ -68,12 +68,12 @@ void fd_resample_init_q31(FD_ResampleQ31 *r, const fm_q31 *h, uint32_t ntaps,
 void fd_resample_reset_q15(FD_ResampleQ15 *r);
 /** Clear the history. */
 void fd_resample_reset_q31(FD_ResampleQ31 *r);
-/** Resample n samples, any n; returns the outputs written. y must not
- * overlap x. */
+/** Resample n samples, n not tied to l or m; returns the outputs written.
+ * y must not overlap x. */
 uint32_t fd_resample_q15(FD_ResampleQ15 *r, const fm_q15 *x, fm_q15 *y,
                          uint32_t n);
-/** Resample n samples, any n; returns the outputs written. y must not
- * overlap x. */
+/** Resample n samples, n not tied to l or m; returns the outputs written.
+ * y must not overlap x. */
 uint32_t fd_resample_q31(FD_ResampleQ31 *r, const fm_q31 *x, fm_q31 *y,
                          uint32_t n);
 
@@ -164,7 +164,7 @@ FD_Status fd_halfband_design(float *hb, uint32_t k, FD_Window win);
  * @name CIC decimator
  * Integrators and combs, exact in 32- or 64-bit registers sized from the
  * input width. The q31 output is $gain x / 2^(in_bits - 1)$, rounded once
- * (0.5 LSB) only when the registers are wider than 32 bits.
+ * (0.5 LSB) when the registers are wider than 32 bits, and exact otherwise.
  * @{
  */
 

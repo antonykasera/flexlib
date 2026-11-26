@@ -21,8 +21,8 @@ the bench.
 | q31 to float | CMSIS-DSP | every ~128th q31 | 0.5 | 0.0273 | +0.027 |
 | sqrt q15 | flexmath | all 32767 positive | 0.5 | 0.249 | +0.0011 |
 | sqrt q15 | CMSIS-DSP | all 32767 positive | 7.15 | 1.25 | -0.017 |
-| sqrt q31 | flexmath | 10^7 random, every magnitude | 0.5 | 0.237 | +0.023 |
-| sqrt q31 | CMSIS-DSP | 10^7 random, every magnitude | 9 | 0.584 | -0.51 |
+| sqrt q31 | flexmath | 10^7 random, all magnitudes | 0.5 | 0.237 | +0.023 |
+| sqrt q31 | CMSIS-DSP | 10^7 random, all magnitudes | 9 | 0.584 | -0.51 |
 | divide q15 | flexmath | all pairs with abs(a) < abs(b) | 0.5 | 0.25 | +0 |
 | divide q15 | CMSIS-DSP | all pairs with abs(a) < abs(b) | 1 | 0.5 | +1.4e-19 |
 | divide q31 | flexmath | 10^7 random with abs(a) < abs(b) | 0.5 | 0.241 | +0.00016 |
@@ -33,10 +33,10 @@ the bench.
 | sin q31 | CMSIS-DSP | 10^7 random even angles | 4.04e+04 | 1.72e+04 | -0.68 |
 | atan2 q15 | flexmath | every 3rd y, 5th x | 0.615 | 0.252 | -1.3e-07 |
 | atan2 q15 | CMSIS-DSP | every 3rd y, 5th x | 3.68 | 1.22 | +1.2e-06 |
-| atan2 q31 | flexmath | 10^7 random, every magnitude, not (0, 0) | 0.643 | 0.237 | -0.00014 |
-| atan2 q31 | CMSIS-DSP | 10^7 random, every magnitude, not (0, 0) | 4.81 | 1.15 | -0.0014 |
-| ln, Q16.16 out | flexmath | 10^7 random Q16.16, every magnitude | 0.5 | 0.27 | +0.052 |
-| ln, q5.26 out | CMSIS-DSP | 10^7 random q31, every magnitude | 1.71 | 0.465 | -0.41 |
+| atan2 q31 | flexmath | 10^7 random, all magnitudes, not (0, 0) | 0.643 | 0.237 | -0.00014 |
+| atan2 q31 | CMSIS-DSP | 10^7 random, all magnitudes, not (0, 0) | 4.81 | 1.15 | -0.0014 |
+| ln, Q16.16 out | flexmath | 10^7 random Q16.16, all magnitudes | 0.5 | 0.27 | +0.052 |
+| ln, q5.26 out | CMSIS-DSP | 10^7 random q31, all magnitudes | 1.71 | 0.465 | -0.41 |
 | ln, q4.11 out | CMSIS-DSP | all 32767 positive q15 | 1.75 | 0.884 | -0.88 |
 | sinf | flexmath | 10^7 random, x in [-pi, pi] | 0.508 | 0.25 | +2.6e-05 |
 | sinf | CMSIS-DSP | 10^7 random, x in [-pi, pi] | 1.27e+07 | 175 | -0.21 |
@@ -58,10 +58,10 @@ the bench.
 | atan2f | CMSIS-DSP | 10^7 random pairs in [-1, 1] | 5.18 | 0.743 | +0.00022 |
 | atan2f, absolute (2^-24) | flexmath | 10^7 random pairs in [-1, 1] | 2.02 | 0.586 | +0.00013 |
 | atan2f, absolute (2^-24) | CMSIS-DSP | 10^7 random pairs in [-1, 1] | 7.24 | 1.28 | +0.00071 |
-| atan2f | flexmath | 10^7 random pairs, any magnitudes | 0.529 | 0.335 | -0.029 |
-| atan2f | CMSIS-DSP | 10^7 random pairs, any magnitudes | 4.83 | 0.508 | +0.092 |
-| atan2f, absolute (2^-24) | flexmath | 10^7 random pairs, any magnitudes | 2.02 | 0.865 | +0.058 |
-| atan2f, absolute (2^-24) | CMSIS-DSP | 10^7 random pairs, any magnitudes | 7 | 0.928 | +0.00051 |
+| atan2f | flexmath | 10^7 random pairs, all magnitudes | 0.529 | 0.335 | -0.029 |
+| atan2f | CMSIS-DSP | 10^7 random pairs, all magnitudes | 4.83 | 0.508 | +0.092 |
+| atan2f, absolute (2^-24) | flexmath | 10^7 random pairs, all magnitudes | 2.02 | 0.865 | +0.058 |
+| atan2f, absolute (2^-24) | CMSIS-DSP | 10^7 random pairs, all magnitudes | 7 | 0.928 | +0.00051 |
 | 4x4 multiply q31 | flexmath | 200000 random matrices in [-1/4, 1/4) | 0.5 | 0.25 | +3.9e-06 |
 | 4x4 multiply q31 | CMSIS-DSP | 200000 random matrices in [-1/4, 1/4) | 1 | 0.5 | -0.5 |
 | 4x4 multiply f32 | flexmath | 100000 random matrices | 0.5 | 0.25 | +0.00013 |
@@ -85,12 +85,12 @@ the bench.
 | dot q31, Q16.48 out | CMSIS-DSP | 10^5 blocks of 64 | 41.8 | 32 | -32 |
 | power q31, Q16.48 out | flexdsp | 10^5 blocks of 64 | 0.5 | 0.25 | -0.0011 |
 | power q31, Q16.48 out | CMSIS-DSP | 10^5 blocks of 64 | 41.1 | 31.3 | -31 |
-| rms q15 | flexdsp | 10^5 blocks of 64, every amplitude | 0.5 | 0.25 | +0.00094 |
-| rms q15 | CMSIS-DSP | 10^5 blocks of 64, every amplitude | 179 | 26.4 | -26 |
-| var q15 | flexdsp | 10^5 blocks of 64, every amplitude | 0.5 | 0.263 | +0.046 |
-| var q15 | CMSIS-DSP | 10^5 blocks of 64, every amplitude | 1 | 0.526 | -0.53 |
-| std q15 | flexdsp | 10^5 blocks of 64, every amplitude | 0.5 | 0.25 | +0.0012 |
-| std q15 | CMSIS-DSP | 10^5 blocks of 64, every amplitude | 178 | 26.4 | -26 |
+| rms q15 | flexdsp | 10^5 blocks of 64, all amplitudes | 0.5 | 0.25 | +0.00094 |
+| rms q15 | CMSIS-DSP | 10^5 blocks of 64, all amplitudes | 179 | 26.4 | -26 |
+| var q15 | flexdsp | 10^5 blocks of 64, all amplitudes | 0.5 | 0.263 | +0.046 |
+| var q15 | CMSIS-DSP | 10^5 blocks of 64, all amplitudes | 1 | 0.526 | -0.53 |
+| std q15 | flexdsp | 10^5 blocks of 64, all amplitudes | 0.5 | 0.25 | +0.0012 |
+| std q15 | CMSIS-DSP | 10^5 blocks of 64, all amplitudes | 178 | 26.4 | -26 |
 | complex magnitude q15, UQ1.15 out | flexdsp | 10^5 blocks of 64 | 0.5 | 0.249 | -0.00094 |
 | complex magnitude q15, Q2.14 out | CMSIS-DSP | 10^5 blocks of 64 | 1 | 0.498 | -0.5 |
 | complex multiply q15, q15 out | flexdsp | 10^5 blocks of 64 | 0.5 | 0.241 | -3.4e-05 |
