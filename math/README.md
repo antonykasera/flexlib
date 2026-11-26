@@ -35,7 +35,7 @@ Output:
 
 ## Fixed point
 
-| Function | Cycles | Baseline | Max error | Baseline error |
+| Function | Cycles | Baseline | Error bound | Baseline error |
 | --- | --: | --- | --: | --: |
 | `fm_mul_q15` / `fm_mul_q31` / `fm_mul_q16` | 6 / 17 / 18 | | 0.5 LSB | CMSIS 1 / 2 LSB |
 | `fm_f32_to_q31` / `fm_q31_to_f32` | 26 / 24 | soft-float 309 / 59 | exact (nearest) | |
@@ -44,9 +44,9 @@ Output:
 | `fm_rsqrt_q16` | 115 | `1/sqrtf` via float 823 | 0.5 LSB | |
 | `fm_div_q15` / `fm_div_q31` | 33 / 85 | CMSIS 92 / 198 | 0.5 LSB | 1 LSB |
 | `fm_div_q16` / `fm_recip_q16` | 51 / 27 | libgcc 64-bit divide 133 / 129 | 0.5 LSB | truncates |
-| `fm_sin_q15` / `fm_sin_q31` | 29 / 67 | CMSIS 29 / 46 | 0.65 / 1.11 LSB | 4.6 / 40400 LSB |
+| `fm_sin_q15` / `fm_sin_q31` | 29 / 67 | CMSIS 29 / 46 | 0.66 / 1.11 LSB | 4.6 / 40400 LSB |
 | `fm_sincos_q31` | 105 | two calls 143 | as sin, cos | |
-| `fm_atan2_q15` / `fm_atan2_q31` | 63 / 181 | CMSIS 215 / 513 | 0.62 / 0.65 LSB | 3.7 / 4.8 LSB |
+| `fm_atan2_q15` / `fm_atan2_q31` | 63 / 181 | CMSIS 215 / 513 | 0.65 LSB | 3.7 / 4.8 LSB |
 | `fm_asin_q15` / `fm_asin_q31` | 98 / 284 | | 0.75 / 0.81 LSB | |
 | `fm_log2_q16` / `fm_ln_q16` | 72 / 87 | CMSIS `arm_vlog_q31` 548 | 0.501 LSB | 1.71 LSB |
 | `fm_exp2_q16` / `fm_exp_q16` | 67 / 89 | `expf` via float 1566 | 0.54 LSB | |
@@ -58,7 +58,7 @@ of x <= 0 returns `INT32_MIN`.
 
 ## Float
 
-| Function | Cycles | newlib / libgcc | Max error, all 2^32 inputs | CMSIS-DSP |
+| Function | Cycles | newlib / libgcc | Error bound, checked on all 2^32 inputs | CMSIS-DSP |
 | --- | --: | --: | --- | --- |
 | `fm_sqrtf` | 63 | 595 | correctly rounded | |
 | `fm_recipf` | 41 | `1.0f / x` 150 | correctly rounded | |
@@ -76,7 +76,7 @@ cycles.
 
 ## Vectors, matrices, quaternions, PID
 
-| Function | Cycles | Plain C (libgcc) | CMSIS-DSP | Max error | Baseline error |
+| Function | Cycles | Plain C (libgcc) | CMSIS-DSP | Error bound | Baseline error |
 | --- | --: | --: | --: | --- | --- |
 | `fm_mat4_mul_q31` | 992 | | 1309 | 0.5 LSB, saturated | 1 LSB, wraps |
 | `fm_mat4_mul_f32` | 2986 | 6411 | 6445 | 0.5 ULP | 8e5 ULP |
