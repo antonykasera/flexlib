@@ -4,6 +4,10 @@ Repository releases. Per library: [utils/CHANGELOG.md](utils/CHANGELOG.md),
 [math/CHANGELOG.md](math/CHANGELOG.md), [dsp/CHANGELOG.md](dsp/CHANGELOG.md),
 [nn/CHANGELOG.md](nn/CHANGELOG.md).
 
+## Unreleased
+
+- `FLEXLIB_REQUIRE` stops the Make and CMake builds when its value is not a version such as 0.11.1. Values such as `v1.0` passed the check.
+
 ## v0.11.1 (2026-11-26)
 
 flexnn 0.4.1.

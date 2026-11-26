@@ -38,6 +38,8 @@ consumer: dist
 		EXTRA_CFLAGS=-Werror
 	$(MAKE) -s -C $(CONSUMER) FLEXLIB_LIBS=dsp FLEXLIB_REQUIRE=99.0.0 2>&1 | \
 		grep -q "older than FLEXLIB_REQUIRE 99.0.0"
+	$(MAKE) -s -C $(CONSUMER) FLEXLIB_LIBS=dsp FLEXLIB_REQUIRE=v1.0 2>&1 | \
+		grep -q "FLEXLIB_REQUIRE v1.0 is not a version"
 	$(MAKE) -C $(CONSUMER) -f $(CURDIR)/test/consumer/host.mk HOST_CC=$(HOST_CC)
 
 .PHONY: deps dist consumer

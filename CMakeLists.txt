@@ -22,9 +22,14 @@ project(flexlib
         VERSION ${_flexlib_MAJOR}.${_flexlib_MINOR}.${_flexlib_PATCH}
         LANGUAGES C)
 
-if(DEFINED FLEXLIB_REQUIRE AND PROJECT_VERSION VERSION_LESS FLEXLIB_REQUIRE)
-  message(FATAL_ERROR "flexlib ${PROJECT_VERSION} in ${PROJECT_SOURCE_DIR} "
-                      "is older than FLEXLIB_REQUIRE ${FLEXLIB_REQUIRE}")
+if(NOT "${FLEXLIB_REQUIRE}" STREQUAL "")
+  if(NOT FLEXLIB_REQUIRE MATCHES "^[0-9]+(\\.[0-9]+)?(\\.[0-9]+)?$")
+    message(FATAL_ERROR "FLEXLIB_REQUIRE ${FLEXLIB_REQUIRE} is not a version "
+                        "such as ${PROJECT_VERSION}")
+  elseif(PROJECT_VERSION VERSION_LESS FLEXLIB_REQUIRE)
+    message(FATAL_ERROR "flexlib ${PROJECT_VERSION} in ${PROJECT_SOURCE_DIR} "
+                        "is older than FLEXLIB_REQUIRE ${FLEXLIB_REQUIRE}")
+  endif()
 endif()
 
 # a plain variable: a cache one would hide the parent's set() (CMP0126)

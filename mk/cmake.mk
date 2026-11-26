@@ -26,6 +26,9 @@ cmake-check: dist
 	cmake -S test/cmake -B $(CMAKE_CHECK)/old $(CMAKE_LIB) \
 		-DFLEXLIB_REQUIRE=99.0.0 2>&1 | tr -s ' \n' ' ' | \
 		grep -q "older than FLEXLIB_REQUIRE 99.0.0"
+	cmake -S test/cmake -B $(CMAKE_CHECK)/bad $(CMAKE_LIB) \
+		-DFLEXLIB_REQUIRE=v1.0 2>&1 | tr -s ' \n' ' ' | \
+		grep -q "FLEXLIB_REQUIRE v1.0 is not a version"
 	@echo "cmake-check: host and Cortex-M3 builds ok"
 
 .PHONY: cmake-check
