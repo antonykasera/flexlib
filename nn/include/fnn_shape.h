@@ -1,12 +1,12 @@
 /**
  * @file fnn_shape.h
- * @brief Layers that only move values
+ * @brief Layers that move values without arithmetic
  *
  * fnn_concat_s8() joins tensors along one axis. Seen from that axis, each
- * tensor is `outer` rows, and input i adds `len[i]` values to every row of the
+ * tensor is `outer` rows, and input i adds `len[i]` values to each row of the
  * output. TFLite requires the inputs of an int8 concatenation to share the
- * output's scale and zero point, so the values are copied as they are.
- * Reshaping and flattening move nothing and need no call.
+ * output's scale and zero point, and the values are copied unchanged.
+ * Reshaping and flattening move no data and need no call.
  *
  * Copyright (c) 2026 Antony Kasera
  * SPDX-License-Identifier: Apache-2.0

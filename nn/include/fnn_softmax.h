@@ -1,13 +1,12 @@
 /**
  * @file fnn_softmax.h
- * @brief Softmax and argmax, the end of a classifier
+ * @brief Softmax and argmax for classifier outputs
  *
- * A classifier's last layer gives one int8 score per class. fnn_argmax_s8()
- * picks the class, and fnn_softmax_s8() turns the scores into probabilities
- * in TFLite's int8 softmax format: a scale of 1/256 and a zero point of -128.
- * Under `FNN_ROUND_UP` and `FNN_ROUND_AWAY` they are the exact softmax rounded
- * once. Under `FNN_ROUND_GEMMLOWP` and `FNN_ROUND_TFLITE` they are TFLite's
- * integers.
+ * fnn_argmax_s8() returns the class with the highest score. fnn_softmax_s8()
+ * gives probabilities in TFLite's int8 format, scale 1/256 and zero point
+ * -128: the exact softmax rounded once under `FNN_ROUND_UP` and
+ * `FNN_ROUND_AWAY`, and TFLite's integers under `FNN_ROUND_GEMMLOWP` and
+ * `FNN_ROUND_TFLITE`.
  *
  * Copyright (c) 2026 Antony Kasera
  * SPDX-License-Identifier: Apache-2.0

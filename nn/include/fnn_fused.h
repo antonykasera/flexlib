@@ -2,8 +2,9 @@
  * @file fnn_fused.h
  * @brief Layer pairs run together to save memory
  *
- * Each pair runs a row at a time and never holds its first layer's output
- * whole. The outputs are the two layers' bit for bit.
+ * Each pair runs a row at a time and holds rows of its first layer's output,
+ * not the whole tensor. The outputs are identical to those of the two layers
+ * run apart.
  *
  * Copyright (c) 2026 Antony Kasera
  * SPDX-License-Identifier: Apache-2.0

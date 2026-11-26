@@ -2,13 +2,10 @@
  * @file fnn_dense.h
  * @brief Fully connected layers
  *
- * Each output is $sum_i (x_i - z_x) w_{o,i} + b_o$, requantised. The input
- * zero point is folded into the bias once with fnn_fold_bias_s8(), and the
- * kernel then adds plain products. Outputs are bit-exact with TFLite's
- * reference kernel in the rounding mode the build selects.
- *
- * The weights can stay in TFLite's row order, or be reordered once by
- * fnn_dense_pack_s8() for a kernel about a fifth faster.
+ * Output o is $sum_i (x_i - z_x) w_{o,i} + b_o$, requantised, and matches
+ * TFLite's reference kernel in the build's rounding mode. fnn_fold_bias_s8()
+ * folds the input zero point into the bias once. The weights stay in TFLite's
+ * row order, or fnn_dense_pack_s8() reorders them once for the faster kernel.
  *
  * Copyright (c) 2026 Antony Kasera
  * SPDX-License-Identifier: Apache-2.0
@@ -53,8 +50,8 @@ void fnn_dense_pack_s8(const int8_t *w, uint32_t n_in, uint32_t n_out,
 
 /**
  * Fold the input zero point into the biases: `b_out[o] = b[o] - zx sum w[o]`.
- * Wrapping arithmetic keeps every sum the kernel forms exact whenever the
- * layer's true output sum fits int32.
+ * Wrapping arithmetic keeps the kernel's sums exact when the layer's true
+ * output sum fits int32.
  *
  * @param w     `n_out` rows of `n_in` weights, before packing
  * @param n_in  inputs

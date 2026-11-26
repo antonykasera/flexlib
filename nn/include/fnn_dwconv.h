@@ -2,11 +2,10 @@
  * @file fnn_dwconv.h
  * @brief Depthwise convolution layers
  *
- * A depthwise layer filters each input channel on its own. With a channel
- * multiplier m, output channel c reads input channel $c / m$:
- * $sum (x - z_x) w + b$ over the filter's rows and columns, requantised per
- * output channel. Taps that fall in the padding count as zero.
- * Tensors are NHWC and the filter is TFLite's `[kh][kw][c_out]`.
+ * With channel multiplier m, output channel c is $sum (x - z_x) w + b$ over
+ * the filter's rows and columns of input channel $c / m$, requantised per
+ * output channel. Padding taps count as zero. Tensors are NHWC and the filter
+ * is TFLite's `[kh][kw][c_out]`.
  *
  * Copyright (c) 2026 Antony Kasera
  * SPDX-License-Identifier: Apache-2.0

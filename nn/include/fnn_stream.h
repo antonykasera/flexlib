@@ -3,8 +3,8 @@
  * @brief Causal 1-D layers run one input column at a time
  *
  * A column is the `c` values at one position along the width. Each layer
- * computes only the output column a new input column completes, bit for bit
- * the batch layer's.
+ * computes the output column that a new input column completes, with the same
+ * values as the batch layer.
  *
  * Copyright (c) 2026 Antony Kasera
  * SPDX-License-Identifier: Apache-2.0
@@ -43,7 +43,7 @@ typedef struct {
 FNN_Status fnn_stream_init(FNN_Stream *s, int8_t *buf, uint32_t len,
                            uint32_t n, uint32_t c, uint32_t stride);
 
-/** Forget every column. */
+/** Forget all columns. */
 void fnn_stream_reset(FNN_Stream *s);
 
 /** Append the column x; returns the window it completes, `n c` values, or

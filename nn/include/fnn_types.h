@@ -3,9 +3,9 @@
  * @brief Status codes, rounding modes and a layer's output parameters
  *
  * A flexnn tensor is int8 with a scale and a zero point: a value q stands for
- * $s (q - z)$. Every layer ends by turning its int32 sums
- * into int8: FNN_Quant holds the multiplier of each channel, and FNN_Out the
- * zero point and the clamp.
+ * $s (q - z)$. All layers end by turning their int32 sums into int8.
+ * FNN_Quant holds the multiplier of each channel, and FNN_Out the zero point
+ * and the clamp.
  *
  * Copyright (c) 2026 Antony Kasera
  * SPDX-License-Identifier: Apache-2.0
@@ -17,8 +17,8 @@
 #include <stdint.h>
 
 /** @name Rounding modes
- * You pick one for the whole build by defining `FNN_ROUNDING`. They only
- * differ in how a sum is requantised, and never by more than 1 in a layer.
+ * The build selects one through `FNN_ROUNDING`. The modes differ in how a
+ * sum is requantised, by at most 1 in a layer.
  * @{ */
 /** Round once, ties up. The default, and CMSIS-NN's rounding when it is
  * built with `CMSIS_NN_USE_SINGLE_ROUNDING`. */
@@ -30,7 +30,7 @@
  * Micro on Cortex-M and the TFLite interpreter's reference convolution all
  * round this way. */
 #define FNN_ROUND_GEMMLOWP 2
-/** Round fully connected layers as `FNN_ROUND_AWAY` and every other layer as
+/** Round fully connected layers as `FNN_ROUND_AWAY` and the other layers as
  * `FNN_ROUND_GEMMLOWP`, the rules of the TFLite interpreter's reference
  * kernels. With the multipliers fnn_tflite.py writes, a whole model then gives
  * the interpreter's integers. */
@@ -43,7 +43,7 @@
 #endif
 
 /** What the setup and check functions return. Kernels cannot fail and return
- * nothing. */
+ * void. */
 typedef enum {
   FNN_OK = 0,    /**< done */
   FNN_ERR_SHAPE, /**< a size or shape out of range */

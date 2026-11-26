@@ -2,12 +2,11 @@
  * @file fnn_conv.h
  * @brief Convolution layers
  *
- * Each output pixel is a fully connected layer over the patch of input under
- * the filter: $sum (x - z_x) w + b$ over the filter's rows, columns and input
- * channels, requantised per output channel. Taps that fall in the padding
- * count as zero. Tensors are NHWC and the filter is TFLite's
- * `[c_out][kh][kw][c_in]`, which is a dense layer's rows of $kh kw c_in$
- * inputs: fnn_fold_bias_s8() and fnn_dense_pack_s8() take it as it is.
+ * An output value is $sum (x - z_x) w + b$ over the filter's rows, columns and
+ * input channels, requantised per output channel. Padding taps count as zero.
+ * Tensors are NHWC and the filter is TFLite's `[c_out][kh][kw][c_in]`, which
+ * fnn_fold_bias_s8() and fnn_dense_pack_s8() take as dense rows of
+ * $kh kw c_in$ inputs.
  *
  * Copyright (c) 2026 Antony Kasera
  * SPDX-License-Identifier: Apache-2.0
@@ -85,7 +84,7 @@ FNN_Status fnn_conv_pack_s2(const int8_t *w, uint32_t n, uint32_t rows,
 
 /**
  * Check a layer's shapes, strides and padding: the output must be what
- * TFLite's VALID or SAME padding, or any padding below the filter's size,
+ * TFLite's VALID or SAME padding, or padding smaller than the filter,
  * gives for the input.
  *
  * @return `FNN_ERR_SHAPE` when they do not fit together

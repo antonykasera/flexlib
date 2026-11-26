@@ -2,9 +2,9 @@
  * @file fnn_lut.h
  * @brief Activation functions as 256-entry tables
  *
- * An int8 activation has only 256 possible inputs. Any function of one value,
- * tanh, the logistic function, hard-swish or one of your own, then becomes a
- * table you build once and apply with one load per value.
+ * A function of one int8 value (tanh, the logistic function, hard-swish or an
+ * application's own) becomes a table, built once and applied with one load
+ * per value.
  *
  * Copyright (c) 2026 Antony Kasera
  * SPDX-License-Identifier: Apache-2.0

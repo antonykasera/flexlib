@@ -4,8 +4,8 @@
  *
  * Each sum is multiplied by the layer's scale, $mult 2^{-32 - rsh}$, and
  * rounded once from the exact product (twice under `FNN_ROUND_GEMMLOWP`).
- * Then the output zero point is added and the result clamped. Every input has
- * a defined result: where TFLite's arithmetic would overflow int32, flexnn
+ * Then the output zero point is added and the result clamped. All inputs have
+ * a defined result. Where TFLite's arithmetic would overflow int32, flexnn
  * saturates.
  *
  * Copyright (c) 2026 Antony Kasera
@@ -21,7 +21,7 @@
 
 /** @cond */
 /* FNN_RULE_FC is how this build rounds fully connected layers, and FNN_RULE
- * every other layer. */
+ * the other layers. */
 #if FNN_ROUNDING == FNN_ROUND_TFLITE
 #define FNN_RULE_FC FNN_ROUND_AWAY
 #define FNN_RULE FNN_ROUND_GEMMLOWP
@@ -64,10 +64,10 @@ FX_INLINE int32_t fnn_requant_as(int32_t acc, int32_t mult, int32_t rsh,
 
 /**
  * Scale a sum by $mult 2^{-32 - rsh}$ and round it as `FNN_ROUNDING` says,
- * which under `FNN_ROUND_TFLITE` is the rule for every layer but a fully
- * connected one.
+ * which under `FNN_ROUND_TFLITE` is the rule for all layers but fully
+ * connected ones.
  *
- * @param acc  any int32
+ * @param acc  the int32 sum
  * @param mult $[0, 2^{31})$
  * @param rsh  $[-31, 30]$; below 0 (a scale of $1/2$ or more) it takes a
  *             slower path
@@ -76,8 +76,8 @@ FX_INLINE int32_t fnn_requant(int32_t acc, int32_t mult, int32_t rsh) {
   return fnn_requant_as(acc, mult, rsh, FNN_RULE);
 }
 
-/** Add the zero point to v, which can be any int32, and clamp the result to
- * $[lo, hi]$. */
+/** Add the zero point to v and clamp the result to $[lo, hi]$, for all int32
+ * v. */
 FX_INLINE int8_t fnn_clamp_s8(int32_t v, int32_t zp, int32_t lo, int32_t hi) {
   v = v < lo - zp ? lo - zp : v;
   v = v > hi - zp ? hi - zp : v;

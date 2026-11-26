@@ -4,9 +4,9 @@
  *
  * fnn_add_s8() adds two int8 tensors of the same shape, each with its own
  * scale and zero point, and writes the sum at a third. In
- * `FNN_ROUND_GEMMLOWP` it is TFLite's ADD bit for bit: both inputs are
- * scaled to a common scale, rounded, added, and the sum scaled to the
- * output's and rounded again. The other modes scale both inputs at once and
+ * `FNN_ROUND_GEMMLOWP` it matches TFLite's ADD, which scales both inputs to a
+ * common scale, rounds them, adds them, and scales and rounds the sum to the
+ * output's scale. The other modes scale both inputs at once and
  * round the exact sum a single time.
  *
  * Copyright (c) 2026 Antony Kasera

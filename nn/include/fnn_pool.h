@@ -2,12 +2,10 @@
  * @file fnn_pool.h
  * @brief Pooling and mean layers
  *
- * A pooling layer slides a window over each channel and keeps the largest
- * value under it, or their average. Taps that fall in the padding are left
- * out, and a window on the border averages fewer values. The output has the
- * input's scale and zero point. A mean layer averages each channel over the
- * whole input and requantises the result. It is TFLite's MEAN over height and
- * width. Tensors are NHWC.
+ * Max and average pooling keep the largest or the mean value under each
+ * window, per channel. Padding taps are left out, and border windows average
+ * fewer values. The output keeps the input's scale and zero point. The mean
+ * layer is TFLite's MEAN over height and width, requantised. Tensors are NHWC.
  *
  * Copyright (c) 2026 Antony Kasera
  * SPDX-License-Identifier: Apache-2.0
