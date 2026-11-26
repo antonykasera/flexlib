@@ -7,6 +7,7 @@ Repository releases. Per library: [utils/CHANGELOG.md](utils/CHANGELOG.md),
 ## Unreleased
 
 - `FLEXLIB_REQUIRE` stops the Make and CMake builds when its value is not a version such as 0.11.1. Values such as `v1.0` passed the check.
+- `flexutils.mk` reads `fx_version.h` with CRLF line endings, which put carriage returns in `FLEXLIB_VERSION`.
 
 ## v0.11.1 (2026-11-26)
 

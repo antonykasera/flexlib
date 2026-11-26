@@ -40,6 +40,9 @@ consumer: dist
 		grep -q "older than FLEXLIB_REQUIRE 99.0.0"
 	$(MAKE) -s -C $(CONSUMER) FLEXLIB_LIBS=dsp FLEXLIB_REQUIRE=v1.0 2>&1 | \
 		grep -q "FLEXLIB_REQUIRE v1.0 is not a version"
+	cp -r $(CONSUMER)/lib/flexlib $(CONSUMER)/crlf && sed -i 's/$$/\r/' $(CONSUMER)/crlf/arch/fx_version.h
+	test "$$(printf 'include $(CONSUMER)/crlf/flexutils.mk\nall: ; @echo $$(FLEXLIB_VERSION)\n' | \
+		$(MAKE) -s --no-print-directory -f -)" = "$(FLEXLIB_VERSION)"
 	$(MAKE) -C $(CONSUMER) -f $(CURDIR)/test/consumer/host.mk HOST_CC=$(HOST_CC)
 
 .PHONY: deps dist consumer

@@ -13,7 +13,7 @@ FLEXUTILS_MK := 1
 FLEXLIB_ROOT := $(patsubst %/,%,$(dir $(lastword $(MAKEFILE_LIST))))
 
 FLEXLIB_VERSION := $(shell awk '/define FLEXLIB_VERSION_(MAJOR|MINOR|PATCH) / \
-  { printf "%s%s", s, $$3; s = "." }' $(FLEXLIB_ROOT)/arch/fx_version.h)
+  { printf "%s%s", s, $$3 + 0; s = "." }' $(FLEXLIB_ROOT)/arch/fx_version.h)
 ifneq ($(FLEXLIB_REQUIRE),)
 FLEXLIB_REQUIRE_OK := $(shell echo $(FLEXLIB_VERSION) $(FLEXLIB_REQUIRE) | awk '{ \
   if ($$2 !~ /^[0-9]+(\.[0-9]+)?(\.[0-9]+)?$$/) { print "bad"; exit } \
