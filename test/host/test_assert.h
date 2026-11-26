@@ -83,7 +83,7 @@ int test_summary(void);
 #define ASSERT_TRAPS(stmt)                                                     \
   do {                                                                         \
     jmp_buf _j;                                                                \
-    jmp_buf *_o = test_trap_at;                                                \
+    jmp_buf *volatile _o = test_trap_at;                                       \
     test_trap_at = &_j;                                                        \
     if (setjmp(_j) == 0) {                                                     \
       stmt;                                                                    \
