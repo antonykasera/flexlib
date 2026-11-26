@@ -122,6 +122,7 @@ cc -std=c11 -Iarch -Iutils/include -Imath/include first.c \
 | `FU_CRC_SMALL` | 16-entry CRC tables instead of 256-entry tables. |
 | `FM_LUT_IN_RAM` | Places the flexmath tables (2.8 KB) in `.data`. |
 | `FD_FFT_MAX` | Largest FFT length, 1024 by default. 2048 and 4096 add a 4 KB table. |
+| `FD_LUT_IN_RAM` | Places the 4 KB table of `FD_FFT_MAX` 2048 or 4096 in `.data`. |
 | `FNN_ROUNDING` | flexnn rounding mode. See [nn/README.md](nn/README.md#rounding). |
 
 ## Versioning
