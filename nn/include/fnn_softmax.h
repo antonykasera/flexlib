@@ -43,7 +43,7 @@ FNN_Status fnn_softmax_s8_build(double beta, double s_x, uint32_t exp_tab[256]);
  * @param x       n scores
  * @param y       n outputs; may be x
  * @param n       at least 1, and at most 4095 in TFLite's arithmetic
- * @param exp_tab from fnn_softmax_s8_build()
+ * @param exp_tab from fnn_softmax_s8_build() in the same rounding mode
  */
 void fnn_softmax_s8(const int8_t *x, int8_t *y, uint32_t n,
                     const uint32_t exp_tab[256]);

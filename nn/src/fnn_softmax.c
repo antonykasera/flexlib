@@ -91,7 +91,7 @@ FNN_Status fnn_softmax_s8_build(double beta, double s_x,
 
 void fnn_softmax_s8(const int8_t *x, int8_t *y, uint32_t n,
                     const uint32_t exp_tab[256]) {
-  FX_ASSERT(n >= 1U && n <= 4095U);
+  FX_ASSERT(n >= 1U && n <= 4095U && exp_tab[0] == 0x7FFFFFFFU);
   int32_t mx = x[0];
   for (uint32_t i = 1U; i < n; i++) {
     mx = x[i] > mx ? x[i] : mx;
@@ -133,7 +133,7 @@ static FX_COLD uint32_t exact(uint32_t q, uint32_t e, uint64_t s) {
 
 void fnn_softmax_s8(const int8_t *x, int8_t *y, uint32_t n,
                     const uint32_t exp_tab[256]) {
-  FX_ASSERT(n >= 1U);
+  FX_ASSERT(n >= 1U && exp_tab[0] == 0x80000000U);
   int32_t mx = x[0];
   for (uint32_t i = 1U; i < n; i++) {
     mx = x[i] > mx ? x[i] : mx;

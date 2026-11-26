@@ -296,6 +296,7 @@ void test_fnn_softmax_build(void);
 void test_fnn_softmax_random(void);
 void test_fnn_softmax_edges(void);
 void test_fnn_softmax_ties(void);
+void test_fnn_softmax_misuse(void);
 void test_fnn_argmax(void);
 
 /* --- fnn_convert (test_fnn_convert.c) --- */
@@ -561,6 +562,7 @@ int main(int argc, char **argv) {
   TEST_RUN(test_fnn_softmax_random);
   TEST_RUN(test_fnn_softmax_edges);
   TEST_RUN(test_fnn_softmax_ties);
+  TEST_RUN(test_fnn_softmax_misuse);
   TEST_RUN(test_fnn_argmax);
   TEST_RUN(test_fnn_quantize_q15);
   TEST_RUN(test_fnn_quantize_q31);

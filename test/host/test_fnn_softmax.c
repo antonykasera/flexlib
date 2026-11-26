@@ -322,6 +322,7 @@ void test_fnn_softmax_edges(void) {
 void test_fnn_softmax_ties(void) {
   uint64_t r = 0x7135U;
   unsigned bad = 0U, cases = 0U;
+  tab[0] = 1U << 31;
   while (cases < 100000U) {
     uint64_t m = 1U + test_rng_u32(&r) % 32U;
     uint64_t f = test_rng_u32(&r) >> 1;
@@ -349,6 +350,18 @@ void test_fnn_softmax_ties(void) {
 }
 
 #endif
+
+void test_fnn_softmax_misuse(void) {
+  ASSERT_EQ(fnn_softmax_s8_build(1.0, 0.1, tab), FNN_OK);
+  for (uint32_t i = 0U; i < 4U; i++) {
+    x[i] = (int8_t)i;
+  }
+  /* The first entries of TFLite's table and of the exact one. */
+  uint32_t mine = FNN_RULE == FNN_ROUND_GEMMLOWP ? 0x7FFFFFFFU : 0x80000000U;
+  ASSERT_EQ(tab[0], mine);
+  tab[0] = mine ^ 0xFFFFFFFFU;
+  ASSERT_TRAPS(fnn_softmax_s8(x, y, 4U, tab));
+}
 
 void test_fnn_argmax(void) {
   uint64_t r = 0xA4C3AU;
