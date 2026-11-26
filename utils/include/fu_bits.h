@@ -66,7 +66,7 @@ FX_INLINE uint16_t fu_bswap16(uint16_t x) { return __builtin_bswap16(x); }
 
 /**
  * @name Loads and stores
- * `p` may have any alignment.
+ * `p` needs no alignment.
  * @{
  */
 
