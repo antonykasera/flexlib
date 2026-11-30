@@ -1,7 +1,7 @@
-# flexdsp results
+# flexdsp
 
-Every flexdsp case and its baselines, by module, in cycles.
-[Results](index.md) gives the conditions.
+Cycle counts for flexdsp and its baselines, one table per header, then the
+errors. The board, build and method are on the [overview](index.md).
 
 ## Vectors
 
@@ -131,7 +131,24 @@ arm_fir_interpolate_q31 by 3
 
 ## Audio features
 
+[`fd_mfcc.h`](../api/dsp/fd_mfcc.md)
+
 :::{bench-rows} fd_mfcc.h
 MFCC frame
 arm_mfcc_q15
+:::
+
+## Accuracy
+
+These errors come from host runs against a `double` or exact reference. They
+are in LSB of each function's output format, or in ULP for float. Bias is the
+mean signed error. CMSIS-DSP is built from the same sources as on the bench,
+with its default flags.
+
+:::{accuracy-rows} flexdsp
+:::
+
+The transforms are measured as signal-to-noise ratios.
+
+:::{accuracy-rows} flexdsp transforms
 :::

@@ -1,7 +1,7 @@
-# flexmath results
+# flexmath
 
-Every flexmath case and its baselines, by module, in cycles.
-[Results](index.md) gives the conditions.
+Cycle counts for flexmath and its baselines, one table per header, then the
+errors. The board, build and method are on the [overview](index.md).
 
 ## Fixed point
 
@@ -121,4 +121,14 @@ quat integrate, float
 :::{bench-rows} fm_pid.h
 arm_pid_
 pid f32, the same in plain float
+:::
+
+## Accuracy
+
+These errors come from host runs against a `double` or exact reference. They
+are in LSB of each function's output format, or in ULP for float. Bias is the
+mean signed error. CMSIS-DSP is built from the same sources as on the bench,
+with its default flags.
+
+:::{accuracy-rows} flexmath
 :::

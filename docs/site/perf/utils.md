@@ -1,7 +1,7 @@
-# flexutils results
+# flexutils
 
-Every flexutils case and its baselines, by module, in cycles.
-[Results](index.md) gives the conditions.
+Cycle counts for flexutils and its baselines, one table per header. The
+board, build and method are on the [overview](index.md).
 
 ## Bits and bytes
 

@@ -1,10 +1,11 @@
 # Performance and accuracy
 
-These pages list every case the bench firmware times, next to the baselines
-it was measured against: newlib, libgcc's soft float and CMSIS-DSP, built
-with the same flags in the same firmware. The module pages pick out the main
-cases. Come here when you want the case that matches your own use, or the
-spread between the fastest and slowest call.
+These pages give the cycles a flexlib call takes on a Cortex-M3, and the
+largest error of its result.
+
+The cycle counts come from a bench firmware on an STM32F103. It times flexlib
+next to its baselines, built with the same compiler and flags in the same
+image. The baselines are newlib, libgcc's soft float, CMSIS-DSP and CMSIS-NN.
 
 Board
 : STM32F103 (Cortex-M3) at 72 MHz: CPUID {bm}`CPUID`.
@@ -17,20 +18,19 @@ Method
   over the samples. [Measurement](../design/measurement.md) describes the
   method and what the numbers include.
 
-Results
-: Every flexlib row passed its golden check: the output hash matches the
-  host build's.
+Golden check
+: The output hash of each flexlib row matches the host build's.
 
-| page | contents |
+| Page | Contents |
 |---|---|
 | [flexutils](utils.md) | bits, formatting, parsing, CRCs, rings, COBS, debouncing, random numbers |
-| [flexmath](math.md) | fixed point, square roots, division, trigonometry, logarithms, float functions, linear algebra, PID |
-| [flexdsp](dsp.md) | vectors, filters, windows, tones, noise, FFTs, correlation, LMS, resampling |
+| [flexmath](math.md) | fixed point, square roots, division, trigonometry, logarithms, float functions, linear algebra, PID, and their errors |
+| [flexdsp](dsp.md) | vectors, filters, windows, tones, noise, FFTs, correlation, LMS, resampling, audio features, and their errors |
 | [flexnn](nn.md) | layers, fused layers, sub-byte weights and whole models, next to CMSIS-NN |
 
 ## Overhead
 
-The cost of the timing itself, already subtracted from every other row, and
+The cost of the timing itself, which is subtracted from all other rows, and
 an empty call.
 
 :::{bench-rows}
@@ -40,8 +40,8 @@ empty
 
 ## Shared layer
 
-The intrinsics of `fx_arch.h`, the layer under all three libraries, one
-call each.
+The intrinsics of `fx_arch.h`, the layer under the four libraries, one call
+each.
 
 :::{bench-rows} fx_arch.h
 FX_SSAT
