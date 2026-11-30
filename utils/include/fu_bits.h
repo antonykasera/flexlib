@@ -139,6 +139,11 @@ FX_INLINE void fu_store_be32(void *p, uint32_t v) {
 /** @} */
 
 /**
+ * @name Sign extension
+ * @{
+ */
+
+/**
  * The low `bits` of x as a two's-complement number.
  *
  * @param x    the field; bits above it are ignored
@@ -149,5 +154,7 @@ FX_INLINE int32_t fu_sext(uint32_t x, uint32_t bits) {
   uint32_t s = 32U - bits;
   return (int32_t)(x << s) >> s;
 }
+
+/** @} */
 
 #endif /* FU_BITS_H */
