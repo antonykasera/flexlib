@@ -1,6 +1,6 @@
 # flexnn changelog
 
-## Unreleased
+## 0.5.0 (2026-11-30)
 
 - `fnn_quantize_*` and `fnn_dequantize_*` take zero points in [-128, 127] and assert the range. Zero points outside it gave wrong results.
 - `fnn_dense_s8` asserts that `packed` is 0 or 1 and that `y` is not `x`. A sub-byte format or an in-place call gave wrong outputs.

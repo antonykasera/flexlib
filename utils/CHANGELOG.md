@@ -1,6 +1,6 @@
 # flexutils changelog
 
-## Unreleased
+## 0.1.3 (2026-11-30)
 
 - `fu_ring.c` compiles without warnings when `FX_DISABLE_ASSERT` is defined. Builds with `-Werror` failed on an unused helper.
 

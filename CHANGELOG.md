@@ -4,8 +4,12 @@ Repository releases. Per library: [utils/CHANGELOG.md](utils/CHANGELOG.md),
 [math/CHANGELOG.md](math/CHANGELOG.md), [dsp/CHANGELOG.md](dsp/CHANGELOG.md),
 [nn/CHANGELOG.md](nn/CHANGELOG.md).
 
-## Unreleased
+## v0.12.0 (2026-11-30)
 
+flexnn 0.5.0 and flexutils 0.1.3.
+
+- flexnn: C from `fnn_tflite.py` checks `FNN_LAYOUT_VERSION` 2 when it compiles, and models converted by earlier releases must be converted again. `fnn_dense_s8`, `fnn_softmax_s8` and the conversions assert their arguments ([nn/CHANGELOG.md](nn/CHANGELOG.md)).
+- flexutils: `fu_ring.c` compiles without warnings when `FX_DISABLE_ASSERT` is defined ([utils/CHANGELOG.md](utils/CHANGELOG.md)).
 - `FLEXLIB_REQUIRE` stops the Make and CMake builds when its value is not a version such as 0.11.1. Values such as `v1.0` passed the check.
 - `flexutils.mk` reads `fx_version.h` with CRLF line endings, which put carriage returns in `FLEXLIB_VERSION`.
 
