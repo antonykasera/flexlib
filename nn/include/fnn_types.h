@@ -35,13 +35,15 @@
  * kernels. With the multipliers fnn_tflite.py writes, a whole model then gives
  * the interpreter's integers. */
 #define FNN_ROUND_TFLITE 3
-/** @} */
 
 #ifndef FNN_ROUNDING
 /** The rounding mode this build uses. */
 #define FNN_ROUNDING FNN_ROUND_UP
 #endif
+/** @} */
 
+/** @name Status codes
+ * @{ */
 /** What the setup and check functions return. Kernels cannot fail and return
  * void. */
 typedef enum {
@@ -50,7 +52,10 @@ typedef enum {
   FNN_ERR_RANGE, /**< a value out of range */
   FNN_ERR_QUANT, /**< a scale or multiplier flexnn cannot represent */
 } FNN_Status;
+/** @} */
 
+/** @name Quantisation and shapes
+ * @{ */
 /** A layer's output multipliers, one for the whole tensor or one per
  * channel. Channel c is scaled by $mult_c 2^{-32 - rsh_c}$. */
 typedef struct {
@@ -73,5 +78,6 @@ typedef struct {
   uint32_t w; /**< columns */
   uint32_t c; /**< channels */
 } FNN_Shape;
+/** @} */
 
 #endif /* FNN_TYPES_H */

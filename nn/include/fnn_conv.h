@@ -18,6 +18,8 @@
 #include "fnn_types.h"
 #include <stdint.h>
 
+/** @name Layer
+ * @{ */
 /** A convolution layer. */
 typedef struct {
   const int8_t *w;  /**< filter, `[c_out][kh][kw][c_in]` or packed */
@@ -39,6 +41,7 @@ typedef struct {
 
 /** Scratch bytes fnn_conv_s8() needs: one patch. */
 #define FNN_CONV_SCRATCH(kh, kw, c_in) ((kh) * (kw) * (c_in))
+/** @} */
 
 /** @name Sub-byte weights
  * Weights in [-7, 7] packed two per byte, or in {-1, 0, 1} four per byte, with
@@ -82,6 +85,8 @@ FNN_Status fnn_conv_pack_s2(const int8_t *w, uint32_t n, uint32_t rows,
                             int8_t *packed);
 /** @} */
 
+/** @name Check and run
+ * @{ */
 /**
  * Check a layer's shapes, strides and padding: the output must be what
  * TFLite's VALID or SAME padding, or padding smaller than the filter,
@@ -102,5 +107,6 @@ FNN_Status fnn_conv_check(const FNN_Conv *l);
  */
 void fnn_conv_s8(const FNN_Conv *l, const int8_t *x, int8_t *y,
                  int8_t *scratch);
+/** @} */
 
 #endif /* FNN_CONV_H */
