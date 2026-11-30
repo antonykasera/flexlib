@@ -3,7 +3,6 @@
 SITE_DIR := docs/site
 SITE_VENV ?= build/site-venv
 SITE_PY := $(SITE_VENV)/bin/python
-# bin/python links to uv's interpreter. The stamp is a file of its own.
 SITE_DONE := $(SITE_VENV)/.installed
 SITE_EXAMPLES := $(wildcard $(SITE_DIR)/examples/*.c)
 
@@ -12,8 +11,6 @@ $(SITE_DONE): $(SITE_DIR)/requirements.txt
 	VIRTUAL_ENV=$(SITE_VENV) uv pip install -q -r $<
 	@touch $@
 
-# The examples build with -Werror and run, and their output must match the
-# .out files the pages show. fnn_ examples link the model in examples/model.
 site-examples:
 	@mkdir -p build/site-examples
 	@for f in $(SITE_EXAMPLES); do \
