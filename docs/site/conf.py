@@ -52,12 +52,9 @@ html_sidebars = {"index": [], "**": ["sidebar-nav-bs"]}
 html_theme_options = {
     "navbar_start": ["navbar-logo"],
     "navbar_center": ["navbar-nav"],
-    "navbar_end": ["version-switcher", "search-button", "navbar-icon-links",
-                   "theme-switcher"],
+    "navbar_end": ["search-button", "navbar-icon-links", "theme-switcher"],
     "navbar_persistent": [],
     "header_links_before_dropdown": 7,
-    "switcher": {"json_url": "_static/switcher.json", "version_match": version},
-    "check_switcher": False,
     "icon_links": [{"name": "Repository",
                     "url": "https://github.com/antonykasera/flexlib",
                     "icon": "fa-brands fa-github"}],
