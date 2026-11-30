@@ -5,8 +5,8 @@ on random data. Where the input space allows, flexlib's tests check all of
 it. Elsewhere they compare against references that cannot share the
 library's mistakes.
 
-The [testing document](https://github.com/antonykasera/flexlib/blob/master/docs/testing.md)
-lists the commands. This page describes what they check.
+The commands are in the
+[testing document](https://github.com/antonykasera/flexlib/blob/master/docs/testing.md).
 
 ## All inputs
 
@@ -32,7 +32,7 @@ computed another way:
 
 ## Module by module
 
-The host tests of each module check the following:
+The host tests check these inputs and references:
 
 | Module | Host tests |
 |---|---|

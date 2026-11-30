@@ -1,9 +1,5 @@
 # Design notes
 
-The choices that run through several modules: how sums of products stay
-exact, how the FFTs scale themselves, how the converter lays out a model, and
-how the numbers and the tests are produced.
-
 | Page | Contents |
 |---|---|
 | [Exact sums](exact-sums.md) | accumulator width, rounding and saturation of sums of products |

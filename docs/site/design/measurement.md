@@ -1,13 +1,9 @@
 # Measurement
 
-The performance pages give two kinds of numbers: the cycles a function
-takes, and the distance of its results from the exact answer. Cycles are
-measured on the board, and errors on the host.
-
-Both go into generated files, and the pages read their numbers from them.
-`make bench-run` writes `docs/results/f103.md`, and `make accuracy` writes
-`docs/accuracy.md`. The method below shows how the numbers apply to your own
-code.
+The performance pages give cycle counts and errors. `make bench-run`
+measures the cycles on the board and writes `docs/results/f103.md`.
+`make accuracy` measures the errors on the host and writes
+`docs/accuracy.md`. The pages read their numbers from these two files.
 
 ## Counting cycles
 
@@ -58,11 +54,11 @@ The board is a clone with CPUID 0x412FC230. Its flash sits behind a cache
 with 32-byte lines and a capacity between 16 and 32 KB. A read that hits the
 cache is as fast as SRAM. A miss waits for the flash, about 113 cycles. The
 "Flash read cost" table in the results file measures this. A genuine
-STM32F103 has no such cache. Its timings differ, by the most for tables and
-for code that runs rarely.
+STM32F103 has no such cache. Its timings differ most for tables and for
+code that runs rarely.
 
-Warm numbers come first. The untimed first call has already loaded the
-function's code and tables into the cache. Cold rows flush the
+The performance pages show warm numbers. The untimed first call has already
+loaded the function's code and tables into the cache. Cold rows flush the
 cache before each sample by reading 32 KB through it. The function's code
 and tables then come from flash:
 
@@ -83,8 +79,8 @@ where the flash cache does not matter.
 
 ## Errors
 
-Errors are measured on the host. The library and CMSIS-DSP are compiled
-from the same sources as on the bench. CMSIS-DSP uses its default flags,
+The library and CMSIS-DSP are compiled from the same sources as on the
+bench. CMSIS-DSP uses its default flags,
 without `ARM_MATH_ROUNDING`. The reference is computed in `double`, except
 for sums of products, which use an exact 128-bit integer reference.
 

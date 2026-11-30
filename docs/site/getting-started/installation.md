@@ -12,8 +12,8 @@ git submodule add https://github.com/antonykasera/flexlib.git lib/flexlib
 git -C lib/flexlib checkout v@VERSION@
 ```
 
-Without git, unpack the release archive instead. Each archive on the
-[releases page](https://github.com/antonykasera/flexlib/releases) comes with a SHA-256 checksum.
+Without git, unpack the release archive instead. The
+[releases page](https://github.com/antonykasera/flexlib/releases) lists a SHA-256 checksum for each archive.
 
 ```sh
 tar xf flexlib-@VERSION@.tar.gz -C lib
