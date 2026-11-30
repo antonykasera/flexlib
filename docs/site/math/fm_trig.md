@@ -61,23 +61,3 @@ Medians over 256 inputs on an STM32F103 at 72 MHz, `-O2`, warm cache.
 CMSIS-DSP: `arm_sin_q15` and `arm_sin_q31`. With the flash cache flushed
 before each call, {c:func}`fm_sin_q15` takes {cy}`fm_sin_q15 @ cold` cycles and
 {c:func}`fm_sin_q31` {cy}`fm_sin_q31 @ cold`; `FM_LUT_IN_RAM` moves the tables to RAM.
-
-## API
-
-```{doxygenfunction} fm_sin_q15
-```
-
-```{doxygenfunction} fm_cos_q15
-```
-
-```{doxygenfunction} fm_sincos_q15
-```
-
-```{doxygenfunction} fm_sin_q31
-```
-
-```{doxygenfunction} fm_cos_q31
-```
-
-```{doxygenfunction} fm_sincos_q31
-```

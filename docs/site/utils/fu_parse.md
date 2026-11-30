@@ -66,20 +66,3 @@ closest value and the fact that it did not fit.
 Medians on an STM32F103 at 72 MHz, `-O2`. newlib: `strtoul`, `strtol`,
 `strtoul` base 16; for Q16.16, `strtod`, then `* 65536` and `lrint`. log:
 inputs spread evenly on a log scale.
-
-## API
-
-```{doxygenenum} FU_ParseStatus
-```
-
-```{doxygenfunction} fu_parse_u32
-```
-
-```{doxygenfunction} fu_parse_i32
-```
-
-```{doxygenfunction} fu_parse_hex32
-```
-
-```{doxygenfunction} fu_parse_q16
-```

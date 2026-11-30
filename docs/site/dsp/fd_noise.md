@@ -54,20 +54,3 @@ Blocks of 64, medians on an STM32F103 at 72 MHz, `-O2`, warm cache.
 
 A sum of 12 uniforms takes {cy}`gauss q15, sum of 12 uniforms` cycles for 64 Gaussian samples but cuts the
 tails at 6 sigma.
-
-## API
-
-```{doxygenfunction} fd_noise_uniform_q15
-```
-
-```{doxygenfunction} fd_noise_uniform_q31
-```
-
-```{doxygenfunction} fd_noise_gauss_q15
-```
-
-```{doxygenfunction} fd_noise_gauss_q31
-```
-
-```{doxygenfunction} fd_noise_tpdf_q15
-```

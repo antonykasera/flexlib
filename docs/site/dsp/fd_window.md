@@ -68,37 +68,3 @@ less and an alpha outside $[0, 1]$ stop at an assert.
 
 CMSIS-DSP's `arm_hanning_f32` takes {cy}`arm_hanning_f32, 256` cycles for the same 256 points on
 the soft-float build.
-
-## API
-
-```{doxygenfunction} fd_window_q15
-```
-
-```{doxygenfunction} fd_window_q31
-```
-
-### Parametric windows
-
-```{doxygenfunction} fd_window_kaiser_q15
-```
-
-```{doxygenfunction} fd_window_kaiser_q31
-```
-
-```{doxygenfunction} fd_window_gauss_q15
-```
-
-```{doxygenfunction} fd_window_gauss_q31
-```
-
-```{doxygenfunction} fd_window_tukey_q15
-```
-
-```{doxygenfunction} fd_window_tukey_q31
-```
-
-```{doxygenfunction} fd_window_gains_q15
-```
-
-```{doxygenfunction} fd_window_gains_q31
-```

@@ -65,21 +65,3 @@ the textbook formula in float through libgcc (integrate: with `sqrtf`,
 | `fm_quat_integrate` | {cy}`fm_quat_integrate` | {cy}`quat integrate, float with sqrtf / sinf / cosf` |  | 2^-22 |  |
 
 A first-order step plus normalisation takes {cy}`quat integrate, first order + normalise` cycles.
-
-## API
-
-```{doxygenstruct} FM_Quat
-:members:
-```
-
-```{doxygenfunction} fm_quat_mul
-```
-
-```{doxygenfunction} fm_quat_normalize
-```
-
-```{doxygenfunction} fm_quat_rotate
-```
-
-```{doxygenfunction} fm_quat_integrate
-```

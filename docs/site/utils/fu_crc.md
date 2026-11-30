@@ -71,35 +71,3 @@ linked: 4 KB for CRC-32 (four byte tables, one 32-bit load per four bytes),
 16-entry tables of 64, 32 and 16 B. CRC-32 over 256 B then takes 4109
 cycles warm, but 4672 against 14793 when the tables are not in the flash
 cache, which makes it the faster choice for rare calls.
-
-## API
-
-```{doxygenfunction} fu_crc8_smbus
-```
-
-```{doxygendefine} FU_CRC8_SMBUS_INIT
-```
-
-```{doxygenfunction} fu_crc8_maxim
-```
-
-```{doxygendefine} FU_CRC8_MAXIM_INIT
-```
-
-```{doxygenfunction} fu_crc16_ccitt
-```
-
-```{doxygendefine} FU_CRC16_CCITT_INIT
-```
-
-```{doxygenfunction} fu_crc16_modbus
-```
-
-```{doxygendefine} FU_CRC16_MODBUS_INIT
-```
-
-```{doxygenfunction} fu_crc32
-```
-
-```{doxygendefine} FU_CRC32_INIT
-```

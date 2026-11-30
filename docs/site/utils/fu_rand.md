@@ -59,36 +59,3 @@ division only in rare cases. `n` of 0 stops at an assert.
 
 Medians on an STM32F103 at 72 MHz, `-O2`, inlined. newlib: `rand()`, 31
 bits per call. A plain `% 100` on xoshiro128** takes {cy}`xoshiro128** % 100 (UDIV, biased)` and is biased.
-
-## API
-
-### xorshift32
-
-```{doxygenstruct} FU_Xorshift32
-```
-
-```{doxygenfunction} fu_xorshift32_seed
-```
-
-```{doxygenfunction} fu_xorshift32
-```
-
-```{doxygenfunction} fu_xorshift32_below
-```
-
-### xoshiro128**
-
-```{doxygenstruct} FU_Xoshiro128
-```
-
-```{doxygenfunction} fu_xoshiro128_seed
-```
-
-```{doxygenfunction} fu_xoshiro128ss
-```
-
-```{doxygenfunction} fu_xoshiro128_below
-```
-
-```{doxygenfunction} fu_xoshiro128_jump
-```

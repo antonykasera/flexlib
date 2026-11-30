@@ -52,17 +52,3 @@ Medians over 256 inputs on an STM32F103 at 72 MHz, `-O2`, warm cache.
 CMSIS-DSP: `arm_divide_q15` and `arm_divide_q31`. libgcc: the truncating
 64-bit division `(int64_t)a * 65536 / b`, and `2^32 / x`. CMSIS-DSP errors
 for $|a| < |b|$.
-
-## API
-
-```{doxygenfunction} fm_div_q15
-```
-
-```{doxygenfunction} fm_div_q31
-```
-
-```{doxygenfunction} fm_div_q16
-```
-
-```{doxygenfunction} fm_recip_q16
-```

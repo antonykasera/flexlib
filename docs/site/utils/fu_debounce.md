@@ -61,25 +61,3 @@ that changed in this tick.
 
 Medians per tick on an STM32F103 at 72 MHz, `-O2`, inlined. 16 inputs
 through `fu_debounce` take {cy}`16 x fu_debounce, 16 inputs per tick`.
-
-## API
-
-```{doxygenstruct} FU_Debounce
-:members:
-```
-
-```{doxygenfunction} fu_debounce_init
-```
-
-```{doxygenfunction} fu_debounce
-```
-
-```{doxygenstruct} FU_Debounce32
-:members:
-```
-
-```{doxygenfunction} fu_debounce32_init
-```
-
-```{doxygenfunction} fu_debounce32
-```

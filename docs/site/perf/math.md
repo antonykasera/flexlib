@@ -5,7 +5,7 @@ Every flexmath case and its baselines, by module, in cycles.
 
 ## Fixed point
 
-[`fm_fixed.h`](../math/fm_fixed.md)
+[`fm_fixed.h`](../api/math/fm_fixed.md)
 
 :::{bench-rows} fm_fixed.h
 (float)q * 2^-15
@@ -16,7 +16,7 @@ Every flexmath case and its baselines, by module, in cycles.
 
 ## Square roots
 
-[`fm_sqrt.h`](../math/fm_sqrt.md)
+[`fm_sqrt.h`](../api/math/fm_sqrt.md)
 
 :::{bench-rows} fm_sqrt.h
 arm_sqrt_
@@ -27,7 +27,7 @@ sqrtf on Q16.16
 
 ## Division
 
-[`fm_div.h`](../math/fm_div.md)
+[`fm_div.h`](../api/math/fm_div.md)
 
 :::{bench-rows} fm_div.h
 arm_divide_
@@ -39,7 +39,7 @@ a / b in float
 
 ## Sine and cosine
 
-[`fm_trig.h`](../math/fm_trig.md)
+[`fm_trig.h`](../api/math/fm_trig.md)
 
 :::{bench-rows} fm_trig.h
 arm_sin_q
@@ -47,7 +47,7 @@ arm_sin_q
 
 ## Inverse trigonometry
 
-[`fm_atan.h`](../math/fm_atan.md)
+[`fm_atan.h`](../api/math/fm_atan.md)
 
 :::{bench-rows} fm_atan.h
 arm_atan2_q
@@ -55,7 +55,7 @@ arm_atan2_q
 
 ## Logarithms and exponentials
 
-[`fm_exp.h`](../math/fm_exp.md)
+[`fm_exp.h`](../api/math/fm_exp.md)
 
 :::{bench-rows} fm_exp.h
 arm_vlog_
@@ -68,7 +68,7 @@ powf via float
 
 ## Float functions
 
-[`fm_float.h`](../math/fm_float.md)
+[`fm_float.h`](../api/math/fm_float.md)
 
 :::{bench-rows} fm_float.h
 sqrtf$
@@ -92,7 +92,7 @@ expf, same
 
 ## Vectors and matrices
 
-[`fm_linalg.h`](../math/fm_linalg.md)
+[`fm_linalg.h`](../api/math/fm_linalg.md)
 
 :::{bench-rows} fm_linalg.h
 arm_mat_mult_
@@ -104,7 +104,7 @@ mat4 mul, float
 
 ## Quaternions
 
-[`fm_quat.h`](../math/fm_quat.md)
+[`fm_quat.h`](../api/math/fm_quat.md)
 
 :::{bench-rows} fm_quat.h
 arm_quaternion_
@@ -116,7 +116,7 @@ quat integrate, float
 
 ## PID
 
-[`fm_pid.h`](../math/fm_pid.md)
+[`fm_pid.h`](../api/math/fm_pid.md)
 
 :::{bench-rows} fm_pid.h
 arm_pid_

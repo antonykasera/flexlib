@@ -28,26 +28,3 @@ highpass, bandpass or bandstop. `FD_Window` names a fixed window for an FIR
 design or a spectrum: rectangular, Hann, Hamming, Blackman, Blackman-Harris,
 Nuttall, flat-top or Bartlett. Kaiser, Gaussian and Tukey take a parameter
 and have functions of their own in [](fd_window.md).
-
-## API
-
-```{doxygenstruct} fd_cq15
-:members:
-```
-
-```{doxygenstruct} fd_cq31
-:members:
-```
-
-```{doxygenstruct} fd_cf32
-:members:
-```
-
-```{doxygenenum} FD_Status
-```
-
-```{doxygenenum} FD_Band
-```
-
-```{doxygenenum} FD_Window
-```

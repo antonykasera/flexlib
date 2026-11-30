@@ -65,30 +65,3 @@ CMSIS-DSP: `arm_vlog_q31` on one value, with a q5.26 result. libm: conversion
 to `float`, newlib's `log2f`, `logf`, `exp2f`, `expf` or `powf`, conversion
 back. {c:func}`fm_pow_q16` stays within 0.77 of its bound on 2^32 hashed
 pairs.
-
-## API
-
-### Logarithms
-
-```{doxygenfunction} fm_log2_q16
-```
-
-```{doxygenfunction} fm_ln_q16
-```
-
-```{doxygenfunction} fm_log10_q16
-```
-
-```{doxygenfunction} fm_db_q16
-```
-
-### Exponentials
-
-```{doxygenfunction} fm_exp2_q16
-```
-
-```{doxygenfunction} fm_exp_q16
-```
-
-```{doxygenfunction} fm_pow_q16
-```

@@ -5,7 +5,7 @@ Every flexdsp case and its baselines, by module, in cycles.
 
 ## Vectors
 
-[`fd_vec.h`](../dsp/fd_vec.md)
+[`fd_vec.h`](../api/dsp/fd_vec.md)
 
 :::{bench-rows} fd_vec.h
 arm_add_
@@ -36,7 +36,7 @@ arm_cmplx_
 
 ## FIR filters
 
-[`fd_fir.h`](../dsp/fd_fir.md)
+[`fd_fir.h`](../api/dsp/fd_fir.md)
 
 :::{bench-rows} fd_fir.h
 arm_fir_q15
@@ -49,7 +49,7 @@ arm_fir_interpolate_q15 by 4
 
 ## Biquads
 
-[`fd_biquad.h`](../dsp/fd_biquad.md)
+[`fd_biquad.h`](../api/dsp/fd_biquad.md)
 
 :::{bench-rows} fd_biquad.h
 arm_biquad_
@@ -57,14 +57,14 @@ arm_biquad_
 
 ## Small filters
 
-[`fd_filt.h`](../dsp/fd_filt.md)
+[`fd_filt.h`](../api/dsp/fd_filt.md)
 
 :::{bench-rows} fd_filt.h
 :::
 
 ## Windows
 
-[`fd_window.h`](../dsp/fd_window.md)
+[`fd_window.h`](../api/dsp/fd_window.md)
 
 :::{bench-rows} fd_window.h
 arm_hanning_
@@ -72,21 +72,21 @@ arm_hanning_
 
 ## Tones
 
-[`fd_tone.h`](../dsp/fd_tone.md)
+[`fd_tone.h`](../api/dsp/fd_tone.md)
 
 :::{bench-rows} fd_tone.h
 :::
 
 ## Noise
 
-[`fd_noise.h`](../dsp/fd_noise.md)
+[`fd_noise.h`](../api/dsp/fd_noise.md)
 
 :::{bench-rows} fd_noise.h
 :::
 
 ## FFT
 
-[`fd_fft.h`](../dsp/fd_fft.md)
+[`fd_fft.h`](../api/dsp/fd_fft.md)
 
 :::{bench-rows} fd_fft.h
 arm_cfft_
@@ -95,7 +95,7 @@ arm_rfft_
 
 ## Correlation
 
-[`fd_corr.h`](../dsp/fd_corr.md)
+[`fd_corr.h`](../api/dsp/fd_corr.md)
 
 :::{bench-rows} fd_corr.h
 arm_conv_
@@ -105,7 +105,7 @@ arm_levinson_
 
 ## LMS
 
-[`fd_lms.h`](../dsp/fd_lms.md)
+[`fd_lms.h`](../api/dsp/fd_lms.md)
 
 :::{bench-rows} fd_lms.h
 arm_lms_
@@ -122,7 +122,7 @@ fd_bfp_
 
 ## Resampling
 
-[`fd_resample.h`](../dsp/fd_resample.md)
+[`fd_resample.h`](../api/dsp/fd_resample.md)
 
 :::{bench-rows} fd_resample.h
 arm_fir_interpolate_q15 by 3

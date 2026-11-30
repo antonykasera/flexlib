@@ -24,7 +24,7 @@ author = "Antony Kasera"
 copyright = "2026 Antony Kasera"
 
 extensions = ["breathe", "myst_parser", "sphinx_design", "sphinx_copybutton",
-              "flexlib_site", "flexlib_numbers"]
+              "flexlib_site", "flexlib_numbers", "flexlib_api"]
 exclude_patterns = ["examples", "_ext"]
 # no dollarmath: $...$ formulas are typeset by flexlib_math, without MathJax
 myst_enable_extensions = ["colon_fence", "deflist", "attrs_inline"]

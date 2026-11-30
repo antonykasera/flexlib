@@ -66,24 +66,3 @@ assert.
 Medians on an STM32F103 at 72 MHz, `-O2`. Byte loop: the usual
 one-byte-at-a-time code. Random data has few zeros; a quarter zeros is the
 slow case.
-
-## API
-
-```{doxygendefine} FU_COBS_MAX
-```
-
-```{doxygenfunction} fu_cobs_encode
-```
-
-```{doxygenfunction} fu_cobs_decode
-```
-
-```{doxygenstruct} FU_CobsRx
-:members:
-```
-
-```{doxygenfunction} fu_cobs_rx_init
-```
-
-```{doxygenfunction} fu_cobs_rx_byte
-```

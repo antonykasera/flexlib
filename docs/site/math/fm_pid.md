@@ -73,29 +73,3 @@ Medians on an STM32F103 at 72 MHz, `-O2`, warm cache.
 CMSIS-DSP's `arm_pid_q31` and `arm_pid_f32` are the velocity form with no
 output limits, no anti-windup and the derivative on the error: a smaller
 controller. Plain C is the same controller in float through libgcc.
-
-## API
-
-```{doxygenstruct} FM_PidQ16
-```
-
-```{doxygenstruct} FM_PidF32
-```
-
-```{doxygenfunction} fm_pid_init_q16
-```
-
-```{doxygenfunction} fm_pid_reset_q16
-```
-
-```{doxygenfunction} fm_pid_q16
-```
-
-```{doxygenfunction} fm_pid_init_f32
-```
-
-```{doxygenfunction} fm_pid_reset_f32
-```
-
-```{doxygenfunction} fm_pid_f32
-```

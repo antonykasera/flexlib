@@ -57,23 +57,3 @@ there and returns `INT32_MAX`.
 Medians over 256 inputs on an STM32F103 at 72 MHz, `-O2`, warm cache.
 soft-float: conversion to `float`, newlib's `sqrtf` (and a divide for
 1/sqrt), conversion back.
-
-## API
-
-```{doxygenfunction} fm_isqrt32
-```
-
-```{doxygenfunction} fm_isqrt64
-```
-
-```{doxygenfunction} fm_sqrt_q15
-```
-
-```{doxygenfunction} fm_sqrt_q31
-```
-
-```{doxygenfunction} fm_sqrt_q16
-```
-
-```{doxygenfunction} fm_rsqrt_q16
-```

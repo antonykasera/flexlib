@@ -52,23 +52,3 @@ one. atan2 is within 0.65 LSB. asin and acos are within 0.75 LSB in Q15 and
 Medians over 256 inputs on an STM32F103 at 72 MHz, `-O2`, warm cache.
 CMSIS-DSP: `arm_atan2_q15` and `arm_atan2_q31`; its errors are measured in
 the same angle units.
-
-## API
-
-```{doxygenfunction} fm_atan2_q15
-```
-
-```{doxygenfunction} fm_asin_q15
-```
-
-```{doxygenfunction} fm_acos_q15
-```
-
-```{doxygenfunction} fm_atan2_q31
-```
-
-```{doxygenfunction} fm_asin_q31
-```
-
-```{doxygenfunction} fm_acos_q31
-```
