@@ -78,8 +78,21 @@ def _blocks(desc):
     return paras
 
 
-def _members(xml_dir, cd):
-    """(line, kind, name, group, group description) for each public member."""
+def _ranges(src):
+    """(first line, last line, name) of each @name group in a header."""
+    out, name, start = [], None, 0
+    for i, line in enumerate(src.read_text().splitlines(), 1):
+        m = re.search(r"@name (.+)", line)
+        if m:
+            name, start = m.group(1).strip(), i
+        elif "@}" in line and name:
+            out.append((start, i, name))
+            name = None
+    return out
+
+
+def _members(xml_dir, cd, src):
+    """(line, kind, name, group) for each public member, and the group texts."""
     items, groups = [], {}
     for s in cd.findall("sectiondef"):
         head = s.find("header")
@@ -93,20 +106,23 @@ def _members(xml_dir, cd):
         x = ET.parse(xml_dir / f"{c.get('refid')}.xml").getroot().find("compounddef")
         items.append((int(x.find("location").get("line")), x.get("kind"), c.text, "?"))
     items.sort()
-    # a struct belongs to the group of the next member after it
+    # Doxygen leaves structs out of @name groups. A struct takes the group its
+    # line falls in, or else the group of the next member after it.
+    ranges = _ranges(src)
     for i, (line, kind, name, group) in enumerate(items):
         if group == "?":
+            inside = next((g for a, b, g in ranges if a <= line <= b), None)
             nxt = next((g for _, _, _, g in items[i + 1:] if g != "?"), None)
-            items[i] = (line, kind, name, nxt)
+            items[i] = (line, kind, name, inside or nxt)
     return items, groups
 
 
-def header_page(xml_dir, cd, path):
+def header_page(xml_dir, cd, path, root):
     name = cd.find("compoundname").text
     lines = [f"# {name}", "", f"Declared in `{path}`.", ""]
     brief = _blocks(cd.find("briefdescription"))
     lines += [b + "\n" for b in brief + _blocks(cd.find("detaileddescription"))]
-    items, groups = _members(xml_dir, cd)
+    items, groups = _members(xml_dir, cd, root / path)
     # ungrouped members first, then the @name groups in header order
     items = [i for i in items if i[3] is None] + [i for i in items if i[3] is not None]
     current = None
@@ -132,7 +148,7 @@ def generate(app):
         rows = []
         for n in names:
             cd, path = files[n]
-            text, brief = header_page(xml_dir, cd, path)
+            text, brief = header_page(xml_dir, cd, path, Path(app.srcdir).parents[1])
             _write(out / lib / (n[:-2] + ".md"), text)
             rows.append(f"| [`{n}`]({n[:-2]}.md) | {brief.rstrip('.')} |")
         toc = "\n".join(n[:-2] for n in names)
