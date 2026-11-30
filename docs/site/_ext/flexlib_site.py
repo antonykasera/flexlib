@@ -1,4 +1,5 @@
-"""Site helpers: macro values in API entries, C classes on inline code, math."""
+"""Adds macro values to API entries and C classes to inline code, and typesets
+the math."""
 
 import re
 import xml.etree.ElementTree as ET
@@ -27,9 +28,10 @@ _NUMBER = re.compile(r"-?(0[xX][0-9A-Fa-f]+|\d+(\.\d+)?)[uUlLfF]*")
 _MACRO = re.compile(r"_?[A-Z][A-Z0-9_]*(\(.*\))?")
 _FUNCTION = re.compile(r"[A-Za-z_]\w*\(\)|f[umdx]_[a-z0-9_]+")
 
-# constant macros only: a function-like macro's body is implementation
+# A constant macro shows its value up to this length. Function-like macros
+# show none, because their body is implementation.
 _SHORT_VALUE = 24
-# set per target; Doxygen only sees the host's value
+# These are set per target, and Doxygen sees the host's value.
 _TARGET_MACROS = {"FX_ARM", "FX_HAVE_DSP", "FX_HAVE_FPU"}
 
 
@@ -118,7 +120,7 @@ def param_columns(doctree):
 def on_doctree_resolved(app, doctree, docname):
     add_macro_values(doctree, getattr(app.env, "fl_macro_values", {}))
     param_columns(doctree)
-    # Doxygen's links to functions arrive as plain text: make them code
+    # Doxygen's links to functions arrive as plain text. They become inline code.
     for ref in list(doctree.findall(nodes.reference)):
         for inl in list(ref.findall(nodes.inline)):
             text = inl.astext()

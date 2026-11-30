@@ -1,8 +1,8 @@
-"""ASCII math to typeset nodes: superscripts and symbols in prose, $...$ formulas.
+"""Typesets the ASCII math of the headers and pages.
 
-The sources (headers and pages) keep plain ASCII, which reads well in an
-editor: 2^32, 10^-6, +-, <=, x'x. A formula or domain between dollar signs,
-$y = b0 x + a1 y1$, becomes a tinted span with italic variables and
+Headers and pages keep plain ASCII such as 2^32, 10^-6, +-, <= and x'x,
+which reads well in an editor. A formula or domain between dollar signs,
+such as $y = b0 x + a1 y1$, becomes a tinted span with italic variables and
 subscripted indices.
 """
 
@@ -16,23 +16,23 @@ logger = logging.getLogger(__name__)
 
 MINUS = "−"
 
-# an exponent: a parenthesised group, a signed number or a signed name
+# An exponent is a parenthesised group, a signed number or a signed name.
 _EXP = r"\((?:[^()]|\([^()]*\))*\)|-?\d+(?:\.\d+)?|-?[A-Za-z]\w*"
 
 _PROSE = re.compile(
     r"(?<=[\w|)\]])\^(?P<sup>" + _EXP + r")"
     r"|(?<![\w.])(?P<a>[1-9]\d*)(?P<s1> ?)x(?P<s2> ?)(?=[1-9]\d*(?![\w.]))"
-    r"|(?<=\d) (?=10\^)"                      # 5 10^-4: a product
+    r"|(?<=\d) (?=10\^)"                      # the space in 5 10^-4 is a product
     r"|(?P<sym>\+-|<=|>=|!=)"
     r"|(?P<pi>\bpi\b)"
     r"|(?P<sqrt>\bsqrt )(?=[a-z]\b|\d|\()"
-    r"|\b(?P<tr>[a-z])'(?P=tr)\b"             # x'x: x transposed times x
+    r"|\b(?P<tr>[a-z])'(?P=tr)\b"             # x'x is x transposed times x
 )
 
 _FORMULA = re.compile(
     r"(?<=[\w|)\]])\^(?P<sup>" + _EXP + r")"
-    r"|(?<=[A-Za-z\])])'(?=[A-Za-z(])"        # transpose
-    r"|(?<=[A-Za-z0-9])_(?P<sub>[A-Za-z0-9]+)" # a_i, out_min
+    r"|(?<=[A-Za-z\])])'(?=[A-Za-z(])"        # a quote after a name is a transpose
+    r"|(?<=[A-Za-z0-9])_(?P<sub>[A-Za-z0-9]+)" # an underscore starts a subscript
     r"|(?P<id>[A-Za-z]+\d*)"
     r"|(?P<num>\d+(?:\.\d+)?)"
     r"|(?P<op><=|>=|!=|\+-|->|~|-)"
@@ -81,7 +81,7 @@ def prose(text):
                 inner = MINUS + inner[1:]
             out.append(_sup(prose(inner)))
         elif m.group("a") is not None:
-            gap = " " if m.group("s1") or m.group("s2") else ""  # no break
+            gap = " " if m.group("s1") or m.group("s2") else ""  # a no-break space
             out.append(nodes.Text(m.group("a") + gap + "×" + gap))
         elif m.group("sym") is not None:
             out.append(nodes.Text(_SYMBOLS[m.group("sym")]))
@@ -105,7 +105,7 @@ def _identifier(word):
         return [nodes.inline("", _GREEK[word], classes=["fl-var"])]
     if word in ("log2", "log10"):
         return [nodes.Text("log"), nodes.subscript("", word[3:])]
-    if word in _UPRIGHT or (len(word) > 1 and word.isupper()):  # LSB, ULP
+    if word in _UPRIGHT or (len(word) > 1 and word.isupper()):  # acronyms such as LSB
         return [nodes.Text(word)]
     m = _INDEXED.fullmatch(word)
     if m:

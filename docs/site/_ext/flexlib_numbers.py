@@ -1,4 +1,4 @@
-"""Numbers on the pages from the generated files, never typed.
+"""Numbers on the pages, read from the generated files.
 
 {cy}`case` is the median of a bench case in docs/results/f103.md, warm, or
 cold with `case @ cold`. {acc}`a; b; ...` is the max of the row of
@@ -9,8 +9,8 @@ the build. {bm}`build` is the rest of a line of the bench conditions.
 
 The bench-rows directive lists the rows of one header's functions, and of
 the cases whose names start with a line of its content (a line ending in $
-must match whole). Every row but candidates and kernels must appear on
-exactly one page.
+must match whole). The build warns about a row on no page or on two,
+except for candidates and kernels.
 """
 
 import re
@@ -162,14 +162,12 @@ def bench_meta(key):
     return []
 
 
-# ---- results pages
-
 SKIP_IMPL = {"candidate", "kernel"}
 _FIRST = re.compile(r"(?:f[udmx]|fnn)_[a-z0-9_]+")
 
 
 def bench_rows():
-    """(id, cells, cold) for every case row; id is its place in the file."""
+    """(id, cells, cold) for the case rows; id is its place in the file."""
     out = []
     for t, (header, rows) in enumerate(_data(BENCH)):
         if header[:2] != ["case", "impl"]:
@@ -246,7 +244,7 @@ class BenchRows(SphinxDirective):
         env.note_dependency(str(BENCH))
         header = self.arguments[0] if self.arguments else None
         lines = [l.strip() for l in self.content if l.strip() and not l.strip().startswith("!")]
-        # "!text" keeps rows whose case contains text off this table
+        # A line "!text" keeps rows whose case contains text off this table.
         skip = [l.strip()[1:] for l in self.content if l.strip().startswith("!")]
         used = set()
         owners = getattr(env, "fl_owners", {})

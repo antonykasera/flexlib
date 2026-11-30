@@ -123,7 +123,6 @@ def header_page(xml_dir, cd, path, root):
     brief = _blocks(cd.find("briefdescription"))
     lines += [b + "\n" for b in brief + _blocks(cd.find("detaileddescription"))]
     items, groups = _members(xml_dir, cd, root / path)
-    # ungrouped members first, then the @name groups in header order
     items = [i for i in items if i[3] is None] + [i for i in items if i[3] is not None]
     current = None
     for _, kind, member, group in items:

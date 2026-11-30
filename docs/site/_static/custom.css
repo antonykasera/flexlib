@@ -46,7 +46,7 @@ html[data-theme="light"] {
   --fl-text: #1f2328;
   --fl-muted: #59636e;
   --fl-accent: #1f6f8b;
-  /* signatures use the code blocks' colours (Pygments default / github-dark) */
+  /* Signatures use the colours of the code blocks. */
   --fl-c-type: #b00040;
   --fl-c-kw: #008000;
   --fl-c-fn: #0000ff;
@@ -98,8 +98,8 @@ body { line-height: 1.6; }
 
 .bd-article p, .bd-article li, .bd-article dd { max-width: var(--fl-prose); }
 
-/* layout: the page fills wide screens, both side columns stay narrow and the
- * article takes the rest */
+/* The page fills wide screens. The side columns stay narrow, and the article
+ * takes the rest. */
 .bd-page-width { max-width: 120rem; }
 @media (min-width: 960px) {
   .bd-sidebar-primary { --pst-sidebar-primary-width: 16rem; flex: 0 0 16rem; }
@@ -111,7 +111,7 @@ h1, h2, h3, h4 { font-weight: 600; letter-spacing: normal; text-transform: none;
 .bd-article h2 { font-size: 1.4rem; margin-top: 2.25rem; }
 .bd-article h3 { font-size: 1.1rem; }
 
-/* header name on the title line */
+/* The header name sits on the title line. */
 .fl-header-name {
   float: right;
   margin: 0.55rem 0 0 1rem;
@@ -120,7 +120,6 @@ h1, h2, h3, h4 { font-weight: 600; letter-spacing: normal; text-transform: none;
   color: var(--fl-muted);
 }
 
-/* tables: hairlines, no vertical rules, tabular figures */
 .bd-article table {
   font-variant-numeric: tabular-nums;
   border-collapse: collapse;
@@ -140,7 +139,7 @@ h1, h2, h3, h4 { font-weight: 600; letter-spacing: normal; text-transform: none;
 }
 .bd-article .pst-scrollable-table-container + p { color: var(--fl-muted); font-size: 0.875rem; }
 
-/* math: superscripts that keep the line height; $...$ formulas on a tint */
+/* Superscripts keep the line height, and formulas sit on a tint. */
 .bd-article sup, .bd-article sub { font-size: 0.75em; line-height: 0; }
 .fl-math {
   background: var(--fl-math-bg);
@@ -151,7 +150,6 @@ h1, h2, h3, h4 { font-weight: 600; letter-spacing: normal; text-transform: none;
 }
 .fl-math .fl-var { font-style: italic; }
 
-/* code */
 .bd-article pre, div.highlight {
   background: var(--fl-surface);
   border: none;
@@ -160,11 +158,10 @@ h1, h2, h3, h4 { font-weight: 600; letter-spacing: normal; text-transform: none;
 }
 code.literal { background: none; border: none; padding: 0; }
 
-/* definition lists as the contract */
 .bd-article dl:not([class*="c "]):not(.c) dt { font-weight: 600; }
 .bd-article dl:not([class*="c "]):not(.c) dd { margin: 0 0 0.6rem 1.5rem; }
 
-/* API entries: signature on a surface block */
+/* dl.c is an API entry from the C domain. */
 .bd-article dl.c > dt {
   background: var(--fl-surface);
   border: none;
@@ -183,7 +180,7 @@ code.literal { background: none; border: none; padding: 0; }
 .bd-article dl.c > dt .fl-pp { color: var(--fl-muted); font-weight: 400; }
 .bd-article dl.c > dt .fl-val { color: var(--fl-c-num); }
 
-/* inline code, classed by the flexlib_site extension */
+/* The flexlib_site extension sets these classes on inline code. */
 .bd-article code.literal.fl-fn { color: var(--fl-c-fn); }
 .bd-article code.literal.fl-macro { color: var(--fl-c-macro); }
 .bd-article code.literal.fl-type { color: var(--fl-c-type); }
@@ -193,7 +190,6 @@ code.literal { background: none; border: none; padding: 0; }
 .bd-article a.reference:has(> code.literal) { text-decoration-color: var(--fl-border); }
 .bd-article a.reference code.literal { font-weight: 400; }
 
-/* API notes: the brief, then the details smaller and muted */
 .bd-article dl.c > dd {
   margin: 0 0 0 0.75rem;
   padding: 0.5rem 0 0.1rem 1rem;
@@ -203,7 +199,7 @@ code.literal { background: none; border: none; padding: 0; }
 .bd-article dl.c > dd > p + p { color: var(--fl-muted); font-size: 0.9rem; }
 .bd-article dl.c > dd code { font-size: 0.85em; color: var(--fl-text); }
 
-/* Parameters / Returns: a muted label, then name and text in two columns */
+/* The field list holds the Parameters and Returns of an entry. */
 .bd-article dl.c dl.field-list { display: block; margin: 0.5rem 0 0.25rem; }
 .bd-article dl.c dl.field-list > dt {
   background: none;
@@ -234,5 +230,5 @@ code.literal { background: none; border: none; padding: 0; }
   .fl-header-name { float: none; margin: 0 0 0.25rem; }
 }
 
-/* admonitions span their box */
+/* Text in a note fills its box, past the prose width. */
 .bd-article .admonition p { max-width: none; }
