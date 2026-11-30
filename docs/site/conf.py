@@ -26,7 +26,6 @@ copyright = "2026 Antony Kasera"
 extensions = ["breathe", "myst_parser", "sphinx_design", "sphinx_copybutton",
               "flexlib_site", "flexlib_numbers", "flexlib_api"]
 exclude_patterns = ["examples", "_ext"]
-# no dollarmath: $...$ formulas are typeset by flexlib_math, without MathJax
 myst_enable_extensions = ["colon_fence", "deflist", "attrs_inline"]
 myst_heading_anchors = 3
 
@@ -36,7 +35,7 @@ breathe_domain_by_extension = {"h": "c"}
 breathe_show_include = False
 primary_domain = "c"
 toc_object_entries = False
-smartquotes_action = "De"  # dashes and ellipses; quotes stay straight
+smartquotes_action = "De"
 highlight_language = "c"
 
 html_theme = "pydata_sphinx_theme"
