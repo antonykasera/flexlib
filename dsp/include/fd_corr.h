@@ -18,6 +18,11 @@
 #include "fm_fixed.h"
 #include <stdint.h>
 
+/**
+ * @name Convolution
+ * @{
+ */
+
 /** $y[k] = sum a[i] b[k - i]$ for the $na + nb - 1$ outputs. */
 void fd_conv_q15(const fm_q15 *a, uint32_t na, const fm_q15 *b, uint32_t nb,
                  uint32_t shift, fm_q15 *y);
@@ -34,6 +39,13 @@ void fd_conv_part_q31(const fm_q31 *a, uint32_t na, const fm_q31 *b,
                       uint32_t nb, uint32_t shift, uint32_t first, uint32_t n,
                       fm_q31 *y);
 
+/** @} */
+
+/**
+ * @name Correlation
+ * @{
+ */
+
 /** $y[i] = sum a[j + lag0 + i] b[j]$ for nlags lags from lag0, which may be
  * negative; terms outside either array are zero. All lags: $lag0 = 1 - nb$,
  * $nlags = na + nb - 1$. */
@@ -44,6 +56,8 @@ void fd_corr_q15(const fm_q15 *a, uint32_t na, const fm_q15 *b, uint32_t nb,
  * $nlags = na + nb - 1$. */
 void fd_corr_q31(const fm_q31 *a, uint32_t na, const fm_q31 *b, uint32_t nb,
                  int32_t lag0, uint32_t nlags, uint32_t shift, fm_q31 *y);
+
+/** @} */
 
 /**
  * @name Float
@@ -69,6 +83,11 @@ void fd_corr_f32(const float *a, uint32_t na, const float *b, uint32_t nb,
 /** @} */
 
 /**
+ * @name Correlation through the FFT
+ * @{
+ */
+
+/**
  * @brief Circular correlation through q15 FFTs, in place:
  * $a[k] 2^e = sum a[(j + k) mod n] b[j]$.
  *
@@ -84,6 +103,13 @@ void fd_corr_f32(const float *a, uint32_t na, const float *b, uint32_t nb,
  */
 int32_t fd_corr_fft_q15(fm_q15 *a, fm_q15 *b, uint32_t n);
 
+/** @} */
+
+/**
+ * @name Autocorrelation
+ * @{
+ */
+
 /** $r[k] 2^e = sum x[j] x[j + k]$ for $k < nlags$, each rounded once (ties
  * up); returns e, which puts $r[0]$ in $[2^30, 2^31)$. A zero block gives
  * zeros and 0. $n, nlags >= 1$. */
@@ -93,6 +119,13 @@ int32_t fd_autocorr_q15(const fm_q15 *x, uint32_t n, fm_q31 *r, uint32_t nlags);
  * zeros and 0. $n, nlags >= 1$. */
 int32_t fd_autocorr_q31(const fm_q31 *x, uint32_t n, fm_q31 *r, uint32_t nlags);
 
+/** @} */
+
+/**
+ * @name Peak location
+ * @{
+ */
+
 /** Index of the first largest value, moved to the vertex of the parabola
  * through it and its neighbours, in Q16.16 (to nearest); peak (may be NULL)
  * gets the value. $1 <= n <= 32768$. */
@@ -101,6 +134,13 @@ fm_q16 fd_peak_q15(const fm_q15 *y, uint32_t n, fm_q15 *peak);
  * through it and its neighbours, in Q16.16 (to nearest); peak (may be NULL)
  * gets the value. $1 <= n <= 32768$. */
 fm_q16 fd_peak_q31(const fm_q31 *y, uint32_t n, fm_q31 *peak);
+
+/** @} */
+
+/**
+ * @name Linear prediction
+ * @{
+ */
 
 /**
  * @brief Levinson-Durbin: the order-p predictor
@@ -121,5 +161,7 @@ fm_q16 fd_peak_q31(const fm_q31 *y, uint32_t n, fm_q31 *peak);
  */
 FD_Status fd_levinson_q31(const fm_q31 *r, uint32_t order, uint32_t ashift,
                           fm_q31 *a, fm_q31 *k, fm_q31 *err);
+
+/** @} */
 
 #endif /* FD_CORR_H */

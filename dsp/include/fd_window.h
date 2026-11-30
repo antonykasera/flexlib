@@ -17,10 +17,17 @@
 #include <stdbool.h>
 #include <stdint.h>
 
+/**
+ * @name Fixed windows
+ * @{
+ */
+
 /** n points of a fixed window, within 0.5 LSB. */
 void fd_window_q15(fm_q15 *w, uint32_t n, FD_Window type, bool periodic);
 /** n points of a fixed window, within 3 LSB. */
 void fd_window_q31(fm_q31 *w, uint32_t n, FD_Window type, bool periodic);
+
+/** @} */
 
 /**
  * @name Parametric windows
@@ -44,6 +51,11 @@ void fd_window_tukey_q31(fm_q31 *w, uint32_t n, float alpha, bool periodic);
 
 /** @} */
 
+/**
+ * @name Gains
+ * @{
+ */
+
 /** Coherent ($sum w / n$) and power ($sum w^2 / n$) gains in Q16.16,
  * rounded. */
 void fd_window_gains_q15(const fm_q15 *w, uint32_t n, fm_q16 *coherent,
@@ -52,5 +64,7 @@ void fd_window_gains_q15(const fm_q15 *w, uint32_t n, fm_q16 *coherent,
  * rounded. */
 void fd_window_gains_q31(const fm_q31 *w, uint32_t n, fm_q16 *coherent,
                          fm_q16 *power);
+
+/** @} */
 
 #endif /* FD_WINDOW_H */
