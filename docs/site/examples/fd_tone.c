@@ -3,11 +3,11 @@
 
 #include "fd_tone.h"
 
-/* phase step for f Hz at 8 kHz */
+/* phase step at 8 kHz */
 #define STEP(f) (uint32_t)((f) * 4294967296.0 / 8000.0)
 
 int main(void) {
-  /* DTMF '5' (770 + 1336 Hz), each tone at quarter scale, 205 samples */
+  /* DTMF '5': 770 + 1336 Hz */
   FD_Nco lo, hi;
   fd_nco_init(&lo, 0U, STEP(770.0), 0);
   fd_nco_init(&hi, 0U, STEP(1336.0), 0);
@@ -18,7 +18,7 @@ int main(void) {
     x[i] = (fm_q15)((a[i] + b[i]) / 4);
   }
 
-  /* one detector per row frequency: 770 Hz is present, 852 Hz is not */
+  /* two row frequencies */
   FD_Goertzel g770, g852;
   fd_goertzel_init(&g770, STEP(770.0), 0U);
   fd_goertzel_init(&g852, STEP(852.0), 0U);

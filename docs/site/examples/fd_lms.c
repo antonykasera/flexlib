@@ -5,7 +5,7 @@
 #include "fd_noise.h"
 
 int main(void) {
-  /* an unknown 4-tap system, driven by noise */
+  /* unknown 4-tap system */
   static const fm_q15 sys[4] = {9830, -6554, 3277, 1638};
   static fm_q15 x[4000], d[4000], fst[FD_FIR_STATE_LEN(4U, 4000U)];
   FU_Xoshiro128 r;
@@ -15,7 +15,7 @@ int main(void) {
   fd_fir_init_q15(&plant, sys, 4U, fst, FD_FIR_STATE_LEN(4U, 4000U));
   fd_fir_q15(&plant, x, d, 4000U);
 
-  /* normalised LMS, mu = 0.25, learns it from x and d */
+  /* normalised LMS, mu 0.25 */
   int32_t w[4];
   fm_q15 st[FD_LMS_STATE_LEN(4U, 64U)], h[4];
   FD_LmsQ15 f;

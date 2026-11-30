@@ -4,11 +4,11 @@
 #include "fm_float.h"
 
 int main(void) {
-  /* polar form of (3, 4): exact length, angle within 0.545 ULP */
+  /* polar form of (3, 4) */
   float r = fm_sqrtf(3.0f * 3.0f + 4.0f * 4.0f);
   float a = fm_atan2f(4.0f, 3.0f);
 
-  /* sin reduces any argument exactly: 10^6 rad is no harder than 1 */
+  /* large argument */
   float s = fm_sinf(1e6f);
   double ref = sin(1e6);
 

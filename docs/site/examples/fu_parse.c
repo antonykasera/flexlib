@@ -7,11 +7,11 @@ int main(void) {
   const char *cmd = "12.5V";
   int32_t v;
   size_t used;
-  /* a prefix parse: 12.5 in Q16.16, 4 characters, "V" left over */
+  /* "V" is left over */
   FU_ParseStatus st = fu_parse_q16(cmd, strlen(cmd), &v, &used);
 
   uint32_t big;
-  /* a whole-string parse that overflows: saturated, FU_PARSE_RANGE */
+  /* too large */
   FU_ParseStatus r = fu_parse_u32("4294967296", 10U, &big, NULL);
 
   printf("%d %ld %u %d %lu\n", st, (long)v, (unsigned)used, r,

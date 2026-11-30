@@ -4,8 +4,7 @@
 #include "fd_noise.h"
 
 int main(void) {
-  /* b is a noise burst; a holds it again 37.25 samples later, made by
-   * averaging delays of 37 and 38 */
+  /* a holds b again, 37.25 samples later */
   static fm_q15 b[256], a[320];
   FU_Xoshiro128 r;
   fu_xoshiro128_seed(&r, 7U);
@@ -15,8 +14,7 @@ int main(void) {
     int s38 = i >= 38 && i < 294 ? b[i - 38] : 0;
     a[i] = (fm_q15)((3 * s37 + s38) / 4);
   }
-  /* lags 0 .. 63, scaled down by 2^8 (256 terms); the parabola through the
-   * peak and its neighbours puts it at 37.11 */
+  /* lags 0 to 63, scaled by 2^-8 */
   fm_q15 y[64];
   fd_corr_q15(a, 320U, b, 256U, 0, 64U, 8U, y);
   fm_q16 lag = fd_peak_q15(y, 64U, NULL);

@@ -12,7 +12,7 @@ int main(void) {
   FU_CobsRx rx;
   fu_cobs_rx_init(&rx, buf, sizeof buf);
   size_t len = 0U;
-  for (size_t i = 0U; i < n; i++) { /* as the bytes arrive */
+  for (size_t i = 0U; i < n; i++) { /* byte by byte */
     if (fu_cobs_rx_byte(&rx, wire[i], &len)) {
       printf("%u bytes: %02X %02X %02X\n", (unsigned)len, buf[0], buf[1],
              buf[2]);

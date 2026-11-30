@@ -6,7 +6,7 @@ int main(void) {
   FU_Debounce32 keys;
   fu_debounce32_init(&keys, 0U);
 
-  /* key 0 bounces, then stays down; one sample per tick */
+  /* key 0 bounces, then stays down */
   const uint32_t raw[] = {1U, 0U, 1U, 1U, 1U, 1U, 1U};
   unsigned at = 0U;
   for (unsigned t = 0U; t < sizeof raw / sizeof raw[0]; t++) {

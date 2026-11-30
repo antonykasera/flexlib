@@ -9,7 +9,7 @@ int main(void) {
                          0xBEEFU, 42U);
 
   char q[FU_FMT_Q16_SIZE];
-  fu_fmt_q16(q, temp, 4U); /* "23.6000", as printf "%.4f" */
+  fu_fmt_q16(q, temp, 4U); /* "23.6000" */
 
   puts(line);
   puts(q);
