@@ -3,9 +3,11 @@
 SITE_DIR := docs/site
 SITE_VENV ?= build/site-venv
 SITE_PY := $(SITE_VENV)/bin/python
+# bin/python links to uv's interpreter. The stamp is a file of its own.
+SITE_DONE := $(SITE_VENV)/.installed
 SITE_EXAMPLES := $(wildcard $(SITE_DIR)/examples/*.c)
 
-$(SITE_PY): $(SITE_DIR)/requirements.txt
+$(SITE_DONE): $(SITE_DIR)/requirements.txt
 	uv venv -q --allow-existing $(SITE_VENV)
 	VIRTUAL_ENV=$(SITE_VENV) uv pip install -q -r $<
 	@touch $@
@@ -27,7 +29,7 @@ site-examples:
 	done
 	@echo "Site examples: $(words $(SITE_EXAMPLES)) ok"
 
-site: docs-check site-examples $(SITE_PY)
+site: docs-check site-examples $(SITE_DONE)
 	$(SITE_PY) -m sphinx -W --keep-going -q -b html $(SITE_DIR) build/site/html
 	@echo "Site: build/site/html/index.html"
 
