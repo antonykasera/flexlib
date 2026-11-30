@@ -3,6 +3,7 @@
 [![CI](https://github.com/antonykasera/flexlib/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/antonykasera/flexlib/actions/workflows/ci.yml?query=branch%3Amaster)
 [![Release](https://img.shields.io/github/v/release/antonykasera/flexlib)](https://github.com/antonykasera/flexlib/releases/latest)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
+[![Docs](https://img.shields.io/badge/docs-site-blue)](https://antonykasera.github.io/flexlib/)
 
 C libraries for Cortex-M microcontrollers, covering fixed-point and float math
 without an FPU, signal processing, and int8 neural-network inference. Written
@@ -19,6 +20,8 @@ in C11 with no external dependencies and no dynamic allocation.
 
 Error bounds are documented in the public headers. Cycle counts measured on an
 STM32F103 (Cortex-M3, 72 MHz) are in [docs/results/f103.md](docs/results/f103.md).
+The [documentation site](https://antonykasera.github.io/flexlib/) has a user
+guide, the API reference and the measured cycles and errors.
 
 ## Requirements
 
