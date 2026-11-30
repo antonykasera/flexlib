@@ -1,56 +1,42 @@
 # flexlib
 
-flexlib is a set of C11 libraries for Cortex-M microcontrollers: the
-utilities most firmware writes for itself, fixed-point and float math for
-parts without an FPU, and signal processing. They need no dynamic memory and
-no other library. Every function states how accurate it is, and every page
-shows how many cycles it takes on an STM32F103 (Cortex-M3, 72 MHz), next to
-newlib and CMSIS-DSP measured the same way.
+flexlib is four C11 libraries for Cortex-M microcontrollers. They need no
+FPU, allocate no memory and depend on no other library.
 
-| library | prefix | contents |
+The headers state the error bound of each numeric function. Cycle counts on
+an STM32F103, measured next to newlib, CMSIS-DSP and CMSIS-NN, are in
+[Performance and accuracy](perf/index.md).
+
+| Library | Prefix | Contents |
 |---|---|---|
-| [flexutils](api/utils/index.md) | `fu_` | bits, formatting, parsing, CRCs, rings, COBS, debouncing, PRNGs |
+| [flexutils](api/utils/index.md) | `fu_` | bits, formatting, parsing, CRCs, rings, COBS, debouncing, random numbers |
 | [flexmath](api/math/index.md) | `fm_` | fixed point, float functions without an FPU, vectors, matrices, quaternions, PID |
-| [flexdsp](api/dsp/index.md) | `fd_` | FIR and biquad filters, windows, tones, noise, FFTs, correlation, LMS, resampling |
-| [flexnn](api/nn/index.md) | `fnn_` | int8 inference from TFLite models: layers, the converter, rounding modes |
+| [flexdsp](api/dsp/index.md) | `fd_` | FIR and biquad filters, windows, tones, noise, FFTs, correlation, LMS, resampling, audio features |
+| [flexnn](api/nn/index.md) | `fnn_` | int8 inference from TFLite models, with a converter from `.tflite` to C |
 
-## Install
+## Where to start
 
-Put flexlib in `lib/flexlib`, as a submodule pinned to a release or from the
-release archive:
+[Installation](getting-started/installation.md) adds flexlib to a Make or
+CMake project. [A first program](getting-started/first-program.md) builds a
+short example on your PC.
 
-```sh
-git submodule add https://github.com/antonykasera/flexlib.git lib/flexlib
-git -C lib/flexlib checkout v@VERSION@
-```
+The [user guide](guide/index.md) is organised by task, such as filtering an
+ADC signal or converting a TFLite model. The [API reference](api/index.md)
+has a page for each header.
 
-Include the fragment; it only sets variables:
+## Requirements
 
-```make
-include lib/flexlib/flexlib.mk    # FLEXLIB_LIBS ?= utils math dsp
-CFLAGS += $(FLEXLIB_CFLAGS)
-SRCS   += $(FLEXLIB_SRCS)
-```
+| Component | Version |
+|---|---|
+| C compiler | C11. Tested with arm-none-eabi-gcc 13 and 16, host gcc and clang |
+| CMake (optional) | 3.16 or later |
+| Python (flexnn converter) | 3.10 or later |
+| [flex](https://github.com/antonykasera/STM32F1-HAL) (optional) | 1.1.2 or later |
 
-In a [flex](https://github.com/antonykasera/STM32F1-HAL) project,
-`FLEXLIB_LIBS := math` in the Makefile does the same. Build with
-`-ffunction-sections -fdata-sections` and link with `--gc-sections`.
+## License
 
-## A first program
-
-This computes $sqrt 2$ in Q16.16 and prints it with five decimals:
-
-```{literalinclude} examples/flexlib.c
-:language: c
-```
-
-Which prints
-
-```{literalinclude} examples/flexlib.out
-:language: text
-```
-
-[Getting started](getting-started/index.md) shows how to build it, and the options.
+flexlib is released under the
+[Apache License 2.0](https://github.com/antonykasera/flexlib/blob/master/LICENSE).
 
 ```{toctree}
 :hidden:
