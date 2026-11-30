@@ -10,14 +10,16 @@ $(SITE_PY): $(SITE_DIR)/requirements.txt
 	VIRTUAL_ENV=$(SITE_VENV) uv pip install -q -r $<
 	@touch $@
 
-# every example compiles -Werror against the library sources and runs; its
-# output must match the .out file next to it, which the pages show
+# The examples build with -Werror and run, and their output must match the
+# .out files the pages show. fnn_ examples link the model in examples/model.
 site-examples:
 	@mkdir -p build/site-examples
 	@for f in $(SITE_EXAMPLES); do \
-	  b=build/site-examples/$$(basename $$f .c); \
+	  b=build/site-examples/$$(basename $$f .c); nn=""; \
+	  case $$(basename $$f) in fnn_*) nn="-Inn/include -I$(SITE_DIR)/examples/model \
+	    -DFNN_ROUNDING=FNN_ROUND_TFLITE $(SITE_DIR)/examples/model/*.c $(FNN_SRCS)";; esac; \
 	  $(HOST_CC) -std=c11 -Wall -Wextra -Wconversion -Wsign-conversion -Werror \
-	    -Iarch -Iutils/include -Imath/include -Idsp/include $$f \
+	    -Iarch -Iutils/include -Imath/include -Idsp/include $$f $$nn \
 	    $(FU_SRCS) $(FM_SRCS) $(FD_SRCS) -o $$b -lm && $$b > $$b.txt || exit 1; \
 	  if [ -f $${f%.c}.out ]; then \
 	    diff -u $${f%.c}.out $$b.txt || { echo "$$f: output differs"; exit 1; }; \
