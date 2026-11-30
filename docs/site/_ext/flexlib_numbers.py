@@ -33,8 +33,12 @@ _cache = {}
 def _tables(path):
     """Each markdown table of a file as (header, rows), header lowercased. A
     bare | in a case name (|x|, older bench files) stays in the name."""
+    return _tables_of(path.read_text().splitlines())
+
+
+def _tables_of(lines):
     tables, header = [], None
-    for line in path.read_text().splitlines():
+    for line in lines:
         if not line.startswith("|"):
             header = None
             continue
@@ -161,7 +165,7 @@ def bench_meta(key):
 # ---- results pages
 
 SKIP_IMPL = {"candidate", "kernel"}
-_FIRST = re.compile(r"f[udmx]_[a-z0-9_]+")
+_FIRST = re.compile(r"(?:f[udmx]|fnn)_[a-z0-9_]+")
 
 
 def bench_rows():
@@ -241,7 +245,9 @@ class BenchRows(SphinxDirective):
         env = self.env
         env.note_dependency(str(BENCH))
         header = self.arguments[0] if self.arguments else None
-        lines = [l.strip() for l in self.content if l.strip()]
+        lines = [l.strip() for l in self.content if l.strip() and not l.strip().startswith("!")]
+        # "!text" keeps rows whose case contains text off this table
+        skip = [l.strip()[1:] for l in self.content if l.strip().startswith("!")]
         used = set()
         owners = getattr(env, "fl_owners", {})
         warm, cold = [], []
@@ -250,6 +256,8 @@ class BenchRows(SphinxDirective):
             if cells["impl"] in SKIP_IMPL:
                 continue
             case = cells["case"]
+            if any(s in case for s in skip):
+                continue
             m = _FIRST.match(case)
             hit = [l for l in lines if (case == l[:-1] if l.endswith("$")
                                         else case.startswith(l))]
@@ -270,6 +278,38 @@ class BenchRows(SphinxDirective):
             para = nodes.paragraph(text="Cold: the flash cache flushed before "
                                         "each call.")
             out += [para, _table(COLD, cold)]
+        return out
+
+
+def accuracy_sections():
+    """{section title: [(header, rows)]} for the ## sections of the accuracy file."""
+    out, title, chunk = {}, None, []
+    for line in ACCURACY.read_text().splitlines() + ["## end"]:
+        if line.startswith("## "):
+            if title:
+                out[title] = _tables_of(chunk)
+            title, chunk = line[3:].strip(), []
+        else:
+            chunk.append(line)
+    return out
+
+
+class AccuracyRows(SphinxDirective):
+    """The tables of one section of docs/accuracy.md, as they are."""
+    required_arguments = 1
+    final_argument_whitespace = True
+
+    def run(self):
+        self.env.note_dependency(str(ACCURACY))
+        tables = accuracy_sections().get(self.arguments[0])
+        if not tables:
+            logger.warning(f"accuracy-rows: no section {self.arguments[0]!r}",
+                           location=self.get_location())
+            return []
+        out = []
+        for header, rows in tables:
+            cols = [(h, h, h in ("max", "mean", "bias")) for h in header]
+            out.append(_table(cols, [dict(zip(header, r)) for r in rows]))
         return out
 
 
@@ -305,6 +345,7 @@ def setup(app):
     app.add_role("acc", _role(accuracy, ACCURACY))
     app.add_role("bm", _role(bench_meta, BENCH))
     app.add_directive("bench-rows", BenchRows)
+    app.add_directive("accuracy-rows", AccuracyRows)
     app.connect("builder-inited", load_owners)
     app.connect("env-before-read-docs", init_claims)
     app.connect("env-purge-doc", purge_claims)

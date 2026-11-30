@@ -30,6 +30,7 @@ arm_var_
 arm_std_
 arm_max_
 arm_absmax_
+!arm_max_pool
 arm_cmplx_
 :::
 
@@ -126,4 +127,11 @@ fd_bfp_
 :::{bench-rows} fd_resample.h
 arm_fir_interpolate_q15 by 3
 arm_fir_interpolate_q31 by 3
+:::
+
+## Audio features
+
+:::{bench-rows} fd_mfcc.h
+MFCC frame
+arm_mfcc_q15
 :::

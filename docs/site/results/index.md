@@ -26,6 +26,7 @@ Results
 | [flexutils](utils.md) | bits, formatting, parsing, CRCs, rings, COBS, debouncing, random numbers |
 | [flexmath](math.md) | fixed point, square roots, division, trigonometry, logarithms, float functions, linear algebra, PID |
 | [flexdsp](dsp.md) | vectors, filters, windows, tones, noise, FFTs, correlation, LMS, resampling |
+| [flexnn](nn.md) | layers, fused layers, sub-byte weights and whole models, next to CMSIS-NN |
 
 ## Overhead
 
@@ -62,4 +63,5 @@ float divide
 utils
 math
 dsp
+nn
 ```
