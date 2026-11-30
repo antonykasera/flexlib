@@ -1,0 +1,6 @@
+{%- extends "!layout.html" %}
+{#- The tab title is "page | site", or the site name alone on the landing page. #}
+{%- block htmltitle %}
+  {%- set page = title|striptags %}
+  <title>{{ page|e }}{% if docstitle and page != docstitle %} | {{ docstitle|e }}{% endif %}</title>
+{%- endblock %}

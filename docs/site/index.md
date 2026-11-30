@@ -1,0 +1,50 @@
+# flexlib
+
+flexlib is four C11 libraries for Cortex-M microcontrollers. They need no
+FPU, allocate no memory and depend on no other library.
+
+The headers state the error bound of each numeric function. Cycle counts on
+an STM32F103, measured next to newlib, CMSIS-DSP and CMSIS-NN, are in
+[Performance and accuracy](perf/index.md).
+
+| Library | Prefix | Contents |
+|---|---|---|
+| [flexutils](api/utils/index.md) | `fu_` | bits, formatting, parsing, CRCs, rings, COBS, debouncing, random numbers |
+| [flexmath](api/math/index.md) | `fm_` | fixed point, float functions without an FPU, vectors, matrices, quaternions, PID |
+| [flexdsp](api/dsp/index.md) | `fd_` | FIR and biquad filters, windows, tones, noise, FFTs, correlation, LMS, resampling, audio features |
+| [flexnn](api/nn/index.md) | `fnn_` | int8 inference from TFLite models, with a converter from `.tflite` to C |
+
+## Where to start
+
+[Installation](getting-started/installation.md) adds flexlib to a Make or
+CMake project. [A first program](getting-started/first-program.md) builds a
+short example on your PC.
+
+The [user guide](guide/index.md) is organised by task, such as filtering an
+ADC signal or converting a TFLite model. The [API reference](api/index.md)
+has a page for each header.
+
+## Requirements
+
+| Component | Version |
+|---|---|
+| C compiler | C11. Tested with arm-none-eabi-gcc 13 and 16, host gcc and clang |
+| CMake (optional) | 3.16 or later |
+| Python (flexnn converter) | 3.10 or later |
+| [flex](https://github.com/antonykasera/STM32F1-HAL) (optional) | 1.1.2 or later |
+
+## License
+
+flexlib is released under the
+[Apache License 2.0](https://github.com/antonykasera/flexlib/blob/master/LICENSE).
+
+```{toctree}
+:hidden:
+
+getting-started/index
+guide/index
+quickref/index
+api/index
+perf/index
+design/index
+```
