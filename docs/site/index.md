@@ -9,9 +9,10 @@ newlib and CMSIS-DSP measured the same way.
 
 | library | prefix | contents |
 |---|---|---|
-| [flexutils](utils/index.md) | `fu_` | bits, formatting, parsing, CRCs, rings, COBS, debouncing, PRNGs |
-| [flexmath](math/index.md) | `fm_` | fixed point, float functions without an FPU, vectors, matrices, quaternions, PID |
-| [flexdsp](dsp/index.md) | `fd_` | FIR and biquad filters, windows, tones, noise, FFTs, correlation, LMS, resampling |
+| [flexutils](api/utils/index.md) | `fu_` | bits, formatting, parsing, CRCs, rings, COBS, debouncing, PRNGs |
+| [flexmath](api/math/index.md) | `fm_` | fixed point, float functions without an FPU, vectors, matrices, quaternions, PID |
+| [flexdsp](api/dsp/index.md) | `fd_` | FIR and biquad filters, windows, tones, noise, FFTs, correlation, LMS, resampling |
+| [flexnn](api/nn/index.md) | `fnn_` | int8 inference from TFLite models: layers, the converter, rounding modes |
 
 ## Install
 
@@ -49,15 +50,15 @@ Which prints
 :language: text
 ```
 
-[Get started](get-started.md) shows how to build it, and the options.
+[Getting started](getting-started/index.md) shows how to build it, and the options.
 
 ```{toctree}
 :hidden:
 
-get-started
-utils/index
-math/index
-dsp/index
-results/index
+getting-started/index
+guide/index
+quickref/index
+api/index
+perf/index
 design/index
 ```

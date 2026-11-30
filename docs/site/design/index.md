@@ -1,4 +1,4 @@
-# Design
+# Design notes
 
 These pages explain the choices that run through several modules: how sums
 of products stay exact, how the FFTs scale themselves, and how every number
@@ -17,4 +17,6 @@ when you want to know why a result comes out the way it does.
 exact-sums
 block-floating-point
 measurement
+converter
+testing
 ```

@@ -1,4 +1,4 @@
-# Results
+# Performance and accuracy
 
 These pages list every case the bench firmware times, next to the baselines
 it was measured against: newlib, libgcc's soft float and CMSIS-DSP, built
