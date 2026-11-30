@@ -32,8 +32,8 @@ coefficients' magnitudes:
 | q31 | Q62, 64 bits | 64-bit accumulator | 96-bit accumulator |
 
 A lowpass with a gain of 1 has $sum |h|$ a little above 1, which puts it in
-the narrow column. Filters with more gain use the wider accumulator, at about
-twice the cycles.
+the narrow column. Filters with more gain use the wider accumulator, which takes
+more cycles.
 
 The bound depends on the coefficients alone, and init works it out once.
 {c:func}`fd_fir_init_q15` and {c:func}`fd_fir_init_q31` compute $sum |h|$
@@ -54,7 +54,8 @@ When $|b0| + |b1| + |b2| + |a1| + |a2| < 4$, the sum fits 64 bits in q31, or
 32 bits in q15, and runs in one accumulator.
 
 Shelves and peaks often pass 4. Their b and a parts are then summed apart,
-each exact in 64 bits (q15: 32), and added with an overflow check.
+each exact in 64 bits in q31 and 32 bits in q15, and added with an overflow
+check.
 
 Sections whose stored b or a part alone reaches 4 use 96-bit sums in q31 and
 64-bit sums in q15. Init picks the kernel for each section.

@@ -7,21 +7,19 @@ measures the cycles on the board and writes `docs/results/f103.md`.
 
 ## Counting cycles
 
-A cycle is one clock period of the core, about 13.9 ns at 72 MHz. The
-Cortex-M3 has a free-running 32-bit counter in its debug unit,
-`DWT->CYCCNT`, that counts them. The bench firmware runs on an STM32F103 at
-72 MHz, with 2 flash wait states and the prefetch buffer on, and measures
-each case like this:
+The Cortex-M3 counts core clock cycles in a free-running 32-bit register of
+its debug unit, `DWT->CYCCNT`. The bench firmware runs on an STM32F103 at
+72 MHz, with 2 flash wait states and the prefetch buffer on.
 
-1. The case runs once without timing, which loads its code and tables into
-   the flash cache.
-2. Interrupts are disabled.
-3. The function is called once for each of 256 inputs. The inputs come from
-   a generator with a fixed seed, and each run times the same work.
-4. Each call is timed by reading the counter before and after it, and the
-   cost of the two reads is subtracted.
-5. The minimum, median and maximum are recorded. The median is the middle of
-   the sorted times, and one slow sample does not move it.
+A case first runs once without timing, which loads its code and tables into
+the flash cache. Interrupts are then disabled. The function is called for
+256 inputs from a generator with a fixed seed, and each run times the same
+work.
+
+The counter is read before and after each call, and the cost of the two
+reads is subtracted. The firmware records the minimum, median and maximum.
+The median is the middle of the sorted times, and one slow sample does not
+move it.
 
 The firmware is built with `-O2` and newlib-nano, without link-time
 optimisation. A library function is timed as a real call, the kind
@@ -50,10 +48,10 @@ code. newlib's libm and libgcc are the toolchain's prebuilt libraries.
 
 ## Warm and cold calls
 
-The board is a clone with CPUID 0x412FC230. Its flash sits behind a cache
+The board is a clone, CPUID {bm}`CPUID`. Its flash sits behind a cache
 with 32-byte lines and a capacity between 16 and 32 KB. A read that hits the
-cache is as fast as SRAM. A miss waits for the flash, about 113 cycles. The
-"Flash read cost" table in the results file measures this. A genuine
+cache takes as long as one from SRAM. A miss waits for the flash, and the
+"Flash read cost" table in the results file measures how long. A genuine
 STM32F103 has no such cache. Its timings differ most for tables and for
 code that runs rarely.
 

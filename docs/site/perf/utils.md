@@ -1,7 +1,7 @@
 # flexutils
 
-Cycle counts for flexutils and its baselines, one table per header. The
-board, build and method are on the [overview](index.md).
+The board, build and method behind these counts are on the
+[overview](index.md).
 
 ## Bits and bytes
 

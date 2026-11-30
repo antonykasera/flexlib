@@ -23,7 +23,7 @@ transforms include $1 / n$. A block of zeros gives zeros and $e = 0$.
 
 A value v in the result stands for $v 2^e$. With $e = 3$, a bin holding 1000
 means 8000 input LSBs. Two spectra compare directly when their exponents
-match, and the last section shows how to make them match.
+match, and {c:func}`fd_fft_rescale_q15` makes them match.
 
 ## How each stage is scaled
 

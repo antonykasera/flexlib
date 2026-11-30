@@ -1,14 +1,11 @@
 # Performance and accuracy
 
-These pages give the cycles a flexlib call takes on a Cortex-M3, and the
-largest error of its result.
-
 The cycle counts come from a bench firmware on an STM32F103. It times flexlib
 next to its baselines, built with the same compiler and flags in the same
 image. The baselines are newlib, libgcc's soft float, CMSIS-DSP and CMSIS-NN.
 
 Board
-: STM32F103 (Cortex-M3) at 72 MHz: CPUID {bm}`CPUID`.
+: STM32F103 (Cortex-M3) at 72 MHz, CPUID {bm}`CPUID`.
 
 Build
 : {bm}`build`.
@@ -30,8 +27,8 @@ Golden check
 
 ## Overhead
 
-The cost of the timing itself, which is subtracted from all other rows, and
-an empty call.
+These rows time the counter read, which the other rows subtract, and an
+empty call.
 
 :::{bench-rows}
 CYCCNT read
@@ -40,8 +37,7 @@ empty
 
 ## Shared layer
 
-The intrinsics of `fx_arch.h`, the layer under the four libraries, one call
-each.
+Each row times one call of an `fx_arch.h` intrinsic.
 
 :::{bench-rows} fx_arch.h
 FX_SSAT
@@ -50,7 +46,8 @@ FX_USAT
 
 ## Soft-float operations
 
-Single operations through libgcc, for scale.
+These rows time one libgcc soft-float operation each. They give a scale for
+the float rows on the other pages.
 
 :::{bench-rows}
 float multiply

@@ -1,8 +1,8 @@
 # flexnn
 
-Cycle counts for the flexnn layers and for whole converted models. CMSIS-NN
-8.0.0 runs the same layers in the same firmware as the baseline. The board,
-build and method are on the [overview](index.md).
+CMSIS-NN 8.0.0 runs the same layers in the same firmware as the baseline.
+The board, build and method behind these counts are on the
+[overview](index.md).
 
 ## Requantisation
 
@@ -53,7 +53,7 @@ fnn_conv_s8 then
 
 ## Sub-byte weights
 
-The convolution cases above with 4-bit and ternary weights.
+These are the convolution cases above with 4-bit and ternary weights.
 
 :::{bench-rows}
 fnn_conv_s8, 1 x 1, 64 -> 64, 5 x 5, int4
@@ -107,8 +107,8 @@ arm_softmax_s8
 
 ## Whole models
 
-Models converted by `fnn_tflite.py`, and the same models built from CMSIS-NN
-layers by hand.
+The rows time models converted by `fnn_tflite.py`, and the same models built
+from CMSIS-NN layers by hand.
 
 :::{bench-rows}
 model R

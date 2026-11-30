@@ -1,7 +1,7 @@
 # flexdsp
 
-Cycle counts for flexdsp and its baselines, one table per header, then the
-errors. The board, build and method are on the [overview](index.md).
+The board, build and method behind these counts are on the
+[overview](index.md).
 
 ## Vectors
 
@@ -113,8 +113,8 @@ arm_lms_
 
 ## Block floating point
 
-The conversions between float blocks and q31 at one exponent that the float
-forms run on. They are internal to flexdsp.
+The float forms convert between float blocks and q31 at one exponent. These
+conversions are internal to flexdsp.
 
 :::{bench-rows}
 fd_bfp_

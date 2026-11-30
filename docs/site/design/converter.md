@@ -41,8 +41,8 @@ values it reads where the plan put them.
 
 A plan fails the check when a tensor is overwritten before its last read,
 when an output overlaps an input outside an in-place write, or when scratch
-space overlaps a live tensor. The output buffer must end up holding the
-model's output. A failed check stops the conversion with an error naming
+space overlaps a live tensor. The output buffer must hold the model's output
+at the end. A failed check stops the conversion with an error naming
 the layer.
 
 The generated C also checks `FNN_LAYOUT_VERSION` when it compiles. A model
