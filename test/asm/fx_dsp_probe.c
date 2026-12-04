@@ -11,6 +11,7 @@
 int32_t probe_pkhbt(int32_t a, int32_t b);
 int32_t probe_pkhtb(int32_t a, int32_t b);
 int32_t probe_smlad(int32_t acc, int32_t a, int32_t b);
+int32_t probe_smladx(int32_t acc, int32_t a, int32_t b);
 int64_t probe_smlald(int64_t acc, int32_t a, int32_t b);
 int64_t probe_smlsld(int64_t acc, int32_t a, int32_t b);
 int64_t probe_smlaldx(int64_t acc, int32_t a, int32_t b);
@@ -30,6 +31,9 @@ int32_t probe_pkhbt(int32_t a, int32_t b) { return fx_pkhbt(a, b); }
 int32_t probe_pkhtb(int32_t a, int32_t b) { return fx_pkhtb(a, b); }
 int32_t probe_smlad(int32_t acc, int32_t a, int32_t b) {
   return fx_smlad(acc, a, b);
+}
+int32_t probe_smladx(int32_t acc, int32_t a, int32_t b) {
+  return fx_smladx(acc, a, b);
 }
 int64_t probe_smlald(int64_t acc, int32_t a, int32_t b) {
   return fx_smlald(acc, a, b);
