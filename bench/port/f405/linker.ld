@@ -31,6 +31,8 @@ SECTIONS
     _bench_measured = .;
     *(.bench_measured.text .bench_measured.rodata)
     *(.text .text* .rodata .rodata*)
+    KEEP(*(.init))
+    KEEP(*(.fini))
     . = ALIGN(4);
     _etext = .;
   } > FLASH
@@ -38,6 +40,14 @@ SECTIONS
   .ARM.exidx :
   {
     *(.ARM.exidx* .gnu.linkonce.armexidx.*)
+  } > FLASH
+
+  .preinit_array :
+  {
+    . = ALIGN(4);
+    __preinit_array_start = .;
+    KEEP(*(.preinit_array*))
+    __preinit_array_end = .;
   } > FLASH
 
   .init_array :
