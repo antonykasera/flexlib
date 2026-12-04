@@ -77,6 +77,9 @@ fm_q31 fd_fir_sample_q31(FD_FirQ31 *f, fm_q31 x);
  * Block floating point on the q31 kernel, one rounding per output:
  * $|y - sum h x| <= 0.5 ulp(y) + 2^-31 sum |h| (X + sum |x|)$, X the largest
  * $|x|$ within $2 (ntaps + chunk)$ inputs. A NaN or inf: ntaps outputs NaN.
+ * With an FPU, one rounding per tap, $|y - sum h x| <= ntaps (2^-24 sum |h x| +
+ * 2^-149)$, under the reset FPSCR (round to nearest, no flush to zero). A NaN or
+ * inf then reaches the next ntaps outputs, and `state` is unused.
  * @{
  */
 

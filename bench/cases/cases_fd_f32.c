@@ -80,6 +80,9 @@ static fm_q31 fhq[T], fst[T - 1U + BLK];
 static float fxs[T - 1U + BLK];
 static FD_FirF32 fir;
 static int32_t bhm[T], bhe[T], bxm[T - 1U + BLK], bxe[T - 1U + BLK];
+#if FX_FPU_PATH
+static float hr[T], f1s[T - 1U + BLK];
+#endif
 
 static void fir_init(void) {
   static bool done;
@@ -97,6 +100,11 @@ static void fir_init(void) {
     memcpy(&b, &hf[T - 1U - k], sizeof b);
     bhm[k] = fm_unp_f32(b, 5U, &bhe[k], &bad);
   }
+#if FX_FPU_PATH
+  for (unsigned k = 0U; k < T; k++) {
+    hr[k] = hf[T - 1U - k];
+  }
+#endif
 }
 
 static inline uint32_t in_off_f(uint32_t u) {
@@ -117,6 +125,9 @@ static void fprep(void) {
   fir.fir.w = fir.fir.len;
   memset(bxm, 0, sizeof bxm);
   memset(bxe, 0, sizeof bxe);
+#if FX_FPU_PATH
+  memset(f1s, 0, sizeof f1s);
+#endif
 }
 
 static void fprep_one(void) {
@@ -152,6 +163,101 @@ BENCH_CALL static void fir_b(const float *x, float *y) {
 FBLOCK(b_fir, fd_fir_f32(&fir, pool + x, work.f, BLK))
 FBLOCK(b_fir_b, fir_b(pool + x, work.f))
 
+#if FX_FPU_PATH
+BENCH_CALL static void fir_p1(const float *x, float *y) {
+  float *s = f1s;
+  FX_OPAQUE(s);
+  for (uint32_t i = 0U; i < T - 1U; i++) {
+    s[i] = s[i + BLK];
+  }
+  for (uint32_t i = 0U; i < BLK; i++) {
+    s[T - 1U + i] = x[i];
+  }
+  for (uint32_t j = 0U; j < BLK; j++) {
+    float a = 0.0f;
+    for (uint32_t k = 0U; k < T; k++) {
+      a = fx_fmaf(hr[k], s[j + k], a);
+    }
+    y[j] = a;
+  }
+}
+
+FBLOCK(b_fir_p1, fir_p1(pool + x, work.f))
+
+BENCH_CALL static void fir_ma(const float *x, float *y) {
+  float *s = f1s;
+  FX_OPAQUE(s);
+  for (uint32_t i = 0U; i < T - 1U; i++) {
+    s[i] = s[i + BLK];
+  }
+  for (uint32_t i = 0U; i < BLK; i++) {
+    s[T - 1U + i] = x[i];
+  }
+  for (uint32_t j = 0U; j < BLK; j += 4U) {
+    const float *p = s + j;
+    float a0 = 0.0f, a1 = 0.0f, a2 = 0.0f, a3 = 0.0f;
+    float x0 = p[0], x1 = p[1], x2 = p[2];
+    for (uint32_t k = 0U; k < T; k++) {
+      float c = hr[k], x3 = p[k + 3U];
+      a0 += c * x0;
+      a1 += c * x1;
+      a2 += c * x2;
+      a3 += c * x3;
+      x0 = x1;
+      x1 = x2;
+      x2 = x3;
+    }
+    y[j] = a0;
+    y[j + 1U] = a1;
+    y[j + 2U] = a2;
+    y[j + 3U] = a3;
+  }
+}
+
+FBLOCK(b_fir_ma, fir_ma(pool + x, work.f))
+
+#define U4(M)                                                                  \
+  BENCH_CALL static void fir_u4##M(const float *x, float *y) {                 \
+    float *s = f1s;                                                            \
+    FX_OPAQUE(s);                                                              \
+    for (uint32_t i = 0U; i < T - 1U; i++) {                                   \
+      s[i] = s[i + BLK];                                                       \
+    }                                                                          \
+    for (uint32_t i = 0U; i < BLK; i++) {                                      \
+      s[T - 1U + i] = x[i];                                                    \
+    }                                                                          \
+    for (uint32_t j = 0U; j < BLK; j += 4U) {                                  \
+      const float *p = s + j;                                                  \
+      float a0 = 0.0f, a1 = 0.0f, a2 = 0.0f, a3 = 0.0f;                        \
+      float x0 = p[0], x1 = p[1], x2 = p[2];                                   \
+      for (uint32_t k = 0U; k < T; k += 4U) {                                  \
+        float c0 = hr[k], c1 = hr[k + 1U], c2 = hr[k + 2U], c3 = hr[k + 3U];   \
+        float x3 = p[k + 3U], x4 = p[k + 4U], x5 = p[k + 5U], x6 = p[k + 6U];  \
+        a0 = M(c0, x0, a0); a1 = M(c0, x1, a1);                                \
+        a2 = M(c0, x2, a2); a3 = M(c0, x3, a3);                                \
+        a0 = M(c1, x1, a0); a1 = M(c1, x2, a1);                                \
+        a2 = M(c1, x3, a2); a3 = M(c1, x4, a3);                                \
+        a0 = M(c2, x2, a0); a1 = M(c2, x3, a1);                                \
+        a2 = M(c2, x4, a2); a3 = M(c2, x5, a3);                                \
+        a0 = M(c3, x3, a0); a1 = M(c3, x4, a1);                                \
+        a2 = M(c3, x5, a2); a3 = M(c3, x6, a3);                                \
+        x0 = x4;                                                               \
+        x1 = x5;                                                               \
+        x2 = x6;                                                               \
+      }                                                                        \
+      y[j] = a0;                                                               \
+      y[j + 1U] = a1;                                                          \
+      y[j + 2U] = a2;                                                          \
+      y[j + 3U] = a3;                                                          \
+    }                                                                          \
+  }
+#define MA(c, x, a) ((a) + (c) * (x))
+U4(fx_fmaf)
+U4(MA)
+
+FBLOCK(b_fir_u4f, fir_u4fx_fmaf(pool + x, work.f))
+FBLOCK(b_fir_u4m, fir_u4MA(pool + x, work.f))
+#endif
 BENCH_UNARY_DEF(b_fir_sample, uint32_t, in_off_f, float,
                 fd_fir_sample_f32(&fir, pool[x]), (void)0, fprep_one())
 
@@ -294,6 +400,19 @@ BENCH_CALL static float dot_k(const float *a, const float *b, uint32_t n) {
   return s + c;
 }
 
+BENCH_CALL static float dot_ma(const float *a, const float *b, uint32_t n) {
+  float s0 = 0.0f, s1 = 0.0f, s2 = 0.0f, s3 = 0.0f;
+  for (uint32_t i = 0U; i < n; i += 4U) {
+    s0 += a[i] * b[i];
+    s1 += a[i + 1U] * b[i + 1U];
+    s2 += a[i + 2U] * b[i + 2U];
+    s3 += a[i + 3U] * b[i + 3U];
+  }
+  return (s0 + s1) + (s2 + s3);
+}
+
+BENCH_UNARY(b_dot_ma, uint32_t, in_off, float,
+            dot_ma(pool + x, pool + 64U + x, BLK))
 BENCH_UNARY(b_dot_p1, uint32_t, in_off, float,
             dot_p1(pool + x, pool + 64U + x, BLK))
 BENCH_UNARY(b_dot_k, uint32_t, in_off, float,
@@ -330,6 +449,14 @@ static const BenchCase cases[] = {
     {"fd_bfp_to_f32, 256 floats", "flexlib", b_to_f32, true},
     {"fd_fir_f32, 32 taps x 64", "flexlib", b_fir, true},
     {"fir f32 exact sum per product (B)", "candidate", b_fir_b, true},
+#if FX_FPU_PATH
+    {"fir f32, one output a pass", "candidate", b_fir_p1, true},
+    {"fir f32, four outputs a pass, VMUL and VADD", "candidate", b_fir_ma, true},
+    {"fir f32, four outputs and four taps a pass, VFMA", "candidate", b_fir_u4f,
+     true},
+    {"fir f32, four outputs and four taps a pass, VMUL and VADD", "candidate",
+     b_fir_u4m, true},
+#endif
     {"fd_fir_sample_f32, 32 taps", "flexlib", b_fir_sample, true},
     {"fd_cfft_f32, 256", "flexlib", b_cfft, true},
     {"fd_icfft_f32, 256", "flexlib", b_icfft, true},
@@ -342,6 +469,7 @@ static const BenchCase cases[] = {
     {"fd_rms_f32, 64", "flexlib", b_rms, true},
 #if FX_FPU_PATH
     {"dot f32 64, one accumulator", "candidate", b_dot_p1, true},
+    {"dot f32 64, four sums, VMUL and VADD", "candidate", b_dot_ma, true},
     {"dot f32 64, compensated (Dot2)", "candidate", b_dot_k, true},
 #endif
     {"fd_biquad_f32, 4 x 64", "flexlib", b_biquad, true},

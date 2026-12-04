@@ -40,6 +40,9 @@ fd_sum_f32      no-calls  vadd.f32
 fd_mean_f32     no-calls  vdiv.f32
 fd_rms_f32      no-calls  vsqrt.f32
 
+# The float FIR runs on the FPU without calls
+fd_fir_f32      no-calls  vfma.f32
+
 # Weights in rows take fnn_dense's SMLAD loops
 dense_r4        no-calls  smlad sxtb16
 dense_r2x2      no-calls  smlad sxtb16

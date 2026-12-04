@@ -48,22 +48,33 @@ static void check(uint32_t t, uint32_t n, uint32_t c) {
       for (uint32_t q = lo; q < j + c && q < n; q++) {
         xm = fmax(xm, fabs((double)x[q]));
       }
+#if !FX_FPU_PATH
       if (j == i + m - 1U && !(ldexp(1.0, f.es) <= fmax(2.0 * xm, 0x1p-125))) {
         ASSERT_TRUE(ldexp(1.0, f.es) <= fmax(2.0 * xm, 0x1p-125));
         printf("    t %u c %u at %u: E %d, X %g\n", t, c, j, f.es, xm);
         return;
       }
+#endif
       f128 s = 0;
-      double sx = 0.0;
+      double sx = 0.0, shx = 0.0;
       for (uint32_t k = 0U; k < t && k <= j; k++) {
         s += (f128)((double)h[k] * (double)x[j - k]);
         sx += fabs((double)x[j - k]);
+        shx += fabs((double)h[k] * (double)x[j - k]);
       }
       float want = (float)s;
       double err = fabs((double)((f128)y[j] - s));
       float a = fabsf(y[j]);
       double ulp = (double)(nextafterf(a, INFINITY) - a);
+#if FX_FPU_PATH
+      double bound = (double)t * (0x1p-24 * shx + 0x1p-149);
+      (void)ulp;
+      (void)sx;
+      (void)sh;
+#else
       double bound = 0.5 * ulp + 0x1p-31 * sh * (xm + sx);
+      (void)shx;
+#endif
       if (!(err <= bound)) {
         ASSERT_TRUE(err <= bound);
         printf("    t %u c %u at %u: got %.9g want %.9g (E %d)\n", t, c, j,
@@ -169,7 +180,7 @@ void test_fd_fir_f32_nonfinite(void) {
   fd_fir_f32(&f, x2, y2, 300U);
   for (uint32_t i = 0U; i < 300U; i++) {
     bool spoilt = (i >= 10U && i < 18U) || (i >= 100U && i < 111U);
-    ASSERT_TRUE((isnan(y2[i]) != 0) == spoilt);
+    ASSERT_TRUE((isfinite(y2[i]) == 0) == spoilt);
   }
   x[10] = 0.0f;
   x[100] = 0.0f;
@@ -177,7 +188,7 @@ void test_fd_fir_f32_nonfinite(void) {
   fd_fir_init_f32(&f, h, hq, 8U, xs, st, FD_FIR_STATE_LEN(8U, 64U));
   fd_fir_f32(&f, x, y, 300U);
   for (uint32_t i = 0U; i < 300U; i++) {
-    if (!isnan(y2[i])) {
+    if (isfinite(y2[i])) {
       ASSERT_NEAR(y2[i], y[i], 1e-6);
     }
   }
@@ -203,6 +214,7 @@ void test_fd_fir_f32_state(void) {
 }
 
 void test_fd_fir_f32_coef_exp(void) {
+#if !FX_FPU_PATH
   static const float h1[] = {0.75f}, h3[] = {0.75f, 0.75f, 0.5f};
   static float h32[32];
   for (uint32_t k = 0U; k < 32U; k++) {
@@ -215,9 +227,11 @@ void test_fd_fir_f32_coef_exp(void) {
   ASSERT_EQ(f.eh, 1); /* sum exactly 2 at e = 0 */
   fd_fir_init_f32(&f, h32, hq, 32U, xs, st, FD_FIR_STATE_LEN(32U, 8U));
   ASSERT_EQ(f.eh, 4);
+#endif
 }
 
 void test_fd_fir_f32_exp_schedule(void) {
+#if !FX_FPU_PATH
   static const float h4[] = {0.25f, 0.25f, 0.25f, 0.25f};
   static const float loud[3] = {1.0f, 0.5f, -0.75f};
   static const float quiet[3] = {0x1p-10f, -0x1p-11f, 0x1p-12f};
@@ -236,4 +250,5 @@ void test_fd_fir_f32_exp_schedule(void) {
     fd_fir_f32(&f, i < 2U ? loud : quiet, out, 3U);
     ASSERT_EQ(f.es, want2[i]);
   }
+#endif
 }

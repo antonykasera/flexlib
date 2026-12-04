@@ -107,11 +107,11 @@ functions (`FX_EMULATE_FPU`). The cases, references and units are those of
 | FIR q31, 32 taps | flexdsp | 10^6 random samples, Hamming lowpass | 0.5 | 0.25 | -8.1e-05 |
 | FIR q31, 32 taps | CMSIS-DSP | 10^6 random samples, Hamming lowpass | 1 | 0.5 | -0.5 |
 | FIR q31, 32 taps (fast) | CMSIS-DSP | 10^6 random samples, Hamming lowpass | 17 | 2.61 | -0.005 |
-| FIR f32, 32 taps | flexdsp | 10^6 samples of white noise, Hamming lowpass | 5.42e+04 | 0.365 | -0.063 |
+| FIR f32, 32 taps | flexdsp | 10^6 samples of white noise, Hamming lowpass | 3.42e+04 | 2.88 | +0.00088 |
 | FIR f32, 32 taps | CMSIS-DSP | 10^6 samples of white noise, Hamming lowpass | 5.41e+05 | 4.38 | +0.65 |
-| FIR f32, 32 taps | flexdsp | the same in 300-sample bursts 42 dB apart | 5.42e+04 | 0.761 | -0.07 |
+| FIR f32, 32 taps | flexdsp | the same in 300-sample bursts 42 dB apart | 4.03e+04 | 2.9 | -0.065 |
 | FIR f32, 32 taps | CMSIS-DSP | the same in 300-sample bursts 42 dB apart | 5.41e+05 | 4.42 | +0.62 |
-| FIR f32, 32 taps | flexdsp | the same in 300-sample bursts 120 dB apart | 1.12e+08 | 3.39e+03 | -1.6e+02 |
+| FIR f32, 32 taps | flexdsp | the same in 300-sample bursts 120 dB apart | 3.42e+04 | 2.84 | -0.029 |
 | FIR f32, 32 taps | CMSIS-DSP | the same in 300-sample bursts 120 dB apart | 5.41e+05 | 4.44 | +0.7 |
 | biquad f32, Butterworth 8, fc 0.1 | flexdsp | 10^6 samples of white noise | 3.56e+05 | 7.94 | +0.31 |
 | biquad f32, Butterworth 8, fc 0.1 | CMSIS-DSP | 10^6 samples of white noise (DF2T) | 1.6e+06 | 20.8 | -0.33 |
