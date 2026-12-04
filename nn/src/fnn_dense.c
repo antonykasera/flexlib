@@ -9,6 +9,7 @@
 #include "fnn_dense.h"
 #include "fnn_internal.h"
 #include "fnn_quant.h"
+#include "fx_arch.h"
 #include <stddef.h>
 #include <string.h>
 
@@ -17,6 +18,21 @@
 typedef uint32_t __attribute__((may_alias)) Word;
 
 typedef void Rows(const int8_t *x, const int8_t *w, uint32_t n, uint32_t *sum);
+
+#if FX_DSP_PATH
+FX_INLINE int32_t word(const int8_t *p) {
+  int32_t v;
+  memcpy(&v, p, 4U);
+  return v;
+}
+
+/* Bytes 0 and 2 of x and w meet in one SMLAD, and bytes 1 and 3 in the
+ * other. */
+FX_INLINE uint32_t mac4(uint32_t a, int32_t xe, int32_t xo, int32_t q) {
+  int32_t s = fx_smlad((int32_t)a, xe, fx_sxtb16(q));
+  return (uint32_t)fx_smlad(s, xo, fx_sxtb16_ror8(q));
+}
+#endif
 
 /* Eight packed rows: one double word of weights per input. */
 static NOINLINE void dense_r8(const int8_t *x, const int8_t *w, uint32_t n,
@@ -68,7 +84,21 @@ static NOINLINE void dense_r4(const int8_t *x, const int8_t *w, uint32_t n,
                               uint32_t *sum) {
   const int8_t *w0 = w, *w1 = w + n, *w2 = w1 + n, *w3 = w2 + n;
   uint32_t a0 = sum[0], a1 = sum[1], a2 = sum[2], a3 = sum[3];
-  for (uint32_t i = 0U; i < n; i++) {
+  uint32_t i = 0U;
+#if FX_DSP_PATH
+  const uint32_t n2 = 2U * n, n3 = 3U * n;
+  for (const int8_t *p = w, *end = x + (n & ~3U); x != end; x += 4, p += 4) {
+    int32_t v = word(x);
+    int32_t xe = fx_sxtb16(v), xo = fx_sxtb16_ror8(v);
+    a0 = mac4(a0, xe, xo, word(p));
+    a1 = mac4(a1, xe, xo, word(p + n));
+    a2 = mac4(a2, xe, xo, word(p + n2));
+    a3 = mac4(a3, xe, xo, word(p + n3));
+  }
+  i = n & ~3U;
+  x -= i;
+#endif
+  for (; i < n; i++) {
     int32_t xi = x[i];
     a0 += (uint32_t)(xi * w0[i]);
     a1 += (uint32_t)(xi * w1[i]);

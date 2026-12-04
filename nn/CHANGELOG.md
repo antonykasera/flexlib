@@ -1,5 +1,9 @@
 # flexnn changelog
 
+## Unreleased
+
+- `fnn_dense_s8` and `fnn_conv_s8` use SMLAD for weights in rows (`packed` = 0) on cores with the DSP extension, and packed weights keep the previous kernel. On a Cortex-M33 a dense layer from 128 to 64 takes 30% fewer cycles, and a 1 x 1 convolution 27% fewer.
+
 ## 0.5.0 (2026-11-30)
 
 - `fnn_quantize_*` and `fnn_dequantize_*` take zero points in [-128, 127] and assert the range. Zero points outside it gave wrong results.

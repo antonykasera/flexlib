@@ -7,13 +7,15 @@ HOST_CFLAGS = $(STD) $(WARN) $(WERROR) -O2 -g \
               -include test/host/test_trap.h
 TEST_SRCS   = $(wildcard test/host/*.c) $(LIB_SRCS)
 
-HOST_RUNNERS           = all crc_small dsp fft4096 round_away round_gemmlowp round_tflite
+HOST_RUNNERS           = all crc_small dsp nn_dsp fft4096 round_away round_gemmlowp round_tflite
 HOST_SHARDS_all        = 0 1 2 3 4 5 6 7 8 9 10 11
 HOST_SHARDS_dsp        = 0 1 2
 HOST_DEFS_crc_small    = -DFU_CRC_SMALL
 HOST_TESTS_crc_small   = fu_crc
 HOST_DEFS_dsp          = -DFX_EMULATE_DSP
 HOST_TESTS_dsp         = fd_
+HOST_DEFS_nn_dsp       = -DFX_EMULATE_DSP
+HOST_TESTS_nn_dsp      = fnn_
 HOST_DEFS_fft4096      = -DFD_FFT_MAX=4096
 HOST_TESTS_fft4096     = fd_fft
 HOST_DEFS_round_away   = -DFNN_ROUNDING=FNN_ROUND_AWAY

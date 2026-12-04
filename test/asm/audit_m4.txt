@@ -28,3 +28,6 @@ fd_fft31_cfft      !udiv
 
 # fx_fmaf: one fused multiply-add on the FPU
 probe_fmaf      max=3  vfma.f32 !call=fmaf
+
+# Weights in rows take fnn_dense's SMLAD loop
+dense_r4        no-calls  smlad sxtb16
