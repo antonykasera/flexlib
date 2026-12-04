@@ -316,14 +316,15 @@ def lower_fully_connected(op, T, ctx):
     folded = [wrap32(bias[c] - zx * wsum[c]) for c in range(n_out)]
     mult, rsh = _channel_quant(op, x, w, y, n_out)
     lo, hi = act_range(o.FusedActivationFunction(), y.scale[0], zy)
-    n = op.idx
-    decls = (_array("int8_t", f"w{n}", pack_rows(w.data), align=True) +
+    n, packed = op.idx, 0 if ctx["rows"] else 1
+    data = pack_rows(w.data) if packed else w.data.reshape(-1).tolist()
+    decls = (_array("int8_t", f"w{n}", data, align=True) +
              _array("int32_t", f"b{n}", folded, per_line=8) + _quant(n, mult, rsh) +
-             f"static const FNN_Dense l{n} = {{w{n}, b{n}, {n_in}u, {n_out}u, 1u, "
+             f"static const FNN_Dense l{n} = {{w{n}, b{n}, {n_in}u, {n_out}u, {packed}u, "
              f"{{m{n}, r{n}, {len(mult)}u}}, {{{zy}, {lo}, {hi}}}}};\n")
     return Layer(op, "dense", [x.idx], [y.idx], decls,
                  f"fnn_dense_s8(&l{n}, {{x0}}, {{y}});",
-                 w.data.size + 9 * n_out, n_in * n_out, packed=True)
+                 w.data.size + 9 * n_out, n_in * n_out, packed=packed)
 
 
 def _window(op, x_t, y_t, k_h, k_w, o, ctx):
@@ -372,18 +373,19 @@ def lower_conv(op, T, ctx):
     lo, hi = act_range(o.FusedActivationFunction(), y.scale[0], zy)
     n, rows = op.idx, w.data.reshape(oc, -1)
     top = int(np.abs(rows.astype(np.int32)).max())
-    packed = PACK_S2 if top <= 1 else PACK_S4 if top <= 7 else 1
-    data = pack_rows(rows) if packed == 1 else pack_sub(rows, packed)
+    packed = PACK_S2 if top <= 1 else PACK_S4 if top <= 7 else 0 if ctx["rows"] else 1
+    data = (rows.reshape(-1).tolist() if packed == 0 else pack_rows(rows) if packed == 1
+            else pack_sub(rows, packed))
     decls = (_array("int8_t", f"w{n}", data, align=True) +
              _array("int32_t", f"b{n}", folded, per_line=8) + _quant(n, mult, rsh) +
              f"static const FNN_Conv l{n} = {{w{n}, b{n}, {{{h}u, {iw}u, {c}u}}, "
              f"{{{oh}u, {ow}u, {oc}u}}, {kh}u, {kw}u, {sh}u, {sw}u, {pt}u, {pl}u, "
-             f"{PACK_NAMES.get(packed, '1u')}, {zx}, {{m{n}, r{n}, {len(mult)}u}}, "
+             f"{PACK_NAMES.get(packed, f'{packed}u')}, {zx}, {{m{n}, r{n}, {len(mult)}u}}, "
              f"{{{zy}, {lo}, {hi}}}}};\n")
     k = kh * kw * c
     return Layer(op, "conv", [xin.idx], [y.idx], decls,
                  f"fnn_conv_s8(&l{n}, {{x0}}, {{y}}, {{s}});", len(data) + 9 * oc,
-                 oh * ow * oc * k, scratch=k if packed == 1 else sub_scratch(k),
+                 oh * ow * oc * k, scratch=k if packed < PACK_S4 else sub_scratch(k),
                  packed=packed, geom=(h, iw, c, oh, ow, oc, kh, kw, sh, sw, pt, pl))
 
 
@@ -1292,7 +1294,7 @@ def emit(name, src, tensors, layers, p, inputs, outputs, step=None):
     return "".join(h), "".join(c), None
 
 
-def convert(path, out_dir, name=None, tflite_tables=False, stream=False):
+def convert(path, out_dir, name=None, tflite_tables=False, stream=False, rows=False):
     """Converts path into out_dir/<name>.h and .c; returns the name and a
     report."""
     tensors, ops, inputs, outputs = load(path)
@@ -1304,7 +1306,8 @@ def convert(path, out_dir, name=None, tflite_tables=False, stream=False):
                                "convert with int8 inputs and outputs")
     rest, v = fold(tensors, ops, outputs)
     rest, pads = fold_pads(tensors, rest, outputs, v)
-    ctx = {"T": tensors, "v": v, "pad": pads, "tflite_tables": tflite_tables}
+    ctx = {"T": tensors, "v": v, "pad": pads, "tflite_tables": tflite_tables,
+           "rows": rows}
     lowered = lower(tensors, rest, ctx)
 
     def best(layers, ins=inputs):
@@ -1367,7 +1370,7 @@ def convert(path, out_dir, name=None, tflite_tables=False, stream=False):
 ROUNDING = {"up": 0, "away": 1, "gemmlowp": 2, "tflite": 3}
 
 
-def build(c_dir, name, rounding, lib_dir):
+def build(c_dir, name, rounding, lib_dir, defines=()):
     """Compiles the generated C with flexnn into a shared library."""
     srcs = [str(Path(c_dir) / f"{name}.c")]
     for d in ("nn", "math", "utils"):
@@ -1377,14 +1380,16 @@ def build(c_dir, name, rounding, lib_dir):
     lib = Path(lib_dir) / f"lib{name}_{rounding}.so"
     cmd = (["cc", "-std=c11", "-O2", "-fPIC", "-shared", "-Wall", "-Wextra",
             "-Wshadow", "-Wconversion", "-Wsign-conversion", "-Werror",
-            f"-DFNN_ROUNDING={ROUNDING[rounding]}"] + inc + srcs + ["-lm", "-o", str(lib)])
+            f"-DFNN_ROUNDING={ROUNDING[rounding]}", *defines] + inc + srcs +
+           ["-lm", "-o", str(lib)])
     r = subprocess.run(cmd, capture_output=True, text=True)
     if r.returncode != 0:
         raise ConvertError("the generated C does not build:\n" + r.stderr)
     return lib
 
 
-def check(path, c_dir, name, rounding="tflite", runs=200, seed=0, feeds=None):
+def check(path, c_dir, name, rounding="tflite", runs=200, seed=0, feeds=None,
+          defines=()):
     """Runs the model in the TFLite interpreter's reference kernels and in the
     generated C; returns (outputs compared, outputs that differ)."""
     import ctypes
@@ -1397,7 +1402,7 @@ def check(path, c_dir, name, rounding="tflite", runs=200, seed=0, feeds=None):
         rng = np.random.default_rng(seed)
         feeds = [rng.integers(-128, 128, di["shape"], dtype=np.int8) for _ in range(runs)]
     with tempfile.TemporaryDirectory() as tmp:
-        lib = ctypes.CDLL(str(build(c_dir, name, rounding, tmp)))
+        lib = ctypes.CDLL(str(build(c_dir, name, rounding, tmp, defines)))
         fn = getattr(lib, f"{name}_run")
         fn.argtypes = [ctypes.c_void_p] * 3
         n_out = int(np.prod(do["shape"]))
@@ -1464,12 +1469,16 @@ def main(argv=None):
                     help="also write <name>_step, which runs the model one input "
                          "column at a time; with --check, compare it with the "
                          "batch run")
+    ap.add_argument("--rows", action="store_true",
+                    help="write int8 weights in rows (packed = 0), which cores "
+                         "with the DSP extension run with SMLAD")
     ap.add_argument("--tflite-tables", action="store_true",
                     help="read activation tables from the TFLite interpreter "
                          "instead of computing them exactly")
     a = ap.parse_args(argv)
     try:
-        name, report = convert(a.model, a.out, a.name, a.tflite_tables, a.stream)
+        name, report = convert(a.model, a.out, a.name, a.tflite_tables, a.stream,
+                               a.rows)
         print(report)
         if a.check:
             feeds = None

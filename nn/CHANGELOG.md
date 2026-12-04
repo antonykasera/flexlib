@@ -4,6 +4,7 @@
 
 - `fnn_dense_s8` and `fnn_conv_s8` use SMLAD for weights in rows (`packed` = 0) on cores with the DSP extension, and packed weights keep the previous kernel. On a Cortex-M33 a dense layer from 128 to 64 takes 30% fewer cycles.
 - `fnn_conv_s8` with weights in rows runs two output pixels a pass on cores with the DSP extension when the filter is one row high, which includes 1 x 1 and conv1d layers. On a Cortex-M33 a 1 x 1 convolution takes 39% fewer cycles than in 0.5.0.
+- `fnn_tflite.py --rows` writes int8 weights in rows for cores with the DSP extension. On a Cortex-M33 model R2 takes 19% fewer cycles than with packed weights.
 
 ## 0.5.0 (2026-11-30)
 

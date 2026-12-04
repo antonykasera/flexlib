@@ -1059,6 +1059,34 @@ def case_net(name, make, runs, out_dir, seed, tflite_tables=False):
     return name, n, bad
 
 
+PACKED_LAYER = re.compile(r"FNN_Dense l\d+ = \{w\d+, b\d+, \d+u, \d+u, 1u,|"
+                          r"FNN_Conv l\d+ = \{w\d+, b\d+, (?:\{[^}]*\}, ){2}"
+                          r"(?:\d+u, ){6}1u,")
+
+
+def case_rows(name, make, runs, out_dir, seed, stream=False):
+    path = Path(out_dir) / f"rows{seed}.tflite"
+    path.write_bytes(make(np.random.default_rng(seed)))
+    cname = fnn_tflite.convert(path, out_dir, name=f"packed{seed}")[0]
+    packed = len(PACKED_LAYER.findall((Path(out_dir) / f"{cname}.c").read_text()))
+    cname = fnn_tflite.convert(path, out_dir, name=f"rows{seed}", stream=stream,
+                               rows=True)[0]
+    bad = [fnn_tflite.check(path, out_dir, cname, "tflite", runs=runs, seed=seed,
+                            defines=d)[1] for d in ((), ("-DFX_EMULATE_DSP",))]
+    if stream:
+        bad.append(fnn_tflite.check_stream(out_dir, cname, "tflite", windows=40,
+                                           seed=seed)[1])
+    n = runs * int(np.prod(fnn_tflite.load(path)[0][fnn_tflite.load(path)[3][0]].shape))
+    left = len(PACKED_LAYER.findall((Path(out_dir) / f"{cname}.c").read_text()))
+    return name, n, bad, packed == 0 or left != 0
+
+
+ROWS = (("R2, weights in rows, streamed too", net_r2, 100, True),
+        ("R5, weights in rows", net_r5, 100, False),
+        ("R3, weights in rows", net_r3, 20, False),
+        ("joins along a row, weights in rows", net_rows, 100, False))
+
+
 # Scales where a multiplier from the float32 product rounds some sums apart.
 def net_stream(rng):
     """A random causal 1-D model narrowed to one column, then a random head."""
@@ -1531,6 +1559,13 @@ def main():
                             models, 130, tflite_tables=True)
     print(f"{name:58} {n:8}  " + "  ".join(f"{b:8}" for b in bad))
     failed |= bad[TFLITE] != 0
+    print(f"\n{'weights in rows, FNN_ROUND_TFLITE':58} {'outputs':>8}  {'plain':>8}  "
+          f"{'DSP':>8}  {'stream':>8}")
+    for i, (name, make, runs, stream) in enumerate(ROWS):
+        name, n, bad, wrong = case_rows(name, make, runs, models, 230 + i, stream)
+        print(f"{name:58} {n:8}  " + "  ".join(f"{b:8}" for b in bad) +
+              ("  layers left packed" if wrong else ""))
+        failed |= any(bad) or wrong
     print(f"\n{'arena for each model, in bytes':58} {'arena':>8}  {'live':>8}  {'wanted':>8}")
     for name, arena, bound, want in case_arenas(models):
         print(f"{name:58} {arena:8}  {bound:8}  {want:8}")
