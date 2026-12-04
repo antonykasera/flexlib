@@ -166,6 +166,11 @@ builds windowed-sinc lowpass, highpass, bandpass and bandstop filters, and
 output. After the input level drops by more than 42 dB, about one chunk of
 outputs carries fewer bits than float.
 
+On cores with the DSP extension, `fd_fir_q15` with sum |h| < 2 takes two taps
+an instruction (SMLADX), with the same results. On an STM32H562 at 250 MHz
+(`-O2`, instruction cache warm), 32 taps over 64 samples take 4125 cycles, 24%
+fewer than without the extension.
+
 On cores with an FPU, `fd_fir_f32` uses it, with one rounding per tap and the
 bound in `fd_fir.h`. On an STM32H562 at 250 MHz (`-O2`, instruction cache
 warm), 32 taps over 64 samples take 8728 cycles, 25% fewer than without the

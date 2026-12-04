@@ -9,6 +9,7 @@
 #include "fd_fir.h"
 #include "fd_fir_core.h"
 #include "fm_float.h"
+#include <string.h>
 
 /* ---- the coefficients' gain ---- */
 
@@ -68,6 +69,61 @@ void fd_fir_reset_q31(FD_FirQ31 *f) {
   f->w = f->ntaps - 1U;
 }
 
+#if FX_DSP_PATH
+FX_INLINE int32_t ld15x2(const fm_q15 *p) {
+  int32_t v;
+  memcpy(&v, p, 4U);
+  return v;
+}
+
+/* SMLADX crosses taps (h[t - 2 - k], h[t - 1 - k]) with samples k and k + 1.
+ * The int32 sums are exact under the sum rule, whatever the order of terms. */
+static void k15p(const fm_q15 *h, uint32_t t, const fm_q15 *b, fm_q15 *y,
+                 uint32_t m) {
+  for (; m != 0U; m -= 4U) {
+    int32_t a0 = 0, a1 = 0, a2 = 0, a3 = 0;
+    int32_t x0 = ld15x2(b), x1 = ld15x2(b + 1);
+    uint32_t k = 0U;
+    for (; k + 4U <= t; k += 4U) {
+      int32_t c0 = ld15x2(h + (t - 2U - k)), c1 = ld15x2(h + (t - 4U - k));
+      int32_t x2 = ld15x2(b + k + 2U), x3 = ld15x2(b + k + 3U);
+      a0 = fx_smladx(a0, c0, x0);
+      a1 = fx_smladx(a1, c0, x1);
+      a2 = fx_smladx(a2, c0, x2);
+      a3 = fx_smladx(a3, c0, x3);
+      x0 = ld15x2(b + k + 4U);
+      x1 = ld15x2(b + k + 5U);
+      a0 = fx_smladx(a0, c1, x2);
+      a1 = fx_smladx(a1, c1, x3);
+      a2 = fx_smladx(a2, c1, x0);
+      a3 = fx_smladx(a3, c1, x1);
+    }
+    if (k + 2U <= t) {
+      int32_t c0 = ld15x2(h + (t - 2U - k));
+      int32_t x2 = ld15x2(b + k + 2U), x3 = ld15x2(b + k + 3U);
+      a0 = fx_smladx(a0, c0, x0);
+      a1 = fx_smladx(a1, c0, x1);
+      a2 = fx_smladx(a2, c0, x2);
+      a3 = fx_smladx(a3, c0, x3);
+      k += 2U;
+    }
+    if (k < t) {
+      const int32_t c = h[0];
+      a0 = (int32_t)((uint32_t)a0 + (uint32_t)(c * b[k]));
+      a1 = (int32_t)((uint32_t)a1 + (uint32_t)(c * b[k + 1U]));
+      a2 = (int32_t)((uint32_t)a2 + (uint32_t)(c * b[k + 2U]));
+      a3 = (int32_t)((uint32_t)a3 + (uint32_t)(c * b[k + 3U]));
+    }
+    y[0] = out15(a0);
+    y[1] = out15(a1);
+    y[2] = out15(a2);
+    y[3] = out15(a3);
+    y += 4;
+    b += 4;
+  }
+}
+#endif
+
 void fd_fir_q15(FD_FirQ15 *f, const fm_q15 *x, fm_q15 *y, uint32_t n) {
   const uint32_t t = f->ntaps;
   while (n != 0U) {
@@ -76,7 +132,13 @@ void fd_fir_q15(FD_FirQ15 *f, const fm_q15 *x, fm_q15 *y, uint32_t n) {
     if (f->wide != 0U) {
       k15w2(f->h, 1U, false, t, b, y, 1U, m, 0U, 0U, 0U, NULL, 0);
     } else {
+#if FX_DSP_PATH
+      const uint32_t g = m & ~3U;
+      k15p(f->h, t, b, y, g);
+      k15(f->h, 1U, false, t, b + g, y + g, 1U, m - g, 0U, 0U, 0U, NULL, 0);
+#else
       k15(f->h, 1U, false, t, b, y, 1U, m, 0U, 0U, 0U, NULL, 0);
+#endif
     }
     f->w += m;
     x += m;
