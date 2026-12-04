@@ -389,6 +389,17 @@ FX_INLINE int32_t fx_sxtb16(int32_t x) {
 #endif
 }
 
+/** SXTB16 with ROR #8: bytes 1 and 3, sign-extended into a pair. */
+FX_INLINE int32_t fx_sxtb16_ror8(int32_t x) {
+#if FX_HAVE_DSP
+  int32_t r;
+  __asm__("sxtb16 %0, %1, ror #8" : "=r"(r) : "r"(x));
+  return r;
+#else
+  return fx_pack16((int8_t)(x >> 8), (int8_t)(x >> 24));
+#endif
+}
+
 #if FX_HAVE_DSP
 /** Each half clamped to n-bit signed, $1 <= n <= 16$, n constant. */
 #define FX_SSAT16(x, n) ((int32_t)__ssat16((x), (n)))

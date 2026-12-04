@@ -11,6 +11,7 @@ probe_qadd16    max=2  qadd16
 probe_qsub16    max=2  qsub16
 probe_shadd16   max=2  shadd16
 probe_sxtb16    max=2  sxtb16
+probe_sxtb16_ror8 max=2  sxtb16
 probe_ssat16x8  max=2  ssat16
 probe_smmulr    max=2  smmulr
 probe_smulwb    max=2  smulwb

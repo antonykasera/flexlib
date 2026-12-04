@@ -27,6 +27,7 @@ BENCH_BINARY(b_qsub16, int32_t, in_s32, int32_t, in_s32, int32_t,
 BENCH_BINARY(b_shadd16, int32_t, in_s32, int32_t, in_s32, int32_t,
              fx_shadd16(a, b))
 BENCH_UNARY(b_sxtb16, int32_t, in_s32, int32_t, fx_sxtb16(x))
+BENCH_UNARY(b_sxtb16_ror8, int32_t, in_s32, int32_t, fx_sxtb16_ror8(x))
 BENCH_UNARY(b_ssat16x8, int32_t, in_s32, int32_t, FX_SSAT16(x, 8))
 BENCH_BINARY(b_smmulr, int32_t, in_s32, int32_t, in_s32, int32_t,
              fx_smmulr(a, b))
@@ -44,6 +45,7 @@ static const BenchCase cases[] = {
     {"fx_qsub16", "flexlib", b_qsub16, true},
     {"fx_shadd16", "flexlib", b_shadd16, true},
     {"fx_sxtb16", "flexlib", b_sxtb16, true},
+    {"fx_sxtb16_ror8", "flexlib", b_sxtb16_ror8, true},
     {"FX_SSAT16(x, 8)", "flexlib", b_ssat16x8, true},
     {"fx_smmulr", "flexlib", b_smmulr, true},
     {"fx_smulwb", "flexlib", b_smulwb, true},

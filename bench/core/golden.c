@@ -270,6 +270,7 @@ const BenchGolden bench_golden[] = {
     {"fx_qsub16", 0xCD1A3855U},
     {"fx_shadd16", 0xF902C9CBU},
     {"fx_sxtb16", 0xDF54AF0AU},
+    {"fx_sxtb16_ror8", 0x99C8B055U},
     {"FX_SSAT16(x, 8)", 0x6887C2DDU},
     {"fx_smmulr", 0x1F72106EU},
     {"fx_smulwb", 0xD97C0485U},

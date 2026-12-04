@@ -151,6 +151,9 @@ static void check_pairs(int32_t a, int32_t b, int32_t acc) {
   int64_t b0 = (int64_t)(((uint32_t)a & 0xFFU) ^ 0x80U) - 128;
   int64_t b2 = (int64_t)((((uint32_t)a >> 16) & 0xFFU) ^ 0x80U) - 128;
   ASSERT_EQ((uint32_t)fx_sxtb16(a), ref_pair(b0, b2));
+  int64_t b1 = (int64_t)((((uint32_t)a >> 8) & 0xFFU) ^ 0x80U) - 128;
+  int64_t b3 = (int64_t)(((uint32_t)a >> 24) ^ 0x80U) - 128;
+  ASSERT_EQ((uint32_t)fx_sxtb16_ror8(a), ref_pair(b1, b3));
   ASSERT_EQ((uint32_t)FX_SSAT16(a, 8),
             ref_pair(ref_clamp(al, -128, 127), ref_clamp(ah, -128, 127)));
   ASSERT_EQ((uint32_t)FX_SSAT16(a, 16), (uint32_t)a);

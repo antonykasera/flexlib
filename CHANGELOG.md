@@ -4,6 +4,10 @@ Repository releases. Per library: [utils/CHANGELOG.md](utils/CHANGELOG.md),
 [math/CHANGELOG.md](math/CHANGELOG.md), [dsp/CHANGELOG.md](dsp/CHANGELOG.md),
 [nn/CHANGELOG.md](nn/CHANGELOG.md).
 
+## Unreleased
+
+- arch: `fx_sxtb16_ror8`, SXTB16 of bytes 1 and 3, a single instruction with the DSP extension and plain C with the same results elsewhere.
+
 ## v0.12.0 (2026-11-30)
 
 flexnn 0.5.0 and flexutils 0.1.3.
