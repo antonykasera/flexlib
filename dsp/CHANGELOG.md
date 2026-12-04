@@ -6,6 +6,7 @@
 - `fd_sum_q15`, `fd_dot_q15` and `fd_power_q15` add two products in one instruction on cores with the DSP extension, with the same results, and the q15 mean, variance, deviation and RMS use them. On a Cortex-M33 `fd_dot_q15` over 64 values takes 44% fewer cycles.
 - `fd_cmag2_q15` and `fd_cdot_q15` use SMUAD, SMLSLD and SMLALDX on cores with the DSP extension, with the same results. On a Cortex-M33 `fd_cdot_q15` over 64 values takes 58% fewer cycles.
 - `fd_fir_q15` with sum |h| < 2 takes two taps an instruction on cores with the DSP extension, with the same results. On a Cortex-M33 32 taps over 64 samples take 24% fewer cycles.
+- The q15 FIR, convolution, correlation and autocorrelation with 64-bit sums take two taps an instruction on cores with the DSP extension, with the same results. On a Cortex-M33 `fd_corr_q15` over 256 x 256 at all lags takes 42% fewer cycles.
 
 ## 0.7.0 (2026-12-05)
 

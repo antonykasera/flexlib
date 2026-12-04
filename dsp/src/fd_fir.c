@@ -9,7 +9,6 @@
 #include "fd_fir.h"
 #include "fd_fir_core.h"
 #include "fm_float.h"
-#include <string.h>
 
 /* ---- the coefficients' gain ---- */
 
@@ -70,12 +69,6 @@ void fd_fir_reset_q31(FD_FirQ31 *f) {
 }
 
 #if FX_DSP_PATH
-FX_INLINE int32_t ld15x2(const fm_q15 *p) {
-  int32_t v;
-  memcpy(&v, p, 4U);
-  return v;
-}
-
 /* SMLADX crosses taps (h[t - 2 - k], h[t - 1 - k]) with samples k and k + 1.
  * The int32 sums are exact under the sum rule, whatever the order of terms. */
 static void k15p(const fm_q15 *h, uint32_t t, const fm_q15 *b, fm_q15 *y,

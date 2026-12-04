@@ -19,6 +19,7 @@
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
+#include <string.h>
 
 /* ---- output rounding (ties up), saturated ---- */
 
@@ -177,6 +178,42 @@ FX_INLINE void k15(const fm_q15 *h, uint32_t hs, bool up, uint32_t t,
 }
 #undef G
 
+#if FX_DSP_PATH
+FX_INLINE int32_t ld15x2(const fm_q15 *p) {
+  int32_t v;
+  memcpy(&v, p, 4U);
+  return v;
+}
+
+/* Going down, SMLALDX crosses taps (h[t - 2 - k], h[t - 1 - k]) with the
+ * samples. With nl = 1, output 0 meets a zero at tap 0. */
+FX_INLINE void w2p(const fm_q15 *h, bool up, uint32_t t, const fm_q15 *b,
+                   uint32_t nl, uint32_t kr, int64_t *s0, int64_t *s1) {
+  int64_t a0 = 0, a1 = 0;
+  uint32_t k = 0U;
+  if (nl != 0U) {
+    a1 += (up ? h[0] : h[t - 1U]) * b[0];
+    k = 1U;
+  }
+  for (; k + 2U <= kr; k += 2U) {
+    const int32_t c = ld15x2(up ? h + k : h + (t - 2U - k));
+    const int32_t w0 = ld15x2(b + k - nl), w1 = ld15x2(b + k - nl + 1U);
+    a0 = up ? fx_smlald(a0, c, w0) : fx_smlaldx(a0, c, w0);
+    a1 = up ? fx_smlald(a1, c, w1) : fx_smlaldx(a1, c, w1);
+  }
+  if (k < kr) {
+    const int32_t c = up ? h[k] : h[t - 1U - k];
+    a0 += c * b[k - nl];
+    a1 += c * b[k - nl + 1U];
+  }
+  if (kr != t) {
+    a0 += (up ? h[kr] : h[t - 1U - kr]) * b[kr - nl];
+  }
+  *s0 = a0;
+  *s1 = a1;
+}
+#endif
+
 /* q15, any gain, contiguous windows: 64-bit sums, two outputs per pass */
 #define G 2U
 FX_INLINE void k15w2(const fm_q15 *h, uint32_t hs, bool up, uint32_t t,
@@ -186,31 +223,38 @@ FX_INLINE void k15w2(const fm_q15 *h, uint32_t hs, bool up, uint32_t t,
   const uint32_t top = up ? 0U : (t - 1U) * hs;
   for (; m >= 2U; m -= 2U) {
     int64_t a0 = 0, a1 = 0;
-    int32_t x0 = FIR_LD(0U), x1;
-    const fm_q15 *bp = b + 1U - nl;
-    uint32_t i = top;
     const uint32_t kr = nt == 0U ? t : (t > nt ? t - nt : 0U);
-    uint32_t k = kr;
-    for (; k >= 2U; k -= 2U) {
-      int32_t c = FIR_H(0U);
-      x1 = *bp++;
-      a0 = fx_smlal(a0, c, x0);
-      a1 = fx_smlal(a1, c, x1);
-      c = FIR_H(1U);
-      x0 = *bp++;
-      a0 = fx_smlal(a0, c, x1);
-      a1 = fx_smlal(a1, c, x0);
-      FIR_STEP(2U);
-    }
-    if (k != 0U) {
-      x1 = *bp;
-      a0 = fx_smlal(a0, FIR_H(0U), x0);
-      a1 = fx_smlal(a1, FIR_H(0U), x1);
-      FIR_STEP(1U);
-      x0 = x1;
-    }
-    if (kr != t) {
-      a0 = fx_smlal(a0, FIR_H(0U), x0);
+#if FX_DSP_PATH
+    if (hs == 1U) {
+      w2p(h, up, t, b, nl, kr, &a0, &a1);
+    } else
+#endif
+    {
+      int32_t x0 = FIR_LD(0U), x1;
+      const fm_q15 *bp = b + 1U - nl;
+      uint32_t i = top;
+      uint32_t k = kr;
+      for (; k >= 2U; k -= 2U) {
+        int32_t c = FIR_H(0U);
+        x1 = *bp++;
+        a0 = fx_smlal(a0, c, x0);
+        a1 = fx_smlal(a1, c, x1);
+        c = FIR_H(1U);
+        x0 = *bp++;
+        a0 = fx_smlal(a0, c, x1);
+        a1 = fx_smlal(a1, c, x0);
+        FIR_STEP(2U);
+      }
+      if (k != 0U) {
+        x1 = *bp;
+        a0 = fx_smlal(a0, FIR_H(0U), x0);
+        a1 = fx_smlal(a1, FIR_H(0U), x1);
+        FIR_STEP(1U);
+        x0 = x1;
+      }
+      if (kr != t) {
+        a0 = fx_smlal(a0, FIR_H(0U), x0);
+      }
     }
     if (yr != NULL) {
       yr[0] = outr(a0, rs);
