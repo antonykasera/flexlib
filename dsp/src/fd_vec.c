@@ -8,6 +8,7 @@
 
 #include "fd_vec.h"
 #include "fm_exp.h"
+#include <string.h>
 
 /* four loads before any store: in-place calls still pipeline the loads */
 #define FD_MAP1(T, x, y, n, f)                                                 \
@@ -46,6 +47,64 @@
     }                                                                          \
   } while (0)
 
+#if FX_DSP_PATH
+FX_INLINE int32_t ld2(const fm_q15 *p) {
+  int32_t v;
+  memcpy(&v, p, 4U);
+  return v;
+}
+
+FX_INLINE void st2(fm_q15 *p, int32_t v) { memcpy(p, &v, 4U); }
+
+/* f takes two q15 values packed in a word, and g takes the odd last one. */
+#define FD_MAP2W(a, b, y, n, f, g)                                             \
+  do {                                                                         \
+    for (uint32_t k_ = (n) >> 3; k_ != 0U; k_--) {                             \
+      int32_t a0 = ld2(a), a1 = ld2((a) + 2), a2 = ld2((a) + 4);               \
+      int32_t a3 = ld2((a) + 6), b0 = ld2(b), b1 = ld2((b) + 2);               \
+      int32_t b2 = ld2((b) + 4), b3 = ld2((b) + 6);                            \
+      st2(y, f(a0, b0));                                                       \
+      st2((y) + 2, f(a1, b1));                                                 \
+      st2((y) + 4, f(a2, b2));                                                 \
+      st2((y) + 6, f(a3, b3));                                                 \
+      (a) += 8;                                                                \
+      (b) += 8;                                                                \
+      (y) += 8;                                                                \
+    }                                                                          \
+    for (uint32_t k_ = ((n) >> 1) & 3U; k_ != 0U; k_--) {                      \
+      st2(y, f(ld2(a), ld2(b)));                                               \
+      (a) += 2;                                                                \
+      (b) += 2;                                                                \
+      (y) += 2;                                                                \
+    }                                                                          \
+    if (((n) & 1U) != 0U) {                                                    \
+      *(y) = g(*(a), *(b));                                                    \
+    }                                                                          \
+  } while (0)
+
+#define FD_MAP1W(x, y, n, f, g)                                                \
+  do {                                                                         \
+    for (uint32_t k_ = (n) >> 3; k_ != 0U; k_--) {                             \
+      int32_t x0 = ld2(x), x1 = ld2((x) + 2), x2 = ld2((x) + 4);               \
+      int32_t x3 = ld2((x) + 6);                                               \
+      st2(y, f(x0));                                                           \
+      st2((y) + 2, f(x1));                                                     \
+      st2((y) + 4, f(x2));                                                     \
+      st2((y) + 6, f(x3));                                                     \
+      (x) += 8;                                                                \
+      (y) += 8;                                                                \
+    }                                                                          \
+    for (uint32_t k_ = ((n) >> 1) & 3U; k_ != 0U; k_--) {                      \
+      st2(y, f(ld2(x)));                                                       \
+      (x) += 2;                                                                \
+      (y) += 2;                                                                \
+    }                                                                          \
+    if (((n) & 1U) != 0U) {                                                    \
+      *(y) = g(*(x));                                                          \
+    }                                                                          \
+  } while (0)
+#endif
+
 /* round(a b / 2^31): SMLAL from the 2^30 preload; only -1 x -1 reaches 2^30 */
 FX_INLINE fm_q31 mulr31(fm_q31 a, fm_q31 b) {
   int64_t p = fx_smlal(0x40000000, a, b);
@@ -57,7 +116,11 @@ FX_INLINE fm_q31 mulr31(fm_q31 a, fm_q31 b) {
 /* ---- add, sub, mul ---- */
 
 void fd_add_q15(const fm_q15 *a, const fm_q15 *b, fm_q15 *y, uint32_t n) {
+#if FX_DSP_PATH
+  FD_MAP2W(a, b, y, n, fx_qadd16, fm_add_q15);
+#else
   FD_MAP2(fm_q15, a, b, y, n, fm_add_q15);
+#endif
 }
 
 void fd_add_q31(const fm_q31 *a, const fm_q31 *b, fm_q31 *y, uint32_t n) {
@@ -65,7 +128,11 @@ void fd_add_q31(const fm_q31 *a, const fm_q31 *b, fm_q31 *y, uint32_t n) {
 }
 
 void fd_sub_q15(const fm_q15 *a, const fm_q15 *b, fm_q15 *y, uint32_t n) {
+#if FX_DSP_PATH
+  FD_MAP2W(a, b, y, n, fx_qsub16, fm_sub_q15);
+#else
   FD_MAP2(fm_q15, a, b, y, n, fm_sub_q15);
+#endif
 }
 
 void fd_sub_q31(const fm_q31 *a, const fm_q31 *b, fm_q31 *y, uint32_t n) {
@@ -167,7 +234,14 @@ void fd_shift_q31(const fm_q31 *x, int32_t shift, fm_q31 *y, uint32_t n) {
 
 void fd_offset_q15(const fm_q15 *x, fm_q15 c, fm_q15 *y, uint32_t n) {
 #define OFF15(v) fm_add_q15((v), c)
+#if FX_DSP_PATH
+  const int32_t cc = fx_pack16(c, c);
+#define OFFW(v) fx_qadd16((v), cc)
+  FD_MAP1W(x, y, n, OFFW, OFF15);
+#undef OFFW
+#else
   FD_MAP1(fm_q15, x, y, n, OFF15);
+#endif
 #undef OFF15
 }
 
@@ -183,7 +257,13 @@ void fd_offset_q31(const fm_q31 *x, fm_q31 c, fm_q31 *y, uint32_t n) {
 #define ABS31(v) ((v) < 0 ? fm_sub_q31(0, (v)) : (v))
 
 void fd_negate_q15(const fm_q15 *x, fm_q15 *y, uint32_t n) {
+#if FX_DSP_PATH
+#define NEGW(v) fx_qsub16(0, (v))
+  FD_MAP1W(x, y, n, NEGW, NEG15);
+#undef NEGW
+#else
   FD_MAP1(fm_q15, x, y, n, NEG15);
+#endif
 }
 
 void fd_negate_q31(const fm_q31 *x, fm_q31 *y, uint32_t n) {

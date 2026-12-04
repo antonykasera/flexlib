@@ -51,6 +51,12 @@ r4f             no-calls  vfma.f32 vcvt.f32.u32
 fd_rfft_f32     vfma.f32 !call=fmaf
 fd_irfft_f32    vfma.f32 !call=fmaf
 
+# q15 pairs add and subtract as words with saturation
+fd_add_q15      no-calls  qadd16
+fd_sub_q15      no-calls  qsub16
+fd_offset_q15   no-calls  qadd16
+fd_negate_q15   no-calls  qsub16
+
 # Float convolution and correlation run on the FPU
 xc_conv         no-calls  vfma.f32
 xc_corr         no-calls  vfma.f32

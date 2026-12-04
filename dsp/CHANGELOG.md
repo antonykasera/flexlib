@@ -1,5 +1,9 @@
 # flexdsp changelog
 
+## Unreleased
+
+- `fd_add_q15`, `fd_sub_q15`, `fd_offset_q15` and `fd_negate_q15` use QADD16 and QSUB16 on cores with the DSP extension, with the same results. On a Cortex-M33 `fd_add_q15` over 64 values takes 54% fewer cycles.
+
 ## 0.7.0 (2026-12-05)
 
 - `fd_dot_f32`, `fd_power_f32`, `fd_sum_f32`, `fd_mean_f32` and `fd_rms_f32` use the FPU on cores that have one, within the bounds in `fd_vec.h`. On a Cortex-M33 `fd_dot_f32` over 64 values takes 89% fewer cycles.

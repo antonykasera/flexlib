@@ -81,6 +81,12 @@ and the error comparison with CMSIS-DSP in
 | `fd_fill_q15`, `fd_copy_q15` | 144, 214 | 138, 231 | | `memcpy` 918 |
 | `fd_add_f32` / `fd_mul_f32` / `fd_abs_f32` | 4121 / 2861 / 410 | 4120 / 2860 / 404 | one rounding / exact | the same |
 
+On cores with the DSP extension, `fd_add_q15`, `fd_sub_q15`, `fd_offset_q15`
+and `fd_negate_q15` work on pairs of values with QADD16 and QSUB16, with the
+same results. On an STM32H562 at 250 MHz (`-O2`, instruction cache warm),
+`fd_add_q15` over 64 values takes 214 cycles, 54% fewer than without the
+extension.
+
 ## Conversions
 
 | Function | Cycles | CMSIS-DSP | Error | CMSIS-DSP error |
