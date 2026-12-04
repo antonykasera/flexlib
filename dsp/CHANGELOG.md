@@ -4,6 +4,7 @@
 
 - `fd_dot_f32`, `fd_power_f32`, `fd_sum_f32`, `fd_mean_f32` and `fd_rms_f32` use the FPU on cores that have one, within the bounds in `fd_vec.h`. On a Cortex-M33 `fd_dot_f32` over 64 values takes 89% fewer cycles.
 - `fd_fir_f32` and `fd_fir_sample_f32` use the FPU on cores that have one, within the bound in `fd_fir.h`. On a Cortex-M33 a 32-tap filter takes 25% fewer cycles.
+- `fd_biquad_f32` uses the FPU on cores that have one, within the bound in `fd_biquad.h`. On a Cortex-M33 a cascade of 4 sections takes 87% fewer cycles.
 
 ## 0.6.0 (2026-11-23)
 

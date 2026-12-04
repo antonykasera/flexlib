@@ -359,6 +359,96 @@ static void bq_prep(void) {
 BENCH_UNARY_DEF(b_biquad, uint32_t, in_off, uint32_t,
                 (fd_biquad_f32(&bq, pool + x, work.f, BLK), 0U), OUT(BLK * 4U),
                 bq_prep())
+
+#if FX_FPU_PATH
+static float bqh[2U * SEC + 2U], bqd[2U * SEC];
+
+static void bqh_prep(void) {
+  memset(bqh, 0, sizeof bqh);
+  memset(bqd, 0, sizeof bqd);
+}
+
+BENCH_CALL static void biquad_o(const float *x, float *y) {
+  float *h = bqh;
+  FX_OPAQUE(h);
+  for (uint32_t i = 0U; i < BLK; i++) {
+    float v = x[i];
+    for (uint32_t k = 0U; k < SEC; k++) {
+      const float *q = bq_c + 5U * k;
+      float *g = h + 2U * k;
+      float t = q[0] * v;
+      t = fx_fmaf(q[1], g[0], t);
+      t = fx_fmaf(q[2], g[1], t);
+      t = fx_fmaf(q[4], g[3], t);
+      t = fx_fmaf(q[3], g[2], t);
+      g[1] = g[0];
+      g[0] = v;
+      v = t;
+    }
+    h[2U * SEC + 1U] = h[2U * SEC];
+    h[2U * SEC] = v;
+    y[i] = v;
+  }
+}
+
+BENCH_CALL static void biquad_d2(const float *x, float *y) {
+  float *d = bqd;
+  FX_OPAQUE(d);
+  for (uint32_t k = 0U; k < SEC; k++) {
+    const float *q = bq_c + 5U * k;
+    const float b0 = q[0], b1 = q[1], b2 = q[2], a1 = q[3], a2 = q[4];
+    float d1 = d[2U * k], d2 = d[2U * k + 1U];
+    const float *in = k == 0U ? x : y;
+    for (uint32_t i = 0U; i < BLK; i++) {
+      float v = in[i];
+      float t = fx_fmaf(b0, v, d1);
+      d1 = fx_fmaf(b1, v, fx_fmaf(a1, t, d2));
+      d2 = fx_fmaf(b2, v, a2 * t);
+      y[i] = t;
+    }
+    d[2U * k] = d1;
+    d[2U * k + 1U] = d2;
+  }
+}
+
+BENCH_CALL static void biquad_r(const float *x, float *y) {
+  float *h = bqh;
+  FX_OPAQUE(h);
+  for (uint32_t k = 0U; k < SEC; k++) {
+    const float *q = bq_c + 5U * k;
+    const float b0 = q[0], b1 = q[1], b2 = q[2], a1 = q[3], a2 = q[4];
+    float *g = h + 2U * k;
+    float x1 = g[0], x2 = g[1], y1 = g[2], y2 = g[3];
+    const float *in = k == 0U ? x : y;
+    for (uint32_t i = 0U; i < BLK; i++) {
+      float v = in[i];
+      float t = b0 * v;
+      t = fx_fmaf(b1, x1, t);
+      t = fx_fmaf(b2, x2, t);
+      t = fx_fmaf(a1, y1, t);
+      t = fx_fmaf(a2, y2, t);
+      x2 = x1;
+      x1 = v;
+      y2 = y1;
+      y1 = t;
+      y[i] = t;
+    }
+    g[0] = x1;
+    g[1] = x2;
+    if (k + 1U == SEC) {
+      g[2] = y1;
+      g[3] = y2;
+    }
+  }
+}
+
+BENCH_UNARY_DEF(b_biquad_r, uint32_t, in_off, uint32_t,
+                (biquad_r(pool + x, work.f), 0U), OUT(BLK * 4U), bqh_prep())
+BENCH_UNARY_DEF(b_biquad_o, uint32_t, in_off, uint32_t,
+                (biquad_o(pool + x, work.f), 0U), OUT(BLK * 4U), bqh_prep())
+BENCH_UNARY_DEF(b_biquad_d2, uint32_t, in_off, uint32_t,
+                (biquad_d2(pool + x, work.f), 0U), OUT(BLK * 4U), bqh_prep())
+#endif
 EBLOCK(b_add, fd_add_f32(pool + x, pool + 64U + x, work.f, BLK))
 EBLOCK(b_mul, fd_mul_f32(pool + x, pool + 64U + x, work.f, BLK))
 EBLOCK(b_abs, fd_abs_f32(pool + x, work.f, BLK))
@@ -473,6 +563,13 @@ static const BenchCase cases[] = {
     {"dot f32 64, compensated (Dot2)", "candidate", b_dot_k, true},
 #endif
     {"fd_biquad_f32, 4 x 64", "flexlib", b_biquad, true},
+#if FX_FPU_PATH
+    {"biquad f32, a sample through all sections a pass", "candidate", b_biquad_o,
+     true},
+    {"biquad f32, DF2T, a section a pass", "candidate", b_biquad_d2, true},
+    {"biquad f32, a2 y2 added last, a section a pass", "candidate", b_biquad_r,
+     true},
+#endif
     {"fd_add_f32, 64", "flexlib", b_add, true},
     {"fd_mul_f32, 64", "flexlib", b_mul, true},
     {"fd_abs_f32, 64", "flexlib", b_abs, true},

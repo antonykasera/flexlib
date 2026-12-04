@@ -1,6 +1,7 @@
 /**
  * @file fd_biquad_f32.c
- * @brief Float biquad cascades (DF1): each section's sum exact and rounded once
+ * @brief Float biquad cascades (DF1), a section's sum exact and rounded once
+ * without an FPU
  *
  * Copyright (c) 2026 Antony Kasera
  * SPDX-License-Identifier: Apache-2.0
@@ -10,8 +11,90 @@
 #include "fd_biquad.h"
 #include "fm_sum.h"
 #include <math.h>
+#include <stdbool.h>
 #include <string.h>
 
+#if FX_FPU_PATH
+typedef float __attribute__((may_alias)) Flt;
+
+/* cu holds the coefficients as floats, and state the history as floats, the
+ * inputs of section k at 2k and the cascade's output at 2 nsec. */
+void fd_biquad_init_f32(FD_BiquadF32 *f, const float *c, int32_t *cu,
+                        uint32_t nsec, int32_t *state) {
+  FX_ASSERT(nsec >= 1U);
+  for (uint32_t i = 0U; i < 5U * nsec; i++) {
+    uint32_t b;
+    memcpy(&b, &c[i], sizeof b);
+    FX_ASSERT((b & 0x7F800000U) != 0x7F800000U);
+    cu[i] = (int32_t)b;
+  }
+  f->cu = cu;
+  f->state = state;
+  f->nsec = nsec;
+  fd_biquad_reset_f32(f);
+}
+
+void fd_biquad_reset_f32(FD_BiquadF32 *f) {
+  Flt *h = (Flt *)(void *)f->state;
+  for (uint32_t i = 0U; i < 2U * f->nsec + 2U; i++) {
+    h[i] = 0.0f;
+  }
+}
+
+/* All n samples through one section. Its output history is the next
+ * section's input history, which that section writes back. */
+static void stage(const Flt *q, Flt *h, const float *x, float *y, uint32_t n,
+                  bool last) {
+  const float b0 = q[0], b1 = q[1], b2 = q[2], a1 = q[3], a2 = q[4];
+  float x1 = h[0], x2 = h[1], y1 = h[2], y2 = h[3];
+  for (uint32_t i = 0U; i < n; i++) {
+    float v = x[i];
+    float s = b0 * v;
+    s = fx_fmaf(b1, x1, s);
+    s = fx_fmaf(b2, x2, s);
+    s = fx_fmaf(a2, y2, s);
+    s = fx_fmaf(a1, y1, s);
+    x2 = x1;
+    x1 = v;
+    y2 = y1;
+    y1 = s;
+    y[i] = s;
+  }
+  h[0] = x1;
+  h[1] = x2;
+  if (last) {
+    h[2] = y1;
+    h[3] = y2;
+  }
+}
+
+/* A NaN or inf in the output history keeps all later outputs non-finite until
+ * reset, and this turns them to NaN. */
+static FX_COLD void spoil(float *y, uint32_t n) {
+  uint32_t i = 0U;
+  while (i < n && isfinite(y[i])) {
+    i++;
+  }
+  for (; i < n; i++) {
+    y[i] = NAN;
+  }
+}
+
+void fd_biquad_f32(FD_BiquadF32 *f, const float *x, float *y, uint32_t n) {
+  const Flt *c = (const Flt *)(const void *)f->cu;
+  Flt *h = (Flt *)(void *)f->state;
+  for (uint32_t k = 0U; k < f->nsec; k++) {
+    stage(c + 5U * k, h + 2U * k, k == 0U ? x : y, y, n, k + 1U == f->nsec);
+  }
+  float chk = 0.0f;
+  for (uint32_t i = 0U; i < n; i++) {
+    chk += y[i] - y[i];
+  }
+  if (FX_UNLIKELY(chk != chk)) {
+    spoil(y, n);
+  }
+}
+#else
 /* mantissa 2^(e - 156): 6 + 6 bits keep 5 products below 2^63 */
 #define SH 6U
 
@@ -92,3 +175,4 @@ void fd_biquad_f32(FD_BiquadF32 *f, const float *x, float *y, uint32_t n) {
     y[i] = out;
   }
 }
+#endif

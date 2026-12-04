@@ -76,7 +76,9 @@ void fd_biquad_q15(FD_BiquadQ15 *f, const fm_q15 *x, fm_q15 *y, uint32_t n);
  * @name Float
  * Each section's output is its exact sum of the held floats, rounded once:
  * within 0.5 ulp + $2^-32 sum |p|$. A NaN or inf, in or out, makes all later
- * outputs NaN until reset.
+ * outputs NaN until reset. With an FPU, five roundings a section output, within
+ * $5 (2^-24 sum |p| + 2^-149)$, under the reset FPSCR (round to nearest, no
+ * flush to zero).
  * @{
  */
 

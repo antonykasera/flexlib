@@ -238,9 +238,26 @@ void test_fd_f32_biquad(void) {
                    (f128)((double)q[2] * (double)h[k][1]) +
                    (f128)((double)q[3] * (double)h[k + 1][0]) +
                    (f128)((double)q[4] * (double)h[k + 1][1]);
+#if FX_FPU_PATH
+        float u = q[0] * v;
+        u = fx_fmaf(q[1], h[k][0], u);
+        u = fx_fmaf(q[2], h[k][1], u);
+        u = fx_fmaf(q[4], h[k + 1][1], u);
+        u = fx_fmaf(q[3], h[k + 1][0], u);
+        double sp = fabs((double)q[0] * (double)v) +
+                    fabs((double)q[1] * (double)h[k][0]) +
+                    fabs((double)q[2] * (double)h[k][1]) +
+                    fabs((double)q[3] * (double)h[k + 1][0]) +
+                    fabs((double)q[4] * (double)h[k + 1][1]);
+        bad += !(fabs((double)((f128)u - sum)) <= 5.0 * (0x1p-24 * sp + 0x1p-149));
+#endif
         h[k][1] = h[k][0];
         h[k][0] = v;
+#if FX_FPU_PATH
+        v = u;
+#else
         v = (float)sum;
+#endif
       }
       h[S][1] = h[S][0];
       h[S][0] = v;
@@ -271,6 +288,14 @@ void test_fd_f32_biquad_edges(void) {
   ASSERT_TRUE(isnan(y[0]));
   fd_biquad_f32(&f, x, y, 1U);
   ASSERT_TRUE(isnan(y[0])); /* until reset */
+  for (unsigned i = 0U; i < 3U; i++) {
+    fd_biquad_f32(&f, x, y, 1U);
+    ASSERT_TRUE(isnan(y[0]));
+  }
+  fd_biquad_reset_f32(&f);
+  const float z[3] = {1.0f, NAN, 2.0f};
+  fd_biquad_f32(&f, z, y, 3U);
+  ASSERT_TRUE(y[0] == 1.0f && isnan(y[1]) && isnan(y[2]));
   fd_biquad_reset_f32(&f);
   fd_biquad_f32(&f, x + 1, y, 1U);
   ASSERT_TRUE(y[0] == x[1]);
