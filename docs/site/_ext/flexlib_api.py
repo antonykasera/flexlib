@@ -11,23 +11,18 @@ from pathlib import Path
 
 LIBS = [
     ("arch", "Shared layer", "arch/",
-     "The single-instruction wrappers, attribute macros and assert under all four libraries.",
      ["fx_arch.h", "fx_version.h"]),
     ("utils", "flexutils", "utils/include/",
-     "Bits, text, CRCs, rings, framing, debouncing and random numbers.",
      ["fu_bits.h", "fu_fmt.h", "fu_parse.h", "fu_crc.h", "fu_ring.h", "fu_cobs.h",
       "fu_debounce.h", "fu_rand.h"]),
     ("math", "flexmath", "math/include/",
-     "Fixed-point arithmetic, functions in fixed point and float, vectors, quaternions and PID.",
      ["fm_fixed.h", "fm_sqrt.h", "fm_div.h", "fm_trig.h", "fm_atan.h", "fm_exp.h",
       "fm_float.h", "fm_linalg.h", "fm_quat.h", "fm_pid.h"]),
     ("dsp", "flexdsp", "dsp/include/",
-     "Block arithmetic, filters, windows, tones, noise, FFTs, correlation, LMS, resampling and audio features.",
      ["fd_types.h", "fd_vec.h", "fd_fir.h", "fd_biquad.h", "fd_filt.h", "fd_window.h",
       "fd_tone.h", "fd_noise.h", "fd_fft.h", "fd_corr.h", "fd_lms.h", "fd_resample.h",
       "fd_mfcc.h"]),
     ("nn", "flexnn", "nn/include/",
-     "int8 layers, requantisation, conversions, and the header that converted models include.",
      ["fnn.h", "fnn_types.h", "fnn_quant.h", "fnn_dense.h", "fnn_conv.h", "fnn_dwconv.h",
       "fnn_fused.h", "fnn_stream.h", "fnn_pool.h", "fnn_elem.h", "fnn_shape.h", "fnn_lut.h",
       "fnn_softmax.h", "fnn_convert.h"]),
@@ -141,7 +136,7 @@ def generate(app):
         cd = ET.parse(f).getroot().find("compounddef")
         files[cd.find("compoundname").text] = (cd, cd.find("location").get("file"))
     out = Path(app.srcdir) / "api"
-    for lib, title, prefix, intro, order in LIBS:
+    for lib, title, prefix, order in LIBS:
         mine = sorted(n for n, (_, p) in files.items() if p.startswith(prefix))
         names = [n for n in order if n in mine] + [n for n in mine if n not in order]
         rows = []
@@ -152,7 +147,7 @@ def generate(app):
             rows.append(f"| [`{n}`]({n[:-2]}.md) | {brief.rstrip('.')} |")
         toc = "\n".join(n[:-2] for n in names)
         _write(out / lib / "index.md",
-               f"# {title}\n\n{intro}\n\n| Header | Contents |\n| --- | --- |\n" +
+               f"# {title}\n\n| Header | Contents |\n| --- | --- |\n" +
                "\n".join(rows) + f"\n\n```{{toctree}}\n:hidden:\n\n{toc}\n```\n")
 
 

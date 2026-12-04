@@ -102,12 +102,11 @@ Sample 17 is a spike at 32767. Its four neighbours are 1003, 1000, 1002 and
 
 The moving average of the filtered readings then stays at or below 1002.
 
-`fd_filt.h` also has a DC blocker for removing an offset, and a one-pole
-smoother for slow signals.
-
 ## See also
 
-The reference pages for [`fd_fir.h`](../api/dsp/fd_fir.md),
-[`fd_biquad.h`](../api/dsp/fd_biquad.md) and
-[`fd_filt.h`](../api/dsp/fd_filt.md) list the full set of filters and design
-functions. Cycle counts are on the [flexdsp performance page](../perf/dsp.md).
+| Page | Contents |
+|---|---|
+| [`fd_fir.h`](../api/dsp/fd_fir.md) | decimators, interpolators, float filters and FIR design |
+| [`fd_biquad.h`](../api/dsp/fd_biquad.md) | section shapes, Butterworth cascades and the float form |
+| [`fd_filt.h`](../api/dsp/fd_filt.md) | the DC blocker, the one-pole smoother and the medians |
+| [flexdsp performance](../perf/dsp.md) | cycle counts |

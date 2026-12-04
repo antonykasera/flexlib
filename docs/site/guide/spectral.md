@@ -5,9 +5,6 @@ the strongest component. A window and an FFT give the whole spectrum. When the
 question is whether one known frequency is present, a Goertzel detector
 costs less.
 
-`fd_window.h` generates the windows, `fd_fft.h` has the FFTs, and
-`fd_tone.h` has the single-frequency tools.
-
 ## Windows
 
 A block cut out of a longer signal starts and ends abruptly, which spreads a
@@ -93,7 +90,9 @@ at a time. It keeps no buffer of past samples.
 
 ## See also
 
-The reference pages for [`fd_window.h`](../api/dsp/fd_window.md),
-[`fd_fft.h`](../api/dsp/fd_fft.md) and [`fd_tone.h`](../api/dsp/fd_tone.md)
-list the windows, transform sizes and oscillators. Cycle counts and
-signal-to-noise ratios are on the [flexdsp performance page](../perf/dsp.md).
+| Page | Contents |
+|---|---|
+| [`fd_window.h`](../api/dsp/fd_window.md) | fixed and parametric windows, and their gains |
+| [`fd_fft.h`](../api/dsp/fd_fft.md) | transform sizes, rescaling and levels in dB |
+| [`fd_tone.h`](../api/dsp/fd_tone.md) | the Goertzel detector, the NCO and the recursive oscillator |
+| [flexdsp performance](../perf/dsp.md) | cycle counts and signal-to-noise ratios |

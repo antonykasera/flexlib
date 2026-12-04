@@ -64,8 +64,6 @@ different ways. The fixed-point multiplies round ties toward +inf.
 Conversions from float round them to even, and the FFT stages round them
 down.
 
-The header of each function states its rule.
-
 ## How the bounds are checked
 
 A test fails when a result passes its bound. Functions of one 16-bit

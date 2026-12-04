@@ -86,6 +86,7 @@ what happens then.
 
 ## See also
 
-The [`fd_fir.h`](../api/dsp/fd_fir.md) reference has the filter used here.
-[Firmware utilities](utilities.md#receiving-bytes) shows a ring between a DMA
-and the main loop.
+| Page | Contents |
+|---|---|
+| [`fd_fir.h`](../api/dsp/fd_fir.md) | the filter used here |
+| [Firmware utilities](utilities.md#receiving-bytes) | a ring between a DMA and the main loop |

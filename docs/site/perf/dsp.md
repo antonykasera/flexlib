@@ -1,8 +1,5 @@
 # flexdsp
 
-The board, build and method behind these counts are on the
-[overview](index.md).
-
 ## Vectors
 
 [`fd_vec.h`](../api/dsp/fd_vec.md)

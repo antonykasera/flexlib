@@ -186,11 +186,16 @@ output sits at a limit, the integrator stops, which keeps it from winding up.
 
 ## See also
 
-The API reference has a page for each header:
-[`fm_sqrt.h`](../api/math/fm_sqrt.md), [`fm_div.h`](../api/math/fm_div.md),
-[`fm_trig.h`](../api/math/fm_trig.md), [`fm_atan.h`](../api/math/fm_atan.md),
-[`fm_exp.h`](../api/math/fm_exp.md), [`fm_float.h`](../api/math/fm_float.md),
-[`fm_linalg.h`](../api/math/fm_linalg.md), [`fm_quat.h`](../api/math/fm_quat.md)
-and [`fm_pid.h`](../api/math/fm_pid.md). Logarithms and exponentials appear in
-[Accuracy and rounding](accuracy.md). Cycle counts and errors are on the
-[flexmath performance page](../perf/math.md).
+| Page | Contents |
+|---|---|
+| [`fm_sqrt.h`](../api/math/fm_sqrt.md) | roots and reciprocals |
+| [`fm_div.h`](../api/math/fm_div.md) | division |
+| [`fm_trig.h`](../api/math/fm_trig.md) | sine and cosine |
+| [`fm_atan.h`](../api/math/fm_atan.md) | arctangent, arcsine and arccosine |
+| [`fm_exp.h`](../api/math/fm_exp.md) | logarithms, exponentials and powers |
+| [`fm_float.h`](../api/math/fm_float.md) | float functions on integer instructions |
+| [`fm_linalg.h`](../api/math/fm_linalg.md) | vectors and matrices |
+| [`fm_quat.h`](../api/math/fm_quat.md) | quaternions |
+| [`fm_pid.h`](../api/math/fm_pid.md) | PID controllers |
+| [Accuracy and rounding](accuracy.md) | an example with logarithms and exponentials |
+| [flexmath performance](../perf/math.md) | cycle counts and measured errors |

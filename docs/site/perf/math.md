@@ -1,8 +1,5 @@
 # flexmath
 
-The board, build and method behind these counts are on the
-[overview](index.md).
-
 ## Fixed point
 
 [`fm_fixed.h`](../api/math/fm_fixed.md)

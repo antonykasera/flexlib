@@ -1,8 +1,5 @@
 # flexutils
 
-The board, build and method behind these counts are on the
-[overview](index.md).
-
 ## Bits and bytes
 
 [`fu_bits.h`](../api/utils/fu_bits.md)

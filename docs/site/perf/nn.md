@@ -1,8 +1,6 @@
 # flexnn
 
 CMSIS-NN 8.0.0 runs the same layers in the same firmware as the baseline.
-The board, build and method behind these counts are on the
-[overview](index.md).
 
 ## Requantisation
 

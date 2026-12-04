@@ -1,9 +1,15 @@
 # API reference
 
-Each header has a page, generated from its documentation comments.
+| Library | Contents |
+|---|---|
+| [Shared layer](arch/index.md) | single-instruction wrappers, attribute macros and the argument check under all four libraries |
+| [flexutils](utils/index.md) | bits, text, CRCs, rings, COBS framing, debouncing, random numbers |
+| [flexmath](math/index.md) | fixed-point arithmetic, functions in fixed point and float, vectors, quaternions, PID |
+| [flexdsp](dsp/index.md) | block arithmetic, filters, windows, tones, noise, FFTs, correlation, LMS, resampling, audio features |
+| [flexnn](nn/index.md) | int8 layers, requantisation, conversions, and the header that converted models include |
 
 ```{toctree}
-:maxdepth: 1
+:hidden:
 
 arch/index
 utils/index

@@ -66,7 +66,8 @@ itself, because a float carries 24 significant bits.
 
 ## See also
 
-The [`fm_fixed.h`](../api/math/fm_fixed.md) reference has the full list of
-functions. Cycle counts and measured errors are on the
-[flexmath performance page](../perf/math.md).
-[Accuracy and rounding](accuracy.md) explains the error units.
+| Page | Contents |
+|---|---|
+| [`fm_fixed.h`](../api/math/fm_fixed.md) | saturation, arithmetic, accumulation and float conversions |
+| [Accuracy and rounding](accuracy.md) | the error units |
+| [flexmath performance](../perf/math.md) | cycle counts and measured errors |

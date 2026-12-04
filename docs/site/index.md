@@ -17,12 +17,11 @@ an STM32F103, measured next to newlib, CMSIS-DSP and CMSIS-NN, are in
 ## Where to start
 
 [Installation](getting-started/installation.md) adds flexlib to a Make or
-CMake project. [A first program](getting-started/first-program.md) builds a
-short example on your PC.
+CMake project, and [A first program](getting-started/first-program.md) builds
+a short example on your PC.
 
-The [user guide](guide/index.md) is organised by task, such as filtering an
-ADC signal or converting a TFLite model. The [API reference](api/index.md)
-has a page for each header.
+The [user guide](guide/index.md) starts from tasks such as filtering an ADC
+signal or converting a TFLite model.
 
 ## Requirements
 

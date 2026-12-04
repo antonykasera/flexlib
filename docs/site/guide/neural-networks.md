@@ -180,7 +180,8 @@ The packed layers take less flash and fewer cycles. The
 
 ## See also
 
-The [flexnn API reference](../api/nn/index.md) documents each layer for use
-by hand. [Configuration](../getting-started/configuration.md) shows how to set
-`FNN_ROUNDING` for the build. Cycle counts for the layers and the converted
-models are on the [flexnn performance page](../perf/nn.md).
+| Page | Contents |
+|---|---|
+| [flexnn API reference](../api/nn/index.md) | the layers, for calls by hand |
+| [Configuration](../getting-started/configuration.md) | setting `FNN_ROUNDING` for the build |
+| [flexnn performance](../perf/nn.md) | cycle counts for the layers and the converted models |

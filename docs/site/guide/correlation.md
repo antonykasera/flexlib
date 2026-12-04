@@ -6,8 +6,6 @@ system, an adaptive filter can learn that system from its input and output.
 When two parts of a design run at different sample rates, a resampler
 connects them.
 
-These live in `fd_corr.h`, `fd_lms.h` and `fd_resample.h`.
-
 ## Finding a delay
 
 This example builds a noise burst `b` and a copy of it, `a`, delayed by
@@ -88,13 +86,11 @@ the level lost to the zeros that upsampling inserts.
 10000 comes out at 10000. The block length need not be a multiple of 2 or
 3, and the function returns the number of outputs it wrote.
 
-`fd_resample.h` also has half-band filters for factors of 2, and CIC
-decimators for large factors.
-
 ## See also
 
-The reference pages for [`fd_corr.h`](../api/dsp/fd_corr.md),
-[`fd_lms.h`](../api/dsp/fd_lms.md) and
-[`fd_resample.h`](../api/dsp/fd_resample.md) cover convolution, the
-Levinson-Durbin recursion and the other LMS variants. Cycle counts are on the
-[flexdsp performance page](../perf/dsp.md).
+| Page | Contents |
+|---|---|
+| [`fd_corr.h`](../api/dsp/fd_corr.md) | convolution, autocorrelation and the Levinson-Durbin recursion |
+| [`fd_lms.h`](../api/dsp/fd_lms.md) | the plain, normalised and sign-error LMS forms |
+| [`fd_resample.h`](../api/dsp/fd_resample.md) | half-band filters for factors of 2, and CIC decimators for large factors |
+| [flexdsp performance](../perf/dsp.md) | cycle counts |

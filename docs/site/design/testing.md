@@ -3,10 +3,8 @@
 A function that rounds one input in a million the wrong way can pass a test
 on random data. Where the input space allows, flexlib's tests check all of
 it. Elsewhere they compare against references that cannot share the
-library's mistakes.
-
-The commands are in the
-[testing document](https://github.com/antonykasera/flexlib/blob/master/docs/testing.md).
+library's mistakes. The make targets for these checks are listed in
+[docs/testing.md](https://github.com/antonykasera/flexlib/blob/master/docs/testing.md).
 
 ## All inputs
 
@@ -91,5 +89,5 @@ written without TensorFlow, and models exported by TensorFlow itself.
 `make nn-cmsis` compiles CMSIS-NN for the host and compares it with flexnn
 in `FNN_ROUND_GEMMLOWP`, layer by layer. The outputs must be identical.
 
-The converter's own `--check` runs the same comparison on a user's model, as
-described in [Neural networks](../guide/neural-networks.md).
+The converter's [`--check` option](../guide/neural-networks.md) runs the same
+comparison on your own model.

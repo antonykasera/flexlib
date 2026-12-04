@@ -55,9 +55,9 @@ return `FD_ERR_RANGE` for a parameter out of range.
 
 ## See also
 
-The [`fd_mfcc.h`](../api/dsp/fd_mfcc.md) reference has the parameter ranges.
-[Spectral analysis](spectral.md) covers the window and the FFT.
-[Neural networks](neural-networks.md) covers the model that takes these
-features.
-Cycle counts for a full frame are on the
-[flexdsp performance page](../perf/dsp.md#audio-features).
+| Page | Contents |
+|---|---|
+| [`fd_mfcc.h`](../api/dsp/fd_mfcc.md) | parameter ranges of the mel bands, logs and DCT |
+| [Spectral analysis](spectral.md) | the window and the FFT |
+| [Neural networks](neural-networks.md) | the model that takes these features |
+| [flexdsp performance](../perf/dsp.md#audio-features) | cycle counts for a full frame |

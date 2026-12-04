@@ -116,6 +116,3 @@ The corresponding CMSIS-DSP functions, as built for the Cortex-M3:
 | `arm_fir_q31` | 64 bits | truncated, and wraps outside q31 |
 | `arm_dot_prod_q31` | each product shifted right by 14 bits, then summed | the error grows with the number of terms |
 | `arm_mat_mult_q31` | 64 bits, partial sums not saturated | its documentation asks for inputs scaled down by $log2(n)$ bits |
-
-Cycle counts and measured errors are on the
-[flexdsp](../perf/dsp.md) and [flexmath](../perf/math.md) performance pages.

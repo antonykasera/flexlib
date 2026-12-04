@@ -4,9 +4,8 @@ Suppose a board samples a sensor and sends the readings to a PC over a UART.
 Commands from the PC arrive by DMA while the main loop is busy. Each packet
 has to be found in the byte stream and checked before the board acts on it.
 
-flexutils has a header for each of those steps. This page follows the bytes
-in the order they travel. The last sections cover button inputs, random
-numbers and byte order.
+A ring from `fu_ring.h` takes the bytes from the DMA. `fu_cobs.h` finds
+where each packet ends, and `fu_crc.h` checks its contents.
 
 ## Receiving bytes
 
@@ -229,10 +228,14 @@ give -100.
 
 ## See also
 
-The full contracts are in the API reference for
-[`fu_ring.h`](../api/utils/fu_ring.md), [`fu_cobs.h`](../api/utils/fu_cobs.md),
-[`fu_crc.h`](../api/utils/fu_crc.md), [`fu_fmt.h`](../api/utils/fu_fmt.md),
-[`fu_parse.h`](../api/utils/fu_parse.md),
-[`fu_debounce.h`](../api/utils/fu_debounce.md),
-[`fu_rand.h`](../api/utils/fu_rand.md) and [`fu_bits.h`](../api/utils/fu_bits.md).
-Cycle counts are on the [flexutils performance page](../perf/utils.md).
+| Page | Contents |
+|---|---|
+| [`fu_ring.h`](../api/utils/fu_ring.md) | rings and queues |
+| [`fu_cobs.h`](../api/utils/fu_cobs.md) | COBS framing |
+| [`fu_crc.h`](../api/utils/fu_crc.md) | CRCs |
+| [`fu_fmt.h`](../api/utils/fu_fmt.md) | number formatting |
+| [`fu_parse.h`](../api/utils/fu_parse.md) | number parsing |
+| [`fu_debounce.h`](../api/utils/fu_debounce.md) | debouncing |
+| [`fu_rand.h`](../api/utils/fu_rand.md) | random numbers |
+| [`fu_bits.h`](../api/utils/fu_bits.md) | bit operations and byte order |
+| [flexutils performance](../perf/utils.md) | cycle counts |
