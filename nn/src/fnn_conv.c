@@ -124,14 +124,19 @@ static NOINLINE void sum_s2(const Word *w, const Field *x, uint32_t n,
   }
 }
 
+/* A window inside the input whose rows are one run needs no copy. */
+FX_INLINE int runs(const FNN_Conv *l, int32_t iy, int32_t ix) {
+  return iy >= 0 && iy + (int32_t)l->kh <= (int32_t)l->in.h && ix >= 0 &&
+         ix + (int32_t)l->kw <= (int32_t)l->in.w &&
+         (l->kh == 1U || l->kw == l->in.w);
+}
+
 /* Output pixel (oy, ox)'s patch: its run in x, or a copy in p. */
 static const int8_t *pixel(const FNN_Conv *l, const int8_t *x, uint32_t oy,
                            uint32_t ox, int8_t *p) {
   int32_t iy = (int32_t)(oy * l->sh) - (int32_t)l->pt;
   int32_t ix = (int32_t)(ox * l->sw) - (int32_t)l->pl;
-  if (iy >= 0 && iy + (int32_t)l->kh <= (int32_t)l->in.h && ix >= 0 &&
-      ix + (int32_t)l->kw <= (int32_t)l->in.w &&
-      (l->kh == 1U || l->kw == l->in.w)) {
+  if (runs(l, iy, ix)) {
     return x + ((uint32_t)iy * l->in.w + (uint32_t)ix) * l->in.c;
   }
   patch(l, x, iy, ix, p);
@@ -250,10 +255,63 @@ static NOINLINE void conv_s8(const FNN_Conv *l, const int8_t *x, int8_t *y,
   }
 }
 
+#if FX_DSP_PATH
+/* Returns output pixel (oy, ox)'s run in x, or NULL when its patch needs a
+ * copy. */
+FX_INLINE const int8_t *run(const FNN_Conv *l, const int8_t *x, uint32_t oy,
+                            uint32_t ox) {
+  int32_t iy = (int32_t)(oy * l->sh) - (int32_t)l->pt;
+  int32_t ix = (int32_t)(ox * l->sw) - (int32_t)l->pl;
+  return runs(l, iy, ix)
+             ? x + ((uint32_t)iy * l->in.w + (uint32_t)ix) * l->in.c
+             : NULL;
+}
+
+FX_INLINE void next(const FNN_Conv *l, uint32_t *oy, uint32_t *ox) {
+  if (++*ox == l->out.w) {
+    *ox = 0U;
+    ++*oy;
+  }
+}
+
+/* Two pixels share a pass when one patch at most needs the scratch. Layers
+ * whose patches are all copies keep conv_s8. */
+static NOINLINE void conv_rows(const FNN_Conv *l, const int8_t *x, int8_t *y,
+                               int8_t *scratch) {
+  const uint32_t m = l->out.c;
+  const FNN_Dense d = {l->w, l->b, l->kh * l->kw * l->in.c, m, 0U, l->q, l->o};
+  uint32_t oy = 0U, ox = 0U;
+  for (uint32_t left = l->out.h * l->out.w; left != 0U;) {
+    uint32_t ny = oy, nx = ox;
+    next(l, &ny, &nx);
+    const int8_t *p = run(l, x, oy, ox);
+    const int8_t *q = left >= 2U ? run(l, x, ny, nx) : NULL;
+    if (left >= 2U && (p != NULL || q != NULL)) {
+      p = p != NULL ? p : pixel(l, x, oy, ox, scratch);
+      q = q != NULL ? q : pixel(l, x, ny, nx, scratch);
+      fnn_dense2_conv_s8(&d, p, q, y);
+      next(l, &ny, &nx);
+      y += 2U * m;
+      left -= 2U;
+    } else {
+      FNN_DENSE_CONV(&d, pixel(l, x, oy, ox, scratch), y);
+      y += m;
+      left--;
+    }
+    oy = ny;
+    ox = nx;
+  }
+}
+#endif
+
 void fnn_conv_s8(const FNN_Conv *l, const int8_t *x, int8_t *y,
                  int8_t *scratch) {
   if (l->packed >= FNN_PACK_S4) {
     conv_sub(l, x, y, scratch);
+#if FX_DSP_PATH
+  } else if (l->packed == 0U && (l->kh == 1U || l->kw == l->in.w)) {
+    conv_rows(l, x, y, scratch);
+#endif
   } else {
     conv_s8(l, x, y, scratch);
   }

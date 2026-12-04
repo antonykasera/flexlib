@@ -26,11 +26,15 @@ FX_INLINE int32_t word(const int8_t *p) {
   return v;
 }
 
+FX_INLINE uint32_t mac(uint32_t a, int32_t xe, int32_t xo, int32_t we,
+                       int32_t wo) {
+  return (uint32_t)fx_smlad(fx_smlad((int32_t)a, xe, we), xo, wo);
+}
+
 /* Bytes 0 and 2 of x and w meet in one SMLAD, and bytes 1 and 3 in the
  * other. */
 FX_INLINE uint32_t mac4(uint32_t a, int32_t xe, int32_t xo, int32_t q) {
-  int32_t s = fx_smlad((int32_t)a, xe, fx_sxtb16(q));
-  return (uint32_t)fx_smlad(s, xo, fx_sxtb16_ror8(q));
+  return mac(a, xe, xo, fx_sxtb16(q), fx_sxtb16_ror8(q));
 }
 #endif
 
@@ -120,6 +124,42 @@ static void dense_r1(const int8_t *x, const int8_t *w, uint32_t n,
   *sum = a;
 }
 
+#if FX_DSP_PATH
+/* Two rows for inputs x and u, which share the weight words. */
+static NOINLINE void dense_r2x2(const int8_t *x, const int8_t *u,
+                                const int8_t *w, uint32_t n, uint32_t *sum) {
+  const int8_t *w1 = w + n;
+  uint32_t a0 = sum[0], a1 = sum[1], c0 = sum[2], c1 = sum[3];
+  uint32_t i = 0U;
+  for (const int8_t *p = w, *end = x + (n & ~3U); x != end;
+       x += 4, u += 4, p += 4) {
+    int32_t v = word(x), t = word(u);
+    int32_t xe = fx_sxtb16(v), xo = fx_sxtb16_ror8(v);
+    int32_t ue = fx_sxtb16(t), uo = fx_sxtb16_ror8(t);
+    int32_t q0 = word(p), q1 = word(p + n);
+    int32_t e0 = fx_sxtb16(q0), o0 = fx_sxtb16_ror8(q0);
+    int32_t e1 = fx_sxtb16(q1), o1 = fx_sxtb16_ror8(q1);
+    a0 = mac(a0, xe, xo, e0, o0);
+    a1 = mac(a1, xe, xo, e1, o1);
+    c0 = mac(c0, ue, uo, e0, o0);
+    c1 = mac(c1, ue, uo, e1, o1);
+  }
+  i = n & ~3U;
+  x -= i;
+  u -= i;
+  for (; i < n; i++) {
+    a0 += (uint32_t)(x[i] * w[i]);
+    a1 += (uint32_t)(x[i] * w1[i]);
+    c0 += (uint32_t)(u[i] * w[i]);
+    c1 += (uint32_t)(u[i] * w1[i]);
+  }
+  sum[0] = a0;
+  sum[1] = a1;
+  sum[2] = c0;
+  sum[3] = c1;
+}
+#endif
+
 FX_INLINE void dense(const FNN_Dense *l, const int8_t *x, int8_t *y, int mode) {
   const int8_t *w = l->w;
   const int32_t *b = l->b;
@@ -157,6 +197,39 @@ void fnn_dense_s8(const FNN_Dense *l, const int8_t *x, int8_t *y) {
 #if FNN_RULE_FC != FNN_RULE
 void fnn_dense_conv_s8(const FNN_Dense *l, const int8_t *x, int8_t *y) {
   dense(l, x, y, FNN_RULE);
+}
+#endif
+
+#if FX_DSP_PATH
+void fnn_dense2_conv_s8(const FNN_Dense *l, const int8_t *x, const int8_t *u,
+                        int8_t *y) {
+  const int8_t *w = l->w;
+  const int32_t *b = l->b;
+  uint32_t n = l->n_in, m = l->n_out, step = l->q.n == 1U ? 0U : 1U;
+  FX_ASSERT(l->packed == 0U && (l->q.n == 1U || l->q.n == m));
+  for (uint32_t o = 0U; o < m;) {
+    uint32_t rows = m - o >= 2U ? 2U : 1U;
+    uint32_t sum[4];
+    for (uint32_t j = 0U; j < rows; j++) {
+      sum[j] = sum[2U + j] = b != NULL ? (uint32_t)b[o + j] : 0U;
+    }
+    if (rows == 2U) {
+      dense_r2x2(x, u, w + o * n, n, sum);
+    } else {
+      dense_r1(x, w + o * n, n, &sum[0]);
+      dense_r1(u, w + o * n, n, &sum[2]);
+    }
+    for (uint32_t j = 0U; j < rows; j++) {
+      uint32_t c = (o + j) * step;
+      int32_t v = fnn_requant_as((int32_t)sum[j], l->q.mult[c], l->q.rsh[c],
+                                 FNN_RULE);
+      int32_t t = fnn_requant_as((int32_t)sum[2U + j], l->q.mult[c],
+                                 l->q.rsh[c], FNN_RULE);
+      y[o + j] = fnn_clamp_s8(v, l->o.zp, l->o.lo, l->o.hi);
+      y[m + o + j] = fnn_clamp_s8(t, l->o.zp, l->o.lo, l->o.hi);
+    }
+    o += rows;
+  }
 }
 #endif
 
