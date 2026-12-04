@@ -14,6 +14,9 @@
 #include "r2.h"
 #include "r3.h"
 #include "r5.h"
+#include "r2_rows.h"
+#include "r3_rows.h"
+#include "r5_rows.h"
 #ifdef BENCH_HAVE_CMSIS_NN
 #include "arm_nnfunctions.h"
 #endif
@@ -86,6 +89,26 @@ static uint32_t r3(uint32_t off) {
 MODEL(b_r2, r2(x), R2_OUT_LEN)
 MODEL(b_r5, r5(x), R5_OUT_LEN)
 MODEL(b_r3, r3(x), R3_OUT_LEN)
+
+/* Weights in rows are for cores with the DSP extension, and the F103 image
+ * has no room for these models. */
+#if FX_HAVE_DSP || defined BENCH_HOST
+static uint32_t r2_rows(uint32_t off) {
+  r2_rows_run(xin + off, yout, (uint8_t *)work);
+  return 0U;
+}
+static uint32_t r5_rows(uint32_t off) {
+  r5_rows_run(xin + off, yout, (uint8_t *)work);
+  return 0U;
+}
+static uint32_t r3_rows(uint32_t off) {
+  r3_rows_run(xin + off, yout, (uint8_t *)work);
+  return 0U;
+}
+MODEL(b_r2_rows, r2_rows(x), R2_ROWS_OUT_LEN)
+MODEL(b_r5_rows, r5_rows(x), R5_ROWS_OUT_LEN)
+MODEL(b_r3_rows, r3_rows(x), R3_ROWS_OUT_LEN)
+#endif
 
 /* Sample i ends the window from column 4i of a signal with period 256. */
 #define PERIOD 256U
@@ -311,6 +334,11 @@ static const BenchCase cases[] = {
     {"model R2, IMU gesture, converted", "flexlib", b_r2, true},
     {"model R5, 28 x 28 CNN, converted", "flexlib", b_r5, true},
     {"model R3, keyword spotting DS-CNN, converted", "flexlib", b_r3, true},
+#if FX_HAVE_DSP || defined BENCH_HOST
+    {"model R2, converted with --rows", "flexlib", b_r2_rows, true},
+    {"model R5, converted with --rows", "flexlib", b_r5_rows, true},
+    {"model R3, converted with --rows", "flexlib", b_r3_rows, true},
+#endif
     {"model R2 streamed, 4 new columns and the window they end", "flexlib",
      b_r2_hop, true},
     {"model R2 run whole on the windows the streamed R2 ends", "flexlib",
