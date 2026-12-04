@@ -97,16 +97,23 @@ ACC_CMSIS = $(addprefix $(CMSIS_DSP_DIR)/Source/, \
 ACC_CMSIS_INC = -isystem $(CMSIS_DSP_DIR)/Include \
                 -isystem $(CMSIS_DSP_DIR)/PrivateInclude -isystem $(FLEX_DIR)/cmsis/inc
 
+ACC_OUT ?= docs/accuracy.md
+
 accuracy:
 	@mkdir -p $(ACC_BUILD)
 	@for f in $(ACC_CMSIS); do \
 		$(HOST_CC) -O2 -w $(ACC_CMSIS_INC) -c $$f \
 			-o $(ACC_BUILD)/$$(basename $$f .c).o || exit 1; \
 	done
-	$(HOST_CC) $(STD) $(WARN) $(WERROR) -O2 $(LIB_INC) -Itest/host $(ACC_CMSIS_INC) \
+	$(HOST_CC) $(STD) $(WARN) $(WERROR) -O2 $(ACC_DEFS) $(LIB_INC) -Itest/host $(ACC_CMSIS_INC) \
 		test/accuracy/accuracy.c test/host/test_stats.c test/host/ref_dsp.c $(LIB_SRCS) \
 		$(patsubst %.c,$(ACC_BUILD)/%.o,$(notdir $(ACC_CMSIS))) -lm \
 		-o $(ACC_BUILD)/accuracy
-	./$(ACC_BUILD)/accuracy > docs/accuracy.md
+	./$(ACC_BUILD)/accuracy > $(ACC_OUT)
 
-.PHONY: accuracy
+# accuracy-fpu runs these checks on the FPU paths, emulated on the host
+accuracy-fpu:
+	$(MAKE) --no-print-directory accuracy ACC_DEFS=-DFX_EMULATE_FPU \
+		ACC_BUILD=$(BUILD)/accuracy-fpu ACC_OUT=docs/accuracy-fpu.md
+
+.PHONY: accuracy accuracy-fpu

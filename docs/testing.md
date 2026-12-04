@@ -19,6 +19,7 @@ failing runner prints it.
 | `make exhaustive` | all 2^32 inputs of the 32-bit functions where feasible (~14 min) |
 | `make exhaustive-slow` | the same for text formatting and the float block conversions (~15 min) |
 | `make accuracy` | errors of flexlib and CMSIS-DSP, written to `docs/accuracy.md` (~3 min) |
+| `make accuracy-fpu` | the same errors with the FPU paths, written to `docs/accuracy-fpu.md` (~3 min) |
 | `make golden` | the bench cases run on the host, written to `bench/core/golden*.c` |
 | `make bench` | the bench firmware (`BENCH_SET=` one image, `BENCH_TARGET=f405` or `h562`) |
 | `make bench-run` | flashes and runs the bench images, writes `docs/results/f103.md` |
