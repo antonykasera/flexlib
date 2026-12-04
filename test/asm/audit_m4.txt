@@ -46,6 +46,11 @@ fd_fir_f32      no-calls  vfma.f32
 # The float biquad's sections run inline on the FPU
 fd_biquad_f32   vfma.f32 !call=stage
 
+# The float FFT's twiddle stages and real passes run on the FPU
+r4f             no-calls  vfma.f32 vcvt.f32.u32
+fd_rfft_f32     vfma.f32 !call=fmaf
+fd_irfft_f32    vfma.f32 !call=fmaf
+
 # Weights in rows take fnn_dense's SMLAD loops
 dense_r4        no-calls  smlad sxtb16
 dense_r2x2      no-calls  smlad sxtb16

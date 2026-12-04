@@ -247,29 +247,29 @@ in CMSIS-DSP). 40 blocks per row.
 | rfft q15 | CMSIS-DSP | 512 | white, -40 dB | 17.1 | 11.7 |
 | rfft q31 | flexdsp | 512 | white, -40 dB | 165.2 | 166.3 |
 | rfft q31 | CMSIS-DSP | 512 | white, -40 dB | 110.8 | 103.5 |
-| cfft f32 | flexdsp | 256 | white | 151.8 | 148.6 |
+| cfft f32 | flexdsp | 256 | white | 141.1 | 141.1 |
 | cfft f32 | CMSIS-DSP | 256 | white | 140.5 | 138.8 |
-| cfft f32 | flexdsp | 256 | tone | 154.6 | 153.4 |
+| cfft f32 | flexdsp | 256 | tone | 140.2 | 141.5 |
 | cfft f32 | CMSIS-DSP | 256 | tone | 140.3 | 140.8 |
-| cfft f32 | flexdsp | 256 | two tones | 152.0 | 150.4 |
+| cfft f32 | flexdsp | 256 | two tones | 141.3 | 138.6 |
 | cfft f32 | CMSIS-DSP | 256 | two tones | 140.8 | 141.7 |
-| cfft f32 | flexdsp | 256 | white, -40 dB | 151.7 | 148.1 |
+| cfft f32 | flexdsp | 256 | white, -40 dB | 141.7 | 138.7 |
 | cfft f32 | CMSIS-DSP | 256 | white, -40 dB | 141.1 | 137.2 |
-| cfft f32 | flexdsp | 1024 | white | 151.6 | 147.1 |
+| cfft f32 | flexdsp | 1024 | white | 139.8 | 137.1 |
 | cfft f32 | CMSIS-DSP | 1024 | white | 139.2 | 137.2 |
-| cfft f32 | flexdsp | 1024 | tone | 149.0 | 148.9 |
+| cfft f32 | flexdsp | 1024 | tone | 140.1 | 143.4 |
 | cfft f32 | CMSIS-DSP | 1024 | tone | 139.8 | 143.5 |
-| cfft f32 | flexdsp | 1024 | two tones | 151.4 | 146.6 |
+| cfft f32 | flexdsp | 1024 | two tones | 140.0 | 141.7 |
 | cfft f32 | CMSIS-DSP | 1024 | two tones | 139.4 | 141.8 |
-| cfft f32 | flexdsp | 1024 | white, -40 dB | 151.7 | 149.0 |
+| cfft f32 | flexdsp | 1024 | white, -40 dB | 140.3 | 139.4 |
 | cfft f32 | CMSIS-DSP | 1024 | white, -40 dB | 139.5 | 138.2 |
-| rfft f32 | flexdsp | 512 | white | 151.7 | 148.7 |
+| rfft f32 | flexdsp | 512 | white | 140.0 | 141.1 |
 | rfft f32 | CMSIS-DSP | 512 | white | 139.4 | 139.5 |
-| rfft f32 | flexdsp | 512 | tone | 150.4 | 147.3 |
+| rfft f32 | flexdsp | 512 | tone | 139.4 | 138.5 |
 | rfft f32 | CMSIS-DSP | 512 | tone | 139.4 | 138.5 |
-| rfft f32 | flexdsp | 512 | two tones | 151.8 | 150.5 |
+| rfft f32 | flexdsp | 512 | two tones | 140.1 | 138.7 |
 | rfft f32 | CMSIS-DSP | 512 | two tones | 139.5 | 138.7 |
-| rfft f32 | flexdsp | 512 | white, -40 dB | 151.7 | 148.4 |
+| rfft f32 | flexdsp | 512 | white, -40 dB | 140.6 | 137.4 |
 | rfft f32 | CMSIS-DSP | 512 | white, -40 dB | 140.0 | 136.9 |
 
 Mean error per bin over 2000 blocks of full-scale white noise, in LSB of each

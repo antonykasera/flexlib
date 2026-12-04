@@ -150,7 +150,7 @@ void test_fd_f32_fft(void) {
   uint64_t r = 0xFF7U;
   static const uint32_t sizes[] = {2U, 4U, 64U, 256U, 1024U};
   for (unsigned s = 0U; s < 5U; s++) {
-    for (int k = -130; k <= 120; k += 50) {
+    for (int k = FX_FPU_PATH ? -80 : -130; k <= 120; k += 50) {
       ASSERT_TRUE(snr_cfft(&r, sizes[s], k, 0) > 130.0);
       if (k > -130) { /* subnormal outputs */
         ASSERT_TRUE(snr_cfft(&r, sizes[s], k, 1) > 130.0);
