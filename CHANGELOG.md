@@ -4,8 +4,13 @@ Repository releases. Per library: [utils/CHANGELOG.md](utils/CHANGELOG.md),
 [math/CHANGELOG.md](math/CHANGELOG.md), [dsp/CHANGELOG.md](dsp/CHANGELOG.md),
 [nn/CHANGELOG.md](nn/CHANGELOG.md).
 
-## Unreleased
+## v0.13.0 (2026-12-05)
 
+flexmath 0.2.6, flexdsp 0.7.0 and flexnn 0.6.0.
+
+- flexdsp: the float sums, FIR, biquad, FFTs, convolution and correlation use the FPU on cores that have one, within the bounds in their headers ([dsp/CHANGELOG.md](dsp/CHANGELOG.md)).
+- flexmath: `fm_sqrtf` and `fm_recipf` use VSQRT and VDIV on cores with an FPU, with the same results ([math/CHANGELOG.md](math/CHANGELOG.md)).
+- flexnn: weights in rows run with SMLAD on cores with the DSP extension, and `fnn_tflite.py --rows` writes them ([nn/CHANGELOG.md](nn/CHANGELOG.md)).
 - arch: `fx_sxtb16_ror8`, SXTB16 of bytes 1 and 3, a single instruction with the DSP extension and plain C with the same results elsewhere.
 - arch: `fx_sqrtf`, a square root rounded once (VSQRT), on targets with an FPU.
 

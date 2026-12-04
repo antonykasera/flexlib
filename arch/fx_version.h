@@ -12,7 +12,7 @@
 /** Major version. */
 #define FLEXLIB_VERSION_MAJOR 0
 /** Minor version. */
-#define FLEXLIB_VERSION_MINOR 12
+#define FLEXLIB_VERSION_MINOR 13
 /** Patch version. */
 #define FLEXLIB_VERSION_PATCH 0
 

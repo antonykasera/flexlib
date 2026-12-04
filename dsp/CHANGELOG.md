@@ -1,6 +1,6 @@
 # flexdsp changelog
 
-## Unreleased
+## 0.7.0 (2026-12-05)
 
 - `fd_dot_f32`, `fd_power_f32`, `fd_sum_f32`, `fd_mean_f32` and `fd_rms_f32` use the FPU on cores that have one, within the bounds in `fd_vec.h`. On a Cortex-M33 `fd_dot_f32` over 64 values takes 89% fewer cycles.
 - `fd_fir_f32` and `fd_fir_sample_f32` use the FPU on cores that have one, within the bound in `fd_fir.h`. On a Cortex-M33 a 32-tap filter takes 25% fewer cycles.
