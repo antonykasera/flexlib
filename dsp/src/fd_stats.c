@@ -10,9 +10,36 @@
 #include "fd_wide.h"
 #include "fm_sqrt.h"
 #include <stddef.h>
+#include <string.h>
 
 /* ---- exact sums ---- */
 
+#if FX_DSP_PATH
+FX_INLINE int32_t ld2(const fm_q15 *p) {
+  int32_t v;
+  memcpy(&v, p, 4U);
+  return v;
+}
+
+/* SMLALD against (1, 1) adds a pair. */
+int64_t fd_sum_q15(const fm_q15 *x, uint32_t n) {
+  const int32_t one = 0x00010001;
+  int64_t s = 0;
+  for (uint32_t k = n >> 3; k != 0U; k--) {
+    int32_t x0 = ld2(x), x1 = ld2(x + 2), x2 = ld2(x + 4), x3 = ld2(x + 6);
+    s = fx_smlald(s, x0, one);
+    s = fx_smlald(s, x1, one);
+    s = fx_smlald(s, x2, one);
+    s = fx_smlald(s, x3, one);
+    x += 8;
+  }
+  for (uint32_t k = (n >> 1) & 3U; k != 0U; k--) {
+    s = fx_smlald(s, ld2(x), one);
+    x += 2;
+  }
+  return (n & 1U) != 0U ? s + *x : s;
+}
+#else
 int64_t fd_sum_q15(const fm_q15 *x, uint32_t n) {
   int64_t s = 0;
   while (n > 0U) {
@@ -28,6 +55,7 @@ int64_t fd_sum_q15(const fm_q15 *x, uint32_t n) {
   }
   return s;
 }
+#endif
 
 /* v ^ (v << 1) has its top bit at the first bit below the sign run */
 uint32_t fd_headroom_q15(const fm_q15 *x, uint32_t n) {
@@ -89,6 +117,45 @@ fm_q31 fd_mean_q31(const fm_q31 *x, uint32_t n) {
   return (fm_q31)div_round(fd_sum_q31(x, n), n);
 }
 
+#if FX_DSP_PATH
+int64_t fd_dot_q15(const fm_q15 *a, const fm_q15 *b, uint32_t n) {
+  int64_t s = 0;
+  for (uint32_t k = n >> 3; k != 0U; k--) {
+    int32_t a0 = ld2(a), a1 = ld2(a + 2), a2 = ld2(a + 4), a3 = ld2(a + 6);
+    int32_t b0 = ld2(b), b1 = ld2(b + 2), b2 = ld2(b + 4), b3 = ld2(b + 6);
+    s = fx_smlald(s, a0, b0);
+    s = fx_smlald(s, a1, b1);
+    s = fx_smlald(s, a2, b2);
+    s = fx_smlald(s, a3, b3);
+    a += 8;
+    b += 8;
+  }
+  for (uint32_t k = (n >> 1) & 3U; k != 0U; k--) {
+    s = fx_smlald(s, ld2(a), ld2(b));
+    a += 2;
+    b += 2;
+  }
+  return (n & 1U) != 0U ? s + *a * *b : s;
+}
+
+uint64_t fd_power_q15(const fm_q15 *x, uint32_t n) {
+  int64_t s = 0;
+  for (uint32_t k = n >> 3; k != 0U; k--) {
+    int32_t x0 = ld2(x), x1 = ld2(x + 2), x2 = ld2(x + 4), x3 = ld2(x + 6);
+    s = fx_smlald(s, x0, x0);
+    s = fx_smlald(s, x1, x1);
+    s = fx_smlald(s, x2, x2);
+    s = fx_smlald(s, x3, x3);
+    x += 8;
+  }
+  for (uint32_t k = (n >> 1) & 3U; k != 0U; k--) {
+    int32_t v = ld2(x);
+    s = fx_smlald(s, v, v);
+    x += 2;
+  }
+  return (uint64_t)((n & 1U) != 0U ? s + *x * *x : s);
+}
+#else
 int64_t fd_dot_q15(const fm_q15 *a, const fm_q15 *b, uint32_t n) {
   int64_t s = 0;
   FX_UNROLL(4)
@@ -106,6 +173,7 @@ uint64_t fd_power_q15(const fm_q15 *x, uint32_t n) {
   }
   return s;
 }
+#endif
 
 int64_t fd_dot_q31(const fm_q31 *a, const fm_q31 *b, uint32_t n) {
   return sum96_q48(sum96_dot(a, b, n));

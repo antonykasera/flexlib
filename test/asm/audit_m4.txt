@@ -59,6 +59,11 @@ fd_sub_q15      no-calls  qsub16
 fd_offset_q15   no-calls  qadd16
 fd_negate_q15   no-calls  qsub16
 
+# The q15 sums take a pair of products in one instruction
+fd_sum_q15      no-calls  smlald
+fd_dot_q15      no-calls  smlald
+fd_power_q15    no-calls  smlald
+
 # Float convolution and correlation run on the FPU
 xc_conv         no-calls  vfma.f32
 xc_corr         no-calls  vfma.f32
