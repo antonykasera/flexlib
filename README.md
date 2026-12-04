@@ -19,7 +19,9 @@ in C11 with no external dependencies and no dynamic allocation.
 | [flexnn](nn/README.md) | `fnn_` | int8 inference with TFLite's arithmetic, and a `.tflite` to C converter |
 
 Error bounds are documented in the public headers. Cycle counts measured on an
-STM32F103 (Cortex-M3, 72 MHz) are in [docs/results/f103.md](docs/results/f103.md).
+STM32F103 (Cortex-M3, 72 MHz) are in [docs/results/f103.md](docs/results/f103.md),
+and on an STM32H562 (Cortex-M33 with an FPU, 250 MHz) in
+[docs/results/h562.md](docs/results/h562.md).
 The [documentation site](https://antonykasera.github.io/flexlib/) has a user
 guide, the API reference and the measured cycles and errors.
 

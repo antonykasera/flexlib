@@ -4,12 +4,12 @@
 [![Release](https://img.shields.io/github/v/tag/antonykasera/flexlib?filter=flexdsp-v%2A&sort=semver&label=release)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](../LICENSE)
 
-Signal processing for Cortex-M parts without an FPU. It provides block
-arithmetic, FIR and biquad filters, windows, tone generation and detection,
-noise, FFTs, correlation, adaptive filters, sample-rate conversion and speech
-features in Q15 and Q31. The FIR, biquad, FFT, convolution, correlation and
-sum functions also have float versions, implemented on the same integer
-kernels. Written in C11 with no allocation.
+Signal processing for Cortex-M parts. It provides block arithmetic, FIR and
+biquad filters, windows, tone generation and detection, noise, FFTs,
+correlation, adaptive filters, sample-rate conversion and speech features in
+Q15 and Q31. The FIR, biquad, FFT, convolution, correlation and sum functions
+also have float versions, which run on the integer kernels without an FPU and
+on the FPU where there is one. Written in C11 with no allocation.
 
 ## Example
 
