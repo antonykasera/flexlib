@@ -634,6 +634,11 @@ void test_fd_vec_complex(void) {
       }
     }
   }
+  const fd_cq15 corner[5] = {
+      {-32768, -32768}, {1, 2}, {-32768, -32768}, {3, 4}, {-32768, -32768}};
+  uint32_t p[5];
+  fd_cmag2_q15(corner, p, 5U);
+  ASSERT_TRUE(p[0] == 0x80000000U && p[1] == 5U && p[4] == 0x80000000U);
 }
 
 void test_fd_vec_wide(void) {

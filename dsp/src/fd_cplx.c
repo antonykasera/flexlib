@@ -10,6 +10,7 @@
 #include "fd_wide.h"
 #include "fm_sqrt.h"
 #include "fm_sum.h"
+#include <string.h>
 
 /* re never overflows int32; im reaches 2^31 (wrapping) only for -1 everywhere
  */
@@ -109,11 +110,36 @@ void fd_cmag_q31(const fd_cq31 *x, uint32_t *y, uint32_t n) {
   }
 }
 
+#if FX_DSP_PATH
+FX_INLINE int32_t ldc(const fd_cq15 *p) {
+  int32_t v;
+  memcpy(&v, p, 4U);
+  return v;
+}
+
+/* SMUAD wraps for (-32768, -32768) to the bits of 2^31. */
+void fd_cmag2_q15(const fd_cq15 *x, uint32_t *y, uint32_t n) {
+  for (uint32_t k = n >> 2; k != 0U; k--) {
+    int32_t v0 = ldc(x), v1 = ldc(x + 1), v2 = ldc(x + 2), v3 = ldc(x + 3);
+    y[0] = (uint32_t)fx_smuad(v0, v0);
+    y[1] = (uint32_t)fx_smuad(v1, v1);
+    y[2] = (uint32_t)fx_smuad(v2, v2);
+    y[3] = (uint32_t)fx_smuad(v3, v3);
+    x += 4;
+    y += 4;
+  }
+  for (uint32_t k = n & 3U; k != 0U; k--) {
+    int32_t v = ldc(x++);
+    *y++ = (uint32_t)fx_smuad(v, v);
+  }
+}
+#else
 void fd_cmag2_q15(const fd_cq15 *x, uint32_t *y, uint32_t n) {
   for (uint32_t i = 0U; i < n; i++) {
     y[i] = (uint32_t)(x[i].re * x[i].re) + (uint32_t)(x[i].im * x[i].im);
   }
 }
+#endif
 
 void fd_cmag2_q31(const fd_cq31 *x, uint32_t *y, uint32_t n) {
   for (uint32_t i = 0U; i < n; i++) {
@@ -124,6 +150,35 @@ void fd_cmag2_q31(const fd_cq31 *x, uint32_t *y, uint32_t n) {
   }
 }
 
+#if FX_DSP_PATH
+/* With re in the low half, SMLSLD adds ar br - ai bi and SMLALDX adds
+ * ar bi + ai br. */
+void fd_cdot_q15(const fd_cq15 *a, const fd_cq15 *b, uint32_t n, int64_t *re,
+                 int64_t *im) {
+  int64_t sr = 0, si = 0;
+  for (uint32_t k = n >> 2; k != 0U; k--) {
+    int32_t a0 = ldc(a), a1 = ldc(a + 1), a2 = ldc(a + 2), a3 = ldc(a + 3);
+    int32_t b0 = ldc(b), b1 = ldc(b + 1), b2 = ldc(b + 2), b3 = ldc(b + 3);
+    sr = fx_smlsld(sr, a0, b0);
+    si = fx_smlaldx(si, a0, b0);
+    sr = fx_smlsld(sr, a1, b1);
+    si = fx_smlaldx(si, a1, b1);
+    sr = fx_smlsld(sr, a2, b2);
+    si = fx_smlaldx(si, a2, b2);
+    sr = fx_smlsld(sr, a3, b3);
+    si = fx_smlaldx(si, a3, b3);
+    a += 4;
+    b += 4;
+  }
+  for (uint32_t k = n & 3U; k != 0U; k--) {
+    int32_t av = ldc(a++), bv = ldc(b++);
+    sr = fx_smlsld(sr, av, bv);
+    si = fx_smlaldx(si, av, bv);
+  }
+  *re = sr;
+  *im = si;
+}
+#else
 void fd_cdot_q15(const fd_cq15 *a, const fd_cq15 *b, uint32_t n, int64_t *re,
                  int64_t *im) {
   int64_t sr = 0;
@@ -136,6 +191,7 @@ void fd_cdot_q15(const fd_cq15 *a, const fd_cq15 *b, uint32_t n, int64_t *re,
   *re = sr;
   *im = si;
 }
+#endif
 
 /* each int64 part holds 2^15 terms (two products of up to 2^47 each) */
 void fd_cdot_q31(const fd_cq31 *a, const fd_cq31 *b, uint32_t n, int64_t *re,

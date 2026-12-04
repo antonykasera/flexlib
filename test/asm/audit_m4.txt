@@ -64,6 +64,10 @@ fd_sum_q15      no-calls  smlald
 fd_dot_q15      no-calls  smlald
 fd_power_q15    no-calls  smlald
 
+# A complex q15 value loads as one word
+fd_cmag2_q15    no-calls  smuad
+fd_cdot_q15     no-calls  smlsld smlaldx
+
 # Float convolution and correlation run on the FPU
 xc_conv         no-calls  vfma.f32
 xc_corr         no-calls  vfma.f32
