@@ -371,6 +371,25 @@ FX_INLINE int32_t fx_smuad(int32_t a, int32_t b) {
 #endif
 }
 
+/** SMUSD: $a_lo b_lo - a_hi b_hi$, the real part of a complex product. */
+FX_INLINE int32_t fx_smusd(int32_t a, int32_t b) {
+#if FX_HAVE_DSP
+  return __smusd(a, b);
+#else
+  return fx_lo16(a) * fx_lo16(b) - fx_hi16(a) * fx_hi16(b);
+#endif
+}
+
+/** SMUADX: $a_lo b_hi + a_hi b_lo$, which wraps when all four are -32768. */
+FX_INLINE int32_t fx_smuadx(int32_t a, int32_t b) {
+#if FX_HAVE_DSP
+  return __smuadx(a, b);
+#else
+  return (int32_t)((uint32_t)(fx_lo16(a) * fx_hi16(b)) +
+                   (uint32_t)(fx_hi16(a) * fx_lo16(b)));
+#endif
+}
+
 /** SMUSDX: $a_lo b_hi - a_hi b_lo$, the imaginary part of a complex product. */
 FX_INLINE int32_t fx_smusdx(int32_t a, int32_t b) {
 #if FX_HAVE_DSP

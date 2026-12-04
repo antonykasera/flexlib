@@ -8,6 +8,7 @@ Repository releases. Per library: [utils/CHANGELOG.md](utils/CHANGELOG.md),
 
 - arch: `fx_smlsld` and `fx_smlaldx`, SMLSLD and SMLALDX into 64 bits, single instructions with the DSP extension and plain C with the same results elsewhere.
 - arch: `fx_smladx`, SMLADX, a single instruction with the DSP extension and plain C with the same results elsewhere.
+- arch: `fx_smusd` and `fx_smuadx`, SMUSD and SMUADX, single instructions with the DSP extension and plain C with the same results elsewhere.
 
 ## v0.13.0 (2026-12-05)
 

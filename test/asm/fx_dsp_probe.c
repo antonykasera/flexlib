@@ -17,6 +17,8 @@ int64_t probe_smlsld(int64_t acc, int32_t a, int32_t b);
 int64_t probe_smlaldx(int64_t acc, int32_t a, int32_t b);
 int32_t probe_smuad(int32_t a, int32_t b);
 int32_t probe_smusdx(int32_t a, int32_t b);
+int32_t probe_smusd(int32_t a, int32_t b);
+int32_t probe_smuadx(int32_t a, int32_t b);
 int32_t probe_qadd16(int32_t a, int32_t b);
 int32_t probe_qsub16(int32_t a, int32_t b);
 int32_t probe_shadd16(int32_t a, int32_t b);
@@ -46,6 +48,8 @@ int64_t probe_smlaldx(int64_t acc, int32_t a, int32_t b) {
 }
 int32_t probe_smuad(int32_t a, int32_t b) { return fx_smuad(a, b); }
 int32_t probe_smusdx(int32_t a, int32_t b) { return fx_smusdx(a, b); }
+int32_t probe_smusd(int32_t a, int32_t b) { return fx_smusd(a, b); }
+int32_t probe_smuadx(int32_t a, int32_t b) { return fx_smuadx(a, b); }
 int32_t probe_qadd16(int32_t a, int32_t b) { return fx_qadd16(a, b); }
 int32_t probe_qsub16(int32_t a, int32_t b) { return fx_qsub16(a, b); }
 int32_t probe_shadd16(int32_t a, int32_t b) { return fx_shadd16(a, b); }
