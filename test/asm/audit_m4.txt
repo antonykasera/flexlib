@@ -51,6 +51,10 @@ r4f             no-calls  vfma.f32 vcvt.f32.u32
 fd_rfft_f32     vfma.f32 !call=fmaf
 fd_irfft_f32    vfma.f32 !call=fmaf
 
+# Float convolution and correlation run on the FPU
+xc_conv         no-calls  vfma.f32
+xc_corr         no-calls  vfma.f32
+
 # Weights in rows take fnn_dense's SMLAD loops
 dense_r4        no-calls  smlad sxtb16
 dense_r2x2      no-calls  smlad sxtb16

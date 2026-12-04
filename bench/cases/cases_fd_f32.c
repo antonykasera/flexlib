@@ -527,6 +527,29 @@ XBLOCK(b_conv, fd_conv_f32(pool + x, BLK, pool + 256U + x, BLK, work.t.x,
 XBLOCK(b_corr, fd_corr_f32(pool + x, BLK, pool + 256U + x, BLK,
                            1 - (int32_t)BLK, 2U * BLK - 1U, work.t.x, work.t.w))
 XBLOCK(b_corr_b, corr_b(pool + x, pool + 256U + x, work.t.x))
+#if FX_FPU_PATH
+BENCH_CALL static void conv_g1(const float *a, const float *b, float *y) {
+  float bad = 0.0f;
+  for (uint32_t i = 0U; i < BLK; i++) {
+    bad += (a[i] - a[i]) + (b[i] - b[i]);
+  }
+  if (bad != 0.0f) {
+    return;
+  }
+  for (int32_t s = 1 - (int32_t)BLK; s < (int32_t)BLK; s++) {
+    int32_t lo = s < 0 ? -s : 0;
+    int32_t hi = (int32_t)BLK - 1 - s < (int32_t)BLK - 1 ? (int32_t)BLK - 1 - s
+                                                         : (int32_t)BLK - 1;
+    float acc = 0.0f;
+    for (int32_t p = lo; p <= hi; p++) {
+      acc = fx_fmaf(b[(int32_t)BLK - 1 - p], a[s + p], acc);
+    }
+    *y++ = acc;
+  }
+}
+
+XBLOCK(b_conv_g1, conv_g1(pool + x, pool + 256U + x, work.t.x))
+#endif
 #ifdef BENCH_HAVE_CMSIS_DSP
 XBLOCK(c_conv, arm_conv_f32(pool + x, BLK, pool + 256U + x, BLK, work.t.x))
 XBLOCK(c_corr,
@@ -576,6 +599,9 @@ static const BenchCase cases[] = {
     {"fd_conv_f32, 64 x 64", "flexlib", b_conv, true},
     {"fd_corr_f32, 64 x 64, all lags", "flexlib", b_corr, true},
     {"corr f32 exact sum per lag (fd_dot_f32)", "candidate", b_corr_b, true},
+#if FX_FPU_PATH
+    {"conv f32 64 x 64, one output a pass", "candidate", b_conv_g1, true},
+#endif
 #ifdef BENCH_HAVE_CMSIS_DSP
     {"arm_fir_f32, 32 taps x 64", "CMSIS-DSP", c_fir, false},
     {"arm_biquad_cascade_df2T_f32, 4 x 64", "CMSIS-DSP", c_biquad, false},

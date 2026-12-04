@@ -34,6 +34,7 @@ static void fill(uint64_t *r, float *x, uint32_t n, uint32_t spread, int k) {
   }
 }
 
+#if !FX_FPU_PATH
 /* own exponent, the shorter raised
  * until sum |q| < 2^32 holds after reconverting */
 static int bexp(const float *x, uint32_t n) {
@@ -70,6 +71,8 @@ static int quant_short(const float *x, uint32_t n, int64_t *q) {
   return e + k;
 }
 
+#endif
+
 /* pairs of output o: (i, j) with a[i] b[j]; conv i + j = o, corr
  * i = j + lag0 + o */
 static uint32_t pairs(int conv, int32_t lag0, uint32_t na, uint32_t nb,
@@ -85,8 +88,43 @@ static uint32_t pairs(int conv, int32_t lag0, uint32_t na, uint32_t nb,
   return c;
 }
 
-static int64_t qa[NMAX], qb[NMAX];
 static uint32_t pi[NMAX], pj[NMAX];
+
+#if FX_FPU_PATH
+static int check(int conv, int32_t lag0, uint32_t na, uint32_t nb,
+                 uint32_t first, uint32_t n, const float *got) {
+  for (uint32_t k = 0U; k < n; k++) {
+    uint32_t c = pairs(conv, lag0, na, nb, first + k, pi, pj);
+    float want = 0.0f;
+    f128 ex = 0;
+    double sab = 0.0;
+    for (uint32_t t = 0U; t < c; t++) {
+      uint32_t q = conv ? c - 1U - t : t;
+      want = fmaf(a[pi[q]], b[pj[q]], want);
+      ex += (f128)((double)a[pi[q]] * (double)b[pj[q]]);
+      sab += fabs((double)a[pi[q]] * (double)b[pj[q]]);
+    }
+    if (memcmp(&want, &got[k], sizeof want) != 0) {
+      printf("    %s na %u nb %u out %u: got %a want %a\n",
+             conv ? "conv" : "corr", na, nb, first + k, (double)got[k],
+             (double)want);
+      return 0;
+    }
+    uint32_t m = na < nb ? na : nb;
+    double bound = m * (0x1p-24 * sab + 0x1p-149);
+    double err = fabs((double)((f128)got[k] - ex));
+    if (!(err <= bound)) {
+      printf("    %s na %u nb %u out %u: err %g bound %g\n",
+             conv ? "conv" : "corr", na, nb, first + k, err, bound);
+      return 0;
+    }
+    double r = bound > 0.0 ? err / bound : 0.0;
+    worst_of_bound = r > worst_of_bound ? r : worst_of_bound;
+  }
+  return 1;
+}
+#else
+static int64_t qa[NMAX], qb[NMAX];
 
 /* outputs first.. of n against the model (bits) and the header's bound */
 static int check(int conv, int32_t lag0, uint32_t na, uint32_t nb,
@@ -141,6 +179,7 @@ static int check(int conv, int32_t lag0, uint32_t na, uint32_t nb,
   }
   return 1;
 }
+#endif
 
 void test_fd_corr_f32_model(void) {
   uint64_t r = 0xC0F32U;
@@ -174,6 +213,14 @@ void test_fd_corr_f32_model(void) {
   printf("    worst error / bound %.3f\n", worst_of_bound);
 }
 
+#if FX_FPU_PATH
+#define AMAX 2048 /* 80 products of at most 2^17 add exactly in float */
+#define BMAX 64
+#else
+#define AMAX 0x800000
+#define BMAX 1000
+#endif
+
 /* integers are held exactly: every output is the exact sum rounded once */
 void test_fd_corr_f32_integers(void) {
   uint64_t r = 0x1A7U;
@@ -181,10 +228,10 @@ void test_fd_corr_f32_integers(void) {
     uint32_t na = 1U + test_rng_u32(&r) % NMAX;
     uint32_t nb = 1U + test_rng_u32(&r) % NMAX;
     for (uint32_t i = 0U; i < na; i++) {
-      a[i] = (float)((int32_t)(test_rng_u32(&r) % 0x1000001U) - 0x800000);
+      a[i] = (float)((int32_t)(test_rng_u32(&r) % (2U * AMAX + 1U)) - AMAX);
     }
     for (uint32_t i = 0U; i < nb; i++) {
-      b[i] = (float)((int32_t)(test_rng_u32(&r) % 2001U) - 1000);
+      b[i] = (float)((int32_t)(test_rng_u32(&r) % (2U * BMAX + 1U)) - BMAX);
     }
     fd_conv_f32(a, na, b, nb, y, w);
     for (uint32_t k = 0U; k < na + nb - 1U; k++) {
@@ -251,8 +298,27 @@ void test_fd_corr_f32_edges(void) {
   b[0] = -0x1p-100f;
   fd_conv_f32(a, 1U, b, 1U, y, w);
   ASSERT_TRUE(y[0] == 0.0f && signbit(y[0]));
+  for (uint32_t i = 0U; i < 8U; i++) {
+    a[i] = 0.0f;
+    b[i] = -1.0f;
+  }
+  fd_conv_f32(a, 8U, b, 8U, y, w);
+  for (uint32_t k = 0U; k < 15U; k++) {
+    ASSERT_TRUE(y[k] == 0.0f && !signbit(y[k]));
+  }
   /* a NaN or inf anywhere: every output NaN */
   uint64_t r = 0x7A9U;
+  fill(&r, a, 10U, 4U, 0);
+  fill(&r, b, 6U, 4U, 0);
+  for (uint32_t i = 0U; i < 10U; i++) {
+    float t = a[i];
+    a[i] = NAN;
+    fd_corr_f32(a, 10U, b, 6U, -5, 15U, y, w);
+    a[i] = t;
+    for (uint32_t k = 0U; k < 15U; k++) {
+      ASSERT_TRUE(isnan(y[k]));
+    }
+  }
   fill(&r, a, 40U, 4U, 0);
   fill(&r, b, 10U, 4U, 0);
   a[17] = NAN;

@@ -61,12 +61,15 @@ void fd_corr_q31(const fm_q31 *a, uint32_t na, const fm_q31 *b, uint32_t nb,
 
 /**
  * @name Float
- * Each input goes to q31 at one exponent, and the outputs are exact sums
- * rounded once, within 0.5 ulp + $2^-31 S (M + W)$ of the exact result: S
- * is the sum of |values| of the shorter input (b when $na = nb$), M the
- * largest |value| of the longer and W the sum of the longer's |values| in
- * that output. work holds $na + nb$ values. y and work overlap no other
- * buffer. A NaN or inf in a or b makes all outputs NaN.
+ * Without an FPU, a and b go to q31 at their own exponents, and the outputs
+ * are exact sums rounded once, within 0.5 ulp + $2^-31 S (M + W)$ of the exact
+ * result, where S is the sum of |values| of the shorter input (b when
+ * $na = nb$), M the largest |value| of the longer and W the sum of the longer's
+ * |values| in that output. work holds $na + nb$ values. With an FPU, one rounding per
+ * product, within $min(na, nb) (2^-24 sum |a b| + 2^-149)$ of the exact sum,
+ * under the reset FPSCR (round to nearest, no flush to zero), and work is not
+ * used. y and work overlap no other buffer. A NaN or inf in a or b makes all
+ * outputs NaN.
  * @{
  */
 

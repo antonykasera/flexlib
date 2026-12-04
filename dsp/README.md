@@ -297,11 +297,16 @@ range, and `fd_corr_q15` / `_q31` a range of lags including negative ones.
 
 | Function | Notes |
 | --- | --- |
-| `fd_conv_f32`, `fd_conv_part_f32`, `fd_corr_f32` | q31 kernels on block floating point, with a q31 work buffer of `na + nb` values. Values more than 42 dB below the input peak lose precision. |
+| `fd_conv_f32`, `fd_conv_part_f32`, `fd_corr_f32` | Without an FPU, q31 kernels on block floating point, with a q31 work buffer of `na + nb` values. Values more than 42 dB below the input peak lose precision. With an FPU, the buffer is unused. |
 | `fd_corr_fft_q15` | Correlation through q15 FFTs, in place. Error at least 41 dB below the output power. |
 | `fd_autocorr_q15` / `_q31` | Return `r[k] 2^e` with `r[0]` in [2^30, 2^31), the input format of `fd_levinson_q31` |
 | `fd_peak_q15` / `_q31` | Index of the maximum, refined by parabolic interpolation, in Q16.16 |
 | `fd_levinson_q31` | Predictor coefficients in Q(31 - `ashift`), reflection coefficients and prediction error. Error against a `double` recursion on AR(2) data. |
+
+On cores with an FPU, the float convolution and correlation use it, with one
+rounding per product and the bound in `fd_corr.h`. On an STM32H562 at 250 MHz
+(`-O2`, instruction cache warm), `fd_conv_f32` over 64 x 64 takes 21959
+cycles, 40% fewer than without the FPU.
 
 ## Adaptive filters (`fd_lms.h`)
 

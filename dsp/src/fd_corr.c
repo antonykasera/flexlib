@@ -20,6 +20,7 @@
  * samples outside a read as zero. */
 
 #define C(p) (rev ? b[nb - 1 - (p)] : b[p])
+#define NOINLINE __attribute__((noinline))
 
 FX_INLINE int32_t lo_of(int32_t s) { return s < 0 ? -s : 0; }
 
@@ -371,8 +372,138 @@ void fd_corr_q31(const fm_q31 *a, uint32_t na, const fm_q31 *b, uint32_t nb,
        wide31(a, na, b, nb), y, NULL, 0, NULL, 0);
 }
 
-/* ---- float: block floating point on the narrow q31 kernels ---- */
+#if FX_FPU_PATH
+/* 0 for finite values, NaN otherwise */
+static float nonfinite(const float *x, uint32_t n) {
+  float s0 = 0.0f, s1 = 0.0f, s2 = 0.0f, s3 = 0.0f;
+  uint32_t i = 0U;
+  for (; i + 4U <= n; i += 4U) {
+    s0 += x[i] - x[i];
+    s1 += x[i + 1U] - x[i + 1U];
+    s2 += x[i + 2U] - x[i + 2U];
+    s3 += x[i + 3U] - x[i + 3U];
+  }
+  for (; i < n; i++) {
+    s0 += x[i] - x[i];
+  }
+  return (s0 + s1) + (s2 + s3);
+}
 
+/* Output s adds its terms in ascending p, starting from 0. */
+FX_INLINE float one_f(const float *a, int32_t na, const float *b, int32_t nb,
+                      bool rev, int32_t s) {
+  float acc = 0.0f;
+  for (int32_t p = lo_of(s), hi = hi_of(s, na, nb); p <= hi; p++) {
+    acc = fx_fmaf(C(p), a[s + p], acc);
+  }
+  return acc;
+}
+
+/* Four outputs in the order of one_f: the later ones start on the p below the
+ * range all four share, and the earlier ones finish on the p above it. */
+FX_INLINE void four_f(const float *a, int32_t na, const float *b, int32_t nb,
+                      bool rev, int32_t s, float *y) {
+  const int32_t l = lo_of(s), h = hi_of(s + 3, na, nb);
+  if (h < l) {
+    for (int32_t j = 0; j < 4; j++) {
+      y[j] = one_f(a, na, b, nb, rev, s + j);
+    }
+    return;
+  }
+  float acc[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+  for (int32_t j = 1; j < 4; j++) {
+    for (int32_t p = lo_of(s + j); p < l; p++) {
+      acc[j] = fx_fmaf(C(p), a[s + j + p], acc[j]);
+    }
+  }
+  float a0 = acc[0], a1 = acc[1], a2 = acc[2], a3 = acc[3];
+  const float *x = a + s;
+  float x0 = x[l], x1 = x[l + 1], x2 = x[l + 2];
+  int32_t p = l;
+  for (; p + 3 <= h; p += 4) {
+    float c0 = C(p), c1 = C(p + 1), c2 = C(p + 2), c3 = C(p + 3);
+    float x3 = x[p + 3], x4 = x[p + 4], x5 = x[p + 5], x6 = x[p + 6];
+    a0 = fx_fmaf(c0, x0, a0);
+    a1 = fx_fmaf(c0, x1, a1);
+    a2 = fx_fmaf(c0, x2, a2);
+    a3 = fx_fmaf(c0, x3, a3);
+    a0 = fx_fmaf(c1, x1, a0);
+    a1 = fx_fmaf(c1, x2, a1);
+    a2 = fx_fmaf(c1, x3, a2);
+    a3 = fx_fmaf(c1, x4, a3);
+    a0 = fx_fmaf(c2, x2, a0);
+    a1 = fx_fmaf(c2, x3, a1);
+    a2 = fx_fmaf(c2, x4, a2);
+    a3 = fx_fmaf(c2, x5, a3);
+    a0 = fx_fmaf(c3, x3, a0);
+    a1 = fx_fmaf(c3, x4, a1);
+    a2 = fx_fmaf(c3, x5, a2);
+    a3 = fx_fmaf(c3, x6, a3);
+    x0 = x4;
+    x1 = x5;
+    x2 = x6;
+  }
+  for (; p <= h; p++) {
+    float c = C(p), x3 = x[p + 3];
+    a0 = fx_fmaf(c, x0, a0);
+    a1 = fx_fmaf(c, x1, a1);
+    a2 = fx_fmaf(c, x2, a2);
+    a3 = fx_fmaf(c, x3, a3);
+    x0 = x1;
+    x1 = x2;
+    x2 = x3;
+  }
+  acc[0] = a0;
+  acc[1] = a1;
+  acc[2] = a2;
+  acc[3] = a3;
+  for (int32_t j = 0; j < 3; j++) {
+    for (int32_t q = h + 1, hj = hi_of(s + j, na, nb); q <= hj; q++) {
+      acc[j] = fx_fmaf(C(q), a[s + j + q], acc[j]);
+    }
+  }
+  y[0] = acc[0];
+  y[1] = acc[1];
+  y[2] = acc[2];
+  y[3] = acc[3];
+}
+
+FX_INLINE void xc_f(const float *a, int32_t na, const float *b, int32_t nb,
+                    bool rev, int32_t s, uint32_t n, float *y) {
+  for (; n >= 4U; n -= 4U) {
+    four_f(a, na, b, nb, rev, s, y);
+    s += 4;
+    y += 4;
+  }
+  for (; n != 0U; n--) {
+    *y++ = one_f(a, na, b, nb, rev, s++);
+  }
+}
+
+NOINLINE static void xc_conv(const float *a, int32_t na, const float *b,
+                             int32_t nb, int32_t s, uint32_t n, float *y) {
+  xc_f(a, na, b, nb, true, s, n, y);
+}
+
+NOINLINE static void xc_corr(const float *a, int32_t na, const float *b,
+                             int32_t nb, int32_t s, uint32_t n, float *y) {
+  xc_f(a, na, b, nb, false, s, n, y);
+}
+
+static void xcf(const float *a, uint32_t na, const float *b, uint32_t nb,
+                bool rev, int32_t s, uint32_t n, float *y, fm_q31 *work) {
+  (void)work;
+  if (FX_UNLIKELY(nonfinite(a, na) + nonfinite(b, nb) != 0.0f)) {
+    for (uint32_t i = 0U; i < n; i++) {
+      y[i] = NAN;
+    }
+  } else if (rev) {
+    xc_conv(a, (int32_t)na, b, (int32_t)nb, s, n, y);
+  } else {
+    xc_corr(a, (int32_t)na, b, (int32_t)nb, s, n, y);
+  }
+}
+#else
 /* the smallest e found with sum |q| < 2^32: the reconversion rounds each
  * value by at most 1/2, which ((g + n) >> k) + n < 2^32 allows for */
 static int32_t short_in(const float *x, int32_t *q, uint32_t n, int32_t e) {
@@ -414,6 +545,8 @@ static void xcf(const float *a, uint32_t na, const float *b, uint32_t nb,
   xc31(qa, (int32_t)na, qb, (int32_t)nb, rev, s, n, 0U, false, NULL, NULL, 0, y,
        ea + eb - 62);
 }
+
+#endif
 
 void fd_conv_part_f32(const float *a, uint32_t na, const float *b, uint32_t nb,
                       uint32_t first, uint32_t n, float *y, fm_q31 *work) {

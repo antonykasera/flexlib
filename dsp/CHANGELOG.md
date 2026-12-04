@@ -6,6 +6,7 @@
 - `fd_fir_f32` and `fd_fir_sample_f32` use the FPU on cores that have one, within the bound in `fd_fir.h`. On a Cortex-M33 a 32-tap filter takes 25% fewer cycles.
 - `fd_biquad_f32` uses the FPU on cores that have one, within the bound in `fd_biquad.h`. On a Cortex-M33 a cascade of 4 sections takes 87% fewer cycles.
 - `fd_cfft_f32`, `fd_icfft_f32`, `fd_rfft_f32` and `fd_irfft_f32` use the FPU on cores that have one, with the SNR stated in `fd_fft.h`. On a Cortex-M33 a 256-point `fd_cfft_f32` takes 68% fewer cycles.
+- `fd_conv_f32`, `fd_conv_part_f32` and `fd_corr_f32` use the FPU on cores that have one, within the bound in `fd_corr.h`. On a Cortex-M33 a 64 x 64 convolution takes 40% fewer cycles.
 
 ## 0.6.0 (2026-11-23)
 
