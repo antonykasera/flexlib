@@ -17,7 +17,8 @@ CONSUMER = $(BUILD)/consumer
 
 deps:
 	git submodule update --init --checkout third_party/flex third_party/cmsis-dsp \
-		third_party/cmsis-core third_party/cmsis-device-f4 third_party/cmsis-nn
+		third_party/cmsis-core third_party/cmsis-device-f4 third_party/cmsis-device-h5 \
+		third_party/cmsis-nn
 
 dist:
 	@mkdir -p $(BUILD)/dist

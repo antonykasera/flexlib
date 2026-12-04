@@ -23,3 +23,8 @@
 	url = https://github.com/ARM-software/CMSIS-NN.git
 	update = none
 	shallow = true
+[submodule "cmsis-device-h5"]
+	path = third_party/cmsis-device-h5
+	url = https://github.com/STMicroelectronics/cmsis-device-h5.git
+	update = none
+	shallow = true

@@ -83,12 +83,13 @@ jobs:
           make golden
           git diff --exit-code bench/core/golden.c bench/core/golden_fpu.c
 
-      - name: Bench firmware (F103 -O2, -Os, USB and RTT report; F405)
+      - name: Bench firmware (F103 -O2, -Os, USB and RTT report; F405, H562)
         run: |
           make bench
           make bench BENCH_OPT=-Os
           make bench BENCH_REPORT=rtt
           make bench BENCH_TARGET=f405
+          make bench BENCH_TARGET=h562
 
       - name: Bench timed windows
         run: make bench-windows

@@ -20,7 +20,7 @@ failing runner prints it.
 | `make exhaustive-slow` | the same for text formatting and the float block conversions (~15 min) |
 | `make accuracy` | errors of flexlib and CMSIS-DSP, written to `docs/accuracy.md` (~3 min) |
 | `make golden` | the bench cases run on the host, written to `bench/core/golden*.c` |
-| `make bench` | the bench firmware (`BENCH_SET=` one image, `BENCH_TARGET=f405`) |
+| `make bench` | the bench firmware (`BENCH_SET=` one image, `BENCH_TARGET=f405` or `h562`) |
 | `make bench-run` | flashes and runs the bench images, writes `docs/results/f103.md` |
 | `make deps` | fetches the submodules the bench needs |
 | `make dist`, `make consumer` | the release archive, and a blank project built against it |

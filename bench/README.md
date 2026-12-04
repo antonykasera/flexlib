@@ -16,6 +16,7 @@ port/*/      port.mk (CPU flags, report, OpenOCD target), board.h, port.c,
 port/f103/   also report_usb.c (report over USB CDC) and cache_probe.c (the
              flash read cost table, the cold flush)
 port/f405/   report over RTT, ST's device headers and CMSIS 6
+port/h562/   report over RTT, ST's device headers and CMSIS 6, openocd.cfg
 ```
 
 ## Running it
@@ -45,6 +46,14 @@ for an STM32F405RG, a Cortex-M4 with FPU at 168 MHz from an 8 MHz crystal,
 using the hard-float ABI, 5 flash wait states, prefetch and the ART caches. It
 reports over RTT and writes `docs/results/f405.md`. Cold samples start from
 reset ART caches.
+
+`BENCH_TARGET=h562` builds for an STM32H562VG, a Cortex-M33 with the DSP
+extension and FPU at 250 MHz from an 8 MHz crystal, with 5 flash wait states,
+prefetch and the 8 KB instruction cache. Cold samples start from an invalidated
+instruction cache, and the results go to `docs/results/h562.md`.
+
+`st-flash` writes the H562 image because OpenOCD 0.12 cannot program the H5.
+OpenOCD then reads the RTT buffer through `port/h562/openocd.cfg`.
 
 ## Method
 
