@@ -11,7 +11,8 @@ DIST_FILES = LICENSE NOTICE README.md CHANGELOG.md flexlib.mk flexutils.mk flexm
                         dsp/*.md dsp/include/*.h dsp/src/*.[ch] \
                         nn/*.md nn/include/*.h nn/src/*.[ch] \
                         nn/tools/*.py nn/tools/requirements.txt) \
-             docs/README.md docs/accuracy.md docs/testing.md $(wildcard docs/results/*.md)
+             docs/README.md docs/accuracy.md docs/accuracy-fpu.md docs/testing.md \
+             $(wildcard docs/results/*.md)
 
 CONSUMER = $(BUILD)/consumer
 
