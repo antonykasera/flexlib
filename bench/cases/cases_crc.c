@@ -46,7 +46,11 @@ BENCH_CALL static uint32_t crc32_bitwise(const uint8_t *p, size_t len) {
 #ifndef BENCH_HOST
 #define CRC_DR (*(volatile uint32_t *)0x40023000U)
 #define CRC_CR (*(volatile uint32_t *)0x40023008U)
-#define RCC_AHBENR (*(volatile uint32_t *)0x40021014U)
+#ifndef BENCH_CRC_ENR
+/* The F103 enables the CRC clock in RCC_AHBENR. */
+#define BENCH_CRC_ENR 0x40021014U
+#define BENCH_CRC_EN_BIT 6U
+#endif
 
 BENCH_CALL static uint32_t crc32_hw(const uint8_t *p, size_t len) {
   CRC_CR = 1U; /* reset to 0xFFFFFFFF */
@@ -238,7 +242,7 @@ static inline uint32_t in_off8(uint32_t u) {
 }
 static inline uint32_t in_off256_hw(uint32_t u) {
 #ifndef BENCH_HOST
-  RCC_AHBENR |= 1U << 6; /* CRCEN */
+  *(volatile uint32_t *)BENCH_CRC_ENR |= 1U << BENCH_CRC_EN_BIT;
 #endif
   return in_off256(u);
 }

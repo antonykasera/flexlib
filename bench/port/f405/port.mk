@@ -7,7 +7,8 @@ BENCH_CPU       = $(M4_FLAGS)
 BENCH_TITLE     = STM32F405RG (WeAct)
 BENCH_REPORT   ?= rtt
 BENCH_OPENOCD  ?= -f interface/stlink.cfg -f target/stm32f4x.cfg
-BENCH_PORT_DEFS = -DSTM32F405xx
+BENCH_PORT_DEFS = -DSTM32F405xx \
+                  -DBENCH_CRC_ENR=0x40023830U -DBENCH_CRC_EN_BIT=12U
 BENCH_PORT_SRCS = $(BENCH_PORTDIR)/port.c
 BENCH_GOLDEN    = bench/core/golden_fpu.c
 BENCH_PORT_INC  = -isystem $(CMSIS_CORE_DIR)/CMSIS/Core/Include \
