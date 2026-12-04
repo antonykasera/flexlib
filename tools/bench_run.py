@@ -52,13 +52,14 @@ def rtt_address(nm, elf):
 
 def start_openocd(args):
     addr = rtt_address(args.nm, args.rtt)
-    cmds = ["init",
-            f"program {{{args.rtt}}} verify reset",
-            "sleep 100",  # the control block is set up after reset
-            f"rtt setup 0x{addr:08x} 16 {{SEGGER RTT}}",
-            "rtt polling_interval 5",
-            "rtt start",
-            f"rtt server start {args.rtt_port} 0"]
+    cmds = ["init"]
+    if not args.attach:
+        cmds += [f"program {{{args.rtt}}} verify reset",
+                 "sleep 100"]  # the control block is set up after reset
+    cmds += [f"rtt setup 0x{addr:08x} 16 {{SEGGER RTT}}",
+             "rtt polling_interval 5",
+             "rtt start",
+             f"rtt server start {args.rtt_port} 0"]
     argv = ["openocd", *shlex.split(args.openocd)]
     for c in cmds:
         argv += ["-c", c]
@@ -144,6 +145,9 @@ def main():
     ap.add_argument("--rtt", metavar="ELF",
                     help="flash ELF with OpenOCD and read its RTT buffer "
                          "instead of --port")
+    ap.add_argument("--attach", action="store_true",
+                    help="read the RTT buffer of the image already running, "
+                         "flashed by another tool")
     ap.add_argument("--openocd", default="-f interface/stlink.cfg "
                     "-f target/stm32f1x.cfg", help="OpenOCD board arguments")
     ap.add_argument("--nm", default="arm-none-eabi-nm")

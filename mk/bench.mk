@@ -297,9 +297,11 @@ else
 bench: $(BENCH_BUILD)/bench.bin
 
 ifeq ($(BENCH_REPORT),rtt)
-bench-run: $(BENCH_BUILD)/bench.elf
+bench-run: $(BENCH_BUILD)/bench.elf $(if $(BENCH_FLASH),$(BENCH_BUILD)/bench.bin)
+	$(if $(BENCH_FLASH),$(BENCH_FLASH) $(BENCH_BUILD)/bench.bin 0x8000000)
 	$(PYTHON) tools/bench_run.py --rtt $< --openocd "$(BENCH_OPENOCD)" \
-		--nm $(ARM_NM) --title "$(BENCH_TITLE)" --out $(BENCH_RESULTS) $(BENCH_APPEND)
+		--nm $(ARM_NM) --title "$(BENCH_TITLE)" --out $(BENCH_RESULTS) $(BENCH_APPEND) \
+		$(if $(BENCH_FLASH),--attach)
 else
 # --reset: without it the old program's peripherals keep running
 bench-run: $(BENCH_BUILD)/bench.bin
