@@ -30,21 +30,58 @@ jobs:
       - name: Site (examples run, Sphinx -W)
         run: make site
 
-      - uses: actions/upload-pages-artifact@v5
+      - uses: actions/upload-artifact@v4
         if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
         with:
+          name: site-html
           path: build/site/html
 
   deploy:
     if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
     needs: build
     runs-on: ubuntu-24.04
+    concurrency:
+      group: site-publish
+      cancel-in-progress: false
     permissions:
+      contents: write
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
+      - uses: actions/checkout@v4
+
+      - name: gh-pages branch
+        run: |
+          if git fetch --depth 1 origin gh-pages; then
+            git worktree add -B gh-pages pages FETCH_HEAD
+          else
+            git worktree add --orphan -b gh-pages pages
+          fi
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: site-html
+          path: html
+
+      - name: Add this release to gh-pages
+        run: |
+          v=$(awk '/define FLEXLIB_VERSION_(MAJOR|MINOR|PATCH) /{printf "%s%s", s, $3; s="."}' arch/fx_version.h)
+          rm -rf "pages/$v"
+          cp -r html "pages/$v"
+          python3 tools/site_versions.py pages https://antonykasera.github.io/flexlib/
+          git -C pages add -A
+          git -C pages diff --cached --quiet || git -C pages \
+            -c user.name='github-actions[bot]' \
+            -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -q -m "docs: publish the site for $v"
+          git -C pages push origin gh-pages
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: pages
+
       - id: deploy
         uses: actions/deploy-pages@v5
