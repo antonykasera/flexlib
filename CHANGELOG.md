@@ -7,6 +7,7 @@ Repository releases. Per library: [utils/CHANGELOG.md](utils/CHANGELOG.md),
 ## Unreleased
 
 - arch: `fx_sxtb16_ror8`, SXTB16 of bytes 1 and 3, a single instruction with the DSP extension and plain C with the same results elsewhere.
+- arch: `fx_sqrtf`, a square root rounded once (VSQRT), on targets with an FPU.
 
 ## v0.12.0 (2026-11-30)
 

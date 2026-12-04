@@ -454,6 +454,18 @@ FX_INLINE float fx_fmaf(float a, float b, float c) {
   return __builtin_fmaf(a, b, c);
 }
 
+/** $sqrt(x)$ rounded once (VSQRT). $x < 0$ gives the default NaN on the host
+ * as well. */
+FX_INLINE float fx_sqrtf(float x) {
+#if FX_HAVE_FPU
+  float r;
+  __asm__("vsqrt.f32 %0, %1" : "=t"(r) : "t"(x));
+  return r;
+#else
+  return x < 0.0f ? __builtin_nanf("") : __builtin_sqrtf(x);
+#endif
+}
+
 /** @} */
 #endif
 
