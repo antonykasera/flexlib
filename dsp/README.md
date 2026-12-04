@@ -137,9 +137,9 @@ On an STM32H562 at 250 MHz (`-O2`, instruction cache warm), `fd_dot_f32` over
 
 `fd_cmag` returns UQ1.15 / UQ1.31, which holds magnitudes up to sqrt 2.
 
-On cores with the DSP extension, `fd_cmag2_q15` and `fd_cdot_q15` load a
-complex value as one word and use SMUAD, SMLSLD and SMLALDX, with the same
-results. On an STM32H562 at 250 MHz (`-O2`, instruction cache warm),
+On cores with the DSP extension, `fd_cmul_q15`, `fd_cmag2_q15` and `fd_cdot_q15`
+load a complex value as one word and use SMUSD, SMUADX, SMUAD, SMLSLD and
+SMLALDX, with the same results. On an STM32H562 at 250 MHz (`-O2`, instruction cache warm),
 `fd_cdot_q15` over 64 values takes 430 cycles, 58% fewer than without the
 extension.
 

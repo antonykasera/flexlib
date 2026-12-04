@@ -12,17 +12,6 @@
 #include "fm_sum.h"
 #include <string.h>
 
-/* re never overflows int32; im reaches 2^31 (wrapping) only for -1 everywhere
- */
-FX_INLINE fd_cq15 cmul15(fd_cq15 a, fd_cq15 b) {
-  int32_t re = a.re * b.re - a.im * b.im;
-  uint32_t im = (uint32_t)(a.re * b.im) + (uint32_t)(a.im * b.re);
-  fd_cq15 r = {fm_sat_q15((re + 0x4000) >> 15),
-               im == 0x80000000U ? (fm_q15)32767
-                                 : fm_sat_q15(((int32_t)im + 0x4000) >> 15)};
-  return r;
-}
-
 /* round(u / 2^31) of a sum that fits int64, saturated */
 FX_INLINE fm_q31 sat31(uint64_t u) {
   int32_t hi = (int32_t)(u >> 32);
@@ -48,12 +37,59 @@ FX_INLINE fd_cq31 cmul31(fd_cq31 a, fd_cq31 b) {
   return r;
 }
 
+#if FX_DSP_PATH
+FX_INLINE int32_t ldc(const fd_cq15 *p) {
+  int32_t v;
+  memcpy(&v, p, 4U);
+  return v;
+}
+
+FX_INLINE void stc(fd_cq15 *p, int32_t v) { memcpy(p, &v, 4U); }
+
+/* SMUSD gives re and SMUADX im, the same int32 values as cmul15. */
+FX_INLINE int32_t cmul15w(int32_t a, int32_t b) {
+  int32_t re = fx_smusd(a, b);
+  uint32_t im = (uint32_t)fx_smuadx(a, b);
+  int32_t r = FX_SSAT((re + 0x4000) >> 15, 16);
+  int32_t i =
+      im == 0x80000000U ? 32767 : FX_SSAT(((int32_t)im + 0x4000) >> 15, 16);
+  return fx_pkhbt(r, i);
+}
+
+void fd_cmul_q15(const fd_cq15 *a, const fd_cq15 *b, fd_cq15 *y, uint32_t n) {
+  for (uint32_t k = n >> 2; k != 0U; k--) {
+    int32_t a0 = ldc(a), a1 = ldc(a + 1), a2 = ldc(a + 2), a3 = ldc(a + 3);
+    int32_t b0 = ldc(b), b1 = ldc(b + 1), b2 = ldc(b + 2), b3 = ldc(b + 3);
+    stc(y, cmul15w(a0, b0));
+    stc(y + 1, cmul15w(a1, b1));
+    stc(y + 2, cmul15w(a2, b2));
+    stc(y + 3, cmul15w(a3, b3));
+    a += 4;
+    b += 4;
+    y += 4;
+  }
+  for (uint32_t k = n & 3U; k != 0U; k--) {
+    stc(y++, cmul15w(ldc(a++), ldc(b++)));
+  }
+}
+#else
+/* re fits int32, and im wraps to 2^31 when all four values are -1. */
+FX_INLINE fd_cq15 cmul15(fd_cq15 a, fd_cq15 b) {
+  int32_t re = a.re * b.re - a.im * b.im;
+  uint32_t im = (uint32_t)(a.re * b.im) + (uint32_t)(a.im * b.re);
+  fd_cq15 r = {fm_sat_q15((re + 0x4000) >> 15),
+               im == 0x80000000U ? (fm_q15)32767
+                                 : fm_sat_q15(((int32_t)im + 0x4000) >> 15)};
+  return r;
+}
+
 void fd_cmul_q15(const fd_cq15 *a, const fd_cq15 *b, fd_cq15 *y, uint32_t n) {
   FX_UNROLL(2)
   for (uint32_t i = 0U; i < n; i++) {
     y[i] = cmul15(a[i], b[i]);
   }
 }
+#endif
 
 void fd_cmul_q31(const fd_cq31 *a, const fd_cq31 *b, fd_cq31 *y, uint32_t n) {
   FX_UNROLL(2)
@@ -111,12 +147,6 @@ void fd_cmag_q31(const fd_cq31 *x, uint32_t *y, uint32_t n) {
 }
 
 #if FX_DSP_PATH
-FX_INLINE int32_t ldc(const fd_cq15 *p) {
-  int32_t v;
-  memcpy(&v, p, 4U);
-  return v;
-}
-
 /* SMUAD wraps for (-32768, -32768) to the bits of 2^31. */
 void fd_cmag2_q15(const fd_cq15 *x, uint32_t *y, uint32_t n) {
   for (uint32_t k = n >> 2; k != 0U; k--) {
