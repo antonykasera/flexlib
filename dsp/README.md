@@ -61,7 +61,7 @@ The residual tone is 4.5 LSB, about 65 dB below the input tone.
 | Rounding | To nearest, ties up, saturated, within 0.5 LSB unless stated |
 | Filters and correlation | Exact sum of products, rounded once, with no restriction on the coefficients |
 | Argument errors | `FX_ASSERT` |
-| Targets | The same C and the same results on all Cortex-M cores. The M4 and M7 builds do not use the DSP extension. |
+| Targets | Integer functions give the same results on all Cortex-M cores and use the DSP extension in some q15 loops. Float functions use the FPU where there is one, within the bounds in the headers. |
 
 Cycles are medians for a block of 64 on an STM32F103 at 72 MHz (`-O2`, warm
 cache). Full results are in [docs/results/f103.md](../docs/results/f103.md),
