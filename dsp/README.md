@@ -191,6 +191,11 @@ Section outputs are exact sums rounded once. Gain is applied as a shift on the
 `b` coefficients. The errors are those of the recursion against the same
 coefficients in double, over 10^6 samples of noise.
 
+On cores with the DSP extension, sections with sum |c| < 4 in `fd_biquad_q15`
+take two products an instruction (SMLAD and SMLADX), with the same results. On
+an STM32H562 at 250 MHz (`-O2`, instruction cache warm), 4 sections over 64
+samples take 3926 cycles, 28% fewer than without the extension.
+
 On cores with an FPU, `fd_biquad_f32` uses it, with five roundings a section
 output and the bound in `fd_biquad.h`. On an STM32H562 at 250 MHz (`-O2`,
 instruction cache warm), 4 sections over 64 samples take 6213 cycles, 87%

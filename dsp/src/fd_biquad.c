@@ -9,6 +9,7 @@
 #include "fd_biquad.h"
 #include "fd_wide.h"
 #include "fm_float.h"
+#include <string.h>
 
 /* ---- q15: Q2.14 coefficients, int32 sums (sum |c| < 4) ---- */
 
@@ -20,6 +21,46 @@ FX_INLINE fm_q15 out15w(int64_t acc) {
   return r > 32767 ? 32767 : (r < -32768 ? -32768 : (fm_q15)r);
 }
 
+#if FX_DSP_PATH
+FX_INLINE int32_t ld2(const fm_q15 *p) {
+  int32_t v;
+  memcpy(&v, p, 4U);
+  return v;
+}
+
+/* The histories (x1, x2) and (y1, y2) live as word pairs. SMLADX with (b0, b1)
+ * gives b0 xb + b1 xa, the second output's first two products. */
+FX_INLINE void sec15(const fm_q15 *c, uint32_t s, int32_t *xh, fm_q15 *yh,
+                     const fm_q15 *x, fm_q15 *y, uint32_t n) {
+  const int32_t b0 = c[0], b2 = c[2];
+  const int32_t b01 = ld2(c), b12 = ld2(c + 1), a12 = ld2(c + 3);
+  int32_t h = fx_pack16(xh[0], xh[1]), yw = fx_pack16(yh[0], yh[1]);
+  for (; n >= 2U; n -= 2U) {
+    const int32_t xw = ld2(x);
+    int32_t fa = fx_smlad(b0 * fx_lo16(xw), b12, h) * (1 << s);
+    int32_t fb = fx_smladx(b2 * fx_lo16(h), b01, xw) * (1 << s);
+    int32_t ya = out15(fx_smlad(fa, a12, yw));
+    int32_t yb = out15(fx_smlad(fb, a12, fx_pkhbt(ya, yw)));
+    yw = fx_pkhbt(yb, ya);
+    h = (int32_t)(((uint32_t)xw >> 16) | ((uint32_t)xw << 16));
+    int32_t out = fx_pkhbt(ya, yb);
+    memcpy(y, &out, 4U);
+    x += 2;
+    y += 2;
+  }
+  if (n != 0U) {
+    int32_t acc = fx_smlad(b0 * x[0], b12, h) * (1 << s);
+    int32_t ya = out15(fx_smlad(acc, a12, yw));
+    *y = (fm_q15)ya;
+    h = fx_pkhbt(x[0], h);
+    yw = fx_pkhbt(ya, yw);
+  }
+  xh[0] = fx_lo16(h);
+  xh[1] = fx_hi16(h);
+  yh[0] = (fm_q15)fx_lo16(yw);
+  yh[1] = (fm_q15)fx_hi16(yw);
+}
+#else
 /* one section over the block; xh: x1, x2, yh: y1, y2. Unrolled by two, so the
  * history swaps roles instead of moving */
 FX_INLINE void sec15(const fm_q15 *c, uint32_t s, int32_t *xh, fm_q15 *yh,
@@ -54,6 +95,7 @@ FX_INLINE void sec15(const fm_q15 *c, uint32_t s, int32_t *xh, fm_q15 *yh,
   yh[0] = (fm_q15)y1;
   yh[1] = (fm_q15)y2;
 }
+#endif
 
 /* any coefficients: 64-bit sums */
 FX_INLINE void sec15w(const fm_q15 *c, uint32_t s, int32_t *xh, fm_q15 *yh,

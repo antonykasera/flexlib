@@ -75,6 +75,10 @@ fd_cdot_q15     no-calls  smlsld smlaldx
 # The q15 FIR takes two taps an instruction
 fd_fir_q15      smladx smlaldx !call=memcpy
 
+# The narrow q15 biquad section takes its pairs of taps in one instruction
+fd_biquad_q15   smlad smladx
+bq15_n          no-calls  smlad smladx
+
 # Past the sum rule, the q15 sums take two taps an instruction into 64 bits
 fd_conv_part_q15  smlaldx !call=memcpy
 fd_corr_q15       smlald !call=memcpy

@@ -8,6 +8,7 @@
 - `fd_fir_q15` with sum |h| < 2 takes two taps an instruction on cores with the DSP extension, with the same results. On a Cortex-M33 32 taps over 64 samples take 24% fewer cycles.
 - The q15 FIR, convolution, correlation and autocorrelation with 64-bit sums take two taps an instruction on cores with the DSP extension, with the same results. On a Cortex-M33 `fd_corr_q15` over 256 x 256 at all lags takes 42% fewer cycles.
 - `fd_cmul_q15` uses SMUSD and SMUADX on cores with the DSP extension, with the same results. On a Cortex-M33 64 values take 24% fewer cycles.
+- `fd_biquad_q15` sections with sum |c| < 4 take two products an instruction on cores with the DSP extension, with the same results. On a Cortex-M33 a cascade of 4 sections takes 28% fewer cycles.
 
 ## 0.7.0 (2026-12-05)
 
