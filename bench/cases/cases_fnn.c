@@ -682,6 +682,111 @@ BLOCK(b_fc_word, dense_with(x, k_word, 4U), 64U)
 BLOCK(b_fc_x4, dense_with(x & ~3U, k_x4, 4U), 64U)
 BLOCK(b_fc_word8, dense_with(x, k_word8, 8U), 64U)
 
+static int32_t wd(const int8_t *p) {
+  int32_t v;
+  memcpy(&v, p, 4U);
+  return v;
+}
+
+static int32_t smlad4(int32_t a, int32_t xe, int32_t xo, int32_t q) {
+  return fx_smlad(fx_smlad(a, xe, fx_sxtb16(q)), xo, fx_sxtb16_ror8(q));
+}
+
+BENCH_CALL static void k_s4split(const int8_t *x, const int8_t *w, uint32_t n,
+                                 uint32_t *sum) {
+  int32_t a0 = (int32_t)sum[0], a1 = (int32_t)sum[1], a2 = (int32_t)sum[2],
+          a3 = (int32_t)sum[3], b0 = 0, b1 = 0, b2 = 0, b3 = 0;
+  const uint32_t n2 = 2U * n, n3 = 3U * n;
+  for (const int8_t *end = x + n; x != end; x += 4, w += 4) {
+    int32_t v = wd(x), xe = fx_sxtb16(v), xo = fx_sxtb16_ror8(v);
+    int32_t q0 = wd(w), q1 = wd(w + n), q2 = wd(w + n2), q3 = wd(w + n3);
+    a0 = fx_smlad(a0, xe, fx_sxtb16(q0));
+    a1 = fx_smlad(a1, xe, fx_sxtb16(q1));
+    a2 = fx_smlad(a2, xe, fx_sxtb16(q2));
+    a3 = fx_smlad(a3, xe, fx_sxtb16(q3));
+    b0 = fx_smlad(b0, xo, fx_sxtb16_ror8(q0));
+    b1 = fx_smlad(b1, xo, fx_sxtb16_ror8(q1));
+    b2 = fx_smlad(b2, xo, fx_sxtb16_ror8(q2));
+    b3 = fx_smlad(b3, xo, fx_sxtb16_ror8(q3));
+  }
+  sum[0] = (uint32_t)a0 + (uint32_t)b0;
+  sum[1] = (uint32_t)a1 + (uint32_t)b1;
+  sum[2] = (uint32_t)a2 + (uint32_t)b2;
+  sum[3] = (uint32_t)a3 + (uint32_t)b3;
+}
+
+BENCH_CALL static void k_s2(const int8_t *x, const int8_t *w, uint32_t n,
+                            uint32_t *sum) {
+  int32_t a0 = (int32_t)sum[0], a1 = (int32_t)sum[1];
+  for (const int8_t *end = x + n; x != end; x += 4, w += 4) {
+    int32_t v = wd(x), xe = fx_sxtb16(v), xo = fx_sxtb16_ror8(v);
+    a0 = smlad4(a0, xe, xo, wd(w));
+    a1 = smlad4(a1, xe, xo, wd(w + n));
+  }
+  sum[0] = (uint32_t)a0;
+  sum[1] = (uint32_t)a1;
+}
+
+BENCH_CALL static void k_s4x8(const int8_t *x, const int8_t *w, uint32_t n,
+                              uint32_t *sum) {
+  int32_t a0 = (int32_t)sum[0], a1 = (int32_t)sum[1], a2 = (int32_t)sum[2],
+          a3 = (int32_t)sum[3];
+  const uint32_t n2 = 2U * n, n3 = 3U * n;
+  for (const int8_t *end = x + n; x != end; x += 8, w += 8) {
+    int32_t v = wd(x), xe = fx_sxtb16(v), xo = fx_sxtb16_ror8(v);
+    int32_t u = wd(x + 4), ue = fx_sxtb16(u), uo = fx_sxtb16_ror8(u);
+    a0 = smlad4(smlad4(a0, xe, xo, wd(w)), ue, uo, wd(w + 4));
+    a1 = smlad4(smlad4(a1, xe, xo, wd(w + n)), ue, uo, wd(w + n + 4));
+    a2 = smlad4(smlad4(a2, xe, xo, wd(w + n2)), ue, uo, wd(w + n2 + 4));
+    a3 = smlad4(smlad4(a3, xe, xo, wd(w + n3)), ue, uo, wd(w + n3 + 4));
+  }
+  sum[0] = (uint32_t)a0;
+  sum[1] = (uint32_t)a1;
+  sum[2] = (uint32_t)a2;
+  sum[3] = (uint32_t)a3;
+}
+
+BENCH_CALL static void k_dsp_px2(const int8_t *x, const int8_t *w, uint32_t n,
+                             uint32_t *sum) {
+  int32_t a0 = (int32_t)sum[0], a1 = (int32_t)sum[1], c0 = (int32_t)sum[2],
+          c1 = (int32_t)sum[3];
+  const int8_t *y = x + n;
+  for (const int8_t *end = x + n; x != end; x += 4, y += 4, w += 4) {
+    int32_t v = wd(x), xe = fx_sxtb16(v), xo = fx_sxtb16_ror8(v);
+    int32_t u = wd(y), ye = fx_sxtb16(u), yo = fx_sxtb16_ror8(u);
+    int32_t q0 = wd(w), q1 = wd(w + n);
+    int32_t e0 = fx_sxtb16(q0), o0 = fx_sxtb16_ror8(q0);
+    int32_t e1 = fx_sxtb16(q1), o1 = fx_sxtb16_ror8(q1);
+    a0 = fx_smlad(fx_smlad(a0, xe, e0), xo, o0);
+    a1 = fx_smlad(fx_smlad(a1, xe, e1), xo, o1);
+    c0 = fx_smlad(fx_smlad(c0, ye, e0), yo, o0);
+    c1 = fx_smlad(fx_smlad(c1, ye, e1), yo, o1);
+  }
+  sum[0] = (uint32_t)a0;
+  sum[1] = (uint32_t)a1;
+  sum[2] = (uint32_t)c0;
+  sum[3] = (uint32_t)c1;
+}
+
+static uint32_t dense_px2(uint32_t off) {
+  const int8_t *x = xin + off;
+  for (uint32_t o = 0U; o < 64U; o += 2U) {
+    uint32_t a[4] = {(uint32_t)bf128[o], (uint32_t)bf128[o + 1U],
+                     (uint32_t)bf128[o], (uint32_t)bf128[o + 1U]};
+    k_dsp_px2(x, wpool + o * 128U, 128U, a);
+    for (uint32_t j = 0U; j < 4U; j++) {
+      int32_t v = fnn_requant((int32_t)a[j], mult[0], rsh[0]);
+      yout[(j / 2U) * 64U + o + j % 2U] = fnn_clamp_s8(v, ZY, -128, 127);
+    }
+  }
+  return 0U;
+}
+
+BLOCK(b_fc_s4split, dense_with(x, k_s4split, 4U), 64U)
+BLOCK(b_fc_s2, dense_with(x, k_s2, 2U), 64U)
+BLOCK(b_fc_s4x8, dense_with(x, k_s4x8, 4U), 64U)
+BLOCK(b_fc_px2, dense_px2(x), 128U)
+
 static uint32_t lut_lib(uint32_t off) {
   fnn_lut_s8(xin + off, yout, 1024U, lut);
   return 0U;
@@ -1209,6 +1314,13 @@ static const BenchCase cases[] = {
     {"dense 128 -> 64, eight rows per double word, one input a pass",
      "candidate", b_fc_word8, true},
     {"dense 128 -> 32, eight rows per double word", "candidate", b_fc32_word8,
+     true},
+    {"dense 128 -> 64, SMLAD, four rows, even and odd sums apart", "candidate",
+     b_fc_s4split, true},
+    {"dense 128 -> 64, SMLAD, two rows", "candidate", b_fc_s2, true},
+    {"dense 128 -> 64, SMLAD, four rows, eight inputs a pass", "candidate",
+     b_fc_s4x8, true},
+    {"dense 128 -> 64 on two inputs, SMLAD, two rows", "candidate", b_fc_px2,
      true},
     {"dense 128 -> 32, two rows per multiply (16-bit halves)", "candidate",
      b_fc32_pairs, true},
