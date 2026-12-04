@@ -1,5 +1,9 @@
 # flexmath changelog
 
+## Unreleased
+
+- `fm_sqrtf` and `fm_recipf` use VSQRT and VDIV on cores with an FPU, with the same results. On a Cortex-M33 `fm_sqrtf` takes 73% fewer cycles.
+
 ## 0.2.5 (2026-11-21)
 
 - `fm_add_q31` / `fm_sub_q31` take and return `fm_q31`, like the Q15 and Q16.16 forms (was `int32_t`, the same type: no change for callers).

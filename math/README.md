@@ -74,6 +74,10 @@ Infinities, NaN (quieted) and subnormals follow the C standard. `fm_sinf` and
 `fm_cosf` reduce large arguments without loss of precision, in a constant 150
 cycles.
 
+On cores with an FPU, `fm_sqrtf` and `fm_recipf` use VSQRT and VDIV, with the
+same results. On an STM32H562 at 250 MHz (`-O2`, instruction cache warm) they
+take 19 and 20 cycles.
+
 ## Vectors, matrices, quaternions, PID
 
 | Function | Cycles | Plain C (libgcc) | CMSIS-DSP | Error bound | Baseline error |

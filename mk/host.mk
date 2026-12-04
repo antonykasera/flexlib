@@ -7,7 +7,7 @@ HOST_CFLAGS = $(STD) $(WARN) $(WERROR) -O2 -g \
               -include test/host/test_trap.h
 TEST_SRCS   = $(wildcard test/host/*.c) $(LIB_SRCS)
 
-HOST_RUNNERS           = all crc_small dsp nn_dsp fft4096 round_away round_gemmlowp round_tflite
+HOST_RUNNERS           = all crc_small dsp nn_dsp fpu fft4096 round_away round_gemmlowp round_tflite
 HOST_SHARDS_all        = 0 1 2 3 4 5 6 7 8 9 10 11
 HOST_SHARDS_dsp        = 0 1 2
 HOST_DEFS_crc_small    = -DFU_CRC_SMALL
@@ -16,6 +16,8 @@ HOST_DEFS_dsp          = -DFX_EMULATE_DSP
 HOST_TESTS_dsp         = fd_
 HOST_DEFS_nn_dsp       = -DFX_EMULATE_DSP
 HOST_TESTS_nn_dsp      = fnn_
+HOST_DEFS_fpu          = -DFX_EMULATE_FPU
+HOST_TESTS_fpu         = fm_ fd_
 HOST_DEFS_fft4096      = -DFD_FFT_MAX=4096
 HOST_TESTS_fft4096     = fd_fft
 HOST_DEFS_round_away   = -DFNN_ROUNDING=FNN_ROUND_AWAY
@@ -59,10 +61,11 @@ EXH_BUILD        = $(BUILD)/exhaustive
 EXH_CFLAGS       = $(STD) $(WARN) $(WERROR) -O2 -fopenmp $(LIB_INC) $(LIB_PRIV)
 EXHAUSTIVE_ALL   = $(wildcard test/exhaustive/*.c)
 EXHAUSTIVE_SLOW  = $(filter %_slow.c,$(EXHAUSTIVE_ALL))
-EXH_BUILDS       = plain fft4096 round_away round_gemmlowp
+EXH_BUILDS       = plain fft4096 round_away round_gemmlowp fpu
 EXH_DEFS_fft4096        = -DFD_FFT_MAX=4096
 EXH_DEFS_round_away     = -DFNN_ROUNDING=FNN_ROUND_AWAY
 EXH_DEFS_round_gemmlowp = -DFNN_ROUNDING=FNN_ROUND_GEMMLOWP
+EXH_DEFS_fpu            = -DFX_EMULATE_FPU
 
 define EXH_OBJECTS
 $(EXH_BUILD)/$(1)/%.o: %.c
@@ -81,7 +84,8 @@ EXH_FAST = $(call exh_bins,$(filter-out $(EXHAUSTIVE_SLOW),$(EXHAUSTIVE_ALL))) \
            $(EXH_BUILD)/round_away/exhaustive_fnn_quant \
            $(EXH_BUILD)/round_gemmlowp/exhaustive_fnn_quant \
            $(EXH_BUILD)/round_away/exhaustive_fnn_convert \
-           $(EXH_BUILD)/round_gemmlowp/exhaustive_fnn_convert
+           $(EXH_BUILD)/round_gemmlowp/exhaustive_fnn_convert \
+           $(EXH_BUILD)/fpu/exhaustive_float
 
 exhaustive: $(EXH_FAST)
 	@set -e; for b in $^; do echo "--- $$b"; ./$$b; done

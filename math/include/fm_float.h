@@ -14,7 +14,8 @@
 
 /**
  * @name Roots and reciprocals
- * Correctly rounded.
+ * Correctly rounded. With an FPU, fm_sqrtf() and fm_recipf() need the reset
+ * FPSCR (round to nearest, no flush to zero, default NaN off).
  * @{
  */
 

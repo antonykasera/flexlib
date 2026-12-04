@@ -29,6 +29,10 @@ fd_fft31_cfft      !udiv
 # fx_fmaf: one fused multiply-add on the FPU
 probe_fmaf      max=3  vfma.f32 !call=fmaf
 
+# fm_sqrtf and fm_recipf run as VSQRT and VDIV on the FPU
+fm_sqrtf        max=2  vsqrt.f32
+fm_recipf       max=3  vdiv.f32
+
 # Weights in rows take fnn_dense's SMLAD loops
 dense_r4        no-calls  smlad sxtb16
 dense_r2x2      no-calls  smlad sxtb16

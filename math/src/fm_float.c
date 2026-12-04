@@ -1,6 +1,7 @@
 /**
  * @file fm_float.c
- * @brief Float functions on integer internals, for cores without an FPU
+ * @brief Float functions on integer internals, with the FPU's square root and
+ * division where the core has them
  *
  * Copyright (c) 2026 Antony Kasera
  * SPDX-License-Identifier: Apache-2.0
@@ -25,6 +26,9 @@ FX_INLINE float u2f(uint32_t b) {
   return x;
 }
 
+#if FX_FPU_PATH
+float fm_sqrtf(float x) { return fx_sqrtf(x); }
+#else
 /* sqrt of m 2^(e - 150) as float bits, m8 = m << 8 */
 FX_INLINE uint32_t sqrt_bits(uint32_t m8, int32_t e) {
   uint32_t hi = m8 >> ((uint32_t)e & 1U);
@@ -58,7 +62,11 @@ float fm_sqrtf(float x) {
   }
   return u2f(sqrt_bits((b << 8) | 0x80000000U, (int32_t)(b >> 23)));
 }
+#endif
 
+#if FX_FPU_PATH
+float fm_recipf(float x) { return 1.0f / x; }
+#else
 /* round(2^47 / m), m in [2^23, 2^24) */
 FX_INLINE uint32_t recip_mant(uint32_t m) {
   uint32_t y = 0xFFFFFFFFU / ((m >> 8) + 1U);
@@ -103,6 +111,7 @@ float fm_recipf(float x) {
   return u2f((b & 0x80000000U) + ((252U - e) << 23) +
              recip_mant((b & 0x7FFFFFU) | 0x800000U));
 }
+#endif
 
 /* (2r + 1)^2 hi - 2^80, exact */
 FX_INLINE int64_t rsqrt_side(uint32_t hi, uint32_t r) {
