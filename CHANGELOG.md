@@ -4,6 +4,10 @@ Repository releases. Per library: [utils/CHANGELOG.md](utils/CHANGELOG.md),
 [math/CHANGELOG.md](math/CHANGELOG.md), [dsp/CHANGELOG.md](dsp/CHANGELOG.md),
 [nn/CHANGELOG.md](nn/CHANGELOG.md).
 
+## Unreleased
+
+- arch: `fx_smlsld` and `fx_smlaldx`, SMLSLD and SMLALDX into 64 bits, single instructions with the DSP extension and plain C with the same results elsewhere.
+
 ## v0.13.0 (2026-12-05)
 
 flexmath 0.2.6, flexdsp 0.7.0 and flexnn 0.6.0.

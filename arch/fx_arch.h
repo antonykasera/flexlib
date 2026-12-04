@@ -332,6 +332,26 @@ FX_INLINE int64_t fx_smlald(int64_t acc, int32_t a, int32_t b) {
 #endif
 }
 
+/** SMLSLD: $acc + a_lo b_lo - a_hi b_hi$ in 64 bits, exact. */
+FX_INLINE int64_t fx_smlsld(int64_t acc, int32_t a, int32_t b) {
+#if FX_HAVE_DSP
+  return __smlsld(a, b, acc);
+#else
+  return acc + (int64_t)(fx_lo16(a) * fx_lo16(b)) -
+         (int64_t)(fx_hi16(a) * fx_hi16(b));
+#endif
+}
+
+/** SMLALDX: $acc + a_lo b_hi + a_hi b_lo$ in 64 bits, exact. */
+FX_INLINE int64_t fx_smlaldx(int64_t acc, int32_t a, int32_t b) {
+#if FX_HAVE_DSP
+  return __smlaldx(a, b, acc);
+#else
+  return acc + (int64_t)(fx_lo16(a) * fx_hi16(b)) +
+         (int64_t)(fx_hi16(a) * fx_lo16(b));
+#endif
+}
+
 /** SMUAD: $a_lo b_lo + a_hi b_hi$, which wraps when all four are -32768. */
 FX_INLINE int32_t fx_smuad(int32_t a, int32_t b) {
 #if FX_HAVE_DSP
