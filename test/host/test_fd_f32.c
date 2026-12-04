@@ -30,9 +30,19 @@ static double ulp(float v) {
   return (double)(nextafterf(m, INFINITY) - m);
 }
 
-static int within(float got, f128 exact, double scale) {
+#if FX_FPU_PATH
+#define SLACK(n) (((double)(n) / 4.0 + 3.0) * 0x1p-24)
+#else
+#define SLACK(n) ((void)(n), 0x1p-32)
+#endif
+
+static int within(float got, f128 exact, double scale, uint32_t n) {
   double err = fabs((double)((f128)got - exact));
-  return err <= 0.5 * ulp(got) + 0x1p-32 * scale;
+#if FX_FPU_PATH
+  return err <= 0.5 * ulp(got) + SLACK(n) * (scale + 0x1p-125);
+#else
+  return err <= 0.5 * ulp(got) + SLACK(n) * scale;
+#endif
 }
 
 void test_fd_f32_sums(void) {
@@ -59,34 +69,42 @@ void test_fd_f32_sums(void) {
       sp += (double)a[i] * (double)a[i];
       ss += fabs((double)a[i]);
     }
-    bad += !within(fd_dot_f32(a, b, n), d, sd);
-    bad += !within(fd_power_f32(a, n), p, sp);
-    bad += !within(fd_sum_f32(a, n), s, ss);
-    bad += !within(fd_mean_f32(a, n), s / n, ss / n);
+    bad += !within(fd_dot_f32(a, b, n), d, sd, n);
+    bad += !within(fd_power_f32(a, n), p, sp, n);
+    bad += !within(fd_sum_f32(a, n), s, ss, n);
+    bad += !within(fd_mean_f32(a, n), s / n, ss / n, n);
     float rms = fd_rms_f32(a, n);
     double want = sqrt((double)(p / n));
-    bad += !(fabs((double)rms - want) <= ulp(rms) + 0x1p-32 * sqrt(sp / n));
+    bad += !(fabs((double)rms - want) <= ulp(rms) + SLACK(n) * sqrt(sp / n));
   }
   ASSERT_EQ(bad, 0);
 }
 
 void test_fd_f32_sums_edges(void) {
   ASSERT_TRUE(fd_sum_f32(a, 0U) == 0.0f);
+#if !FX_FPU_PATH
   a[0] = 1.0f;
   a[1] = 0x1p-40f;
   a[2] = -1.0f;
   ASSERT_TRUE(fd_sum_f32(a, 3U) == 0x1p-40f);
+#endif
   a[0] = 0x1p-149f;
   a[1] = 0x1p-149f;
   ASSERT_TRUE(fd_sum_f32(a, 2U) == 0x1p-148f);
   a[0] = 3.0e38f;
   a[1] = 3.0e38f;
   ASSERT_TRUE(isinf(fd_sum_f32(a, 2U)));
+#if !FX_FPU_PATH
   ASSERT_TRUE(fd_mean_f32(a, 2U) == 3.0e38f);
+#endif
   a[1] = NAN;
   ASSERT_TRUE(isnan(fd_dot_f32(a, a, 2U)));
   a[1] = INFINITY;
+#if FX_FPU_PATH
+  ASSERT_TRUE(isinf(fd_rms_f32(a, 2U)));
+#else
   ASSERT_TRUE(isnan(fd_rms_f32(a, 2U)));
+#endif
   for (uint32_t i = 0U; i < 7U; i++) {
     a[i] = 1.0f;
   }
@@ -95,8 +113,8 @@ void test_fd_f32_sums_edges(void) {
     b[i] = 1.9999999f;
   }
   f128 p = (f128)NMAX * ((f128)b[0] * (f128)b[0]);
-  ASSERT_TRUE(within(fd_power_f32(b, NMAX), p, (double)p));
-  ASSERT_TRUE(within(fd_sum_f32(b, NMAX), (f128)NMAX * (f128)b[0], NMAX * 2.0));
+  ASSERT_TRUE(within(fd_power_f32(b, NMAX), p, (double)p, NMAX));
+  ASSERT_TRUE(within(fd_sum_f32(b, NMAX), (f128)NMAX * (f128)b[0], NMAX * 2.0, NMAX));
   a[0] = 2.0f;
   ASSERT_TRUE(fd_mean_f32(a, 7U) == (float)(8.0 / 7.0));
 }

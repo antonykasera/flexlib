@@ -1,6 +1,7 @@
 /**
  * @file fd_stats_f32.c
- * @brief Float sums of products: exact in 64 bits, one rounding
+ * @brief Float sums of products, exact in 64 bits and rounded once without an
+ * FPU
  *
  * Copyright (c) 2026 Antony Kasera
  * SPDX-License-Identifier: Apache-2.0
@@ -12,6 +13,53 @@
 #include "fm_sum.h"
 #include <string.h>
 
+#if FX_FPU_PATH
+FX_INLINE float term(float s, const float *a, const float *b, uint32_t i,
+                     int kind) {
+  return kind == 2 ? s + a[i] : fx_fmaf(a[i], kind == 0 ? b[i] : a[i], s);
+}
+
+/* Input i goes to sum i mod 4, which bounds a chain at ceil(n / 4)
+ * roundings. */
+FX_INLINE float fsum(const float *a, const float *b, uint32_t n, int kind) {
+  float s0 = 0.0f, s1 = 0.0f, s2 = 0.0f, s3 = 0.0f;
+  uint32_t i = 0U;
+  for (; i + 4U <= n; i += 4U) {
+    s0 = term(s0, a, b, i, kind);
+    s1 = term(s1, a, b, i + 1U, kind);
+    s2 = term(s2, a, b, i + 2U, kind);
+    s3 = term(s3, a, b, i + 3U, kind);
+  }
+  if (i < n) {
+    s0 = term(s0, a, b, i, kind);
+  }
+  if (i + 1U < n) {
+    s1 = term(s1, a, b, i + 1U, kind);
+  }
+  if (i + 2U < n) {
+    s2 = term(s2, a, b, i + 2U, kind);
+  }
+  return (s0 + s1) + (s2 + s3);
+}
+
+float fd_dot_f32(const float *a, const float *b, uint32_t n) {
+  return fsum(a, b, n, 0);
+}
+
+float fd_power_f32(const float *x, uint32_t n) { return fsum(x, x, n, 1); }
+
+float fd_sum_f32(const float *x, uint32_t n) { return fsum(x, x, n, 2); }
+
+float fd_mean_f32(const float *x, uint32_t n) {
+  FX_ASSERT(n >= 1U);
+  return fsum(x, x, n, 2) / (float)n;
+}
+
+float fd_rms_f32(const float *x, uint32_t n) {
+  FX_ASSERT(n >= 1U);
+  return fx_sqrtf(fsum(x, x, n, 1) / (float)n);
+}
+#else
 /* s 2^(e - 309): 5 + 4 bits of headroom */
 typedef struct {
   int64_t s;
@@ -116,3 +164,4 @@ float fd_rms_f32(const float *x, uint32_t n) {
   FX_ASSERT(n >= 1U);
   return fm_sqrtf(div_acc(f32_sum(x, x, n, 1), n));
 }
+#endif

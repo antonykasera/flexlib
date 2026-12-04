@@ -151,6 +151,7 @@ BENCH_CALL static void fir_b(const float *x, float *y) {
 
 FBLOCK(b_fir, fd_fir_f32(&fir, pool + x, work.f, BLK))
 FBLOCK(b_fir_b, fir_b(pool + x, work.f))
+
 BENCH_UNARY_DEF(b_fir_sample, uint32_t, in_off_f, float,
                 fd_fir_sample_f32(&fir, pool[x]), (void)0, fprep_one())
 
@@ -273,6 +274,32 @@ BENCH_UNARY(b_sum, uint32_t, in_off, float, fd_sum_f32(pool + x, BLK))
 BENCH_UNARY(b_mean, uint32_t, in_off, float, fd_mean_f32(pool + x, BLK))
 BENCH_UNARY(b_rms, uint32_t, in_off, float, fd_rms_f32(pool + x, BLK))
 
+#if FX_FPU_PATH
+BENCH_CALL static float dot_p1(const float *a, const float *b, uint32_t n) {
+  float s = 0.0f;
+  for (uint32_t i = 0U; i < n; i++) {
+    s = fx_fmaf(a[i], b[i], s);
+  }
+  return s;
+}
+
+BENCH_CALL static float dot_k(const float *a, const float *b, uint32_t n) {
+  float s = 0.0f, c = 0.0f;
+  for (uint32_t i = 0U; i < n; i++) {
+    float p = a[i] * b[i], pe = fx_fmaf(a[i], b[i], -p);
+    float t = s + p, z = t - s;
+    c += ((s - (t - z)) + (p - z)) + pe;
+    s = t;
+  }
+  return s + c;
+}
+
+BENCH_UNARY(b_dot_p1, uint32_t, in_off, float,
+            dot_p1(pool + x, pool + 64U + x, BLK))
+BENCH_UNARY(b_dot_k, uint32_t, in_off, float,
+            dot_k(pool + x, pool + 64U + x, BLK))
+#endif
+
 /* conv / corr 64 x 64; B: fd_dot_f32 per lag over the overlap */
 
 BENCH_CALL static void corr_b(const float *a, const float *b, float *y) {
@@ -313,6 +340,10 @@ static const BenchCase cases[] = {
     {"fd_sum_f32, 64", "flexlib", b_sum, true},
     {"fd_mean_f32, 64", "flexlib", b_mean, true},
     {"fd_rms_f32, 64", "flexlib", b_rms, true},
+#if FX_FPU_PATH
+    {"dot f32 64, one accumulator", "candidate", b_dot_p1, true},
+    {"dot f32 64, compensated (Dot2)", "candidate", b_dot_k, true},
+#endif
     {"fd_biquad_f32, 4 x 64", "flexlib", b_biquad, true},
     {"fd_add_f32, 64", "flexlib", b_add, true},
     {"fd_mul_f32, 64", "flexlib", b_mul, true},

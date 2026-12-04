@@ -109,6 +109,11 @@ the CMSIS-DSP format, and saturate past 2^15. `fd_headroom_q15` / `_q31` return
 the spare sign bits of a block. The float errors are for 64 values from 2^-10
 to 2^10.
 
+On cores with an FPU, the float sums use it, within the bounds in `fd_vec.h`.
+On an STM32H562 at 250 MHz (`-O2`, instruction cache warm), `fd_dot_f32` over
+64 values takes 425 cycles, 89% fewer than without the FPU. The errors are in
+[docs/accuracy-fpu.md](../docs/accuracy-fpu.md).
+
 ## Complex vectors
 
 | Function | Cycles | CMSIS-DSP | Error | CMSIS-DSP error |

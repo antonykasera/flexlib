@@ -4,7 +4,8 @@
  *
  * Each function works on n elements. Results round to nearest (ties up) and
  * saturate, within 0.5 LSB, unless stated. `y` may equal an input of the
- * same type.
+ * same type. With an FPU, the float sums use it and need the reset FPSCR
+ * (round to nearest, no flush to zero).
  *
  * Copyright (c) 2026 Antony Kasera
  * SPDX-License-Identifier: Apache-2.0
@@ -164,15 +165,18 @@ fm_q15 fd_std_q15(const fm_q15 *x, uint32_t n);
 fm_q31 fd_std_q31(const fm_q31 *x, uint32_t n);
 
 /** Sum of $a b$, exact before one rounding: within 0.5 ulp +
- * $2^-32 sum |a b|$; a NaN or inf gives NaN. */
+ * $2^-32 sum |a b|$; a NaN or inf gives NaN. With an FPU, within
+ * $(n / 4 + 3) (2^-24 sum |a b| + 2^-149)$, and an inf can give inf. */
 float fd_dot_f32(const float *a, const float *b, uint32_t n);
 /** Sum of $x^2$, as fd_dot_f32(). */
 float fd_power_f32(const float *x, uint32_t n);
 /** Sum, as fd_dot_f32(). */
 float fd_sum_f32(const float *x, uint32_t n);
-/** Mean, the exact sum over n rounded once; $n >= 1$. */
+/** Mean, the exact sum over n rounded once; $n >= 1$. With an FPU,
+ * fd_sum_f32() over n. */
 float fd_mean_f32(const float *x, uint32_t n);
-/** Root mean square, within 1 ulp; $n >= 1$. */
+/** Root mean square, within 1 ulp; $n >= 1$. With an FPU, the root of
+ * fd_power_f32() over n. */
 float fd_rms_f32(const float *x, uint32_t n);
 
 /** Spare sign bits h: all values fit $16 - h$ bits. */

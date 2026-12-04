@@ -33,6 +33,13 @@ probe_fmaf      max=3  vfma.f32 !call=fmaf
 fm_sqrtf        max=2  vsqrt.f32
 fm_recipf       max=3  vdiv.f32
 
+# The float sums run on the FPU without calls
+fd_dot_f32      no-calls  vfma.f32
+fd_power_f32    no-calls  vfma.f32
+fd_sum_f32      no-calls  vadd.f32
+fd_mean_f32     no-calls  vdiv.f32
+fd_rms_f32      no-calls  vsqrt.f32
+
 # Weights in rows take fnn_dense's SMLAD loops
 dense_r4        no-calls  smlad sxtb16
 dense_r2x2      no-calls  smlad sxtb16
