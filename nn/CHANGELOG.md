@@ -1,5 +1,9 @@
 # flexnn changelog
 
+## Unreleased
+
+- `fnn_dwconv_s8` runs 3 x 3 filters with a channel multiplier of 1 and channels in multiples of 4 on SXTB16, SMLABB and SMLATT on cores with the DSP extension, with the same outputs. On a Cortex-M33 a 3 x 3 layer of 64 channels on a 5 x 5 input takes 46% fewer cycles.
+
 ## 0.6.0 (2026-12-05)
 
 - `fnn_dense_s8` and `fnn_conv_s8` use SMLAD for weights in rows (`packed` = 0) on cores with the DSP extension, and packed weights keep the previous kernel. On a Cortex-M33 a dense layer from 128 to 64 takes 30% fewer cycles.

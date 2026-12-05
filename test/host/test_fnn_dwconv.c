@@ -20,6 +20,7 @@
 static int8_t x[XMAX], w[25U * CMAX], y[XMAX + 1U], want[XMAX];
 static int32_t b[CMAX], bf[CMAX], mult[CMAX], shift[CMAX];
 static int8_t rsh[CMAX];
+static double scale_up = 1.0;
 
 typedef struct {
   uint32_t ih, iw, ic, m, kh, kw, sh, sw;
@@ -69,7 +70,7 @@ static unsigned run(const Case *t, uint64_t *r, int *ran) {
     double s = (0.5 + (double)(test_rng_u32(r) % 1000U) / 1000.0) /
                (64.0 * sqrt((double)(t->kh * t->kw)));
     /* A power of two makes exact ties. */
-    s = test_rng_u32(r) % 4U == 0U ? 1.0 / 256.0 : s;
+    s = (test_rng_u32(r) % 4U == 0U ? 1.0 / 256.0 : s) * scale_up;
     ref_quantize_multiplier(s, &mult[c], &shift[c]);
     rsh[c] = (int8_t)(-1 - shift[c]);
   }
@@ -125,6 +126,33 @@ void test_fnn_dwconv_random(void) {
   ASSERT_TRUE(ran > 2000U);
 }
 
+void test_fnn_dwconv_3x3(void) {
+  static const uint32_t chans[] = {4, 8, 12, 16, 64};
+  uint64_t r = 0x3D3C0417U;
+  unsigned bad = 0U, ran = 0U;
+  for (unsigned rep = 0U; rep < 1500U; rep++) {
+    Case t;
+    t.ih = 1U + test_rng_u32(&r) % 9U;
+    t.iw = 1U + test_rng_u32(&r) % 9U;
+    t.ic = chans[test_rng_u32(&r) % 5U];
+    t.m = 1U;
+    t.kh = 3U;
+    t.kw = 3U;
+    t.sh = 1U + test_rng_u32(&r) % 2U;
+    t.sw = 1U + test_rng_u32(&r) % 2U;
+    t.same = (int)(test_rng_u32(&r) & 1U);
+    /* Scales of 1/2 and above take the requantisation's wide path, and 2^24
+     * times the usual ones saturate it. */
+    scale_up = rep % 5U == 0U ? 256.0 : (rep % 5U == 1U ? 16777216.0 : 1.0);
+    int did;
+    bad += run(&t, &r, &did);
+    ran += (unsigned)did;
+  }
+  scale_up = 1.0;
+  ASSERT_EQ(bad, 0U);
+  ASSERT_TRUE(ran > 1000U);
+}
+
 /* Runs the bench's layer, a large input and filters larger than their input. */
 void test_fnn_dwconv_shapes(void) {
   static const Case cs[] = {{5, 5, 64, 1, 3, 3, 1, 1, 1},
@@ -139,6 +167,52 @@ void test_fnn_dwconv_shapes(void) {
       int did;
       bad += run(&cs[i], &r, &did);
       bad += did == 0;
+    }
+  }
+  ASSERT_EQ(bad, 0U);
+}
+
+void test_fnn_dwconv_no_bias(void) {
+  static const Case cs[] = {{6, 6, 8, 1, 3, 3, 1, 1, 1},
+                            {7, 5, 12, 1, 3, 3, 2, 2, 0},
+                            {4, 4, 5, 1, 3, 3, 1, 1, 1}};
+  static int32_t zero[CMAX];
+  uint64_t r = 0xB1A5U;
+  unsigned bad = 0U;
+  for (unsigned i = 0U; i < sizeof cs / sizeof cs[0]; i++) {
+    const Case *t = &cs[i];
+    uint32_t oh, ow, pt, pl;
+    (void)dims(t->ih, t->kh, t->sh, t->same, &oh, &pt);
+    (void)dims(t->iw, t->kw, t->sw, t->same, &ow, &pl);
+    for (uint32_t k = 0U; k < t->ih * t->iw * t->ic; k++) {
+      x[k] = (int8_t)test_rng_u32(&r);
+    }
+    for (uint32_t k = 0U; k < 9U * t->ic; k++) {
+      w[k] = (int8_t)test_rng_u32(&r);
+    }
+    for (uint32_t c = 0U; c < t->ic; c++) {
+      ref_quantize_multiplier(1.0 / 512.0, &mult[c], &shift[c]);
+      rsh[c] = (int8_t)(-1 - shift[c]);
+    }
+    FNN_DwConv l = {w,
+                    zero,
+                    {t->ih, t->iw, t->ic},
+                    {oh, ow, t->ic},
+                    3U,
+                    3U,
+                    t->sh,
+                    t->sw,
+                    pt,
+                    pl,
+                    -5,
+                    {mult, rsh, t->ic},
+                    {3, -128, 127}};
+    uint32_t ny = oh * ow * t->ic;
+    fnn_dwconv_s8(&l, x, want);
+    l.b = NULL;
+    fnn_dwconv_s8(&l, x, y);
+    for (uint32_t k = 0U; k < ny; k++) {
+      bad += y[k] != want[k];
     }
   }
   ASSERT_EQ(bad, 0U);

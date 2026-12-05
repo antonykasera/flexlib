@@ -320,6 +320,8 @@ void test_fnn_conv_pack_sub(void);
 /* --- fnn_dwconv (test_fnn_dwconv.c) --- */
 void test_fnn_dwconv_random(void);
 void test_fnn_dwconv_shapes(void);
+void test_fnn_dwconv_3x3(void);
+void test_fnn_dwconv_no_bias(void);
 void test_fnn_dwconv_check(void);
 
 /* --- fnn_fused (test_fnn_fused.c) --- */
@@ -578,6 +580,8 @@ int main(int argc, char **argv) {
   TEST_RUN(test_fnn_conv_pack_sub);
   TEST_RUN(test_fnn_dwconv_random);
   TEST_RUN(test_fnn_dwconv_shapes);
+  TEST_RUN(test_fnn_dwconv_3x3);
+  TEST_RUN(test_fnn_dwconv_no_bias);
   TEST_RUN(test_fnn_dwconv_check);
   TEST_RUN(test_fnn_dwpw_random);
   TEST_RUN(test_fnn_dwpw_check);
