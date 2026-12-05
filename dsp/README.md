@@ -168,8 +168,8 @@ outputs carries fewer bits than float.
 
 On cores with the DSP extension, `fd_fir_q15` takes two taps an instruction
 (SMLADX, and SMLALDX for sum |h| >= 2), with the same results. On an STM32H562
-at 250 MHz (`-O2`, instruction cache warm), 32 taps over 64 samples take 4125
-cycles, 24% fewer than without the extension, and 8770 cycles at sum |h| >= 2,
+at 250 MHz (`-O2`, instruction cache warm), 32 taps over 64 samples take 4154
+cycles, 23% fewer than without the extension, and 8770 cycles at sum |h| >= 2,
 29% fewer.
 
 On cores with an FPU, `fd_fir_f32` uses it, with one rounding per tap and the
@@ -328,7 +328,7 @@ On cores with the DSP extension, `fd_conv_q15`, `fd_conv_part_q15`,
 `fd_corr_q15` and `fd_autocorr_q15` take two taps an instruction (SMLALD) when
 the inputs need 64-bit sums, with the same results. On an STM32H562 at 250 MHz
 (`-O2`, instruction cache warm), `fd_corr_q15` over 256 x 256 at all lags takes
-261482 cycles, 42% fewer than without the extension.
+262792 cycles, 42% fewer than without the extension.
 
 | Function | Notes |
 | --- | --- |

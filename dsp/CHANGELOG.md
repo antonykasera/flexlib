@@ -5,7 +5,7 @@
 - `fd_add_q15`, `fd_sub_q15`, `fd_offset_q15` and `fd_negate_q15` use QADD16 and QSUB16 on cores with the DSP extension, with the same results. On a Cortex-M33 `fd_add_q15` over 64 values takes 54% fewer cycles.
 - `fd_sum_q15`, `fd_dot_q15` and `fd_power_q15` add two products in one instruction on cores with the DSP extension, with the same results, and the q15 mean, variance, deviation and RMS use them. On a Cortex-M33 `fd_dot_q15` over 64 values takes 44% fewer cycles.
 - `fd_cmag2_q15` and `fd_cdot_q15` use SMUAD, SMLSLD and SMLALDX on cores with the DSP extension, with the same results. On a Cortex-M33 `fd_cdot_q15` over 64 values takes 58% fewer cycles.
-- `fd_fir_q15` with sum |h| < 2 takes two taps an instruction on cores with the DSP extension, with the same results. On a Cortex-M33 32 taps over 64 samples take 24% fewer cycles.
+- `fd_fir_q15` with sum |h| < 2 takes two taps an instruction on cores with the DSP extension, with the same results. On a Cortex-M33 32 taps over 64 samples take 23% fewer cycles.
 - The q15 FIR, convolution, correlation and autocorrelation with 64-bit sums take two taps an instruction on cores with the DSP extension, with the same results. On a Cortex-M33 `fd_corr_q15` over 256 x 256 at all lags takes 42% fewer cycles.
 - `fd_cmul_q15` uses SMUSD and SMUADX on cores with the DSP extension, with the same results. On a Cortex-M33 64 values take 24% fewer cycles.
 - `fd_biquad_q15` sections with sum |c| < 4 take two products an instruction on cores with the DSP extension, with the same results. On a Cortex-M33 a cascade of 4 sections takes 28% fewer cycles.
