@@ -332,6 +332,24 @@ FX_INLINE int32_t fx_smladx(int32_t acc, int32_t a, int32_t b) {
 #endif
 }
 
+/** SMLABB: $acc + a_lo b_lo$, wrapping. */
+FX_INLINE int32_t fx_smlabb(int32_t acc, int32_t a, int32_t b) {
+#if FX_HAVE_DSP
+  return __smlabb(a, b, acc);
+#else
+  return (int32_t)((uint32_t)acc + (uint32_t)(fx_lo16(a) * fx_lo16(b)));
+#endif
+}
+
+/** SMLATT: $acc + a_hi b_hi$, wrapping. */
+FX_INLINE int32_t fx_smlatt(int32_t acc, int32_t a, int32_t b) {
+#if FX_HAVE_DSP
+  return __smlatt(a, b, acc);
+#else
+  return (int32_t)((uint32_t)acc + (uint32_t)(fx_hi16(a) * fx_hi16(b)));
+#endif
+}
+
 /** SMLALD: fx_smlad() into 64 bits, exact. */
 FX_INLINE int64_t fx_smlald(int64_t acc, int32_t a, int32_t b) {
 #if FX_HAVE_DSP

@@ -136,6 +136,8 @@ static void check_pairs(int32_t a, int32_t b, int32_t acc) {
   ASSERT_EQ(fx_smlad(acc, a, b), ref_wrap32(acc + al * bl + ah * bh));
   ASSERT_EQ(fx_smladx(acc, a, b), ref_wrap32(acc + al * bh + ah * bl));
   ASSERT_EQ(fx_smuad(a, b), ref_wrap32(al * bl + ah * bh));
+  ASSERT_EQ(fx_smlabb(acc, a, b), ref_wrap32(acc + al * bl));
+  ASSERT_EQ(fx_smlatt(acc, a, b), ref_wrap32(acc + ah * bh));
   ASSERT_EQ(fx_smlald((int64_t)acc * 1048576, a, b),
             ((int64_t)acc * 1048576) + al * bl + ah * bh);
   ASSERT_EQ(fx_smlsld((int64_t)acc * 1048576, a, b),

@@ -6,9 +6,14 @@ Repository releases. Per library: [utils/CHANGELOG.md](utils/CHANGELOG.md),
 
 ## Unreleased
 
-- arch: `fx_smlsld` and `fx_smlaldx`, SMLSLD and SMLALDX into 64 bits, single instructions with the DSP extension and plain C with the same results elsewhere.
-- arch: `fx_smladx`, SMLADX, a single instruction with the DSP extension and plain C with the same results elsewhere.
-- arch: `fx_smusd` and `fx_smuadx`, SMUSD and SMUADX, single instructions with the DSP extension and plain C with the same results elsewhere.
+- arch: `fx_smlabb` and `fx_smlatt`, SMLABB and SMLATT, single instructions with the DSP extension and plain C with the same results elsewhere.
+
+## v0.14.0 (2026-12-05)
+
+flexdsp 0.8.0.
+
+- flexdsp: the q15 element-wise operations, sums, complex products, FIR, biquad, convolution and correlation use the DSP extension on cores that have it, with the same results ([dsp/CHANGELOG.md](dsp/CHANGELOG.md)).
+- arch: `fx_smlsld`, `fx_smlaldx`, `fx_smladx`, `fx_smusd` and `fx_smuadx`, single instructions with the DSP extension and plain C with the same results elsewhere.
 
 ## v0.13.0 (2026-12-05)
 
