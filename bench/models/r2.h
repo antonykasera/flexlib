@@ -5,6 +5,10 @@
 #include "fnn_stream.h"
 #include <stdint.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 #define R2_IN_LEN 384u
 #define R2_OUT_LEN 8u
 /* Bytes of working memory the model needs, 4-byte aligned. */
@@ -32,5 +36,9 @@ void r2_stream_init(R2_Stream *st);
 /* Returns 1 when in completes a window and out holds its output. */
 uint32_t r2_step(R2_Stream *st, const int8_t *in, int8_t *out,
                  uint8_t *arena);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* R2_H */

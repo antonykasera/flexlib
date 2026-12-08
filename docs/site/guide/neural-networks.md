@@ -53,6 +53,10 @@ The converter writes `src/mlp.c` and this header:
 
 #include <stdint.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 #define MLP_IN_LEN 64u
 #define MLP_OUT_LEN 4u
 /* Bytes of working memory the model needs, 4-byte aligned. */
@@ -65,6 +69,10 @@ The converter writes `src/mlp.c` and this header:
 /* Runs the model on the MLP_IN_LEN values at in and writes MLP_OUT_LEN
  * values to out, using the MLP_ARENA_SIZE bytes at arena. */
 void mlp_run(const int8_t *in, int8_t *out, uint8_t *arena);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* MLP_H */
 ```

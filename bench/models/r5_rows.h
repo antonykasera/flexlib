@@ -4,6 +4,10 @@
 
 #include <stdint.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 #define R5_ROWS_IN_LEN 784u
 #define R5_ROWS_OUT_LEN 10u
 /* Bytes of working memory the model needs, 4-byte aligned. */
@@ -16,5 +20,9 @@
 /* Runs the model on the R5_ROWS_IN_LEN values at in and writes R5_ROWS_OUT_LEN
  * values to out, using the R5_ROWS_ARENA_SIZE bytes at arena. */
 void r5_rows_run(const int8_t *in, int8_t *out, uint8_t *arena);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* R5_ROWS_H */

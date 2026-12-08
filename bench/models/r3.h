@@ -4,6 +4,10 @@
 
 #include <stdint.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 #define R3_IN_LEN 490u
 #define R3_OUT_LEN 12u
 /* Bytes of working memory the model needs, 4-byte aligned. */
@@ -16,5 +20,9 @@
 /* Runs the model on the R3_IN_LEN values at in and writes R3_OUT_LEN
  * values to out, using the R3_ARENA_SIZE bytes at arena. */
 void r3_run(const int8_t *in, int8_t *out, uint8_t *arena);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* R3_H */

@@ -4,6 +4,10 @@
 
 #include <stdint.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 #define R2_ROWS_IN_LEN 384u
 #define R2_ROWS_OUT_LEN 8u
 /* Bytes of working memory the model needs, 4-byte aligned. */
@@ -16,5 +20,9 @@
 /* Runs the model on the R2_ROWS_IN_LEN values at in and writes R2_ROWS_OUT_LEN
  * values to out, using the R2_ROWS_ARENA_SIZE bytes at arena. */
 void r2_rows_run(const int8_t *in, int8_t *out, uint8_t *arena);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* R2_ROWS_H */
