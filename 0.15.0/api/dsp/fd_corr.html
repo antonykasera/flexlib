@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>fd_corr.h | flexlib</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=fd345fa6" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../_static/documentation_options.js?v=3f2861e3"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=529101c1"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'api/dsp/fd_corr';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://antonykasera.github.io/flexlib/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.15.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="fd_lms.h" href="fd_lms.html" />
+    <link rel="prev" title="fd_fft.h" href="fd_fft.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.15.0" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">flexlib</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../quickref/index.html">
+    Quick reference
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../perf/index.html">
+    Performance and accuracy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../design/index.html">
+    Design notes
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/antonykasera/flexlib" title="Repository" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">Repository</span></a>
+        </li>
+</ul></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../quickref/index.html">
+    Quick reference
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../perf/index.html">
+    Performance and accuracy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../design/index.html">
+    Design notes
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/antonykasera/flexlib" title="Repository" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">Repository</span></a>
+        </li>
+</ul></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../arch/index.html">Shared layer</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../arch/fx_arch.html">fx_arch.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../arch/fx_version.html">fx_version.h</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../utils/index.html">flexutils</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../utils/fu_bits.html">fu_bits.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../utils/fu_fmt.html">fu_fmt.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../utils/fu_parse.html">fu_parse.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../utils/fu_crc.html">fu_crc.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../utils/fu_ring.html">fu_ring.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../utils/fu_cobs.html">fu_cobs.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../utils/fu_debounce.html">fu_debounce.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../utils/fu_rand.html">fu_rand.h</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../math/index.html">flexmath</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../math/fm_fixed.html">fm_fixed.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../math/fm_sqrt.html">fm_sqrt.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../math/fm_div.html">fm_div.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../math/fm_trig.html">fm_trig.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../math/fm_atan.html">fm_atan.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../math/fm_exp.html">fm_exp.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../math/fm_float.html">fm_float.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../math/fm_linalg.html">fm_linalg.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../math/fm_quat.html">fm_quat.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../math/fm_pid.html">fm_pid.h</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">flexdsp</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="fd_types.html">fd_types.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fd_vec.html">fd_vec.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fd_fir.html">fd_fir.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fd_biquad.html">fd_biquad.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fd_filt.html">fd_filt.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fd_window.html">fd_window.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fd_tone.html">fd_tone.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fd_noise.html">fd_noise.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fd_fft.html">fd_fft.h</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">fd_corr.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fd_lms.html">fd_lms.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fd_resample.html">fd_resample.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fd_mfcc.html">fd_mfcc.h</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../nn/index.html">flexnn</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../nn/fnn.html">fnn.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nn/fnn_types.html">fnn_types.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nn/fnn_quant.html">fnn_quant.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nn/fnn_dense.html">fnn_dense.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nn/fnn_conv.html">fnn_conv.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nn/fnn_dwconv.html">fnn_dwconv.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nn/fnn_fused.html">fnn_fused.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nn/fnn_stream.html">fnn_stream.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nn/fnn_pool.html">fnn_pool.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nn/fnn_elem.html">fnn_elem.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nn/fnn_shape.html">fnn_shape.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nn/fnn_lut.html">fnn_lut.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nn/fnn_softmax.html">fnn_softmax.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nn/fnn_convert.html">fnn_convert.h</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none"></div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="fd-corr-h">
+<span id="fd_corrh"></span><h1>fd_corr.h<a class="headerlink" href="#fd-corr-h" title="Link to this heading">#</a></h1>
+<p>Declared in <code class="docutils literal notranslate"><span class="pre">dsp/include/fd_corr.h</span></code>.</p>
+<p>Convolution and correlation of q15 / q31 / float blocks.</p>
+<p>The direct forms' outputs are exact sums over <span class="fl-math">2<sup>15 + <span class="fl-var">shift</span></sup></span> (q31: <span class="fl-math">2<sup>31 + <span class="fl-var">shift</span></sup></span>), rounded once (ties up) and saturated. <span class="fl-math"><span class="fl-var">shift</span> ≤ 16</span> (q31: 32), and <span class="fl-math"><span class="fl-var">shift</span> = ceil(log<sub>2</sub> min(<span class="fl-var">na</span>, <span class="fl-var">nb</span>))</span> rules out saturation. <span class="fl-math"><span class="fl-var">na</span>, <span class="fl-var">nb</span> ≥ 1</span>; y overlaps neither input.</p>
+<section id="convolution">
+<h2>Convolution<a class="headerlink" href="#convolution" title="Link to this heading">#</a></h2>
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_conv_q15">
+<span class="target" id="fd__corr_8h_1a22b4dcc39abba4331276cd275e9f9b1f"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_conv_q15</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q15" title="fm_q15"><span class="n"><span class="pre">fm_q15</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">a</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">na</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q15" title="fm_q15"><span class="n"><span class="pre">fm_q15</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">b</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">nb</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">shift</span></span>, <a class="reference internal" href="../math/fm_fixed.html#c.fm_q15" title="fm_q15"><span class="n"><span class="pre">fm_q15</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">y</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_conv_q15" title="Link to this definition">#</a><br /></dt>
+<dd><p><span class="fl-math"><span class="fl-var">y</span>[<span class="fl-var">k</span>] = Σ <span class="fl-var">a</span>[<span class="fl-var">i</span>] <span class="fl-var">b</span>[<span class="fl-var">k</span> − <span class="fl-var">i</span>]</span> for the <span class="fl-math"><span class="fl-var">na</span> + <span class="fl-var">nb</span> − 1</span> outputs. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_conv_q31">
+<span class="target" id="fd__corr_8h_1a6f22aa2eb1c0b7b92c239774615eb3ba"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_conv_q31</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">a</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">na</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">b</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">nb</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">shift</span></span>, <a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">y</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_conv_q31" title="Link to this definition">#</a><br /></dt>
+<dd><p><span class="fl-math"><span class="fl-var">y</span>[<span class="fl-var">k</span>] = Σ <span class="fl-var">a</span>[<span class="fl-var">i</span>] <span class="fl-var">b</span>[<span class="fl-var">k</span> − <span class="fl-var">i</span>]</span> for the <span class="fl-math"><span class="fl-var">na</span> + <span class="fl-var">nb</span> − 1</span> outputs. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_conv_part_q15">
+<span class="target" id="fd__corr_8h_1a150e3c037fcf69f63c626ef3734dde8a"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_conv_part_q15</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q15" title="fm_q15"><span class="n"><span class="pre">fm_q15</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">a</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">na</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q15" title="fm_q15"><span class="n"><span class="pre">fm_q15</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">b</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">nb</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">shift</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">first</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span>, <a class="reference internal" href="../math/fm_fixed.html#c.fm_q15" title="fm_q15"><span class="n"><span class="pre">fm_q15</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">y</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_conv_part_q15" title="Link to this definition">#</a><br /></dt>
+<dd><p>Outputs first to first + n - 1 of <a class="reference internal" href="#fd__corr_8h_1a22b4dcc39abba4331276cd275e9f9b1f"><code class="std std-ref fl-fn docutils literal notranslate"><span class="pre">fd_conv_q15()</span></code></a>. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_conv_part_q31">
+<span class="target" id="fd__corr_8h_1a42755cf5db417a7149034f445ccb90fa"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_conv_part_q31</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">a</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">na</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">b</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">nb</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">shift</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">first</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span>, <a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">y</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_conv_part_q31" title="Link to this definition">#</a><br /></dt>
+<dd><p>Outputs first to first + n - 1 of <a class="reference internal" href="#fd__corr_8h_1a6f22aa2eb1c0b7b92c239774615eb3ba"><code class="std std-ref fl-fn docutils literal notranslate"><span class="pre">fd_conv_q31()</span></code></a>. </p>
+</dd></dl>
+
+</section>
+<section id="correlation">
+<h2>Correlation<a class="headerlink" href="#correlation" title="Link to this heading">#</a></h2>
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_corr_q15">
+<span class="target" id="fd__corr_8h_1a76daf494f4bc8632c315b66b900b74bf"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_corr_q15</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q15" title="fm_q15"><span class="n"><span class="pre">fm_q15</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">a</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">na</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q15" title="fm_q15"><span class="n"><span class="pre">fm_q15</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">b</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">nb</span></span>, <span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="n"><span class="pre">lag0</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">nlags</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">shift</span></span>, <a class="reference internal" href="../math/fm_fixed.html#c.fm_q15" title="fm_q15"><span class="n"><span class="pre">fm_q15</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">y</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_corr_q15" title="Link to this definition">#</a><br /></dt>
+<dd><p><span class="fl-math"><span class="fl-var">y</span>[<span class="fl-var">i</span>] = Σ <span class="fl-var">a</span>[<span class="fl-var">j</span> + <span class="fl-var">lag</span><sub>0</sub> + <span class="fl-var">i</span>] <span class="fl-var">b</span>[<span class="fl-var">j</span>]</span> for nlags lags from lag0, which may be negative; terms outside either array are zero. </p>
+<p>All lags: <span class="fl-math"><span class="fl-var">lag</span><sub>0</sub> = 1 − <span class="fl-var">nb</span></span>, <span class="fl-math"><span class="fl-var">nlags</span> = <span class="fl-var">na</span> + <span class="fl-var">nb</span> − 1</span>. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_corr_q31">
+<span class="target" id="fd__corr_8h_1a03739d0e7c69eb702d45983f24fe9bb7"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_corr_q31</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">a</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">na</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">b</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">nb</span></span>, <span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="n"><span class="pre">lag0</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">nlags</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">shift</span></span>, <a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">y</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_corr_q31" title="Link to this definition">#</a><br /></dt>
+<dd><p><span class="fl-math"><span class="fl-var">y</span>[<span class="fl-var">i</span>] = Σ <span class="fl-var">a</span>[<span class="fl-var">j</span> + <span class="fl-var">lag</span><sub>0</sub> + <span class="fl-var">i</span>] <span class="fl-var">b</span>[<span class="fl-var">j</span>]</span> for nlags lags from lag0, which may be negative; terms outside either array are zero. </p>
+<p>All lags: <span class="fl-math"><span class="fl-var">lag</span><sub>0</sub> = 1 − <span class="fl-var">nb</span></span>, <span class="fl-math"><span class="fl-var">nlags</span> = <span class="fl-var">na</span> + <span class="fl-var">nb</span> − 1</span>. </p>
+</dd></dl>
+
+</section>
+<section id="float">
+<h2>Float<a class="headerlink" href="#float" title="Link to this heading">#</a></h2>
+<p>Without an FPU, a and b go to q31 at their own exponents, and the outputs are exact sums rounded once, within 0.5 ulp + <span class="fl-math">2<sup>−31</sup> <span class="fl-var">S</span> (<span class="fl-var">M</span> + <span class="fl-var">W</span>)</span> of the exact result, where S is the sum of |values| of the shorter input (b when <span class="fl-math"><span class="fl-var">na</span> = <span class="fl-var">nb</span></span>), M the largest |value| of the longer and W the sum of the longer's |values| in that output.</p>
+<p>work holds <span class="fl-math"><span class="fl-var">na</span> + <span class="fl-var">nb</span></span> values. With an FPU, one rounding per product, within <span class="fl-math">min(<span class="fl-var">na</span>, <span class="fl-var">nb</span>) (2<sup>−24</sup> Σ |<span class="fl-var">a</span> <span class="fl-var">b</span>| + 2<sup>−149</sup>)</span> of the exact sum, under the reset FPSCR (round to nearest, no flush to zero), and work is not used. y and work overlap no other buffer. A NaN or inf in a or b makes all outputs NaN.</p>
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_conv_f32">
+<span class="target" id="fd__corr_8h_1a351e50af34ef45fb7108f6e6fa6bc7aa"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_conv_f32</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">a</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">na</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">b</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">nb</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">y</span></span>, <a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">work</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_conv_f32" title="Link to this definition">#</a><br /></dt>
+<dd><p><a class="reference internal" href="#fd__corr_8h_1a6f22aa2eb1c0b7b92c239774615eb3ba"><code class="std std-ref fl-fn docutils literal notranslate"><span class="pre">fd_conv_q31()</span></code></a> on floats. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_conv_part_f32">
+<span class="target" id="fd__corr_8h_1a58cd16ac53a19e66b029a1438de31490"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_conv_part_f32</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">a</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">na</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">b</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">nb</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">first</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">y</span></span>, <a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">work</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_conv_part_f32" title="Link to this definition">#</a><br /></dt>
+<dd><p>Outputs first to first + n - 1 of <a class="reference internal" href="#fd__corr_8h_1a351e50af34ef45fb7108f6e6fa6bc7aa"><code class="std std-ref fl-fn docutils literal notranslate"><span class="pre">fd_conv_f32()</span></code></a>. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_corr_f32">
+<span class="target" id="fd__corr_8h_1aaf21609214a211e029f00e2617e0d3d3"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_corr_f32</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">a</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">na</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">b</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">nb</span></span>, <span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="n"><span class="pre">lag0</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">nlags</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">y</span></span>, <a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">work</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_corr_f32" title="Link to this definition">#</a><br /></dt>
+<dd><p><a class="reference internal" href="#fd__corr_8h_1a03739d0e7c69eb702d45983f24fe9bb7"><code class="std std-ref fl-fn docutils literal notranslate"><span class="pre">fd_corr_q31()</span></code></a> on floats. </p>
+</dd></dl>
+
+</section>
+<section id="correlation-through-the-fft">
+<h2>Correlation through the FFT<a class="headerlink" href="#correlation-through-the-fft" title="Link to this heading">#</a></h2>
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_corr_fft_q15">
+<span class="target" id="fd__corr_8h_1a524d40512feb53d4ec55e6924ae76a53"></span><span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_corr_fft_q15</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q15" title="fm_q15"><span class="n"><span class="pre">fm_q15</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">a</span></span>, <a class="reference internal" href="../math/fm_fixed.html#c.fm_q15" title="fm_q15"><span class="n"><span class="pre">fm_q15</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">b</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_corr_fft_q15" title="Link to this definition">#</a><br /></dt>
+<dd><p>Circular correlation through q15 FFTs, in place: <span class="fl-math"><span class="fl-var">a</span>[<span class="fl-var">k</span>] 2<sup><span class="fl-var">e</span></sup> = Σ <span class="fl-var">a</span>[(<span class="fl-var">j</span> + <span class="fl-var">k</span>) mod <span class="fl-var">n</span>] <span class="fl-var">b</span>[<span class="fl-var">j</span>]</span>. </p>
+<p>With both blocks zero-padded to <span class="fl-math"><span class="fl-var">n</span> ≥ <span class="fl-var">na</span> + <span class="fl-var">nb</span> − 1</span> it is the linear correlation, lag k in slot k and lag -k in slot n - k. The error is at least 41 dB below the output's power on noise, chirps and delays, 46 dB on average on full-scale noise. <a class="reference internal" href="#fd__corr_8h_1a76daf494f4bc8632c315b66b900b74bf"><code class="std std-ref fl-fn docutils literal notranslate"><span class="pre">fd_corr_q15()</span></code></a> is exact.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p class="fl-param"><code class="fl-pname docutils literal notranslate"><span class="pre">a</span></code><span class="fl-pdesc">n samples, 4-byte aligned; the result out </span></p></li>
+<li><p class="fl-param"><code class="fl-pname docutils literal notranslate"><span class="pre">b</span></code><span class="fl-pdesc">n samples, 4-byte aligned; overwritten </span></p></li>
+<li><p class="fl-param"><code class="fl-pname docutils literal notranslate"><span class="pre">n</span></code><span class="fl-pdesc">a power of two from 4 to <code class="fl-macro docutils literal notranslate"><span class="pre">FD_FFT_MAX</span></code></span></p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>e </p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="autocorrelation">
+<h2>Autocorrelation<a class="headerlink" href="#autocorrelation" title="Link to this heading">#</a></h2>
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_autocorr_q15">
+<span class="target" id="fd__corr_8h_1acdc8fa531c965b0166e95d77a2af6153"></span><span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_autocorr_q15</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q15" title="fm_q15"><span class="n"><span class="pre">fm_q15</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">x</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span>, <a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">r</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">nlags</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_autocorr_q15" title="Link to this definition">#</a><br /></dt>
+<dd><p><span class="fl-math"><span class="fl-var">r</span>[<span class="fl-var">k</span>] 2<sup><span class="fl-var">e</span></sup> = Σ <span class="fl-var">x</span>[<span class="fl-var">j</span>] <span class="fl-var">x</span>[<span class="fl-var">j</span> + <span class="fl-var">k</span>]</span> for <span class="fl-math"><span class="fl-var">k</span> &lt; <span class="fl-var">nlags</span></span>, each rounded once (ties up); returns e, which puts <span class="fl-math"><span class="fl-var">r</span>[0]</span> in <span class="fl-math">[2<sup>30</sup>, 2<sup>31</sup>)</span>. </p>
+<p>A zero block gives zeros and 0. <span class="fl-math"><span class="fl-var">n</span>, <span class="fl-var">nlags</span> ≥ 1</span>. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_autocorr_q31">
+<span class="target" id="fd__corr_8h_1a57770daaabe286d56788745a6b111ec6"></span><span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_autocorr_q31</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">x</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span>, <a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">r</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">nlags</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_autocorr_q31" title="Link to this definition">#</a><br /></dt>
+<dd><p><span class="fl-math"><span class="fl-var">r</span>[<span class="fl-var">k</span>] 2<sup><span class="fl-var">e</span></sup> = Σ <span class="fl-var">x</span>[<span class="fl-var">j</span>] <span class="fl-var">x</span>[<span class="fl-var">j</span> + <span class="fl-var">k</span>]</span> for <span class="fl-math"><span class="fl-var">k</span> &lt; <span class="fl-var">nlags</span></span>, each rounded once (ties up); returns e, which puts <span class="fl-math"><span class="fl-var">r</span>[0]</span> in <span class="fl-math">[2<sup>30</sup>, 2<sup>31</sup>)</span>. </p>
+<p>A zero block gives zeros and 0. <span class="fl-math"><span class="fl-var">n</span>, <span class="fl-var">nlags</span> ≥ 1</span>. </p>
+</dd></dl>
+
+</section>
+<section id="peak-location">
+<h2>Peak location<a class="headerlink" href="#peak-location" title="Link to this heading">#</a></h2>
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_peak_q15">
+<span class="target" id="fd__corr_8h_1aca1da5c10865123aa593083fa881b68d"></span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q16" title="fm_q16"><span class="n"><span class="pre">fm_q16</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_peak_q15</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q15" title="fm_q15"><span class="n"><span class="pre">fm_q15</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">y</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span>, <a class="reference internal" href="../math/fm_fixed.html#c.fm_q15" title="fm_q15"><span class="n"><span class="pre">fm_q15</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">peak</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_peak_q15" title="Link to this definition">#</a><br /></dt>
+<dd><p>Index of the first largest value, moved to the vertex of the parabola through it and its neighbours, in Q16.16 (to nearest); peak (may be NULL) gets the value. </p>
+<p><span class="fl-math">1 ≤ <span class="fl-var">n</span> ≤ 32768</span>. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_peak_q31">
+<span class="target" id="fd__corr_8h_1a8115588637741ed18f8e42a8f05b861c"></span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q16" title="fm_q16"><span class="n"><span class="pre">fm_q16</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_peak_q31</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">y</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span>, <a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">peak</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_peak_q31" title="Link to this definition">#</a><br /></dt>
+<dd><p>Index of the first largest value, moved to the vertex of the parabola through it and its neighbours, in Q16.16 (to nearest); peak (may be NULL) gets the value. </p>
+<p><span class="fl-math">1 ≤ <span class="fl-var">n</span> ≤ 32768</span>. </p>
+</dd></dl>
+
+</section>
+<section id="linear-prediction">
+<h2>Linear prediction<a class="headerlink" href="#linear-prediction" title="Link to this heading">#</a></h2>
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_levinson_q31">
+<span class="target" id="fd__corr_8h_1af485ab2725a91ab1d7b068abd457b05a"></span><a class="reference internal" href="fd_types.html#c.FD_Status" title="FD_Status"><span class="n"><span class="pre">FD_Status</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_levinson_q31</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">r</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">order</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">ashift</span></span>, <a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">a</span></span>, <a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">k</span></span>, <a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">err</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_levinson_q31" title="Link to this definition">#</a><br /></dt>
+<dd><p>Levinson-Durbin: the order-p predictor <span class="fl-math"><span class="fl-var">x</span>[<span class="fl-var">n</span>] ≈ Σ <span class="fl-var">a</span>[<span class="fl-var">j</span> − 1] <span class="fl-var">x</span>[<span class="fl-var">n</span> − <span class="fl-var">j</span>]</span>, <span class="fl-math"><span class="fl-var">j</span> = 1</span> to p, from an autocorrelation. </p>
+<p>Each step's sums are exact and rounded once.</p>
+<p>
+On an error the values in a, k and err are undefined. </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p class="fl-param"><code class="fl-pname docutils literal notranslate"><span class="pre">r</span></code><span class="fl-pdesc">autocorrelation, order + 1 values, as <a class="reference internal" href="#fd__corr_8h_1a57770daaabe286d56788745a6b111ec6"><code class="std std-ref fl-fn docutils literal notranslate"><span class="pre">fd_autocorr_q31()</span></code></a> gives </span></p></li>
+<li><p class="fl-param"><code class="fl-pname docutils literal notranslate"><span class="pre">order</span></code><span class="fl-pdesc">p, <span class="fl-math">1 ≤ <span class="fl-var">p</span> ≤ 63</span> </span></p></li>
+<li><p class="fl-param"><code class="fl-pname docutils literal notranslate"><span class="pre">ashift</span></code><span class="fl-pdesc">a is Q(31 - ashift), <span class="fl-math">0 ≤ <span class="fl-var">ashift</span> ≤ 30</span> </span></p></li>
+<li><p class="fl-param"><code class="fl-pname docutils literal notranslate"><span class="pre">a</span></code><span class="fl-pdesc">order coefficients out </span></p></li>
+<li><p class="fl-param"><code class="fl-pname docutils literal notranslate"><span class="pre">k</span></code><span class="fl-pdesc">order reflection coefficients out, q31; may be NULL </span></p></li>
+<li><p class="fl-param"><code class="fl-pname docutils literal notranslate"><span class="pre">err</span></code><span class="fl-pdesc">remaining error power in r's format; may be NULL </span></p></li>
+</ul>
+</dd>
+<dt class="field-even">Return values<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p class="fl-param"><code class="fl-pname fl-macro docutils literal notranslate"><span class="pre">FD_ERR_UNSTABLE</span></code><span class="fl-pdesc">r is not positive definite (a reflection coefficient reaches 1) </span></p></li>
+<li><p class="fl-param"><code class="fl-pname fl-macro docutils literal notranslate"><span class="pre">FD_ERR_RANGE</span></code><span class="fl-pdesc">a coefficient passes <span class="fl-math">2<sup><span class="fl-var">ashift</span></sup></span></span></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#convolution">Convolution</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_conv_q15"><code class="docutils literal notranslate"><span class="pre">fd_conv_q15()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_conv_q31"><code class="docutils literal notranslate"><span class="pre">fd_conv_q31()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_conv_part_q15"><code class="docutils literal notranslate"><span class="pre">fd_conv_part_q15()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_conv_part_q31"><code class="docutils literal notranslate"><span class="pre">fd_conv_part_q31()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#correlation">Correlation</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_corr_q15"><code class="docutils literal notranslate"><span class="pre">fd_corr_q15()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_corr_q31"><code class="docutils literal notranslate"><span class="pre">fd_corr_q31()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#float">Float</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_conv_f32"><code class="docutils literal notranslate"><span class="pre">fd_conv_f32()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_conv_part_f32"><code class="docutils literal notranslate"><span class="pre">fd_conv_part_f32()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_corr_f32"><code class="docutils literal notranslate"><span class="pre">fd_corr_f32()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#correlation-through-the-fft">Correlation through the FFT</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_corr_fft_q15"><code class="docutils literal notranslate"><span class="pre">fd_corr_fft_q15()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#autocorrelation">Autocorrelation</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_autocorr_q15"><code class="docutils literal notranslate"><span class="pre">fd_autocorr_q15()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_autocorr_q31"><code class="docutils literal notranslate"><span class="pre">fd_autocorr_q31()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#peak-location">Peak location</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_peak_q15"><code class="docutils literal notranslate"><span class="pre">fd_peak_q15()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_peak_q31"><code class="docutils literal notranslate"><span class="pre">fd_peak_q31()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#linear-prediction">Linear prediction</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_levinson_q31"><code class="docutils literal notranslate"><span class="pre">fd_levinson_q31()</span></code></a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item"><p class="fl-footer">flexlib 0.15.0 (ebfafd9)
+  &middot; Apache-2.0
+  &middot; <a href="https://github.com/antonykasera/flexlib/blob/master/CHANGELOG.md">Changelog</a></p></div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

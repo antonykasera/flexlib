@@ -1,9 +1,14 @@
 [
   {
-    "name": "0.14.1 (latest)",
-    "version": "0.14.1",
-    "url": "https://antonykasera.github.io/flexlib/0.14.1/",
+    "name": "0.15.0 (latest)",
+    "version": "0.15.0",
+    "url": "https://antonykasera.github.io/flexlib/0.15.0/",
     "preferred": true
+  },
+  {
+    "name": "0.14.1",
+    "version": "0.14.1",
+    "url": "https://antonykasera.github.io/flexlib/0.14.1/"
   },
   {
     "name": "0.14.0",

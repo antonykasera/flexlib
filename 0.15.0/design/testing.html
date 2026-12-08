@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Testing | flexlib</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=fd345fa6" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../_static/documentation_options.js?v=3f2861e3"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=529101c1"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'design/testing';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://antonykasera.github.io/flexlib/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.15.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="prev" title="The converter&#39;s memory plan" href="converter.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.15.0" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">flexlib</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../quickref/index.html">
+    Quick reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../perf/index.html">
+    Performance and accuracy
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Design notes
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/antonykasera/flexlib" title="Repository" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">Repository</span></a>
+        </li>
+</ul></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../quickref/index.html">
+    Quick reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../perf/index.html">
+    Performance and accuracy
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Design notes
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/antonykasera/flexlib" title="Repository" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">Repository</span></a>
+        </li>
+</ul></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="exact-sums.html">Exact sums</a></li>
+<li class="toctree-l1"><a class="reference internal" href="block-floating-point.html">Block floating point</a></li>
+<li class="toctree-l1"><a class="reference internal" href="measurement.html">Measurement</a></li>
+<li class="toctree-l1"><a class="reference internal" href="converter.html">The converter's memory plan</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Testing</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none"></div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="testing">
+<h1>Testing<a class="headerlink" href="#testing" title="Link to this heading">#</a></h1>
+<p>A function that rounds one input in a million the wrong way can pass a test
+on random data. Where the input space allows, flexlib's tests check all of
+it. Elsewhere they compare against references that cannot share the
+library's mistakes. The make targets for these checks are listed in
+<a class="reference external" href="https://github.com/antonykasera/flexlib/blob/master/docs/testing.md">docs/testing.md</a>.</p>
+<section id="all-inputs">
+<h2>All inputs<a class="headerlink" href="#all-inputs" title="Link to this heading">#</a></h2>
+<p>The scalar functions of flexmath and the text functions of flexutils are
+checked on all inputs, where there are at most <span class="fl-math">2<sup>32</sup></span> of them. That covers
+functions of one 32-bit argument, and those of two 16-bit arguments.</p>
+<p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">exhaustive</span></code> runs these checks. Its slow variant adds text formatting
+against the C library and the float block conversions.</p>
+</section>
+<section id="references">
+<h2>References<a class="headerlink" href="#references" title="Link to this heading">#</a></h2>
+<p>Where all inputs cannot be tried, each result is compared with a reference
+computed another way:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Modules</p></th>
+<th class="head"><p>Reference</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_linalg</span></code>, <code class="fl-fn docutils literal notranslate"><span class="pre">fm_quat</span></code>, <code class="fl-fn docutils literal notranslate"><span class="pre">fm_pid</span></code></p></td>
+<td><p>exact 128-bit or <code class="docutils literal notranslate"><span class="pre">long</span> <span class="pre">double</span></code> sums</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fd_</span></code> fixed point</p></td>
+<td><p>128-bit integer models of the same arithmetic, for identical results</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fd_</span></code> float</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">__float128</span></code> references</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_window</span></code>, <code class="fl-fn docutils literal notranslate"><span class="pre">fd_tone</span></code>, <code class="fl-fn docutils literal notranslate"><span class="pre">fd_noise</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">long</span> <span class="pre">double</span></code>, and noise statistics</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fnn_</span></code></p></td>
+<td><p>64-bit models written in the terms of TFLite, gemmlowp and CMSIS-NN, in all rounding modes</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="module-by-module">
+<h2>Module by module<a class="headerlink" href="#module-by-module" title="Link to this heading">#</a></h2>
+<p>The host tests check these inputs and references:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Module</p></th>
+<th class="head"><p>Host tests</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fu_bits</span></code></p></td>
+<td><p>Counts at 0, all ones and each single bit. Loads and stores at address offsets 0 to 7. <a class="reference internal" href="../api/utils/fu_bits.html#c.fu_sext" title="fu_sext"><code class="xref c c-func fl-fn docutils literal notranslate"><span class="pre">fu_sext()</span></code></a> on all 12-bit values and 100000 random widths</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fu_cobs</span></code></p></td>
+<td><p>Published example frames, random frames in place and out of place, malformed input, and the receiver on frames cut short</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fu_crc</span></code></p></td>
+<td><p>Published check values for <code class="fl-num docutils literal notranslate"><span class="pre">123456789</span></code>, and 4000 random buffers at offsets 0 to 7 against a bitwise reference, with and without <code class="fl-macro docutils literal notranslate"><span class="pre">FU_CRC_SMALL</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fu_debounce</span></code></p></td>
+<td><p>Reference counters on inputs that bounce after each change, and glitches shorter than the sample count</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fu_fmt</span></code></p></td>
+<td><p>All <span class="fl-math">2<sup>32</sup></span> inputs of the integer and Q16.16 formats, all <span class="fl-math">2<sup>32</sup></span> floats against glibc's <code class="docutils literal notranslate"><span class="pre">%.*f</span></code> at 0 to 9 digits, and <a class="reference internal" href="../api/utils/fu_fmt.html#c.fu_snprintf" title="fu_snprintf"><code class="xref c c-func fl-fn docutils literal notranslate"><span class="pre">fu_snprintf()</span></code></a> at all buffer sizes</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fu_parse</span></code></p></td>
+<td><p>All 32-bit values printed and read back, Q16.16 against an exact decimal reference with its midpoints, and the edge cases</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fu_rand</span></code></p></td>
+<td><p>Known-answer sequences from the reference code, and chi-square tests of the bounded draws</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fu_ring</span></code></p></td>
+<td><p>Random sequences of operations against an array model, and a simulated circular DMA with wraps and a full ring</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_fixed</span></code></p></td>
+<td><p>Q15 arithmetic on all <span class="fl-math">2<sup>32</sup></span> pairs, conversions on all <span class="fl-math">2<sup>32</sup></span> float bit patterns, and Q31 and Q16.16 against 128-bit integers</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_sqrt</span></code></p></td>
+<td><p><a class="reference internal" href="../api/math/fm_sqrt.html#c.fm_isqrt32" title="fm_isqrt32"><code class="xref c c-func fl-fn docutils literal notranslate"><span class="pre">fm_isqrt32()</span></code></a> on all <span class="fl-math">2<sup>32</sup></span> inputs, the Q31 and Q16.16 roots on all positive inputs, and <a class="reference internal" href="../api/math/fm_sqrt.html#c.fm_isqrt64" title="fm_isqrt64"><code class="xref c c-func fl-fn docutils literal notranslate"><span class="pre">fm_isqrt64()</span></code></a> on <span class="fl-math">10<sup>6</sup></span> squares and their neighbours</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_div</span></code></p></td>
+<td><p><a class="reference internal" href="../api/math/fm_div.html#c.fm_div_q15" title="fm_div_q15"><code class="xref c c-func fl-fn docutils literal notranslate"><span class="pre">fm_div_q15()</span></code></a> on all <span class="fl-math">2<sup>32</sup></span> pairs, <a class="reference internal" href="../api/math/fm_div.html#c.fm_recip_q16" title="fm_recip_q16"><code class="xref c c-func fl-fn docutils literal notranslate"><span class="pre">fm_recip_q16()</span></code></a> on all <span class="fl-math">2<sup>32</sup></span> inputs, and the q31 and Q16.16 forms on <span class="fl-math">2<sup>32</sup></span> hashed pairs</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_trig</span></code></p></td>
+<td><p>Q15 on all 65536 angles and the Q31 sine on all <span class="fl-math">2<sup>32</sup></span>, with the cosine and pair functions identical to the sine</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_atan</span></code></p></td>
+<td><p><a class="reference internal" href="../api/math/fm_atan.html#c.fm_atan2_q15" title="fm_atan2_q15"><code class="xref c c-func fl-fn docutils literal notranslate"><span class="pre">fm_atan2_q15()</span></code></a> on all <span class="fl-math">2<sup>32</sup></span> pairs, the Q31 asin and acos on all <span class="fl-math">2<sup>32</sup></span> inputs, and <a class="reference internal" href="../api/math/fm_atan.html#c.fm_atan2_q31" title="fm_atan2_q31"><code class="xref c c-func fl-fn docutils literal notranslate"><span class="pre">fm_atan2_q31()</span></code></a> on <span class="fl-math">2<sup>32</sup></span> hashed pairs</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_exp</span></code></p></td>
+<td><p>The logarithms on all positive inputs, the exponentials on all <span class="fl-math">2<sup>32</sup></span>, and <a class="reference internal" href="../api/math/fm_exp.html#c.fm_pow_q16" title="fm_pow_q16"><code class="xref c c-func fl-fn docutils literal notranslate"><span class="pre">fm_pow_q16()</span></code></a> on <span class="fl-math">2<sup>32</sup></span> hashed pairs</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_float</span></code></p></td>
+<td><p>All <span class="fl-math">2<sup>32</sup></span> floats against <code class="fl-type docutils literal notranslate"><span class="pre">double</span></code>, atan2 on hashed pairs, and the special values, signed zeros and subnormals</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_linalg</span></code></p></td>
+<td><p>q31 identical to 128-bit sums on 300000 cases each, and float against exact sums with cancellation, overflow and special values</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_pid</span></code></p></td>
+<td><p>Identical to a 128-bit model on 40000 random controllers, and an RC plant that settles at the setpoint</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_quat</span></code></p></td>
+<td><p>200000 cases each against <code class="docutils literal notranslate"><span class="pre">long</span> <span class="pre">double</span></code>, aliasing and special values, and the norm of q within <span class="fl-math">2<sup>−22</sup></span> of 1 after <span class="fl-math">10<sup>5</sup></span> steps</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_vec</span></code></p></td>
+<td><p>Q15 arithmetic and magnitudes on all <span class="fl-math">2<sup>32</sup></span> pairs, the other functions identical to 128-bit references with guard bytes, and float sums against <code class="docutils literal notranslate"><span class="pre">__float128</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_fir</span></code></p></td>
+<td><p>Identical to a 128-bit convolution at 16 lengths and 6 chunk sizes, in place and one sample at a time, with decimators, interpolators and the float bound on 7 signal kinds</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_biquad</span></code></p></td>
+<td><p>Identical to a 128-bit cascade with error feedback, cut blocks and resets, designs against RBJ in <code class="fl-type docutils literal notranslate"><span class="pre">double</span></code>, and the float form identical to <code class="docutils literal notranslate"><span class="pre">__float128</span></code> sections rounded once</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_filt</span></code></p></td>
+<td><p>Identical to 128-bit references at 40 coefficients and windows of 1 to 300, one-pole corners at -3.01 dB, and medians against sorting</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_window</span></code></p></td>
+<td><p>Fixed windows at all lengths up to 4096 against <code class="docutils literal notranslate"><span class="pre">long</span> <span class="pre">double</span></code>, parametric windows at 3 parameters and 7 lengths, and gains against exact sums</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_tone</span></code></p></td>
+<td><p>Goertzel state identical to a 32-bit model, NCO outputs identical to <a class="reference internal" href="../api/math/fm_trig.html#c.fm_sin_q31" title="fm_sin_q31"><code class="xref c c-func fl-fn docutils literal notranslate"><span class="pre">fm_sin_q31()</span></code></a>, and the oscillator over <span class="fl-math">10<sup>6</sup></span> samples</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_noise</span></code></p></td>
+<td><p>Gaussian mean, variance, kurtosis and tails over 200000 samples, uniform chi-square over all 65536 values, and triangular range and variance</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_fft</span></code></p></td>
+<td><p>All sizes from 2 to 4096 identical to an integer model of each stage, the double DFT at 16 to 1024 points, and the float forms from <span class="fl-math">2<sup>−130</sup></span> to <span class="fl-math">2<sup>120</sup></span></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_corr</span></code></p></td>
+<td><p>Identical to 128-bit sums at all sizes to 12 × 12 and pairs up to 300 × 300, Levinson against a 128-bit model, and the float forms within their bound</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_lms</span></code></p></td>
+<td><p>Identical to a 128-bit model at 6 lengths in the three forms, with resets and step changes, and identification of a 5-tap system</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_resample</span></code></p></td>
+<td><p>Identical to interpolation then decimation for l and m up to 8, half-bands against the full filter, and CIC against 128-bit moving sums at all orders</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="compilers-and-targets">
+<h2>Compilers and targets<a class="headerlink" href="#compilers-and-targets" title="Link to this heading">#</a></h2>
+<p>The host tests run under AddressSanitizer and UndefinedBehaviorSanitizer,
+with GCC and with clang. The libraries also build with warnings as errors
+for the Cortex-M0+, M3, M4, M7 and M33.</p>
+<p>The host tests run again with <code class="fl-macro docutils literal notranslate"><span class="pre">FX_EMULATE_DSP</span></code> and <code class="fl-macro docutils literal notranslate"><span class="pre">FX_EMULATE_FPU</span></code>.
+<code class="fl-macro docutils literal notranslate"><span class="pre">FX_EMULATE_DSP</span></code> runs the DSP-extension paths on the PC in plain C, and
+<code class="fl-macro docutils literal notranslate"><span class="pre">FX_EMULATE_FPU</span></code> runs the FPU paths in the host's float arithmetic. The
+DSP-extension paths must give the same results as the Cortex-M3 code.</p>
+<p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">cxx-check</span></code> compiles the public headers as C++11 and C++20 for the same
+cores. A C++ program then takes the address of all functions they declare
+and links against the C build. A header without C linkage fails that link.</p>
+<p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">contract-check</span></code> builds the M7 and M33 code again with
+<code class="docutils literal notranslate"><span class="pre">-ffp-contract=fast</span></code>, the default of GNU C modes, and fails when the code
+changes. A fused multiply-add rounds once where the source rounds twice, and
+the designed coefficients would then depend on the build flags.</p>
+<p>A disassembly check reads the compiled Cortex-M code. It fails when a
+function calls soft float or library division where it should not, or misses
+the instructions it should use.</p>
+</section>
+<section id="on-the-board">
+<h2>On the board<a class="headerlink" href="#on-the-board" title="Link to this heading">#</a></h2>
+<p>The bench firmware runs the cases on an STM32F103 and an STM32H562 and
+hashes their outputs. The host computes the same hashes, and the two must
+match.
+<a class="reference internal" href="measurement.html"><span class="std std-doc">Measurement</span></a> describes how the cycles are counted.</p>
+</section>
+<section id="neural-networks">
+<h2>Neural networks<a class="headerlink" href="#neural-networks" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">nn-check</span></code> runs flexnn and its converter against the TFLite
+interpreter's reference kernels. It covers single layers, whole models
+written without TensorFlow, and models exported by TensorFlow itself.</p>
+<p><code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">nn-cmsis</span></code> compiles CMSIS-NN for the host and compares it with flexnn
+in <code class="fl-macro docutils literal notranslate"><span class="pre">FNN_ROUND_GEMMLOWP</span></code>, layer by layer. The outputs must be identical.</p>
+<p>The converter's <a class="reference internal" href="../guide/neural-networks.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">--check</span></code> option</span></a> runs the same
+comparison on your own model.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#all-inputs">All inputs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#references">References</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-by-module">Module by module</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#compilers-and-targets">Compilers and targets</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#on-the-board">On the board</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#neural-networks">Neural networks</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item"><p class="fl-footer">flexlib 0.15.0 (ebfafd9)
+  &middot; Apache-2.0
+  &middot; <a href="https://github.com/antonykasera/flexlib/blob/master/CHANGELOG.md">Changelog</a></p></div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

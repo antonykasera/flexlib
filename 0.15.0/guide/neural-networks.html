@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Neural networks | flexlib</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=fd345fa6" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../_static/documentation_options.js?v=3f2861e3"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=529101c1"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'guide/neural-networks';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://antonykasera.github.io/flexlib/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.15.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Firmware utilities" href="utilities.html" />
+    <link rel="prev" title="Audio features" href="audio-features.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.15.0" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">flexlib</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../quickref/index.html">
+    Quick reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../perf/index.html">
+    Performance and accuracy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../design/index.html">
+    Design notes
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/antonykasera/flexlib" title="Repository" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">Repository</span></a>
+        </li>
+</ul></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../quickref/index.html">
+    Quick reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../perf/index.html">
+    Performance and accuracy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../design/index.html">
+    Design notes
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/antonykasera/flexlib" title="Repository" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">Repository</span></a>
+        </li>
+</ul></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="fixed-point.html">Fixed-point numbers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="accuracy.html">Accuracy and rounding</a></li>
+<li class="toctree-l1"><a class="reference internal" href="state.html">State, buffers and aliasing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="math-functions.html">Math functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="filtering.html">Filtering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="spectral.html">Spectral analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="correlation.html">Correlation, adaptive filters and resampling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio-features.html">Audio features</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Neural networks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="utilities.html">Firmware utilities</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none"></div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="neural-networks">
+<h1>Neural networks<a class="headerlink" href="#neural-networks" title="Link to this heading">#</a></h1>
+<p>Suppose you trained a small classifier in TensorFlow and exported it as a
+full-integer int8 <code class="docutils literal notranslate"><span class="pre">.tflite</span></code> file. To run it on a Cortex-M3, you need the
+weights as C arrays and code that calls each layer in turn.</p>
+<p><code class="docutils literal notranslate"><span class="pre">fnn_tflite.py</span></code> writes that C for you. It needs Python and a few packages,
+but not TensorFlow. The generated code calls the flexnn layers, which you can
+also call by hand.</p>
+<section id="converting-a-model">
+<h2>Converting a model<a class="headerlink" href="#converting-a-model" title="Link to this heading">#</a></h2>
+<p>This command converts a Keras classifier with two hidden layers and a
+softmax over 4 classes. <code class="docutils literal notranslate"><span class="pre">--check</span></code> then builds the result on your PC and
+compares it with the TFLite interpreter:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>lib/flexlib/nn/tools/fnn_tflite.py<span class="w"> </span>mlp_keras.tflite<span class="w"> </span>-o<span class="w"> </span>src/<span class="w"> </span>--name<span class="w"> </span>mlp<span class="w"> </span>--check
+</pre></div>
+</div>
+<p>It prints a report of the plan:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>mlp: 8 operators, 3 of them only shapes and 0 paddings. Arena 48 B, with 48 B live at the busiest layer. Constants 4116 B.
+   op  operator           kernel         MACs   flash  reads        writes           scratch
+    4  FULLY_CONNECTED    dense          2048  2336 B  in           0
+    5  FULLY_CONNECTED    dense           512   656 B  0            32
+    6  FULLY_CONNECTED    dense            64   100 B  32           0
+    7  SOFTMAX            softmax           0  1024 B  0            out
+check (tflite): 0 of 800 outputs differ from the TFLite interpreter
+</pre></div>
+</div>
+<p>Each row is one flexnn call. <code class="docutils literal notranslate"><span class="pre">reads</span></code> and <code class="docutils literal notranslate"><span class="pre">writes</span></code> give arena offsets, or the
+caller's <code class="docutils literal notranslate"><span class="pre">in</span></code> and <code class="docutils literal notranslate"><span class="pre">out</span></code>. The three operators missing from the table
+compute the shape of a reshape, which the converter works out in advance.</p>
+<p>The intermediate tensors share 48 bytes of arena, because no layer needs two
+of them at once. The 4116 bytes of constants go to flash. They hold the
+weights, the biases, one multiplier per output channel and the softmax's
+table.</p>
+<p>The last line counts the outputs that differ from the interpreter's over 200
+random inputs. Here none do.</p>
+</section>
+<section id="running-the-generated-code">
+<h2>Running the generated code<a class="headerlink" href="#running-the-generated-code" title="Link to this heading">#</a></h2>
+<p>The converter writes <code class="docutils literal notranslate"><span class="pre">src/mlp.c</span></code> and this header:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* generated by fnn_tflite from mlp_keras.tflite: do not edit */</span>
+<span class="cp">#ifndef MLP_H</span>
+<span class="cp">#define MLP_H</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdint.h&gt;</span>
+
+<span class="cp">#ifdef __cplusplus</span>
+<span class="k">extern</span><span class="w"> </span><span class="s">"C"</span><span class="w"> </span><span class="p">{</span>
+<span class="cp">#endif</span>
+
+<span class="cp">#define MLP_IN_LEN 64u</span>
+<span class="cp">#define MLP_OUT_LEN 4u</span>
+<span class="cm">/* Bytes of working memory the model needs, 4-byte aligned. */</span>
+<span class="cp">#define MLP_ARENA_SIZE 48u</span>
+<span class="cp">#define MLP_IN_SCALE 0.029791297f</span>
+<span class="cp">#define MLP_IN_ZERO_POINT (1)</span>
+<span class="cp">#define MLP_OUT_SCALE 0.00390625f</span>
+<span class="cp">#define MLP_OUT_ZERO_POINT (-128)</span>
+
+<span class="cm">/* Runs the model on the MLP_IN_LEN values at in and writes MLP_OUT_LEN</span>
+<span class="cm"> * values to out, using the MLP_ARENA_SIZE bytes at arena. */</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">mlp_run</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">int8_t</span><span class="w"> </span><span class="o">*</span><span class="n">in</span><span class="p">,</span><span class="w"> </span><span class="kt">int8_t</span><span class="w"> </span><span class="o">*</span><span class="n">out</span><span class="p">,</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="o">*</span><span class="n">arena</span><span class="p">);</span>
+
+<span class="cp">#ifdef __cplusplus</span>
+<span class="p">}</span>
+<span class="cp">#endif</span>
+
+<span class="cp">#endif </span><span class="cm">/* MLP_H */</span>
+</pre></div>
+</div>
+<p>This program calls <code class="docutils literal notranslate"><span class="pre">mlp_run</span></code> on one input and prints the class
+probabilities:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"mlp.h"</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">static</span><span class="w"> </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">arena</span><span class="p">[(</span><span class="n">MLP_ARENA_SIZE</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">3U</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">4U</span><span class="p">];</span><span class="w"> </span><span class="cm">/* 4-byte aligned */</span>
+<span class="w">  </span><span class="kt">int8_t</span><span class="w"> </span><span class="n">in</span><span class="p">[</span><span class="n">MLP_IN_LEN</span><span class="p">],</span><span class="w"> </span><span class="n">out</span><span class="p">[</span><span class="n">MLP_OUT_LEN</span><span class="p">];</span>
+<span class="w">  </span><span class="cm">/* four rows of a ramp from -60 to 60 */</span>
+<span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0U</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">MLP_IN_LEN</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">in</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">int8_t</span><span class="p">)((</span><span class="kt">int</span><span class="p">)(</span><span class="n">i</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">16U</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">8</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">60</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="n">mlp_run</span><span class="p">(</span><span class="n">in</span><span class="p">,</span><span class="w"> </span><span class="n">out</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">uint8_t</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">arena</span><span class="p">);</span>
+<span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0U</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">MLP_OUT_LEN</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">float</span><span class="p">)(</span><span class="n">out</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">MLP_OUT_ZERO_POINT</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">MLP_OUT_SCALE</span><span class="p">;</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"class %u: %.4f</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">double</span><span class="p">)</span><span class="n">p</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>It prints:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>class 0: 0.1445
+class 1: 0.1992
+class 2: 0.2773
+class 3: 0.3789
+</pre></div>
+</div>
+<p>The weights are random, and the classes carry no meaning. The four values are
+the ones the TFLite interpreter gives for the same input.</p>
+<p>The output is int8 with a scale of 1/256 and a zero point of -128, the
+format of TFLite's softmax. <code class="fl-macro docutils literal notranslate"><span class="pre">MLP_OUT_SCALE</span></code> and <code class="fl-macro docutils literal notranslate"><span class="pre">MLP_OUT_ZERO_POINT</span></code> turn it
+back into probabilities.</p>
+<p>The arena must be 4-byte aligned, which the <code class="fl-type docutils literal notranslate"><span class="pre">uint32_t</span></code> array guarantees.</p>
+</section>
+<section id="choosing-a-rounding-mode">
+<h2>Choosing a rounding mode<a class="headerlink" href="#choosing-a-rounding-mode" title="Link to this heading">#</a></h2>
+<p>Int8 inference rounds each layer's sums back to int8, and the common
+implementations do it in different ways. The results differ by 1 in some
+outputs. <code class="fl-macro docutils literal notranslate"><span class="pre">FNN_ROUNDING</span></code> picks the rule for the whole build:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p><code class="fl-macro docutils literal notranslate"><span class="pre">FNN_ROUNDING</span></code></p></th>
+<th class="head"><p>Rounding</p></th>
+<th class="head"><p>Matches</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="fl-macro docutils literal notranslate"><span class="pre">FNN_ROUND_UP</span></code> (default)</p></td>
+<td><p>Once, ties up</p></td>
+<td><p>CMSIS-NN built with <code class="fl-macro docutils literal notranslate"><span class="pre">CMSIS_NN_USE_SINGLE_ROUNDING</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-macro docutils literal notranslate"><span class="pre">FNN_ROUND_AWAY</span></code></p></td>
+<td><p>Once, ties away from zero</p></td>
+<td><p>The TFLite interpreter's reference fully connected layer</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-macro docutils literal notranslate"><span class="pre">FNN_ROUND_GEMMLOWP</span></code></p></td>
+<td><p>Twice (gemmlowp)</p></td>
+<td><p>CMSIS-NN's default build and TFLite Micro</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-macro docutils literal notranslate"><span class="pre">FNN_ROUND_TFLITE</span></code></p></td>
+<td><p>Fully connected as <code class="fl-macro docutils literal notranslate"><span class="pre">FNN_ROUND_AWAY</span></code>, other layers as <code class="fl-macro docutils literal notranslate"><span class="pre">FNN_ROUND_GEMMLOWP</span></code></p></td>
+<td><p>The TFLite interpreter's reference kernels</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">--check</span></code> builds in <code class="fl-macro docutils literal notranslate"><span class="pre">FNN_ROUND_TFLITE</span></code> unless you pass <code class="docutils literal notranslate"><span class="pre">--rounding</span></code>. To get
+the integers you checked on the PC, build the firmware in the same mode. The
+example above was built in <code class="fl-macro docutils literal notranslate"><span class="pre">FNN_ROUND_TFLITE</span></code>.</p>
+</section>
+<section id="what-the-converter-accepts">
+<h2>What the converter accepts<a class="headerlink" href="#what-the-converter-accepts" title="Link to this heading">#</a></h2>
+<p>The converter handles fully connected, convolution and depthwise layers, max
+and average pooling, and MEAN over height and width. It also handles ADD of
+two tensors of one shape, concatenation and softmax. LOGISTIC, TANH,
+HARD_SWISH, LEAKY_RELU, RELU and RELU6 become lookup tables.</p>
+<p>A PAD in front of a convolution becomes the convolution's own padding, and a
+RESHAPE adds no work. Other operators stop the conversion with their index
+and name.</p>
+<p>The model's input and output must be int8. When exporting, set
+<code class="docutils literal notranslate"><span class="pre">inference_input_type</span></code> and <code class="docutils literal notranslate"><span class="pre">inference_output_type</span></code> to <code class="docutils literal notranslate"><span class="pre">tf.int8</span></code>.</p>
+</section>
+<section id="fused-layers">
+<h2>Fused layers<a class="headerlink" href="#fused-layers" title="Link to this heading">#</a></h2>
+<p>Some layer pairs run as one call that holds a few rows of the first layer's
+output, not the whole tensor. The converter fuses a depthwise layer with the
+1 × 1 convolution after it, and a convolution with the max pool after it,
+when that shrinks the arena. The report shows a fused pair in one row:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>cnn_keras: 10 operators, 0 of them only shapes and 1 padding. Arena 1280 B, with 1280 B live at the busiest layer. Constants 3013 B. 2 of 2 layer pairs fused.
+   op  operator           kernel         MACs   flash  reads        writes           scratch
+  0+1  CONV_2D            convpool      55296   288 B  in           0                512
+  2+3  DEPTHWISE_CONV_2D  dwpw           8704   280 B  0            512              1024
+    4  ADD                add               0     0 B  0, 512       0, in place
+</pre></div>
+</div>
+<p>The outputs are identical to those of the two layers run apart.</p>
+</section>
+<section id="streaming-a-1-d-model">
+<h2>Streaming a 1-D model<a class="headerlink" href="#streaming-a-1-d-model" title="Link to this heading">#</a></h2>
+<p>A causal 1-D layer can compute the output column that a new input column
+completes, from a history of its last columns. This example sums the last
+three values of a stream, one value at a time:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"fnn_quant.h"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"fnn_stream.h"</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="cm">/* sum of the last 3 values */</span>
+<span class="w">  </span><span class="kt">int8_t</span><span class="w"> </span><span class="n">w</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">},</span><span class="w"> </span><span class="n">hist</span><span class="p">[</span><span class="mi">6</span><span class="p">],</span><span class="w"> </span><span class="n">y</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">mult</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">int8_t</span><span class="w"> </span><span class="n">rsh</span><span class="p">;</span>
+<span class="w">  </span><span class="n">fnn_quant_from_scale</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">mult</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">rsh</span><span class="p">);</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="n">FNN_Conv</span><span class="w"> </span><span class="n">l</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="n">w</span><span class="p">,</span><span class="w"> </span><span class="nb">NULL</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">},</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                      </span><span class="p">{</span><span class="o">&amp;</span><span class="n">mult</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">rsh</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">-128</span><span class="p">,</span><span class="w"> </span><span class="mi">127</span><span class="p">}};</span>
+<span class="w">  </span><span class="n">FNN_Stream</span><span class="w"> </span><span class="n">s</span><span class="p">;</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">fnn_stream_init</span><span class="p">(</span><span class="o">&amp;</span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="n">hist</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">FNN_OK</span><span class="w"> </span><span class="o">||</span>
+<span class="w">      </span><span class="n">fnn_stream_conv1d_check</span><span class="p">(</span><span class="o">&amp;</span><span class="n">l</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">s</span><span class="p">)</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">FNN_OK</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">8</span><span class="p">;</span><span class="w"> </span><span class="n">t</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int8_t</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">int8_t</span><span class="p">)(</span><span class="n">t</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">t</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">fnn_stream_conv1d_s8</span><span class="p">(</span><span class="o">&amp;</span><span class="n">l</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">y</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="n">printf</span><span class="p">(</span><span class="s">"after %d: %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">t</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>It prints:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>after 3: 14
+after 4: 29
+after 5: 50
+after 6: 77
+after 7: 110
+after 8: 127
+</pre></div>
+</div>
+<p>The first output appears at the third value, when the window first fills.
+Each line is the sum of the last three squares. The last one, 36 + 49 + 64 =
+149, clamps to 127.</p>
+<p>With <code class="docutils literal notranslate"><span class="pre">--stream</span></code>, the converter writes a step function for a whole 1-D model.
+For the gesture model R2, one call on 4 new samples takes
+<span class="fl-data">59044</span> cycles on the
+STM32F103. A full run on the same 128-sample window takes
+<span class="fl-data">1445717</span> cycles, with the
+same results.</p>
+</section>
+<section id="sub-byte-weights">
+<h2>Sub-byte weights<a class="headerlink" href="#sub-byte-weights" title="Link to this heading">#</a></h2>
+<p>A model trained with its convolution weights in [-7, 7], or in {-1, 0, 1},
+can store them in 4 or 2 bits. The converter packs a convolution this way
+when all its weights fit, and the outputs stay the ones the int8 weights
+give.</p>
+<p>The packed layers take less flash and fewer cycles. The
+<a class="reference internal" href="../perf/nn.html#sub-byte-weights"><span class="std std-ref">flexnn performance page</span></a> has the numbers.</p>
+</section>
+<section id="weights-in-rows">
+<h2>Weights in rows<a class="headerlink" href="#weights-in-rows" title="Link to this heading">#</a></h2>
+<p>The converter packs int8 weights in groups of eight rows by default, the
+layout the Cortex-M3 reads fastest. On a core with the DSP extension,
+<code class="docutils literal notranslate"><span class="pre">--rows</span></code> keeps them in plain rows. <a class="reference internal" href="../api/nn/fnn_dense.html#c.fnn_dense_s8" title="fnn_dense_s8"><code class="xref c c-func fl-fn docutils literal notranslate"><span class="pre">fnn_dense_s8()</span></code></a> and
+<a class="reference internal" href="../api/nn/fnn_conv.html#c.fnn_conv_s8" title="fnn_conv_s8"><code class="xref c c-func fl-fn docutils literal notranslate"><span class="pre">fnn_conv_s8()</span></code></a> then take two products an instruction with SMLAD.</p>
+<p>On the STM32H562, the gesture model R2 takes
+<span class="fl-data">1059602</span> cycles with packed weights and
+<span class="fl-data">859893</span> with <code class="docutils literal notranslate"><span class="pre">--rows</span></code>. The 28 × 28 image
+model R5 takes <span class="fl-data">1774606</span> and
+<span class="fl-data">1786969</span>, slightly more in rows. Time your
+own model both ways.</p>
+<p>Depthwise 3 × 3 layers with a channel multiplier of 1 and channels in
+multiples of 4 use the DSP extension with or without <code class="docutils literal notranslate"><span class="pre">--rows</span></code>.</p>
+</section>
+<section id="see-also">
+<h2>See also<a class="headerlink" href="#see-also" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Page</p></th>
+<th class="head"><p>Contents</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/nn/index.html"><span class="std std-doc">flexnn API reference</span></a></p></td>
+<td><p>the layers, for calls by hand</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../getting-started/configuration.html"><span class="std std-doc">Configuration</span></a></p></td>
+<td><p>setting <code class="fl-macro docutils literal notranslate"><span class="pre">FNN_ROUNDING</span></code> for the build</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../perf/nn.html"><span class="std std-doc">flexnn performance</span></a></p></td>
+<td><p>cycle counts for the layers and the converted models</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#converting-a-model">Converting a model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#running-the-generated-code">Running the generated code</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#choosing-a-rounding-mode">Choosing a rounding mode</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-the-converter-accepts">What the converter accepts</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fused-layers">Fused layers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#streaming-a-1-d-model">Streaming a 1-D model</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sub-byte-weights">Sub-byte weights</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#weights-in-rows">Weights in rows</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#see-also">See also</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item"><p class="fl-footer">flexlib 0.15.0 (ebfafd9)
+  &middot; Apache-2.0
+  &middot; <a href="https://github.com/antonykasera/flexlib/blob/master/CHANGELOG.md">Changelog</a></p></div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>
