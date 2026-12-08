@@ -41,13 +41,13 @@ Add the repository as a submodule pinned to a release:
 
 ```sh
 git submodule add https://github.com/antonykasera/flexlib.git lib/flexlib
-git -C lib/flexlib checkout v0.14.1
+git -C lib/flexlib checkout v0.15.0
 ```
 
 Or extract the release archive:
 
 ```sh
-tar xf flexlib-0.14.1.tar.gz -C lib
+tar xf flexlib-0.15.0.tar.gz -C lib
 ```
 
 ## Usage
@@ -73,7 +73,7 @@ SRCS   += $(FLEXLIB_SRCS)
 ### CMake
 
 ```cmake
-set(FLEXLIB_REQUIRE 0.14.1)          # optional minimum version
+set(FLEXLIB_REQUIRE 0.15.0)          # optional minimum version
 set(FLEXLIB_DEFINES "FU_CRC_SMALL")  # optional build options
 add_subdirectory(lib/flexlib)
 target_link_libraries(app PRIVATE flexlib::dsp)
@@ -86,8 +86,8 @@ the release archive:
 ```cmake
 include(FetchContent)
 FetchContent_Declare(flexlib
-  URL https://github.com/antonykasera/flexlib/releases/download/v0.14.1/flexlib-0.14.1.tar.gz
-  URL_HASH SHA256=...)   # from flexlib-0.14.1.tar.gz.sha256
+  URL https://github.com/antonykasera/flexlib/releases/download/v0.15.0/flexlib-0.15.0.tar.gz
+  URL_HASH SHA256=...)   # from flexlib-0.15.0.tar.gz.sha256
 FetchContent_MakeAvailable(flexlib)
 ```
 
@@ -106,7 +106,7 @@ platform = ststm32
 board = bluepill_f103c8
 framework = cmsis
 platform_packages = platformio/toolchain-gccarmnoneeabi@~1.140201.0
-lib_deps = antonykasera/flexlib@^0.14.1
+lib_deps = antonykasera/flexlib@^0.15.0
 build_flags = -DFU_CRC_SMALL
 ```
 
@@ -121,7 +121,7 @@ manifest:
   projects:
     - name: flexlib
       url: https://github.com/antonykasera/flexlib
-      revision: v0.14.1
+      revision: v0.15.0
       path: modules/lib/flexlib
 ```
 
@@ -169,8 +169,8 @@ cc -std=c11 -Iarch -Iutils/include -Imath/include first.c \
 ## Versioning
 
 The libraries are versioned and tagged separately (`flexdsp-v0.6.0`). A
-repository release (`v0.14.1`) bundles flexutils 0.1.4, flexmath 0.2.7, flexdsp
-0.8.1 and flexnn 0.7.1. Before 1.0, minor releases may change the API and
+repository release (`v0.15.0`) bundles flexutils 0.1.4, flexmath 0.2.7, flexdsp
+0.9.0 and flexnn 0.7.1. Before 1.0, minor releases may change the API and
 patch releases do not. Changes are listed in [CHANGELOG.md](CHANGELOG.md) and
 the per-library changelogs.
 

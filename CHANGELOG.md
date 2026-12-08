@@ -4,11 +4,14 @@ Repository releases. Per library: [utils/CHANGELOG.md](utils/CHANGELOG.md),
 [math/CHANGELOG.md](math/CHANGELOG.md), [dsp/CHANGELOG.md](dsp/CHANGELOG.md),
 [nn/CHANGELOG.md](nn/CHANGELOG.md).
 
-## Unreleased
+## v0.15.0 (2026-12-08)
+
+flexdsp 0.9.0.
 
 - flexlib is a Zephyr module, with Kconfig options for the libraries and the build options.
 - flexlib is a PlatformIO package, described by `library.json`.
 - Builds with GCC older than 10 on Arm stop at an `#error`. They failed at link, because the older `arm_acle.h` lacks `__ssat` and the DSP intrinsics.
+- flexdsp: the design functions give the same coefficients under `-ffp-contract=fast`. `FD_ERR_GAIN` is removed ([dsp/CHANGELOG.md](dsp/CHANGELOG.md)).
 
 ## v0.14.1 (2026-12-08)
 
