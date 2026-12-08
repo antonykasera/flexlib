@@ -4,6 +4,10 @@ Repository releases. Per library: [utils/CHANGELOG.md](utils/CHANGELOG.md),
 [math/CHANGELOG.md](math/CHANGELOG.md), [dsp/CHANGELOG.md](dsp/CHANGELOG.md),
 [nn/CHANGELOG.md](nn/CHANGELOG.md).
 
+## Unreleased
+
+- Builds with GCC older than 10 on Arm stop at an `#error`. They failed at link, because the older `arm_acle.h` lacks `__ssat` and the DSP intrinsics.
+
 ## v0.14.1 (2026-12-08)
 
 flexutils 0.1.4, flexmath 0.2.7, flexdsp 0.8.1 and flexnn 0.7.1.

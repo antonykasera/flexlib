@@ -67,6 +67,10 @@
 /** @endcond */
 
 /** @cond */
+#if FX_ARM && defined(__GNUC__) && !defined(__clang__) && __GNUC__ < 10
+#error "flexlib needs GCC 10 or later on Arm, whose arm_acle.h has __ssat and the DSP intrinsics"
+#endif
+
 /* GCC 13 lacks the ACLE bit intrinsics and adds a zero check before CLZ */
 #if FX_ARM && defined(__thumb2__) && !defined(__clang__) && __GNUC__ < 14
 #define FX_OLD_GCC 1
