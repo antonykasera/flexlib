@@ -1,4 +1,4 @@
-# flexnn
+# flexnn on the STM32F103
 
 CMSIS-NN 8.0.0 runs the same layers in the same firmware as the baseline.
 

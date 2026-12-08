@@ -1,11 +1,13 @@
 """Numbers on the pages, read from the generated files.
 
-{cy}`case` is the median of a bench case in docs/results/f103.md, warm, or
-cold with `case @ cold`. {acc}`a; b; ...` is the max of the row of
-docs/accuracy.md whose leading cells are a, b, ...; `@ column` names another
-column. A table with a ratio column gets each ratio as the column before it
-over the cycles column. A key that matches no row, or more than one, fails
-the build. {bm}`build` is the rest of a line of the bench conditions.
+{cy}`case` is the median of a bench case in the board's results file, warm,
+or cold with `case @ cold`. {acc}`a; b; ...` is the max of the row of the
+board's accuracy file whose leading cells are a, b, ...; `@ column` names
+another column. In a table with a ratio column, a ratio is the column
+before it over the cycles column. A key that matches no row, or more than
+one, fails the build. {bm}`build` is the rest of a line of the bench conditions.
+The board is the STM32F103 unless a bench-board directive earlier in the
+page names another, and a key ending in `@ h562` reads that board's files.
 
 The bench-rows directive lists the rows of one header's functions, and of
 the cases whose names start with a line of its content (a line ending in $
@@ -24,8 +26,12 @@ from sphinx.util.docutils import SphinxDirective
 logger = logging.getLogger(__name__)
 
 ROOT = Path(__file__).resolve().parents[3]
-BENCH = ROOT / "docs/results/f103.md"
-ACCURACY = ROOT / "docs/accuracy.md"
+BOARDS = {
+    "f103": (ROOT / "docs/results/f103.md", ROOT / "docs/accuracy.md",
+             "Cold: calls start from a flushed flash cache."),
+    "h562": (ROOT / "docs/results/h562.md", ROOT / "docs/accuracy-fpu.md",
+             "Cold: calls start from an invalidated instruction cache."),
+}
 
 _cache = {}
 
@@ -62,11 +68,15 @@ def _data(path):
     return _cache[path][1]
 
 
-def bench(key):
+def board(env):
+    return env.temp_data.get("fl_board", "f103")
+
+
+def bench(key, path):
     label, _, mode = (s.strip() for s in key.partition("@"))
     column = "median" if mode == "cold" else None
     hits = []
-    for header, rows in _data(BENCH):
+    for header, rows in _data(path):
         if header[:2] != ["case", "impl"]:
             continue
         cold = "warm median" in header
@@ -77,12 +87,12 @@ def bench(key):
     return hits
 
 
-def accuracy(key):
+def accuracy(key, path):
     parts, _, column = key.partition("@")
     parts = [p.strip() for p in parts.split(";")]
     column = column.strip().lower() or "max"
     hits = []
-    for header, rows in _data(ACCURACY):
+    for header, rows in _data(path):
         if column not in header:
             continue
         col = header.index(column)
@@ -102,11 +112,18 @@ def number(text):
     return f"{mant} 10^{exp}"
 
 
-def _role(lookup, path):
+def _role(lookup, which):
     def role(name, rawtext, text, lineno, inliner, options=None, content=None):
         env = inliner.document.settings.env
+        key, _, last = text.rpartition("@")
+        where = last.strip()
+        if key and where in BOARDS:
+            text = key.strip()
+        else:
+            where = board(env)
+        path = BOARDS[where][which]
         env.note_dependency(str(path))
-        hits = lookup(text)
+        hits = lookup(text, path)
         if len(hits) != 1:
             what = "no row" if not hits else f"{len(hits)} rows"
             msg = inliner.reporter.error(
@@ -154,9 +171,9 @@ def ratios(doctree):
                 para += nodes.Text(f"{base / ours:.2f}")
 
 
-def bench_meta(key):
+def bench_meta(key, path):
     """The rest of the first `- key ...` line of the bench file."""
-    for line in BENCH.read_text().splitlines():
+    for line in path.read_text().splitlines():
         if line.startswith(f"- {key}"):
             return [line[len(key) + 2:].lstrip(": ")]
     return []
@@ -166,14 +183,15 @@ SKIP_IMPL = {"candidate", "kernel"}
 _FIRST = re.compile(r"(?:f[udmx]|fnn)_[a-z0-9_]+")
 
 
-def bench_rows():
-    """(id, cells, cold) for the case rows; id is its place in the file."""
+def bench_rows(name):
+    """(id, cells, cold) for the case rows of a board. The id is the board
+    and the row's place in the file."""
     out = []
-    for t, (header, rows) in enumerate(_data(BENCH)):
+    for t, (header, rows) in enumerate(_data(BOARDS[name][0])):
         if header[:2] != ["case", "impl"]:
             continue
         cold = "warm median" in header
-        out += [((t, r), dict(zip(header, cells)), cold)
+        out += [((name, t, r), dict(zip(header, cells)), cold)
                 for r, cells in enumerate(rows)]
     return out
 
@@ -196,9 +214,10 @@ def _case_cell(case):
     para = nodes.paragraph()
     if m:
         para += nodes.literal(m.group(0), m.group(0), classes=["fl-fn"])
-        para += nodes.Text(case[m.end():])
-    else:
-        para += nodes.Text(case)
+        case = case[m.end():]
+    # Converter options stay literal, or smartquotes turns -- into a dash.
+    for i, part in enumerate(re.split(r"(--[a-z-]+)", case)):
+        para += nodes.literal(part, part) if i % 2 else nodes.Text(part)
     return para
 
 
@@ -235,13 +254,27 @@ COLD = [("case", "case", False), ("impl", "impl", False),
         ("cold median", "median", True), ("cold max", "max", True)]
 
 
+class BenchBoard(SphinxDirective):
+    """Names the board whose files the rest of the page reads."""
+    required_arguments = 1
+
+    def run(self):
+        if self.arguments[0] not in BOARDS:
+            logger.warning(f"bench-board: no board {self.arguments[0]!r}",
+                           location=self.get_location())
+        else:
+            self.env.temp_data["fl_board"] = self.arguments[0]
+        return []
+
+
 class BenchRows(SphinxDirective):
     optional_arguments = 1
     has_content = True
 
     def run(self):
         env = self.env
-        env.note_dependency(str(BENCH))
+        name = board(env)
+        env.note_dependency(str(BOARDS[name][0]))
         header = self.arguments[0] if self.arguments else None
         lines = [l.strip() for l in self.content if l.strip() and not l.strip().startswith("!")]
         # A line "!text" keeps rows whose case contains text off this table.
@@ -250,7 +283,7 @@ class BenchRows(SphinxDirective):
         owners = getattr(env, "fl_owners", {})
         warm, cold = [], []
         claims = env.fl_claims.setdefault(env.docname, [])
-        for rid, cells, is_cold in bench_rows():
+        for rid, cells, is_cold in bench_rows(name):
             if cells["impl"] in SKIP_IMPL:
                 continue
             case = cells["case"]
@@ -273,16 +306,15 @@ class BenchRows(SphinxDirective):
                            location=self.get_location())
         out = [_table(WARM, warm)] if warm else []
         if cold:
-            para = nodes.paragraph(text="Cold: the flash cache flushed before "
-                                        "each call.")
+            para = nodes.paragraph(text=BOARDS[name][2])
             out += [para, _table(COLD, cold)]
         return out
 
 
-def accuracy_sections():
-    """{section title: [(header, rows)]} for the ## sections of the accuracy file."""
+def accuracy_sections(path):
+    """{section title: [(header, rows)]} for the ## sections of an accuracy file."""
     out, title, chunk = {}, None, []
-    for line in ACCURACY.read_text().splitlines() + ["## end"]:
+    for line in path.read_text().splitlines() + ["## end"]:
         if line.startswith("## "):
             if title:
                 out[title] = _tables_of(chunk)
@@ -298,8 +330,9 @@ class AccuracyRows(SphinxDirective):
     final_argument_whitespace = True
 
     def run(self):
-        self.env.note_dependency(str(ACCURACY))
-        tables = accuracy_sections().get(self.arguments[0])
+        path = BOARDS[board(self.env)][1]
+        self.env.note_dependency(str(path))
+        tables = accuracy_sections(path).get(self.arguments[0])
         if not tables:
             logger.warning(f"accuracy-rows: no section {self.arguments[0]!r}",
                            location=self.get_location())
@@ -331,17 +364,19 @@ def check_claims(app, env):
     for ids in env.fl_claims.values():
         for rid in ids:
             count[rid] = count.get(rid, 0) + 1
-    for rid, cells, _cold in bench_rows():
-        if cells["impl"] in SKIP_IMPL or count.get(rid, 0) == 1:
-            continue
-        logger.warning(f"bench row {cells['case']!r} ({cells['impl']}) is on "
-                       f"{count.get(rid, 0)} results tables, not 1")
+    for name in BOARDS:
+        for rid, cells, _cold in bench_rows(name):
+            if cells["impl"] in SKIP_IMPL or count.get(rid, 0) == 1:
+                continue
+            logger.warning(f"{name} bench row {cells['case']!r} ({cells['impl']}) "
+                           f"is on {count.get(rid, 0)} results tables, not 1")
 
 
 def setup(app):
-    app.add_role("cy", _role(bench, BENCH))
-    app.add_role("acc", _role(accuracy, ACCURACY))
-    app.add_role("bm", _role(bench_meta, BENCH))
+    app.add_role("cy", _role(bench, 0))
+    app.add_role("acc", _role(accuracy, 1))
+    app.add_role("bm", _role(bench_meta, 0))
+    app.add_directive("bench-board", BenchBoard)
     app.add_directive("bench-rows", BenchRows)
     app.add_directive("accuracy-rows", AccuracyRows)
     app.connect("builder-inited", load_owners)

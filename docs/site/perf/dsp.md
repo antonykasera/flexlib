@@ -1,4 +1,4 @@
-# flexdsp
+# flexdsp on the STM32F103
 
 ## Vectors
 

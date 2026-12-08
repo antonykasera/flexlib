@@ -1,4 +1,4 @@
-# flexmath
+# flexmath on the STM32F103
 
 ## Fixed point
 
