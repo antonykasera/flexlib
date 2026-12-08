@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>fd_vec.h | flexlib</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=fd345fa6" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../_static/documentation_options.js?v=2dee5df9"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=529101c1"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'api/dsp/fd_vec';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://antonykasera.github.io/flexlib/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.14.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="fd_fir.h" href="fd_fir.html" />
+    <link rel="prev" title="fd_types.h" href="fd_types.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.14.0" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">flexlib</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../quickref/index.html">
+    Quick reference
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../perf/index.html">
+    Performance and accuracy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../design/index.html">
+    Design notes
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/antonykasera/flexlib" title="Repository" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">Repository</span></a>
+        </li>
+</ul></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../quickref/index.html">
+    Quick reference
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../perf/index.html">
+    Performance and accuracy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../design/index.html">
+    Design notes
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/antonykasera/flexlib" title="Repository" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">Repository</span></a>
+        </li>
+</ul></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../arch/index.html">Shared layer</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../arch/fx_arch.html">fx_arch.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../arch/fx_version.html">fx_version.h</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../utils/index.html">flexutils</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../utils/fu_bits.html">fu_bits.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../utils/fu_fmt.html">fu_fmt.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../utils/fu_parse.html">fu_parse.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../utils/fu_crc.html">fu_crc.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../utils/fu_ring.html">fu_ring.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../utils/fu_cobs.html">fu_cobs.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../utils/fu_debounce.html">fu_debounce.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../utils/fu_rand.html">fu_rand.h</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../math/index.html">flexmath</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../math/fm_fixed.html">fm_fixed.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../math/fm_sqrt.html">fm_sqrt.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../math/fm_div.html">fm_div.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../math/fm_trig.html">fm_trig.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../math/fm_atan.html">fm_atan.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../math/fm_exp.html">fm_exp.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../math/fm_float.html">fm_float.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../math/fm_linalg.html">fm_linalg.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../math/fm_quat.html">fm_quat.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../math/fm_pid.html">fm_pid.h</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">flexdsp</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="fd_types.html">fd_types.h</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">fd_vec.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fd_fir.html">fd_fir.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fd_biquad.html">fd_biquad.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fd_filt.html">fd_filt.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fd_window.html">fd_window.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fd_tone.html">fd_tone.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fd_noise.html">fd_noise.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fd_fft.html">fd_fft.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fd_corr.html">fd_corr.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fd_lms.html">fd_lms.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fd_resample.html">fd_resample.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fd_mfcc.html">fd_mfcc.h</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../nn/index.html">flexnn</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../nn/fnn.html">fnn.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nn/fnn_types.html">fnn_types.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nn/fnn_quant.html">fnn_quant.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nn/fnn_dense.html">fnn_dense.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nn/fnn_conv.html">fnn_conv.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nn/fnn_dwconv.html">fnn_dwconv.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nn/fnn_fused.html">fnn_fused.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nn/fnn_stream.html">fnn_stream.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nn/fnn_pool.html">fnn_pool.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nn/fnn_elem.html">fnn_elem.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nn/fnn_shape.html">fnn_shape.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nn/fnn_lut.html">fnn_lut.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nn/fnn_softmax.html">fnn_softmax.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nn/fnn_convert.html">fnn_convert.h</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none"></div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="fd-vec-h">
+<span id="fd_vech"></span><h1>fd_vec.h<a class="headerlink" href="#fd-vec-h" title="Link to this heading">#</a></h1>
+<p>Declared in <code class="docutils literal notranslate"><span class="pre">dsp/include/fd_vec.h</span></code>.</p>
+<p>Block arithmetic, statistics, conversions and complex vectors.</p>
+<p>Each function works on n elements. Results round to nearest (ties up) and saturate, within 0.5 LSB, unless stated. <code class="docutils literal notranslate"><span class="pre">y</span></code> may equal an input of the same type. With an FPU, the float sums use it and need the reset FPSCR (round to nearest, no flush to zero).</p>
+<section id="element-wise">
+<h2>Element-wise<a class="headerlink" href="#element-wise" title="Link to this heading">#</a></h2>
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_add_q15">
+<span class="target" id="fd__vec_8h_1a30d1c33162f0b308780c8071e0aba717"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_add_q15</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q15" title="fm_q15"><span class="n"><span class="pre">fm_q15</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">a</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q15" title="fm_q15"><span class="n"><span class="pre">fm_q15</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">b</span></span>, <a class="reference internal" href="../math/fm_fixed.html#c.fm_q15" title="fm_q15"><span class="n"><span class="pre">fm_q15</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">y</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_add_q15" title="Link to this definition">#</a><br /></dt>
+<dd><p><span class="fl-math"><span class="fl-var">y</span> = <span class="fl-var">a</span> + <span class="fl-var">b</span></span>. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_add_q31">
+<span class="target" id="fd__vec_8h_1a740d1dbcc4c6f2c9eb8e118e611b366b"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_add_q31</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">a</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">b</span></span>, <a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">y</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_add_q31" title="Link to this definition">#</a><br /></dt>
+<dd><p><span class="fl-math"><span class="fl-var">y</span> = <span class="fl-var">a</span> + <span class="fl-var">b</span></span>. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_sub_q15">
+<span class="target" id="fd__vec_8h_1acdfaac7fa283ecddb6391b9b3f0d25c1"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_sub_q15</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q15" title="fm_q15"><span class="n"><span class="pre">fm_q15</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">a</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q15" title="fm_q15"><span class="n"><span class="pre">fm_q15</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">b</span></span>, <a class="reference internal" href="../math/fm_fixed.html#c.fm_q15" title="fm_q15"><span class="n"><span class="pre">fm_q15</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">y</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_sub_q15" title="Link to this definition">#</a><br /></dt>
+<dd><p><span class="fl-math"><span class="fl-var">y</span> = <span class="fl-var">a</span> − <span class="fl-var">b</span></span>. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_sub_q31">
+<span class="target" id="fd__vec_8h_1a8a4bf0bd5068977669605f6cc6d5eadd"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_sub_q31</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">a</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">b</span></span>, <a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">y</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_sub_q31" title="Link to this definition">#</a><br /></dt>
+<dd><p><span class="fl-math"><span class="fl-var">y</span> = <span class="fl-var">a</span> − <span class="fl-var">b</span></span>. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_mul_q15">
+<span class="target" id="fd__vec_8h_1af513a726909691fa40978013c916c583"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_mul_q15</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q15" title="fm_q15"><span class="n"><span class="pre">fm_q15</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">a</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q15" title="fm_q15"><span class="n"><span class="pre">fm_q15</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">b</span></span>, <a class="reference internal" href="../math/fm_fixed.html#c.fm_q15" title="fm_q15"><span class="n"><span class="pre">fm_q15</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">y</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_mul_q15" title="Link to this definition">#</a><br /></dt>
+<dd><p><span class="fl-math"><span class="fl-var">y</span> = <span class="fl-var">a</span> <span class="fl-var">b</span></span>. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_mul_q31">
+<span class="target" id="fd__vec_8h_1a24eefe747ead079bd3e0275ecfb3c308"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_mul_q31</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">a</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">b</span></span>, <a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">y</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_mul_q31" title="Link to this definition">#</a><br /></dt>
+<dd><p><span class="fl-math"><span class="fl-var">y</span> = <span class="fl-var">a</span> <span class="fl-var">b</span></span>. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_scale_q15">
+<span class="target" id="fd__vec_8h_1a71463f3c9803690d246274ba8195fbe3"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_scale_q15</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q15" title="fm_q15"><span class="n"><span class="pre">fm_q15</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">x</span></span>, <a class="reference internal" href="../math/fm_fixed.html#c.fm_q15" title="fm_q15"><span class="n"><span class="pre">fm_q15</span></span></a><span class="w"> </span><span class="n"><span class="pre">k</span></span>, <span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="n"><span class="pre">shift</span></span>, <a class="reference internal" href="../math/fm_fixed.html#c.fm_q15" title="fm_q15"><span class="n"><span class="pre">fm_q15</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">y</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_scale_q15" title="Link to this definition">#</a><br /></dt>
+<dd><p><span class="fl-math"><span class="fl-var">y</span> = <span class="fl-var">x</span> <span class="fl-var">k</span> 2<sup><span class="fl-var">shift</span></sup></span>, <span class="fl-math">−15 ≤ <span class="fl-var">shift</span> ≤ 15</span>. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_scale_q31">
+<span class="target" id="fd__vec_8h_1a4676ff57418819f8298890f15447a9df"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_scale_q31</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">x</span></span>, <a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="n"><span class="pre">k</span></span>, <span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="n"><span class="pre">shift</span></span>, <a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">y</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_scale_q31" title="Link to this definition">#</a><br /></dt>
+<dd><p><span class="fl-math"><span class="fl-var">y</span> = <span class="fl-var">x</span> <span class="fl-var">k</span> 2<sup><span class="fl-var">shift</span></sup></span>, <span class="fl-math">−31 ≤ <span class="fl-var">shift</span> ≤ 31</span>. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_shift_q15">
+<span class="target" id="fd__vec_8h_1af28dab5d8561eb7e70b40f7b63b5209c"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_shift_q15</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q15" title="fm_q15"><span class="n"><span class="pre">fm_q15</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">x</span></span>, <span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="n"><span class="pre">shift</span></span>, <a class="reference internal" href="../math/fm_fixed.html#c.fm_q15" title="fm_q15"><span class="n"><span class="pre">fm_q15</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">y</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_shift_q15" title="Link to this definition">#</a><br /></dt>
+<dd><p><span class="fl-math"><span class="fl-var">y</span> = <span class="fl-var">x</span> 2<sup><span class="fl-var">shift</span></sup></span>, <span class="fl-math">−15 ≤ <span class="fl-var">shift</span> ≤ 15</span>. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_shift_q31">
+<span class="target" id="fd__vec_8h_1a38186a773e20d377485b6fed14916596"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_shift_q31</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">x</span></span>, <span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="n"><span class="pre">shift</span></span>, <a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">y</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_shift_q31" title="Link to this definition">#</a><br /></dt>
+<dd><p><span class="fl-math"><span class="fl-var">y</span> = <span class="fl-var">x</span> 2<sup><span class="fl-var">shift</span></sup></span>, <span class="fl-math">−31 ≤ <span class="fl-var">shift</span> ≤ 31</span>. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_offset_q15">
+<span class="target" id="fd__vec_8h_1af1f51f41a6327e1d0e16f2bc59ddd48c"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_offset_q15</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q15" title="fm_q15"><span class="n"><span class="pre">fm_q15</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">x</span></span>, <a class="reference internal" href="../math/fm_fixed.html#c.fm_q15" title="fm_q15"><span class="n"><span class="pre">fm_q15</span></span></a><span class="w"> </span><span class="n"><span class="pre">c</span></span>, <a class="reference internal" href="../math/fm_fixed.html#c.fm_q15" title="fm_q15"><span class="n"><span class="pre">fm_q15</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">y</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_offset_q15" title="Link to this definition">#</a><br /></dt>
+<dd><p><span class="fl-math"><span class="fl-var">y</span> = <span class="fl-var">x</span> + <span class="fl-var">c</span></span>. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_offset_q31">
+<span class="target" id="fd__vec_8h_1a24db9cb5945f686dffcd96f16d59e6a8"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_offset_q31</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">x</span></span>, <a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="n"><span class="pre">c</span></span>, <a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">y</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_offset_q31" title="Link to this definition">#</a><br /></dt>
+<dd><p><span class="fl-math"><span class="fl-var">y</span> = <span class="fl-var">x</span> + <span class="fl-var">c</span></span>. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_negate_q15">
+<span class="target" id="fd__vec_8h_1ac2bb03e8e50ecdcfba0074f6713aa937"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_negate_q15</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q15" title="fm_q15"><span class="n"><span class="pre">fm_q15</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">x</span></span>, <a class="reference internal" href="../math/fm_fixed.html#c.fm_q15" title="fm_q15"><span class="n"><span class="pre">fm_q15</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">y</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_negate_q15" title="Link to this definition">#</a><br /></dt>
+<dd><p><span class="fl-math"><span class="fl-var">y</span> = −<span class="fl-var">x</span></span>. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_negate_q31">
+<span class="target" id="fd__vec_8h_1ae991b150c3367cfde1af90e7e88398a5"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_negate_q31</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">x</span></span>, <a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">y</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_negate_q31" title="Link to this definition">#</a><br /></dt>
+<dd><p><span class="fl-math"><span class="fl-var">y</span> = −<span class="fl-var">x</span></span>. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_abs_q15">
+<span class="target" id="fd__vec_8h_1a4acc3e11394b3719cd26c3ea26794479"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_abs_q15</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q15" title="fm_q15"><span class="n"><span class="pre">fm_q15</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">x</span></span>, <a class="reference internal" href="../math/fm_fixed.html#c.fm_q15" title="fm_q15"><span class="n"><span class="pre">fm_q15</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">y</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_abs_q15" title="Link to this definition">#</a><br /></dt>
+<dd><p><span class="fl-math"><span class="fl-var">y</span> = |<span class="fl-var">x</span>|</span>. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_abs_q31">
+<span class="target" id="fd__vec_8h_1a48dad7c76466a679c8a0995f8de42f18"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_abs_q31</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">x</span></span>, <a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">y</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_abs_q31" title="Link to this definition">#</a><br /></dt>
+<dd><p><span class="fl-math"><span class="fl-var">y</span> = |<span class="fl-var">x</span>|</span>. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_clip_q15">
+<span class="target" id="fd__vec_8h_1abbd5275ac98acbb7b4b5c539d3df21c8"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_clip_q15</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q15" title="fm_q15"><span class="n"><span class="pre">fm_q15</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">x</span></span>, <a class="reference internal" href="../math/fm_fixed.html#c.fm_q15" title="fm_q15"><span class="n"><span class="pre">fm_q15</span></span></a><span class="w"> </span><span class="n"><span class="pre">lo</span></span>, <a class="reference internal" href="../math/fm_fixed.html#c.fm_q15" title="fm_q15"><span class="n"><span class="pre">fm_q15</span></span></a><span class="w"> </span><span class="n"><span class="pre">hi</span></span>, <a class="reference internal" href="../math/fm_fixed.html#c.fm_q15" title="fm_q15"><span class="n"><span class="pre">fm_q15</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">y</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_clip_q15" title="Link to this definition">#</a><br /></dt>
+<dd><p>x clamped to <span class="fl-math">[<span class="fl-var">lo</span>, <span class="fl-var">hi</span>]</span>, <span class="fl-math"><span class="fl-var">lo</span> ≤ <span class="fl-var">hi</span></span>. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_clip_q31">
+<span class="target" id="fd__vec_8h_1a88cc5c0c47beb240d52169943fc54ebb"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_clip_q31</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">x</span></span>, <a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="n"><span class="pre">lo</span></span>, <a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="n"><span class="pre">hi</span></span>, <a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">y</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_clip_q31" title="Link to this definition">#</a><br /></dt>
+<dd><p>x clamped to <span class="fl-math">[<span class="fl-var">lo</span>, <span class="fl-var">hi</span>]</span>, <span class="fl-math"><span class="fl-var">lo</span> ≤ <span class="fl-var">hi</span></span>. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_fill_q15">
+<span class="target" id="fd__vec_8h_1aea93fdef910118cf7522ad70a537da3d"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_fill_q15</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q15" title="fm_q15"><span class="n"><span class="pre">fm_q15</span></span></a><span class="w"> </span><span class="n"><span class="pre">c</span></span>, <a class="reference internal" href="../math/fm_fixed.html#c.fm_q15" title="fm_q15"><span class="n"><span class="pre">fm_q15</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">y</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_fill_q15" title="Link to this definition">#</a><br /></dt>
+<dd><p>Set n elements to c. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_fill_q31">
+<span class="target" id="fd__vec_8h_1aeb17daccb098acd5746a4fce3e9c62af"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_fill_q31</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="n"><span class="pre">c</span></span>, <a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">y</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_fill_q31" title="Link to this definition">#</a><br /></dt>
+<dd><p>Set n elements to c. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_copy_q15">
+<span class="target" id="fd__vec_8h_1aa8c1bde4f9c97662db8d921e8d95eff7"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_copy_q15</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q15" title="fm_q15"><span class="n"><span class="pre">fm_q15</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">x</span></span>, <a class="reference internal" href="../math/fm_fixed.html#c.fm_q15" title="fm_q15"><span class="n"><span class="pre">fm_q15</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">y</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_copy_q15" title="Link to this definition">#</a><br /></dt>
+<dd><p>Copy n elements. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_copy_q31">
+<span class="target" id="fd__vec_8h_1afede185cae60c38611d22df7f23eda65"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_copy_q31</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">x</span></span>, <a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">y</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_copy_q31" title="Link to this definition">#</a><br /></dt>
+<dd><p>Copy n elements. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_add_f32">
+<span class="target" id="fd__vec_8h_1abcefd8b4e4c2978af3d29a7af6505b55"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_add_f32</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">a</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">b</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">y</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_add_f32" title="Link to this definition">#</a><br /></dt>
+<dd><p><span class="fl-math"><span class="fl-var">y</span> = <span class="fl-var">a</span> + <span class="fl-var">b</span></span>, one float operation per element. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_sub_f32">
+<span class="target" id="fd__vec_8h_1a455b4a6349682410c8ecc9da2348e43b"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_sub_f32</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">a</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">b</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">y</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_sub_f32" title="Link to this definition">#</a><br /></dt>
+<dd><p><span class="fl-math"><span class="fl-var">y</span> = <span class="fl-var">a</span> − <span class="fl-var">b</span></span>. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_mul_f32">
+<span class="target" id="fd__vec_8h_1a3e620b183f3ac799761ba3e1991ec4ee"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_mul_f32</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">a</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">b</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">y</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_mul_f32" title="Link to this definition">#</a><br /></dt>
+<dd><p><span class="fl-math"><span class="fl-var">y</span> = <span class="fl-var">a</span> <span class="fl-var">b</span></span>. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_scale_f32">
+<span class="target" id="fd__vec_8h_1acdc44d13658e14f981ee2706d2a4a87b"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_scale_f32</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">x</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n"><span class="pre">k</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">y</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_scale_f32" title="Link to this definition">#</a><br /></dt>
+<dd><p><span class="fl-math"><span class="fl-var">y</span> = <span class="fl-var">x</span> <span class="fl-var">k</span></span>. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_offset_f32">
+<span class="target" id="fd__vec_8h_1a69025abad47b2664a6baa875b00c8263"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_offset_f32</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">x</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n"><span class="pre">c</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">y</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_offset_f32" title="Link to this definition">#</a><br /></dt>
+<dd><p><span class="fl-math"><span class="fl-var">y</span> = <span class="fl-var">x</span> + <span class="fl-var">c</span></span>. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_negate_f32">
+<span class="target" id="fd__vec_8h_1a77c33966c598d15affe762d83fb5352e"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_negate_f32</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">x</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">y</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_negate_f32" title="Link to this definition">#</a><br /></dt>
+<dd><p><span class="fl-math"><span class="fl-var">y</span> = −<span class="fl-var">x</span></span>, the sign bit flipped. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_abs_f32">
+<span class="target" id="fd__vec_8h_1ae96f8a4dc210cdf814e10a9100907647"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_abs_f32</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">x</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">y</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_abs_f32" title="Link to this definition">#</a><br /></dt>
+<dd><p><span class="fl-math"><span class="fl-var">y</span> = |<span class="fl-var">x</span>|</span>, the sign bit cleared. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_clip_f32">
+<span class="target" id="fd__vec_8h_1a2600dde70cc4e1c26639b68ac938639b"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_clip_f32</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">x</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n"><span class="pre">lo</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n"><span class="pre">hi</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">y</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_clip_f32" title="Link to this definition">#</a><br /></dt>
+<dd><p>x clamped to <span class="fl-math">[<span class="fl-var">lo</span>, <span class="fl-var">hi</span>]</span>, <span class="fl-math"><span class="fl-var">lo</span> ≤ <span class="fl-var">hi</span></span>; NaN passes through. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_fill_f32">
+<span class="target" id="fd__vec_8h_1af31cfb2538166fba857d38dd4f21e3b0"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_fill_f32</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="n"><span class="pre">c</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">y</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_fill_f32" title="Link to this definition">#</a><br /></dt>
+<dd><p>Set n elements to c. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_copy_f32">
+<span class="target" id="fd__vec_8h_1af4c308b0e89ffe03461c3d6d6a5cd58c"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_copy_f32</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">x</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">y</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_copy_f32" title="Link to this definition">#</a><br /></dt>
+<dd><p>Copy n elements. </p>
+</dd></dl>
+
+</section>
+<section id="conversions">
+<h2>Conversions<a class="headerlink" href="#conversions" title="Link to this heading">#</a></h2>
+<p>As the <code class="docutils literal notranslate"><span class="pre">fm_fixed.h</span></code> scalars: from float to nearest even, NaN gives 0.</p>
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_q15_to_q31">
+<span class="target" id="fd__vec_8h_1a87f0c50c68b3bc8aa6afb09c773bd97d"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_q15_to_q31</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q15" title="fm_q15"><span class="n"><span class="pre">fm_q15</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">x</span></span>, <a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">y</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_q15_to_q31" title="Link to this definition">#</a><br /></dt>
+<dd><p>q15 to q31, exact. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_q31_to_q15">
+<span class="target" id="fd__vec_8h_1a70b9170a49960936c70f8bf1944c8489"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_q31_to_q15</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">x</span></span>, <a class="reference internal" href="../math/fm_fixed.html#c.fm_q15" title="fm_q15"><span class="n"><span class="pre">fm_q15</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">y</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_q31_to_q15" title="Link to this definition">#</a><br /></dt>
+<dd><p>q31 to q15. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_q7_to_q15">
+<span class="target" id="fd__vec_8h_1adda02dd0db6f87a68edb13412264ff7b"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_q7_to_q15</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">int8_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">x</span></span>, <a class="reference internal" href="../math/fm_fixed.html#c.fm_q15" title="fm_q15"><span class="n"><span class="pre">fm_q15</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">y</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_q7_to_q15" title="Link to this definition">#</a><br /></dt>
+<dd><p>q7 to q15, exact. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_q15_to_q7">
+<span class="target" id="fd__vec_8h_1ab9d3a0534ff4814cb9db2ee1583c51ba"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_q15_to_q7</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q15" title="fm_q15"><span class="n"><span class="pre">fm_q15</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">x</span></span>, <span class="n"><span class="pre">int8_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">y</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_q15_to_q7" title="Link to this definition">#</a><br /></dt>
+<dd><p>q15 to q7. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_q15_to_f32">
+<span class="target" id="fd__vec_8h_1aeca7e5bca3c51b8fa42bd00a1b6aed31"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_q15_to_f32</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q15" title="fm_q15"><span class="n"><span class="pre">fm_q15</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">x</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">y</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_q15_to_f32" title="Link to this definition">#</a><br /></dt>
+<dd><p>q15 to float, exact. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_f32_to_q15">
+<span class="target" id="fd__vec_8h_1a164bdf9f56ba12f896c46eea482b5c0c"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_f32_to_q15</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">x</span></span>, <a class="reference internal" href="../math/fm_fixed.html#c.fm_q15" title="fm_q15"><span class="n"><span class="pre">fm_q15</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">y</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_f32_to_q15" title="Link to this definition">#</a><br /></dt>
+<dd><p>float to q15. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_q31_to_f32">
+<span class="target" id="fd__vec_8h_1a36038b7403626681ac768d91c8a34c66"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_q31_to_f32</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">x</span></span>, <span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">y</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_q31_to_f32" title="Link to this definition">#</a><br /></dt>
+<dd><p>q31 to float, to nearest even. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_f32_to_q31">
+<span class="target" id="fd__vec_8h_1ae1b481c91955fd694d51a4dcf050af68"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_f32_to_q31</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">x</span></span>, <a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">y</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_f32_to_q31" title="Link to this definition">#</a><br /></dt>
+<dd><p>float to q31. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_db_q15">
+<span class="target" id="fd__vec_8h_1a9529e2a1744494a1a335d7d8669fd5dc"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_db_q15</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q15" title="fm_q15"><span class="n"><span class="pre">fm_q15</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">x</span></span>, <a class="reference internal" href="../math/fm_fixed.html#c.fm_q16" title="fm_q16"><span class="n"><span class="pre">fm_q16</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">y</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_db_q15" title="Link to this definition">#</a><br /></dt>
+<dd><p><span class="fl-math">20 log<sub>10</sub>(<span class="fl-var">x</span>)</span> in Q16.16, 0 dB at full scale, within 0.54 LSB; <span class="fl-math"><span class="fl-var">x</span> ≤ 0</span> gives <code class="fl-macro docutils literal notranslate"><span class="pre">INT32_MIN</span></code>. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_db_q31">
+<span class="target" id="fd__vec_8h_1a642e406178c297c9962b3459dfe56e49"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_db_q31</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">x</span></span>, <a class="reference internal" href="../math/fm_fixed.html#c.fm_q16" title="fm_q16"><span class="n"><span class="pre">fm_q16</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">y</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_db_q31" title="Link to this definition">#</a><br /></dt>
+<dd><p><span class="fl-math">20 log<sub>10</sub>(<span class="fl-var">x</span>)</span> in Q16.16, 0 dB at full scale, within 0.97 LSB; <span class="fl-math"><span class="fl-var">x</span> ≤ 0</span> gives <code class="fl-macro docutils literal notranslate"><span class="pre">INT32_MIN</span></code>. </p>
+</dd></dl>
+
+</section>
+<section id="statistics">
+<h2>Statistics<a class="headerlink" href="#statistics" title="Link to this heading">#</a></h2>
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_sum_q15">
+<span class="target" id="fd__vec_8h_1a39e8a1da84107503f87338cf9a6891cc"></span><span class="n"><span class="pre">int64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_sum_q15</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q15" title="fm_q15"><span class="n"><span class="pre">fm_q15</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">x</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_sum_q15" title="Link to this definition">#</a><br /></dt>
+<dd><p>Sum, exact. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_sum_q31">
+<span class="target" id="fd__vec_8h_1a8f11117c578da8db202fd3bd6b2c919b"></span><span class="n"><span class="pre">int64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_sum_q31</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">x</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_sum_q31" title="Link to this definition">#</a><br /></dt>
+<dd><p>Sum, exact. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_mean_q15">
+<span class="target" id="fd__vec_8h_1a26b51ef5c01225472d3f15d0acd0a534"></span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q15" title="fm_q15"><span class="n"><span class="pre">fm_q15</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_mean_q15</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q15" title="fm_q15"><span class="n"><span class="pre">fm_q15</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">x</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_mean_q15" title="Link to this definition">#</a><br /></dt>
+<dd><p>Mean, <span class="fl-math"><span class="fl-var">n</span> ≥ 1</span>. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_mean_q31">
+<span class="target" id="fd__vec_8h_1a122d29a3f41a7603f8d0893d4d886a61"></span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_mean_q31</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">x</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_mean_q31" title="Link to this definition">#</a><br /></dt>
+<dd><p>Mean, <span class="fl-math"><span class="fl-var">n</span> ≥ 1</span>. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_dot_q15">
+<span class="target" id="fd__vec_8h_1aced59dd68bcf173c9793ca9af39498ef"></span><span class="n"><span class="pre">int64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_dot_q15</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q15" title="fm_q15"><span class="n"><span class="pre">fm_q15</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">a</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q15" title="fm_q15"><span class="n"><span class="pre">fm_q15</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">b</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_dot_q15" title="Link to this definition">#</a><br /></dt>
+<dd><p>Sum of <span class="fl-math"><span class="fl-var">a</span> <span class="fl-var">b</span></span>, exact, Q30. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_dot_q31">
+<span class="target" id="fd__vec_8h_1a00c50dfe4a7bf9dd66630669673561bd"></span><span class="n"><span class="pre">int64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_dot_q31</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">a</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">b</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_dot_q31" title="Link to this definition">#</a><br /></dt>
+<dd><p>Sum of <span class="fl-math"><span class="fl-var">a</span> <span class="fl-var">b</span></span> in Q16.48 (the CMSIS-DSP format), saturated past ±2<sup>15</sup>. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_power_q15">
+<span class="target" id="fd__vec_8h_1ab6facdadb82d9a2237006c61de3a7434"></span><span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_power_q15</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q15" title="fm_q15"><span class="n"><span class="pre">fm_q15</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">x</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_power_q15" title="Link to this definition">#</a><br /></dt>
+<dd><p>Sum of <span class="fl-math"><span class="fl-var">x</span><sup>2</sup></span>, exact, Q30. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_power_q31">
+<span class="target" id="fd__vec_8h_1ada2f39c21ce87228b13fe4fb5af9dd7a"></span><span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_power_q31</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">x</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_power_q31" title="Link to this definition">#</a><br /></dt>
+<dd><p>Sum of <span class="fl-math"><span class="fl-var">x</span><sup>2</sup></span> in Q16.48, saturated past 2<sup>16</sup>. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_rms_q15">
+<span class="target" id="fd__vec_8h_1a739b9f42998c1ad94578e10c4e002207"></span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q15" title="fm_q15"><span class="n"><span class="pre">fm_q15</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_rms_q15</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q15" title="fm_q15"><span class="n"><span class="pre">fm_q15</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">x</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_rms_q15" title="Link to this definition">#</a><br /></dt>
+<dd><p>Root mean square, correctly rounded; <span class="fl-math"><span class="fl-var">n</span> ≥ 1</span>. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_rms_q31">
+<span class="target" id="fd__vec_8h_1a2c70338d3c15b37bda687fa80fe32bc1"></span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_rms_q31</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">x</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_rms_q31" title="Link to this definition">#</a><br /></dt>
+<dd><p>Root mean square, correctly rounded; <span class="fl-math"><span class="fl-var">n</span> ≥ 1</span>. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_var_q15">
+<span class="target" id="fd__vec_8h_1a63bf7e847e10c4ec7a7a257403632b57"></span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q15" title="fm_q15"><span class="n"><span class="pre">fm_q15</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_var_q15</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q15" title="fm_q15"><span class="n"><span class="pre">fm_q15</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">x</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_var_q15" title="Link to this definition">#</a><br /></dt>
+<dd><p>Variance over <span class="fl-math"><span class="fl-var">n</span> − 1</span>, correctly rounded; <span class="fl-math">2 ≤ <span class="fl-var">n</span> &lt; 2<sup>24</sup></span>. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_var_q31">
+<span class="target" id="fd__vec_8h_1a69d58e1c9e90211bfb2391c3ee6b9167"></span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_var_q31</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">x</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_var_q31" title="Link to this definition">#</a><br /></dt>
+<dd><p>Variance over <span class="fl-math"><span class="fl-var">n</span> − 1</span>, correctly rounded; <span class="fl-math">2 ≤ <span class="fl-var">n</span> &lt; 2<sup>24</sup></span>. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_std_q15">
+<span class="target" id="fd__vec_8h_1af900aede96476b53746bea626e7238ba"></span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q15" title="fm_q15"><span class="n"><span class="pre">fm_q15</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_std_q15</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q15" title="fm_q15"><span class="n"><span class="pre">fm_q15</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">x</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_std_q15" title="Link to this definition">#</a><br /></dt>
+<dd><p>Standard deviation over <span class="fl-math"><span class="fl-var">n</span> − 1</span>, correctly rounded; <span class="fl-math">2 ≤ <span class="fl-var">n</span> &lt; 2<sup>24</sup></span>. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_std_q31">
+<span class="target" id="fd__vec_8h_1aa6e3f2dae3348347d8a2a1176b5bdfc6"></span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_std_q31</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">x</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_std_q31" title="Link to this definition">#</a><br /></dt>
+<dd><p>Standard deviation over <span class="fl-math"><span class="fl-var">n</span> − 1</span>, correctly rounded; <span class="fl-math">2 ≤ <span class="fl-var">n</span> &lt; 2<sup>24</sup></span>. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_dot_f32">
+<span class="target" id="fd__vec_8h_1a3f23a10e9ec9733e526b65cd4a3883e6"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_dot_f32</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">a</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">b</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_dot_f32" title="Link to this definition">#</a><br /></dt>
+<dd><p>Sum of <span class="fl-math"><span class="fl-var">a</span> <span class="fl-var">b</span></span>, exact before one rounding: within 0.5 ulp + <span class="fl-math">2<sup>−32</sup> Σ |<span class="fl-var">a</span> <span class="fl-var">b</span>|</span>; a NaN or inf gives NaN. </p>
+<p>With an FPU, within <span class="fl-math">(<span class="fl-var">n</span> / 4 + 3) (2<sup>−24</sup> Σ |<span class="fl-var">a</span> <span class="fl-var">b</span>| + 2<sup>−149</sup>)</span>, and an inf can give inf. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_power_f32">
+<span class="target" id="fd__vec_8h_1a6b7607d39bf80052110d52c1aebea5f5"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_power_f32</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">x</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_power_f32" title="Link to this definition">#</a><br /></dt>
+<dd><p>Sum of <span class="fl-math"><span class="fl-var">x</span><sup>2</sup></span>, as <a class="reference internal" href="#fd__vec_8h_1a3f23a10e9ec9733e526b65cd4a3883e6"><code class="std std-ref fl-fn docutils literal notranslate"><span class="pre">fd_dot_f32()</span></code></a>. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_sum_f32">
+<span class="target" id="fd__vec_8h_1a227dde8c4a78f6b301d710a0ce1bc151"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_sum_f32</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">x</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_sum_f32" title="Link to this definition">#</a><br /></dt>
+<dd><p>Sum, as <a class="reference internal" href="#fd__vec_8h_1a3f23a10e9ec9733e526b65cd4a3883e6"><code class="std std-ref fl-fn docutils literal notranslate"><span class="pre">fd_dot_f32()</span></code></a>. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_mean_f32">
+<span class="target" id="fd__vec_8h_1ad063f78a24aca83b1875a46706c06ab8"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_mean_f32</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">x</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_mean_f32" title="Link to this definition">#</a><br /></dt>
+<dd><p>Mean, the exact sum over n rounded once; <span class="fl-math"><span class="fl-var">n</span> ≥ 1</span>. </p>
+<p>With an FPU, <a class="reference internal" href="#fd__vec_8h_1a227dde8c4a78f6b301d710a0ce1bc151"><code class="std std-ref fl-fn docutils literal notranslate"><span class="pre">fd_sum_f32()</span></code></a> over n. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_rms_f32">
+<span class="target" id="fd__vec_8h_1a5107209d7fe23067b410b922c7af319c"></span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_rms_f32</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">float</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">x</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_rms_f32" title="Link to this definition">#</a><br /></dt>
+<dd><p>Root mean square, within 1 ulp; <span class="fl-math"><span class="fl-var">n</span> ≥ 1</span>. </p>
+<p>With an FPU, the root of <a class="reference internal" href="#fd__vec_8h_1a6b7607d39bf80052110d52c1aebea5f5"><code class="std std-ref fl-fn docutils literal notranslate"><span class="pre">fd_power_f32()</span></code></a> over n. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_headroom_q15">
+<span class="target" id="fd__vec_8h_1a01a733188c714c2eeb630885f365ce79"></span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_headroom_q15</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q15" title="fm_q15"><span class="n"><span class="pre">fm_q15</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">x</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_headroom_q15" title="Link to this definition">#</a><br /></dt>
+<dd><p>Spare sign bits h: all values fit <span class="fl-math">16 − <span class="fl-var">h</span></span> bits. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_headroom_q31">
+<span class="target" id="fd__vec_8h_1a3dc6941aa53f45d1b5e9960f8c4fd71f"></span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_headroom_q31</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">x</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_headroom_q31" title="Link to this definition">#</a><br /></dt>
+<dd><p>Spare sign bits h: all values fit <span class="fl-math">32 − <span class="fl-var">h</span></span> bits. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_min_q15">
+<span class="target" id="fd__vec_8h_1ab0c95e9f5bf72481019bb52422f748e8"></span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q15" title="fm_q15"><span class="n"><span class="pre">fm_q15</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_min_q15</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q15" title="fm_q15"><span class="n"><span class="pre">fm_q15</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">x</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">index</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_min_q15" title="Link to this definition">#</a><br /></dt>
+<dd><p>Least value, <span class="fl-math"><span class="fl-var">n</span> ≥ 1</span>; index (may be NULL) gets its first position. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_min_q31">
+<span class="target" id="fd__vec_8h_1a81fd0505d7981d10805df4bb929d7cbb"></span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_min_q31</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">x</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">index</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_min_q31" title="Link to this definition">#</a><br /></dt>
+<dd><p>Least value, <span class="fl-math"><span class="fl-var">n</span> ≥ 1</span>; index (may be NULL) gets its first position. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_max_q15">
+<span class="target" id="fd__vec_8h_1ac0082342338433918d37514bcece46a0"></span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q15" title="fm_q15"><span class="n"><span class="pre">fm_q15</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_max_q15</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q15" title="fm_q15"><span class="n"><span class="pre">fm_q15</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">x</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">index</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_max_q15" title="Link to this definition">#</a><br /></dt>
+<dd><p>Greatest value, <span class="fl-math"><span class="fl-var">n</span> ≥ 1</span>; index (may be NULL) gets its first position. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_max_q31">
+<span class="target" id="fd__vec_8h_1a61763132c29deb99bf5313b87094ae31"></span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_max_q31</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">x</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">index</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_max_q31" title="Link to this definition">#</a><br /></dt>
+<dd><p>Greatest value, <span class="fl-math"><span class="fl-var">n</span> ≥ 1</span>; index (may be NULL) gets its first position. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_absmax_q15">
+<span class="target" id="fd__vec_8h_1a69247cd47cba550c2d1c9d4faaa4d2ea"></span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q15" title="fm_q15"><span class="n"><span class="pre">fm_q15</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_absmax_q15</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q15" title="fm_q15"><span class="n"><span class="pre">fm_q15</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">x</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">index</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_absmax_q15" title="Link to this definition">#</a><br /></dt>
+<dd><p>Greatest <span class="fl-math">|<span class="fl-var">x</span>|</span>, saturated, <span class="fl-math"><span class="fl-var">n</span> ≥ 1</span>; index (may be NULL) gets its first position. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_absmax_q31">
+<span class="target" id="fd__vec_8h_1aa984159fa41e002a59f0264fda75d58a"></span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_absmax_q31</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">x</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">index</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_absmax_q31" title="Link to this definition">#</a><br /></dt>
+<dd><p>Greatest <span class="fl-math">|<span class="fl-var">x</span>|</span>, saturated, <span class="fl-math"><span class="fl-var">n</span> ≥ 1</span>; index (may be NULL) gets its first position. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_minmax_q15">
+<span class="target" id="fd__vec_8h_1acefd5b4f289355f71b9a142d32094611"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_minmax_q15</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q15" title="fm_q15"><span class="n"><span class="pre">fm_q15</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">x</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span>, <a class="reference internal" href="../math/fm_fixed.html#c.fm_q15" title="fm_q15"><span class="n"><span class="pre">fm_q15</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">min</span></span>, <a class="reference internal" href="../math/fm_fixed.html#c.fm_q15" title="fm_q15"><span class="n"><span class="pre">fm_q15</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">max</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_minmax_q15" title="Link to this definition">#</a><br /></dt>
+<dd><p>Least and greatest value, <span class="fl-math"><span class="fl-var">n</span> ≥ 1</span>. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_minmax_q31">
+<span class="target" id="fd__vec_8h_1a58daa0439a56c8d53c7fe771712219e7"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_minmax_q31</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">x</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span>, <a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">min</span></span>, <a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">max</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_minmax_q31" title="Link to this definition">#</a><br /></dt>
+<dd><p>Least and greatest value, <span class="fl-math"><span class="fl-var">n</span> ≥ 1</span>. </p>
+</dd></dl>
+
+</section>
+<section id="complex-vectors">
+<h2>Complex vectors<a class="headerlink" href="#complex-vectors" title="Link to this heading">#</a></h2>
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_cmul_q15">
+<span class="target" id="fd__vec_8h_1a09b54261074309ef7dd359f232340afe"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_cmul_q15</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="fd_types.html#c.fd_cq15" title="fd_cq15"><span class="n"><span class="pre">fd_cq15</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">a</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="fd_types.html#c.fd_cq15" title="fd_cq15"><span class="n"><span class="pre">fd_cq15</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">b</span></span>, <a class="reference internal" href="fd_types.html#c.fd_cq15" title="fd_cq15"><span class="n"><span class="pre">fd_cq15</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">y</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_cmul_q15" title="Link to this definition">#</a><br /></dt>
+<dd><p><span class="fl-math"><span class="fl-var">y</span> = <span class="fl-var">a</span> <span class="fl-var">b</span></span>. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_cmul_q31">
+<span class="target" id="fd__vec_8h_1a258597879379db97bcfe0aaea007cfb9"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_cmul_q31</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="fd_types.html#c.fd_cq31" title="fd_cq31"><span class="n"><span class="pre">fd_cq31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">a</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="fd_types.html#c.fd_cq31" title="fd_cq31"><span class="n"><span class="pre">fd_cq31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">b</span></span>, <a class="reference internal" href="fd_types.html#c.fd_cq31" title="fd_cq31"><span class="n"><span class="pre">fd_cq31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">y</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_cmul_q31" title="Link to this definition">#</a><br /></dt>
+<dd><p><span class="fl-math"><span class="fl-var">y</span> = <span class="fl-var">a</span> <span class="fl-var">b</span></span>. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_cmul_real_q15">
+<span class="target" id="fd__vec_8h_1a69845cc25f77fd07f88ff28a9bf6aef1"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_cmul_real_q15</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="fd_types.html#c.fd_cq15" title="fd_cq15"><span class="n"><span class="pre">fd_cq15</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">a</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q15" title="fm_q15"><span class="n"><span class="pre">fm_q15</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">b</span></span>, <a class="reference internal" href="fd_types.html#c.fd_cq15" title="fd_cq15"><span class="n"><span class="pre">fd_cq15</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">y</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_cmul_real_q15" title="Link to this definition">#</a><br /></dt>
+<dd><p><span class="fl-math"><span class="fl-var">y</span> = <span class="fl-var">a</span> <span class="fl-var">b</span></span>, b real. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_cmul_real_q31">
+<span class="target" id="fd__vec_8h_1a6f6a06d95006ff3ccb0b18bbbbdbeff5"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_cmul_real_q31</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="fd_types.html#c.fd_cq31" title="fd_cq31"><span class="n"><span class="pre">fd_cq31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">a</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">b</span></span>, <a class="reference internal" href="fd_types.html#c.fd_cq31" title="fd_cq31"><span class="n"><span class="pre">fd_cq31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">y</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_cmul_real_q31" title="Link to this definition">#</a><br /></dt>
+<dd><p><span class="fl-math"><span class="fl-var">y</span> = <span class="fl-var">a</span> <span class="fl-var">b</span></span>, b real. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_conj_q15">
+<span class="target" id="fd__vec_8h_1aa7b66f7c1b102c0b48b82450f265c7bf"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_conj_q15</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="fd_types.html#c.fd_cq15" title="fd_cq15"><span class="n"><span class="pre">fd_cq15</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">x</span></span>, <a class="reference internal" href="fd_types.html#c.fd_cq15" title="fd_cq15"><span class="n"><span class="pre">fd_cq15</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">y</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_conj_q15" title="Link to this definition">#</a><br /></dt>
+<dd><p>Complex conjugate. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_conj_q31">
+<span class="target" id="fd__vec_8h_1ad359602be837502f3590b4f885e643d8"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_conj_q31</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="fd_types.html#c.fd_cq31" title="fd_cq31"><span class="n"><span class="pre">fd_cq31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">x</span></span>, <a class="reference internal" href="fd_types.html#c.fd_cq31" title="fd_cq31"><span class="n"><span class="pre">fd_cq31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">y</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_conj_q31" title="Link to this definition">#</a><br /></dt>
+<dd><p>Complex conjugate. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_cmag_q15">
+<span class="target" id="fd__vec_8h_1a91710fab7a8c92e13e2a6db4874bf28a"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_cmag_q15</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="fd_types.html#c.fd_cq15" title="fd_cq15"><span class="n"><span class="pre">fd_cq15</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">x</span></span>, <span class="n"><span class="pre">uint16_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">y</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_cmag_q15" title="Link to this definition">#</a><br /></dt>
+<dd><p><span class="fl-math">|<span class="fl-var">x</span>|</span> in UQ1.15, without saturation. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_cmag_q31">
+<span class="target" id="fd__vec_8h_1adaafe841b7b389204a15bd302110c83a"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_cmag_q31</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="fd_types.html#c.fd_cq31" title="fd_cq31"><span class="n"><span class="pre">fd_cq31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">x</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">y</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_cmag_q31" title="Link to this definition">#</a><br /></dt>
+<dd><p><span class="fl-math">|<span class="fl-var">x</span>|</span> in UQ1.31, without saturation. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_cmag2_q15">
+<span class="target" id="fd__vec_8h_1aecf2f1c5a6bdfd5f48b4c76c074c2ac6"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_cmag2_q15</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="fd_types.html#c.fd_cq15" title="fd_cq15"><span class="n"><span class="pre">fd_cq15</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">x</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">y</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_cmag2_q15" title="Link to this definition">#</a><br /></dt>
+<dd><p><span class="fl-math">|<span class="fl-var">x</span>|<sup>2</sup></span> in UQ2.30, exact. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_cmag2_q31">
+<span class="target" id="fd__vec_8h_1a96c1f366286ac813aa90eb66950a4ce1"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_cmag2_q31</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="fd_types.html#c.fd_cq31" title="fd_cq31"><span class="n"><span class="pre">fd_cq31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">x</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">y</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_cmag2_q31" title="Link to this definition">#</a><br /></dt>
+<dd><p><span class="fl-math">|<span class="fl-var">x</span>|<sup>2</sup></span> in UQ1.31. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_cdot_q15">
+<span class="target" id="fd__vec_8h_1aa6cd58fc0feffbf2d24c2dcd8848323c"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_cdot_q15</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="fd_types.html#c.fd_cq15" title="fd_cq15"><span class="n"><span class="pre">fd_cq15</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">a</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="fd_types.html#c.fd_cq15" title="fd_cq15"><span class="n"><span class="pre">fd_cq15</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">b</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span>, <span class="n"><span class="pre">int64_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">re</span></span>, <span class="n"><span class="pre">int64_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">im</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_cdot_q15" title="Link to this definition">#</a><br /></dt>
+<dd><p>Sum of <span class="fl-math"><span class="fl-var">a</span> <span class="fl-var">b</span></span>, not conjugated; exact, Q30. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_cdot_q31">
+<span class="target" id="fd__vec_8h_1a59724ffacc9021da75aee1ccc26b42b0"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_cdot_q31</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="fd_types.html#c.fd_cq31" title="fd_cq31"><span class="n"><span class="pre">fd_cq31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">a</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="fd_types.html#c.fd_cq31" title="fd_cq31"><span class="n"><span class="pre">fd_cq31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">b</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span>, <span class="n"><span class="pre">int64_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">re</span></span>, <span class="n"><span class="pre">int64_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">im</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_cdot_q31" title="Link to this definition">#</a><br /></dt>
+<dd><p>Sum of <span class="fl-math"><span class="fl-var">a</span> <span class="fl-var">b</span></span>, not conjugated; Q16.48, saturated past ±2<sup>15</sup>. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_interleave_q15">
+<span class="target" id="fd__vec_8h_1a89eef538a554c5cd1bb85faf7e2c2d63"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_interleave_q15</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q15" title="fm_q15"><span class="n"><span class="pre">fm_q15</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">re</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q15" title="fm_q15"><span class="n"><span class="pre">fm_q15</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">im</span></span>, <a class="reference internal" href="fd_types.html#c.fd_cq15" title="fd_cq15"><span class="n"><span class="pre">fd_cq15</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">y</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_interleave_q15" title="Link to this definition">#</a><br /></dt>
+<dd><p>Pair n real and n imaginary parts. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_interleave_q31">
+<span class="target" id="fd__vec_8h_1aedccc1beb50b302d20c91024b5fc6d22"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_interleave_q31</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">re</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">im</span></span>, <a class="reference internal" href="fd_types.html#c.fd_cq31" title="fd_cq31"><span class="n"><span class="pre">fd_cq31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">y</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_interleave_q31" title="Link to this definition">#</a><br /></dt>
+<dd><p>Pair n real and n imaginary parts. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_deinterleave_q15">
+<span class="target" id="fd__vec_8h_1a2b4770111760310f28bd22491145b461"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_deinterleave_q15</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="fd_types.html#c.fd_cq15" title="fd_cq15"><span class="n"><span class="pre">fd_cq15</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">x</span></span>, <a class="reference internal" href="../math/fm_fixed.html#c.fm_q15" title="fm_q15"><span class="n"><span class="pre">fm_q15</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">re</span></span>, <a class="reference internal" href="../math/fm_fixed.html#c.fm_q15" title="fm_q15"><span class="n"><span class="pre">fm_q15</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">im</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_deinterleave_q15" title="Link to this definition">#</a><br /></dt>
+<dd><p>Split n complex values into parts. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fd_deinterleave_q31">
+<span class="target" id="fd__vec_8h_1aad1f21d547532635ef16761ad197f255"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fd_deinterleave_q31</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><a class="reference internal" href="fd_types.html#c.fd_cq31" title="fd_cq31"><span class="n"><span class="pre">fd_cq31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">x</span></span>, <a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">re</span></span>, <a class="reference internal" href="../math/fm_fixed.html#c.fm_q31" title="fm_q31"><span class="n"><span class="pre">fm_q31</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">im</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fd_deinterleave_q31" title="Link to this definition">#</a><br /></dt>
+<dd><p>Split n complex values into parts. </p>
+</dd></dl>
+
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#element-wise">Element-wise</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_add_q15"><code class="docutils literal notranslate"><span class="pre">fd_add_q15()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_add_q31"><code class="docutils literal notranslate"><span class="pre">fd_add_q31()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_sub_q15"><code class="docutils literal notranslate"><span class="pre">fd_sub_q15()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_sub_q31"><code class="docutils literal notranslate"><span class="pre">fd_sub_q31()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_mul_q15"><code class="docutils literal notranslate"><span class="pre">fd_mul_q15()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_mul_q31"><code class="docutils literal notranslate"><span class="pre">fd_mul_q31()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_scale_q15"><code class="docutils literal notranslate"><span class="pre">fd_scale_q15()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_scale_q31"><code class="docutils literal notranslate"><span class="pre">fd_scale_q31()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_shift_q15"><code class="docutils literal notranslate"><span class="pre">fd_shift_q15()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_shift_q31"><code class="docutils literal notranslate"><span class="pre">fd_shift_q31()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_offset_q15"><code class="docutils literal notranslate"><span class="pre">fd_offset_q15()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_offset_q31"><code class="docutils literal notranslate"><span class="pre">fd_offset_q31()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_negate_q15"><code class="docutils literal notranslate"><span class="pre">fd_negate_q15()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_negate_q31"><code class="docutils literal notranslate"><span class="pre">fd_negate_q31()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_abs_q15"><code class="docutils literal notranslate"><span class="pre">fd_abs_q15()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_abs_q31"><code class="docutils literal notranslate"><span class="pre">fd_abs_q31()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_clip_q15"><code class="docutils literal notranslate"><span class="pre">fd_clip_q15()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_clip_q31"><code class="docutils literal notranslate"><span class="pre">fd_clip_q31()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_fill_q15"><code class="docutils literal notranslate"><span class="pre">fd_fill_q15()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_fill_q31"><code class="docutils literal notranslate"><span class="pre">fd_fill_q31()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_copy_q15"><code class="docutils literal notranslate"><span class="pre">fd_copy_q15()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_copy_q31"><code class="docutils literal notranslate"><span class="pre">fd_copy_q31()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_add_f32"><code class="docutils literal notranslate"><span class="pre">fd_add_f32()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_sub_f32"><code class="docutils literal notranslate"><span class="pre">fd_sub_f32()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_mul_f32"><code class="docutils literal notranslate"><span class="pre">fd_mul_f32()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_scale_f32"><code class="docutils literal notranslate"><span class="pre">fd_scale_f32()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_offset_f32"><code class="docutils literal notranslate"><span class="pre">fd_offset_f32()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_negate_f32"><code class="docutils literal notranslate"><span class="pre">fd_negate_f32()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_abs_f32"><code class="docutils literal notranslate"><span class="pre">fd_abs_f32()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_clip_f32"><code class="docutils literal notranslate"><span class="pre">fd_clip_f32()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_fill_f32"><code class="docutils literal notranslate"><span class="pre">fd_fill_f32()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_copy_f32"><code class="docutils literal notranslate"><span class="pre">fd_copy_f32()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#conversions">Conversions</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_q15_to_q31"><code class="docutils literal notranslate"><span class="pre">fd_q15_to_q31()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_q31_to_q15"><code class="docutils literal notranslate"><span class="pre">fd_q31_to_q15()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_q7_to_q15"><code class="docutils literal notranslate"><span class="pre">fd_q7_to_q15()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_q15_to_q7"><code class="docutils literal notranslate"><span class="pre">fd_q15_to_q7()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_q15_to_f32"><code class="docutils literal notranslate"><span class="pre">fd_q15_to_f32()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_f32_to_q15"><code class="docutils literal notranslate"><span class="pre">fd_f32_to_q15()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_q31_to_f32"><code class="docutils literal notranslate"><span class="pre">fd_q31_to_f32()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_f32_to_q31"><code class="docutils literal notranslate"><span class="pre">fd_f32_to_q31()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_db_q15"><code class="docutils literal notranslate"><span class="pre">fd_db_q15()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_db_q31"><code class="docutils literal notranslate"><span class="pre">fd_db_q31()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#statistics">Statistics</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_sum_q15"><code class="docutils literal notranslate"><span class="pre">fd_sum_q15()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_sum_q31"><code class="docutils literal notranslate"><span class="pre">fd_sum_q31()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_mean_q15"><code class="docutils literal notranslate"><span class="pre">fd_mean_q15()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_mean_q31"><code class="docutils literal notranslate"><span class="pre">fd_mean_q31()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_dot_q15"><code class="docutils literal notranslate"><span class="pre">fd_dot_q15()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_dot_q31"><code class="docutils literal notranslate"><span class="pre">fd_dot_q31()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_power_q15"><code class="docutils literal notranslate"><span class="pre">fd_power_q15()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_power_q31"><code class="docutils literal notranslate"><span class="pre">fd_power_q31()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_rms_q15"><code class="docutils literal notranslate"><span class="pre">fd_rms_q15()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_rms_q31"><code class="docutils literal notranslate"><span class="pre">fd_rms_q31()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_var_q15"><code class="docutils literal notranslate"><span class="pre">fd_var_q15()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_var_q31"><code class="docutils literal notranslate"><span class="pre">fd_var_q31()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_std_q15"><code class="docutils literal notranslate"><span class="pre">fd_std_q15()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_std_q31"><code class="docutils literal notranslate"><span class="pre">fd_std_q31()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_dot_f32"><code class="docutils literal notranslate"><span class="pre">fd_dot_f32()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_power_f32"><code class="docutils literal notranslate"><span class="pre">fd_power_f32()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_sum_f32"><code class="docutils literal notranslate"><span class="pre">fd_sum_f32()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_mean_f32"><code class="docutils literal notranslate"><span class="pre">fd_mean_f32()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_rms_f32"><code class="docutils literal notranslate"><span class="pre">fd_rms_f32()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_headroom_q15"><code class="docutils literal notranslate"><span class="pre">fd_headroom_q15()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_headroom_q31"><code class="docutils literal notranslate"><span class="pre">fd_headroom_q31()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_min_q15"><code class="docutils literal notranslate"><span class="pre">fd_min_q15()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_min_q31"><code class="docutils literal notranslate"><span class="pre">fd_min_q31()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_max_q15"><code class="docutils literal notranslate"><span class="pre">fd_max_q15()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_max_q31"><code class="docutils literal notranslate"><span class="pre">fd_max_q31()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_absmax_q15"><code class="docutils literal notranslate"><span class="pre">fd_absmax_q15()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_absmax_q31"><code class="docutils literal notranslate"><span class="pre">fd_absmax_q31()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_minmax_q15"><code class="docutils literal notranslate"><span class="pre">fd_minmax_q15()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_minmax_q31"><code class="docutils literal notranslate"><span class="pre">fd_minmax_q31()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#complex-vectors">Complex vectors</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_cmul_q15"><code class="docutils literal notranslate"><span class="pre">fd_cmul_q15()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_cmul_q31"><code class="docutils literal notranslate"><span class="pre">fd_cmul_q31()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_cmul_real_q15"><code class="docutils literal notranslate"><span class="pre">fd_cmul_real_q15()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_cmul_real_q31"><code class="docutils literal notranslate"><span class="pre">fd_cmul_real_q31()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_conj_q15"><code class="docutils literal notranslate"><span class="pre">fd_conj_q15()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_conj_q31"><code class="docutils literal notranslate"><span class="pre">fd_conj_q31()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_cmag_q15"><code class="docutils literal notranslate"><span class="pre">fd_cmag_q15()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_cmag_q31"><code class="docutils literal notranslate"><span class="pre">fd_cmag_q31()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_cmag2_q15"><code class="docutils literal notranslate"><span class="pre">fd_cmag2_q15()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_cmag2_q31"><code class="docutils literal notranslate"><span class="pre">fd_cmag2_q31()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_cdot_q15"><code class="docutils literal notranslate"><span class="pre">fd_cdot_q15()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_cdot_q31"><code class="docutils literal notranslate"><span class="pre">fd_cdot_q31()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_interleave_q15"><code class="docutils literal notranslate"><span class="pre">fd_interleave_q15()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_interleave_q31"><code class="docutils literal notranslate"><span class="pre">fd_interleave_q31()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_deinterleave_q15"><code class="docutils literal notranslate"><span class="pre">fd_deinterleave_q15()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fd_deinterleave_q31"><code class="docutils literal notranslate"><span class="pre">fd_deinterleave_q31()</span></code></a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item"><p class="fl-footer">flexlib 0.14.0 (ad20d55)
+  &middot; Apache-2.0
+  &middot; <a href="https://github.com/antonykasera/flexlib/blob/master/CHANGELOG.md">Changelog</a></p></div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>
