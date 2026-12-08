@@ -32,6 +32,7 @@ failing runner prints it.
 | `python3 test/nn/gen_models.py` | rewrites `test/nn/models/` with TensorFlow's own converter (needs TensorFlow) |
 | `make nn-oldest` | the converter's `--check` on Python 3.10, the oldest the README states (needs uv) |
 | `make pio-check` | the packed PlatformIO package, built for the host (run), M3 and M33 with GCC 10 and 14 (needs uv) |
+| `make zephyr-check` | the Zephyr module, built for an M3, M33 and M55 and run on QEMU (needs uv, qemu-system-arm) |
 | `make nn-cmsis` | flexnn in `FNN_ROUND_GEMMLOWP` against CMSIS-NN built for the host, layer by layer, for identical outputs (needs `make deps`) |
 
 ## Terms

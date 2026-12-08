@@ -73,7 +73,7 @@ static void transform(void) {
   bin1 = e >= 0 && e < 16 ? spec[2] * (1 << e) : 0;
 }
 
-#if defined(__arm__)
+#if defined(__arm__) && !defined(__ZEPHYR__)
 /* PlatformIO's CMSIS framework defines SystemInit too. */
 __attribute__((weak)) void SystemInit(void) {}
 

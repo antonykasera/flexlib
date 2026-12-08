@@ -46,6 +46,7 @@ include mk/release.mk
 include mk/cmake.mk
 include mk/nn.mk
 include mk/pio.mk
+include mk/zephyr.mk
 
 help:
 	@echo "make [check]         host-test, cross, lint, asm-audit, cxx-check, contract-check"
@@ -73,6 +74,7 @@ help:
 	@echo "make nn-oldest       the converter's --check on Python 3.10 (needs uv)"
 	@echo "make nn-cmsis        flexnn against CMSIS-NN, identical outputs (needs make deps)"
 	@echo "make pio-check       the PlatformIO package, built for the host, M3 and M33 (needs uv)"
+	@echo "make zephyr-check    the Zephyr module on QEMU, M3, M33 and M55 (needs uv, qemu-system-arm)"
 	@echo "make clean"
 
 # compile_commands.json for clangd (needs bear)
