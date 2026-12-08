@@ -1,0 +1,4 @@
+name: flexlib
+build:
+  cmake: zephyr
+  kconfig: zephyr/Kconfig

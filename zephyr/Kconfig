@@ -1,0 +1,77 @@
+# Copyright (c) 2026 Antony Kasera
+# SPDX-License-Identifier: Apache-2.0
+
+menuconfig FLEXLIB
+	bool "flexlib"
+	select REQUIRES_FULL_LIBC
+	help
+	  Fixed-point and float math, signal processing and int8
+	  neural-network inference, in C11 with no allocation.
+
+if FLEXLIB
+
+config FLEXLIB_UTILS
+	bool "flexutils"
+	default y
+
+config FLEXLIB_MATH
+	bool "flexmath"
+	default y
+	select FLEXLIB_UTILS
+
+config FLEXLIB_DSP
+	bool "flexdsp"
+	default y
+	select FLEXLIB_MATH
+
+config FLEXLIB_NN
+	bool "flexnn"
+	default y
+	select FLEXLIB_MATH
+
+config FLEXLIB_ASSERT
+	bool "Argument checks"
+	default y
+	help
+	  With n, FX_DISABLE_ASSERT compiles the checks out.
+
+config FLEXLIB_CRC_SMALL
+	bool "16-entry CRC tables (FU_CRC_SMALL)"
+	depends on FLEXLIB_UTILS
+
+config FLEXLIB_MATH_LUT_IN_RAM
+	bool "flexmath tables in RAM (FM_LUT_IN_RAM)"
+	depends on FLEXLIB_MATH
+
+config FLEXLIB_FFT_MAX
+	int "Largest FFT length (FD_FFT_MAX)"
+	depends on FLEXLIB_DSP
+	default 1024
+	range 4 4096
+	help
+	  A power of two. 2048 and 4096 add a 4 KB table.
+
+config FLEXLIB_FFT_LUT_IN_RAM
+	bool "The FFT table of 2048 and 4096 in RAM (FD_LUT_IN_RAM)"
+	depends on FLEXLIB_DSP
+
+choice FLEXLIB_ROUNDING
+	prompt "flexnn rounding (FNN_ROUNDING)"
+	depends on FLEXLIB_NN
+	default FLEXLIB_ROUND_UP
+
+config FLEXLIB_ROUND_UP
+	bool "Once, ties up"
+
+config FLEXLIB_ROUND_AWAY
+	bool "Once, ties away from zero"
+
+config FLEXLIB_ROUND_GEMMLOWP
+	bool "Twice (gemmlowp), matching CMSIS-NN and TFLite Micro"
+
+config FLEXLIB_ROUND_TFLITE
+	bool "The TFLite interpreter's reference kernels"
+
+endchoice
+
+endif
