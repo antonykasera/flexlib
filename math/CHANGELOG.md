@@ -1,6 +1,6 @@
 # flexmath changelog
 
-## Unreleased
+## 0.2.7 (2026-12-08)
 
 - The headers declare C linkage when compiled as C++.
 

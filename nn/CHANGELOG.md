@@ -1,6 +1,6 @@
 # flexnn changelog
 
-## Unreleased
+## 0.7.1 (2026-12-08)
 
 - The headers declare C linkage when compiled as C++. `fnn_tflite.py` writes the same guard into the model header.
 

@@ -1,6 +1,6 @@
 # flexdsp changelog
 
-## Unreleased
+## 0.8.1 (2026-12-08)
 
 - The headers declare C linkage when compiled as C++. `fd_types.h` failed to compile as C++ because of its C11 static asserts.
 

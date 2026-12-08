@@ -4,7 +4,9 @@ Repository releases. Per library: [utils/CHANGELOG.md](utils/CHANGELOG.md),
 [math/CHANGELOG.md](math/CHANGELOG.md), [dsp/CHANGELOG.md](dsp/CHANGELOG.md),
 [nn/CHANGELOG.md](nn/CHANGELOG.md).
 
-## Unreleased
+## v0.14.1 (2026-12-08)
+
+flexutils 0.1.4, flexmath 0.2.7, flexdsp 0.8.1 and flexnn 0.7.1.
 
 - The public headers declare C linkage and compile as C++11 or later. C++ code that called flexlib failed to link.
 - arch: `FX_STATIC_ASSERT`, `_Static_assert` in C and `static_assert` in C++.

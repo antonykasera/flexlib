@@ -1,6 +1,6 @@
 # flexutils changelog
 
-## Unreleased
+## 0.1.4 (2026-12-08)
 
 - The headers declare C linkage when compiled as C++.
 
