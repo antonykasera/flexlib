@@ -15,7 +15,7 @@
 | Level in dB | {c:func}`fm_db_q16` |
 | Exponential decay | {c:func}`fm_exp_q16` |
 | Power with a fractional exponent | {c:func}`fm_pow_q16` |
-| Float math without an FPU | {c:func}`fm_sqrtf`, {c:func}`fm_sinf`, {c:func}`fm_atan2f`, {c:func}`fm_logf` |
+| Float math that needs no FPU | {c:func}`fm_sqrtf`, {c:func}`fm_sinf`, {c:func}`fm_atan2f`, {c:func}`fm_logf` |
 | Rotate a 3-D vector by a matrix | {c:func}`fm_mat3_vec_q31`, {c:func}`fm_mat3_vec_f32` |
 | Rotate a vector by a quaternion | {c:func}`fm_quat_rotate` |
 | Integrate gyro rates | {c:func}`fm_quat_integrate` |

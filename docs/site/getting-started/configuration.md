@@ -61,3 +61,17 @@ default, `FNN_ROUND_UP`, rounds once with ties up.
 `FNN_ROUND_GEMMLOWP` gives those of CMSIS-NN and TFLite Micro. The
 [neural networks guide](../guide/neural-networks.md) covers the modes in
 detail.
+
+## DSP extension and FPU
+
+flexlib reads the target from the compiler's flags, and none of its macros
+selects a code path. With `-mcpu=cortex-m4`, `cortex-m7` or `cortex-m33`,
+some q15 and int8 loops use the DSP extension. They give the same results
+as on a Cortex-M3.
+
+With an FPU in the flags, such as `-mfpu=fpv5-sp-d16 -mfloat-abi=hard`, the
+float functions of flexdsp use it, and so do {c:func}`fm_sqrtf` and
+{c:func}`fm_recipf`. They need the FPSCR as it comes out of reset, which
+rounds to nearest, keeps subnormals and leaves default NaN off.
+[Accuracy and rounding](../guide/accuracy.md#float-on-a-core-with-an-fpu)
+covers how the errors change.

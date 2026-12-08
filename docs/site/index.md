@@ -1,16 +1,17 @@
 # flexlib
 
 flexlib is four C11 libraries for Cortex-M microcontrollers. They need no
-FPU, allocate no memory and depend on no other library.
+FPU, allocate no memory and depend on no other library. On cores with the DSP
+extension or an FPU, some of their loops use it.
 
 The headers state the error bound of each numeric function. Cycle counts on
-an STM32F103, measured next to newlib, CMSIS-DSP and CMSIS-NN, are in
-[Performance and accuracy](perf/index.md).
+an STM32F103 and an STM32H562, measured next to newlib, CMSIS-DSP and
+CMSIS-NN, are in [Performance and accuracy](perf/index.md).
 
 | Library | Prefix | Contents |
 |---|---|---|
 | [flexutils](api/utils/index.md) | `fu_` | bits, formatting, parsing, CRCs, rings, COBS, debouncing, random numbers |
-| [flexmath](api/math/index.md) | `fm_` | fixed point, float functions without an FPU, vectors, matrices, quaternions, PID |
+| [flexmath](api/math/index.md) | `fm_` | fixed point, float functions that need no FPU, vectors, matrices, quaternions, PID |
 | [flexdsp](api/dsp/index.md) | `fd_` | FIR and biquad filters, windows, tones, noise, FFTs, correlation, LMS, resampling, audio features |
 | [flexnn](api/nn/index.md) | `fnn_` | int8 inference from TFLite models, with a converter from `.tflite` to C |
 

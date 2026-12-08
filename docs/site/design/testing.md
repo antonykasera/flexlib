@@ -70,14 +70,20 @@ The host tests run under AddressSanitizer and UndefinedBehaviorSanitizer,
 with GCC and with clang. The libraries also build with warnings as errors
 for the Cortex-M0+, M3, M4, M7 and M33.
 
+The host tests run again with `FX_EMULATE_DSP` and `FX_EMULATE_FPU`.
+`FX_EMULATE_DSP` runs the DSP-extension paths on the PC in plain C, and
+`FX_EMULATE_FPU` runs the FPU paths in the host's float arithmetic. The
+DSP-extension paths must give the same results as the Cortex-M3 code.
+
 A disassembly check reads the compiled Cortex-M code. It fails when a
 function calls soft float or library division where it should not, or misses
 the instructions it should use.
 
 ## On the board
 
-The bench firmware runs each case on an STM32F103 and hashes its outputs.
-The host computes the same hashes, and the two must match.
+The bench firmware runs the cases on an STM32F103 and an STM32H562 and
+hashes their outputs. The host computes the same hashes, and the two must
+match.
 [Measurement](measurement.md) describes how the cycles are counted.
 
 ## Neural networks

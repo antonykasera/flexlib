@@ -122,6 +122,10 @@ seventh decimal.
 {c:func}`fm_sinf` reduces the argument $10^6$ to a full turn without losing
 precision. Its result matches the `double` reference to seven decimals.
 
+On a core with an FPU, {c:func}`fm_sqrtf` and {c:func}`fm_recipf` use its
+square-root and divide instructions, with the same results. The other float
+functions keep their integer code.
+
 ## Vectors, matrices and quaternions
 
 This example rotates a vector by a q31 matrix and adds three float products:

@@ -178,6 +178,23 @@ give.
 The packed layers take less flash and fewer cycles. The
 [flexnn performance page](../perf/nn.md#sub-byte-weights) has the numbers.
 
+## Weights in rows
+
+The converter packs int8 weights in groups of eight rows by default, the
+layout the Cortex-M3 reads fastest. On a core with the DSP extension,
+`--rows` keeps them in plain rows. {c:func}`fnn_dense_s8` and
+{c:func}`fnn_conv_s8` then take two products an instruction with SMLAD.
+
+On the STM32H562, the gesture model R2 takes
+{cy}`model R2, IMU gesture, converted @ h562` cycles with packed weights and
+{cy}`model R2, converted with --rows @ h562` with `--rows`. The 28 x 28 image
+model R5 takes {cy}`model R5, 28 x 28 CNN, converted @ h562` and
+{cy}`model R5, converted with --rows @ h562`, slightly more in rows. Time your
+own model both ways.
+
+Depthwise 3 x 3 layers with a channel multiplier of 1 and channels in
+multiples of 4 use the DSP extension with or without `--rows`.
+
 ## See also
 
 | Page | Contents |

@@ -74,3 +74,32 @@ The other functions run on $10^6$ to $10^7$ seeded inputs, plus their edge
 cases. [Measurement](../design/measurement.md) gives the details. The
 measured maxima are in the accuracy tables of the
 [flexmath](../perf/math.md) and [flexdsp](../perf/dsp.md) performance pages.
+
+## Float on a core with an FPU
+
+On a core with an FPU, the float functions of flexdsp compute in float
+arithmetic. Without one, they run on the integer kernels. The two paths have
+different errors, and the headers state a bound for both.
+
+The sums change the most. Without an FPU, {c:func}`fd_dot_f32` keeps its sum
+of products exact and rounds once. Over blocks of 64 values between $2^-10$
+and $2^10$, its largest error is {acc}`dot f32, 64; flexdsp` ULP.
+
+With the FPU, it rounds after a multiply and after an add, and the largest
+error is {acc}`dot f32, 64; flexdsp @ h562` ULP. The header's bound for this
+path is relative to the sum of $|a b|$. A sum whose products cancel carries a
+large error in its own ULP.
+
+The FIR filter goes the other way. A block of the integer path shares one
+exponent. On bursts whose levels differ by 120 dB, {c:func}`fd_fir_f32` errs
+by up to
+{acc}`FIR f32, 32 taps; flexdsp; the same in 300-sample bursts 120 dB apart`
+ULP. With the FPU the error stays at
+{acc}`FIR f32, 32 taps; flexdsp; the same in 300-sample bursts 120 dB apart @ h562`
+ULP.
+
+{c:func}`fm_sqrtf` and {c:func}`fm_recipf` use the FPU's square root and
+divide, with the same results on both paths. The integer functions give the
+same results on all cores, with or without the DSP extension. The accuracy
+tables of the [STM32H562 pages](../perf/h562/dsp.md) list the errors with
+the FPU.
