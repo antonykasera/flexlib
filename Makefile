@@ -45,6 +45,7 @@ include mk/tables.mk
 include mk/release.mk
 include mk/cmake.mk
 include mk/nn.mk
+include mk/pio.mk
 
 help:
 	@echo "make [check]         host-test, cross, lint, asm-audit, cxx-check, contract-check"
@@ -71,6 +72,7 @@ help:
 	@echo "make nn-models       rewrite bench/models/ after a converter change (needs uv)"
 	@echo "make nn-oldest       the converter's --check on Python 3.10 (needs uv)"
 	@echo "make nn-cmsis        flexnn against CMSIS-NN, identical outputs (needs make deps)"
+	@echo "make pio-check       the PlatformIO package, built for the host, M3 and M33 (needs uv)"
 	@echo "make clean"
 
 # compile_commands.json for clangd (needs bear)

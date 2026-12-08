@@ -31,6 +31,7 @@ failing runner prints it.
 | `make nn-check` | flexnn and its converter against the TFLite interpreter's reference kernels, on models written without TensorFlow and on the ones in `test/nn/models/` (needs uv) |
 | `python3 test/nn/gen_models.py` | rewrites `test/nn/models/` with TensorFlow's own converter (needs TensorFlow) |
 | `make nn-oldest` | the converter's `--check` on Python 3.10, the oldest the README states (needs uv) |
+| `make pio-check` | the packed PlatformIO package, built for the host (run), M3 and M33 with GCC 10 and 14 (needs uv) |
 | `make nn-cmsis` | flexnn in `FNN_ROUND_GEMMLOWP` against CMSIS-NN built for the host, layer by layer, for identical outputs (needs `make deps`) |
 
 ## Terms

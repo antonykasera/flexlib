@@ -46,6 +46,23 @@ jobs:
       - name: flexnn against CMSIS-NN, identical outputs
         run: make nn-cmsis
 
+  platformio:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: uv
+        run: pipx install uv
+
+      - name: PlatformIO toolchains
+        uses: actions/cache@v4
+        with:
+          path: build/pio-core
+          key: pio-${{ hashFiles('test/pio/platformio.ini') }}
+
+      - name: The PlatformIO package, built for the host, M3 and M33 (GCC 10 and 14)
+        run: make pio-check
+
   arm:
     runs-on: ubuntu-24.04
     steps:
