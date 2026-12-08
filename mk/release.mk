@@ -1,7 +1,3 @@
-# deps: the submodules for the bench and accuracy
-# dist: the release archive, with the files a project builds from
-# consumer: a blank project builds against that archive (flex's template, host gcc)
-
 DIST_NAME  = flexlib-$(FLEXLIB_VERSION)
 DIST       = $(BUILD)/dist/$(DIST_NAME).tar.gz
 DIST_FILES = LICENSE NOTICE README.md CHANGELOG.md flexlib.mk flexutils.mk flexmath.mk \

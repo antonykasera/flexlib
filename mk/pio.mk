@@ -1,6 +1,3 @@
-# pio-check packs the PlatformIO package as `pio pkg publish` would and builds the
-# consumer program from it for the host, a Cortex-M3 and a Cortex-M33.
-
 PIO_VENV ?= $(BUILD)/pio-venv
 PIO_DONE := $(PIO_VENV)/.installed
 PIO       = PLATFORMIO_CORE_DIR=$(CURDIR)/$(BUILD)/pio-core $(PIO_VENV)/bin/pio

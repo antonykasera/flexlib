@@ -1,5 +1,3 @@
-# Documentation site: Sphinx and Breathe over the Doxygen XML of docs-check
-
 SITE_DIR := docs/site
 SITE_VENV ?= build/site-venv
 SITE_PY := $(SITE_VENV)/bin/python

@@ -1,5 +1,3 @@
-# golden hashes (the bench cases run on the host) and the bench firmware
-
 FLEX_DIR      ?= third_party/flex
 CMSIS_DSP_DIR ?= third_party/cmsis-dsp
 CMSIS_NN_DIR  ?= third_party/cmsis-nn

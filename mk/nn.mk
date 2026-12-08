@@ -1,6 +1,3 @@
-# nn-check compares flexnn with the TFLite interpreter, calling one library per
-# rounding mode from Python. uv makes the venv.
-
 NN_VENV ?= $(BUILD)/nn-venv
 NN_PY   := $(NN_VENV)/bin/python
 # bin/python links to uv's interpreter. The stamp is a file of its own.

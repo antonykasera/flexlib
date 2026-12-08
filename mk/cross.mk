@@ -1,5 +1,3 @@
-# Arm cross-builds (M0+, M3, M4, M7, M33, and M3 without asserts), the asm audit, sizes
-
 ARM_CFLAGS = $(STD) $(WARN) $(WERROR) -O2 -g -ffunction-sections -fdata-sections \
              $(LIB_INC)
 CROSS_CPUS = m3 m4 m7

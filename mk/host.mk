@@ -1,5 +1,3 @@
-# host tests, and the exhaustive checks (all 32-bit inputs, on all cores)
-
 HOST_BUILD  = $(BUILD)/host-$(HOST_CC)
 HOST_CFLAGS = $(STD) $(WARN) $(WERROR) -O2 -g \
               -fsanitize=address,undefined -fno-sanitize-recover=undefined \

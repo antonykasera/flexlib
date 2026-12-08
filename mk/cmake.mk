@@ -1,7 +1,3 @@
-# cmake-check: a CMake project builds against the release archive, on the
-# host (and runs, with an option set by the parent) and for the Cortex-M3;
-# FLEXLIB_REQUIRE stops an old copy
-
 CMAKE_CHECK = $(BUILD)/cmake
 CMAKE_WARN  = -Wall -Wextra -Wshadow -Wconversion -Wsign-conversion \
               -Wdouble-promotion -Werror

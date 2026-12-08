@@ -1,5 +1,3 @@
-# flexmath, flexdsp and the CMSIS-DSP functions they replace, against references
-
 FLEX_DIR      ?= third_party/flex
 CMSIS_DSP_DIR ?= third_party/cmsis-dsp
 

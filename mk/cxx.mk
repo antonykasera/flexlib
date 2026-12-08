@@ -1,5 +1,3 @@
-# Checks that C++ code can include the public headers and call the libraries.
-
 ARM_CXX  = arm-none-eabi-g++
 HOST_CXX ?= g++
 CXX_DIR  = $(BUILD)/cxx
