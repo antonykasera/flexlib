@@ -446,16 +446,20 @@
   <section id="measurement">
 <h1>Measurement<a class="headerlink" href="#measurement" title="Link to this heading">#</a></h1>
 <p>The performance pages give cycle counts and errors. <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">bench-run</span></code>
-measures the cycles on the board and writes <code class="docutils literal notranslate"><span class="pre">docs/results/f103.md</span></code>.
-<code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">accuracy</span></code> measures the errors on the host and writes
-<code class="docutils literal notranslate"><span class="pre">docs/accuracy.md</span></code>. The pages read their numbers from these two files.</p>
+measures the cycles on a board and writes <code class="docutils literal notranslate"><span class="pre">docs/results/f103.md</span></code>, or
+<code class="docutils literal notranslate"><span class="pre">docs/results/h562.md</span></code> with <code class="docutils literal notranslate"><span class="pre">BENCH_TARGET=h562</span></code>. <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">accuracy</span></code> measures
+the errors on the host and writes <code class="docutils literal notranslate"><span class="pre">docs/accuracy.md</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">accuracy-fpu</span></code> writes the errors of the FPU paths to
+<code class="docutils literal notranslate"><span class="pre">docs/accuracy-fpu.md</span></code>. The pages read their numbers from these files.</p>
 <section id="counting-cycles">
 <h2>Counting cycles<a class="headerlink" href="#counting-cycles" title="Link to this heading">#</a></h2>
-<p>The Cortex-M3 counts core clock cycles in a free-running 32-bit register of
-its debug unit, <code class="docutils literal notranslate"><span class="pre">DWT-&gt;CYCCNT</span></code>. The bench firmware runs on an STM32F103 at
-72 MHz, with 2 flash wait states and the prefetch buffer on.</p>
+<p>The Cortex-M3 and M33 count core clock cycles in a free-running 32-bit
+register of the debug unit, <code class="docutils literal notranslate"><span class="pre">DWT-&gt;CYCCNT</span></code>. The bench firmware runs on an
+STM32F103 at 72 MHz, with 2 flash wait states and the prefetch buffer on. It
+also runs on an STM32H562 at 250 MHz, with 5 wait states, the prefetch
+buffer and the 8 KB instruction cache on.</p>
 <p>A case first runs once without timing, which loads its code and tables into
-the flash cache. Interrupts are then disabled. The function is called for
+the cache. Interrupts are then disabled. The function is called for
 256 inputs from a generator with a fixed seed, and each run times the same
 work.</p>
 <p>The counter is read before and after each call, and the cost of the two
@@ -481,7 +485,8 @@ because the code lands at different addresses.</p>
 <h3>Baselines<a class="headerlink" href="#baselines" title="Link to this heading">#</a></h3>
 <p>CMSIS-DSP is built from source with the same compiler flags, and its block
 functions with <code class="fl-macro docutils literal notranslate"><span class="pre">ARM_MATH_LOOPUNROLL</span></code>. On the Cortex-M3 it runs its generic C
-code. newlib's libm and libgcc are the toolchain's prebuilt libraries.</p>
+code. On the Cortex-M33, CMSIS-DSP and CMSIS-NN use their DSP-extension and
+FPU code. newlib's libm and libgcc are the toolchain's prebuilt libraries.</p>
 </section>
 </section>
 <section id="warm-and-cold-calls">
@@ -536,6 +541,8 @@ than its warm cycle count. <code class="fl-fn docutils literal notranslate"><spa
 <code class="fl-macro docutils literal notranslate"><span class="pre">FU_CRC_SMALL</span></code> defined. In the table, the faster of the two when warm is the
 slower one when cold. <code class="fl-macro docutils literal notranslate"><span class="pre">FM_LUT_IN_RAM</span></code> puts flexmath's tables in SRAM,
 where the flash cache does not matter.</p>
+<p>The STM32H562 has an 8 KB instruction cache in front of its flash. Cold rows
+on that board start from an invalidated cache.</p>
 </section>
 <section id="errors">
 <h2>Errors<a class="headerlink" href="#errors" title="Link to this heading">#</a></h2>
@@ -630,7 +637,7 @@ below the bound.</p>
   
     <div class="footer-items__start">
       
-        <div class="footer-item"><p class="fl-footer">flexlib 0.14.0 (ad20d55)
+        <div class="footer-item"><p class="fl-footer">flexlib 0.14.0 (eb18eb3)
   &middot; Apache-2.0
   &middot; <a href="https://github.com/antonykasera/flexlib/blob/master/CHANGELOG.md">Changelog</a></p></div>
       

@@ -526,6 +526,19 @@ default, <code class="fl-macro docutils literal notranslate"><span class="pre">F
 <a class="reference internal" href="../guide/neural-networks.html"><span class="std std-doc">neural networks guide</span></a> covers the modes in
 detail.</p>
 </section>
+<section id="dsp-extension-and-fpu">
+<h2>DSP extension and FPU<a class="headerlink" href="#dsp-extension-and-fpu" title="Link to this heading">#</a></h2>
+<p>flexlib reads the target from the compiler's flags, and none of its macros
+selects a code path. With <code class="docutils literal notranslate"><span class="pre">-mcpu=cortex-m4</span></code>, <code class="docutils literal notranslate"><span class="pre">cortex-m7</span></code> or <code class="docutils literal notranslate"><span class="pre">cortex-m33</span></code>,
+some q15 and int8 loops use the DSP extension. They give the same results
+as on a Cortex-M3.</p>
+<p>With an FPU in the flags, such as <code class="docutils literal notranslate"><span class="pre">-mfpu=fpv5-sp-d16</span> <span class="pre">-mfloat-abi=hard</span></code>, the
+float functions of flexdsp use it, and so do <a class="reference internal" href="../api/math/fm_float.html#c.fm_sqrtf" title="fm_sqrtf"><code class="xref c c-func fl-fn docutils literal notranslate"><span class="pre">fm_sqrtf()</span></code></a> and
+<a class="reference internal" href="../api/math/fm_float.html#c.fm_recipf" title="fm_recipf"><code class="xref c c-func fl-fn docutils literal notranslate"><span class="pre">fm_recipf()</span></code></a>. They need the FPSCR as it comes out of reset, which
+rounds to nearest, keeps subnormals and leaves default NaN off.
+<a class="reference internal" href="../guide/accuracy.html#float-on-a-core-with-an-fpu"><span class="std std-ref">Accuracy and rounding</span></a>
+covers how the errors change.</p>
+</section>
 </section>
 
 
@@ -555,6 +568,7 @@ detail.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tables-in-ram">Tables in RAM</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fft-size">FFT size</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rounding-in-flexnn">Rounding in flexnn</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#dsp-extension-and-fpu">DSP extension and FPU</a></li>
 </ul>
   </nav></div>
 
@@ -579,7 +593,7 @@ detail.</p>
   
     <div class="footer-items__start">
       
-        <div class="footer-item"><p class="fl-footer">flexlib 0.14.0 (ad20d55)
+        <div class="footer-item"><p class="fl-footer">flexlib 0.14.0 (eb18eb3)
   &middot; Apache-2.0
   &middot; <a href="https://github.com/antonykasera/flexlib/blob/master/CHANGELOG.md">Changelog</a></p></div>
       

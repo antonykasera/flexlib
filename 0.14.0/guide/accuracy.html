@@ -535,6 +535,31 @@ cases. <a class="reference internal" href="../design/measurement.html"><span cla
 measured maxima are in the accuracy tables of the
 <a class="reference internal" href="../perf/math.html"><span class="std std-doc">flexmath</span></a> and <a class="reference internal" href="../perf/dsp.html"><span class="std std-doc">flexdsp</span></a> performance pages.</p>
 </section>
+<section id="float-on-a-core-with-an-fpu">
+<h2>Float on a core with an FPU<a class="headerlink" href="#float-on-a-core-with-an-fpu" title="Link to this heading">#</a></h2>
+<p>On a core with an FPU, the float functions of flexdsp compute in float
+arithmetic. Without one, they run on the integer kernels. The two paths have
+different errors, and the headers state a bound for both.</p>
+<p>The sums change the most. Without an FPU, <a class="reference internal" href="../api/dsp/fd_vec.html#c.fd_dot_f32" title="fd_dot_f32"><code class="xref c c-func fl-fn docutils literal notranslate"><span class="pre">fd_dot_f32()</span></code></a> keeps its sum
+of products exact and rounds once. Over blocks of 64 values between <span class="fl-math">2<sup>−10</sup></span>
+and <span class="fl-math">2<sup>10</sup></span>, its largest error is <span class="fl-data">0.5</span> ULP.</p>
+<p>With the FPU, it rounds after a multiply and after an add, and the largest
+error is <span class="fl-data">24100</span> ULP. The header's bound for this
+path is relative to the sum of <span class="fl-math">|<span class="fl-var">a</span> <span class="fl-var">b</span>|</span>. A sum whose products cancel carries a
+large error in its own ULP.</p>
+<p>The FIR filter goes the other way. A block of the integer path shares one
+exponent. On bursts whose levels differ by 120 dB, <a class="reference internal" href="../api/dsp/fd_fir.html#c.fd_fir_f32" title="fd_fir_f32"><code class="xref c c-func fl-fn docutils literal notranslate"><span class="pre">fd_fir_f32()</span></code></a> errs
+by up to
+<span class="fl-data">1.12 × 10<sup>8</sup></span>
+ULP. With the FPU the error stays at
+<span class="fl-data">34200</span>
+ULP.</p>
+<p><a class="reference internal" href="../api/math/fm_float.html#c.fm_sqrtf" title="fm_sqrtf"><code class="xref c c-func fl-fn docutils literal notranslate"><span class="pre">fm_sqrtf()</span></code></a> and <a class="reference internal" href="../api/math/fm_float.html#c.fm_recipf" title="fm_recipf"><code class="xref c c-func fl-fn docutils literal notranslate"><span class="pre">fm_recipf()</span></code></a> use the FPU's square root and
+divide, with the same results on both paths. The integer functions give the
+same results on all cores, with or without the DSP extension. The accuracy
+tables of the <a class="reference internal" href="../perf/h562/dsp.html"><span class="std std-doc">STM32H562 pages</span></a> list the errors with
+the FPU.</p>
+</section>
 </section>
 
 
@@ -565,6 +590,7 @@ measured maxima are in the accuracy tables of the
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rounded-once">Rounded once</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ties">Ties</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-the-bounds-are-checked">How the bounds are checked</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#float-on-a-core-with-an-fpu">Float on a core with an FPU</a></li>
 </ul>
   </nav></div>
 
@@ -589,7 +615,7 @@ measured maxima are in the accuracy tables of the
   
     <div class="footer-items__start">
       
-        <div class="footer-item"><p class="fl-footer">flexlib 0.14.0 (ad20d55)
+        <div class="footer-item"><p class="fl-footer">flexlib 0.14.0 (eb18eb3)
   &middot; Apache-2.0
   &middot; <a href="https://github.com/antonykasera/flexlib/blob/master/CHANGELOG.md">Changelog</a></p></div>
       

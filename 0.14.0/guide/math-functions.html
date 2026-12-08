@@ -625,6 +625,9 @@ The length is 5, and the angle matches <code class="docutils literal notranslate
 seventh decimal.</p>
 <p><a class="reference internal" href="../api/math/fm_float.html#c.fm_sinf" title="fm_sinf"><code class="xref c c-func fl-fn docutils literal notranslate"><span class="pre">fm_sinf()</span></code></a> reduces the argument <span class="fl-math">10<sup>6</sup></span> to a full turn without losing
 precision. Its result matches the <code class="fl-type docutils literal notranslate"><span class="pre">double</span></code> reference to seven decimals.</p>
+<p>On a core with an FPU, <a class="reference internal" href="../api/math/fm_float.html#c.fm_sqrtf" title="fm_sqrtf"><code class="xref c c-func fl-fn docutils literal notranslate"><span class="pre">fm_sqrtf()</span></code></a> and <a class="reference internal" href="../api/math/fm_float.html#c.fm_recipf" title="fm_recipf"><code class="xref c c-func fl-fn docutils literal notranslate"><span class="pre">fm_recipf()</span></code></a> use its
+square-root and divide instructions, with the same results. The other float
+functions keep their integer code.</p>
 </section>
 <section id="vectors-matrices-and-quaternions">
 <h2>Vectors, matrices and quaternions<a class="headerlink" href="#vectors-matrices-and-quaternions" title="Link to this heading">#</a></h2>
@@ -832,7 +835,7 @@ output sits at a limit, the integrator stops, which keeps it from winding up.</p
   
     <div class="footer-items__start">
       
-        <div class="footer-item"><p class="fl-footer">flexlib 0.14.0 (ad20d55)
+        <div class="footer-item"><p class="fl-footer">flexlib 0.14.0 (eb18eb3)
   &middot; Apache-2.0
   &middot; <a href="https://github.com/antonykasera/flexlib/blob/master/CHANGELOG.md">Changelog</a></p></div>
       

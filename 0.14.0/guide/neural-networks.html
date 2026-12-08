@@ -669,6 +669,21 @@ give.</p>
 <p>The packed layers take less flash and fewer cycles. The
 <a class="reference internal" href="../perf/nn.html#sub-byte-weights"><span class="std std-ref">flexnn performance page</span></a> has the numbers.</p>
 </section>
+<section id="weights-in-rows">
+<h2>Weights in rows<a class="headerlink" href="#weights-in-rows" title="Link to this heading">#</a></h2>
+<p>The converter packs int8 weights in groups of eight rows by default, the
+layout the Cortex-M3 reads fastest. On a core with the DSP extension,
+<code class="docutils literal notranslate"><span class="pre">--rows</span></code> keeps them in plain rows. <a class="reference internal" href="../api/nn/fnn_dense.html#c.fnn_dense_s8" title="fnn_dense_s8"><code class="xref c c-func fl-fn docutils literal notranslate"><span class="pre">fnn_dense_s8()</span></code></a> and
+<a class="reference internal" href="../api/nn/fnn_conv.html#c.fnn_conv_s8" title="fnn_conv_s8"><code class="xref c c-func fl-fn docutils literal notranslate"><span class="pre">fnn_conv_s8()</span></code></a> then take two products an instruction with SMLAD.</p>
+<p>On the STM32H562, the gesture model R2 takes
+<span class="fl-data">1059602</span> cycles with packed weights and
+<span class="fl-data">859893</span> with <code class="docutils literal notranslate"><span class="pre">--rows</span></code>. The 28 × 28 image
+model R5 takes <span class="fl-data">1774606</span> and
+<span class="fl-data">1786969</span>, slightly more in rows. Time your
+own model both ways.</p>
+<p>Depthwise 3 × 3 layers with a channel multiplier of 1 and channels in
+multiples of 4 use the DSP extension with or without <code class="docutils literal notranslate"><span class="pre">--rows</span></code>.</p>
+</section>
 <section id="see-also">
 <h2>See also<a class="headerlink" href="#see-also" title="Link to this heading">#</a></h2>
 <div class="pst-scrollable-table-container"><table class="table">
@@ -723,6 +738,7 @@ give.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fused-layers">Fused layers</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#streaming-a-1-d-model">Streaming a 1-D model</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sub-byte-weights">Sub-byte weights</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#weights-in-rows">Weights in rows</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#see-also">See also</a></li>
 </ul>
   </nav></div>
@@ -748,7 +764,7 @@ give.</p>
   
     <div class="footer-items__start">
       
-        <div class="footer-item"><p class="fl-footer">flexlib 0.14.0 (ad20d55)
+        <div class="footer-item"><p class="fl-footer">flexlib 0.14.0 (eb18eb3)
   &middot; Apache-2.0
   &middot; <a href="https://github.com/antonykasera/flexlib/blob/master/CHANGELOG.md">Changelog</a></p></div>
       

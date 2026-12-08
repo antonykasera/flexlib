@@ -593,14 +593,19 @@ computed another way:</p>
 <p>The host tests run under AddressSanitizer and UndefinedBehaviorSanitizer,
 with GCC and with clang. The libraries also build with warnings as errors
 for the Cortex-M0+, M3, M4, M7 and M33.</p>
+<p>The host tests run again with <code class="fl-macro docutils literal notranslate"><span class="pre">FX_EMULATE_DSP</span></code> and <code class="fl-macro docutils literal notranslate"><span class="pre">FX_EMULATE_FPU</span></code>.
+<code class="fl-macro docutils literal notranslate"><span class="pre">FX_EMULATE_DSP</span></code> runs the DSP-extension paths on the PC in plain C, and
+<code class="fl-macro docutils literal notranslate"><span class="pre">FX_EMULATE_FPU</span></code> runs the FPU paths in the host's float arithmetic. The
+DSP-extension paths must give the same results as the Cortex-M3 code.</p>
 <p>A disassembly check reads the compiled Cortex-M code. It fails when a
 function calls soft float or library division where it should not, or misses
 the instructions it should use.</p>
 </section>
 <section id="on-the-board">
 <h2>On the board<a class="headerlink" href="#on-the-board" title="Link to this heading">#</a></h2>
-<p>The bench firmware runs each case on an STM32F103 and hashes its outputs.
-The host computes the same hashes, and the two must match.
+<p>The bench firmware runs the cases on an STM32F103 and an STM32H562 and
+hashes their outputs. The host computes the same hashes, and the two must
+match.
 <a class="reference internal" href="measurement.html"><span class="std std-doc">Measurement</span></a> describes how the cycles are counted.</p>
 </section>
 <section id="neural-networks">
@@ -668,7 +673,7 @@ comparison on your own model.</p>
   
     <div class="footer-items__start">
       
-        <div class="footer-item"><p class="fl-footer">flexlib 0.14.0 (ad20d55)
+        <div class="footer-item"><p class="fl-footer">flexlib 0.14.0 (eb18eb3)
   &middot; Apache-2.0
   &middot; <a href="https://github.com/antonykasera/flexlib/blob/master/CHANGELOG.md">Changelog</a></p></div>
       

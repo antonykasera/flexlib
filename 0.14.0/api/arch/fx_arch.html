@@ -504,7 +504,7 @@
 <span id="fx_archh"></span><h1>fx_arch.h<a class="headerlink" href="#fx-arch-h" title="Link to this heading">#</a></h1>
 <p>Declared in <code class="docutils literal notranslate"><span class="pre">arch/fx_arch.h</span></code>.</p>
 <p>Single-instruction wrappers (Arm on target, plain C on host)</p>
-<p>Each wrapper is one instruction on a Cortex-M3 or later. The header also defines the attribute macros and the assert the libraries use.</p>
+<p>The wrappers compile to one or two instructions on the cores that have them, and to plain C with the same results on the others. The header also defines the attribute macros and the assert the libraries use.</p>
 <section id="target">
 <h2>Target<a class="headerlink" href="#target" title="Link to this heading">#</a></h2>
 <p>1 or 0, from the compiler's predefined macros.</p>
@@ -517,13 +517,13 @@
 <dl class="c macro">
 <dt class="sig sig-object c" id="c.FX_HAVE_DSP">
 <span class="target" id="fx__arch_8h_1ab92f3e3eeca59ac0ea0f50348197600c"></span><span class="sig-name descname"><span class="n"><span class="pre">FX_HAVE_DSP</span></span></span><a class="headerlink" href="#c.FX_HAVE_DSP" title="Link to this definition">#</a><br /></dt>
-<dd><p>1 with the M4 / M7 DSP extension. </p>
+<dd><p>1 with the DSP extension (M4, M7, M33). </p>
 </dd></dl>
 
 <dl class="c macro">
 <dt class="sig sig-object c" id="c.FX_HAVE_FPU">
 <span class="target" id="fx__arch_8h_1a08767ef328451f955d999ee2213f35ab"></span><span class="sig-name descname"><span class="n"><span class="pre">FX_HAVE_FPU</span></span></span><a class="headerlink" href="#c.FX_HAVE_FPU" title="Link to this definition">#</a><br /></dt>
-<dd><p>1 with a single-precision FPU (M4F, M7). </p>
+<dd><p>1 with a single-precision FPU (M4F, M7, M33). </p>
 </dd></dl>
 
 </section>
@@ -704,7 +704,7 @@
 </section>
 <section id="int16-pairs">
 <h2>int16 pairs<a class="headerlink" href="#int16-pairs" title="Link to this heading">#</a></h2>
-<p>Two int16 in a word, the low element in bits 0-15: the SIMD32 instructions on M4 / M7, plain C elsewhere.</p>
+<p>Two int16 in a word, the low element in bits 0-15: the SIMD32 instructions with the DSP extension, plain C elsewhere.</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.fx_lo16">
 <span class="target" id="fx__arch_8h_1aeefce59c166724ae00237e81a4c0ee61"></span><span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fx_lo16</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="n"><span class="pre">x</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fx_lo16" title="Link to this definition">#</a><br /></dt>
@@ -1015,7 +1015,7 @@
   
     <div class="footer-items__start">
       
-        <div class="footer-item"><p class="fl-footer">flexlib 0.14.0 (ad20d55)
+        <div class="footer-item"><p class="fl-footer">flexlib 0.14.0 (eb18eb3)
   &middot; Apache-2.0
   &middot; <a href="https://github.com/antonykasera/flexlib/blob/master/CHANGELOG.md">Changelog</a></p></div>
       
