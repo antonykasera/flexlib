@@ -15,6 +15,10 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /** Longest encoding of n bytes. */
 #define FU_COBS_MAX(n) ((n) + (n) / 254U + 1U)
 
@@ -65,5 +69,9 @@ void fu_cobs_rx_init(FU_CobsRx *rx, void *buf, size_t size);
  * `buf[0, *len)` until the next call. Empty frames are skipped, not
  * counted. */
 bool fu_cobs_rx_byte(FU_CobsRx *rx, uint8_t b, size_t *len);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* FU_COBS_H */

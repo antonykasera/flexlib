@@ -17,6 +17,10 @@
 
 #include <stdint.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /**
  * Concatenate n tensors. Along the channels of NHWC tensors, outer is
  * `h w` and `len[i]` is input i's channels; along the height, outer is 1 and
@@ -30,5 +34,9 @@
  */
 void fnn_concat_s8(const int8_t *const *x, const uint32_t *len, uint32_t n,
                    uint32_t outer, int8_t *y);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* FNN_SHAPE_H */

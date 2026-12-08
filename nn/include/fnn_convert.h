@@ -19,6 +19,10 @@
 #include "fnn_types.h"
 #include <stdint.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /** Quantise n q15 values with the multiplier for $2^{-15} / s$. */
 void fnn_quantize_q15_s8(const int16_t *x, int8_t *y, uint32_t n, int32_t mult,
                          int32_t rsh, int32_t zp);
@@ -50,5 +54,9 @@ void fnn_dequantize_s8_q15(const int8_t *x, int16_t *y, uint32_t n,
  */
 void fnn_dequantize_s8_f32(const int8_t *x, float *y, uint32_t n, float s,
                            int32_t zp);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* FNN_CONVERT_H */

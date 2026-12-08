@@ -17,6 +17,10 @@
 #include "fnn_types.h"
 #include <stdint.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /** A layer's input history; opaque. */
 typedef struct {
   /** @privatesection */
@@ -72,5 +76,9 @@ FNN_Status fnn_stream_conv1d_check(const FNN_Conv *l, const FNN_Stream *s);
  */
 uint32_t fnn_stream_conv1d_s8(const FNN_Conv *l, FNN_Stream *s,
                               const int8_t *x, int8_t *y);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* FNN_STREAM_H */

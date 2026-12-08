@@ -17,6 +17,10 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /** Buffer size for fu_fmt_u32(). */
 #define FU_FMT_U32_SIZE 11U
 /** Buffer size for fu_fmt_i32(). */
@@ -85,5 +89,9 @@ size_t fu_fmt_f32(char *buf, float x, uint32_t frac_digits);
 size_t fu_snprintf(char *buf, size_t size, const char *fmt, ...);
 /** fu_snprintf() with a `va_list`. */
 size_t fu_vsnprintf(char *buf, size_t size, const char *fmt, va_list ap);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* FU_FMT_H */

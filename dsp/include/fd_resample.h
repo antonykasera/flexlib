@@ -15,6 +15,10 @@
 #include "fm_fixed.h"
 #include <stdint.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /**
  * @name Rational l / m
  * h is a lowpass at l times the input rate with gain l. Outputs within
@@ -210,5 +214,9 @@ FD_Status fd_cic_comp_design(float *h, uint32_t ntaps, uint32_t order,
                              uint32_t ratio, float fc, FD_Window win);
 
 /** @} */
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* FD_RESAMPLE_H */

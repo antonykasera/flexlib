@@ -15,6 +15,10 @@
 #include "fm_fixed.h"
 #include <stdint.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /**
  * @name Goertzel
  * One DFT term at an arbitrary frequency. Inputs enter the 32-bit state as
@@ -102,5 +106,9 @@ void fd_osc_q15(FD_Osc *o, fm_q15 *s, fm_q15 *c, uint32_t n);
 void fd_osc_q31(FD_Osc *o, fm_q31 *s, fm_q31 *c, uint32_t n);
 
 /** @} */
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* FD_TONE_H */

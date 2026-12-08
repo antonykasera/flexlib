@@ -17,6 +17,10 @@
 #include "fnn_types.h"
 #include <stdint.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /** A pooling layer. A window the size of the input gives global pooling. */
 typedef struct {
   FNN_Shape in;  /**< input shape */
@@ -81,5 +85,9 @@ FNN_Status fnn_mean_check(const FNN_Mean *m);
 /** Average each channel over the input and requantise it; y holds `in.c`
  * values. */
 void fnn_mean_s8(const FNN_Mean *m, const int8_t *x, int8_t *y);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* FNN_POOL_H */

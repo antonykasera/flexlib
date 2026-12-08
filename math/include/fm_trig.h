@@ -14,6 +14,10 @@
 
 #include "fm_fixed.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /** $sin(angle)$, within 0.66 LSB. */
 fm_q15 fm_sin_q15(uint16_t angle);
 /** $cos(angle)$, within 0.66 LSB. */
@@ -31,5 +35,9 @@ fm_q31 fm_sin_q31(uint32_t angle);
 fm_q31 fm_cos_q31(uint32_t angle);
 /** fm_sin_q31() and fm_cos_q31() single call, the same bits. */
 void fm_sincos_q31(uint32_t angle, fm_q31 *s, fm_q31 *c);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* FM_TRIG_H */

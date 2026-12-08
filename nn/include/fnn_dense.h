@@ -17,6 +17,10 @@
 #include "fnn_types.h"
 #include <stdint.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /** A fully connected layer. */
 typedef struct {
   const int8_t *w;  /**< weights, in rows or packed */
@@ -62,5 +66,9 @@ void fnn_dense_pack_s8(const int8_t *w, uint32_t n_in, uint32_t n_out,
  */
 void fnn_fold_bias_s8(const int8_t *w, uint32_t n_in, uint32_t n_out,
                       const int32_t *b, int32_t zx, int32_t *b_out);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* FNN_DENSE_H */

@@ -14,6 +14,10 @@
 
 #include "fm_fixed.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /** $a / b$. */
 fm_q15 fm_div_q15(fm_q15 a, fm_q15 b);
 /** $a / b$. */
@@ -23,5 +27,9 @@ fm_q16 fm_div_q16(fm_q16 a, fm_q16 b);
 
 /** $1 / x$; $x = 0$ and $x = +-2^-16$ saturate, 0 to `INT32_MAX`. */
 fm_q16 fm_recip_q16(fm_q16 x);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* FM_DIV_H */

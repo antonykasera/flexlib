@@ -19,6 +19,10 @@
 #include "fnn_types.h"
 #include <stdint.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /** An add layer. fnn_add_init() fills it; the multipliers and shifts mean
  * different things in each rounding mode. */
 typedef struct {
@@ -50,5 +54,9 @@ FNN_Status fnn_add_init(FNN_Add *a, double s1, int32_t z1, double s2,
 /** Add n values of x1 and x2 into y, which may be either input. */
 void fnn_add_s8(const FNN_Add *a, const int8_t *x1, const int8_t *x2,
                 int8_t *y, uint32_t n);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* FNN_ELEM_H */

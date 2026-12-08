@@ -12,6 +12,10 @@
 #ifndef FM_FLOAT_H
 #define FM_FLOAT_H
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /**
  * @name Roots and reciprocals
  * Correctly rounded. With an FPU, fm_sqrtf() and fm_recipf() need the reset
@@ -71,5 +75,9 @@ float fm_exp2f(float x);
 float fm_expf(float x);
 
 /** @} */
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* FM_FLOAT_H */

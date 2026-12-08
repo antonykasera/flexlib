@@ -20,6 +20,10 @@
 #include "fm_fixed.h"
 #include <stdint.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /** State length for ntaps taps and a chunk of `chunk` samples. */
 #define FD_FIR_STATE_LEN(ntaps, chunk) ((ntaps) - 1U + (chunk))
 
@@ -239,5 +243,9 @@ fm_q16 fd_fir_gain_q15(const fm_q15 *h, uint32_t ntaps);
 fm_q16 fd_fir_gain_q31(const fm_q31 *h, uint32_t ntaps);
 
 /** @} */
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* FD_FIR_H */

@@ -16,6 +16,10 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /** Parser result. */
 typedef enum {
   FU_PARSE_OK,     /**< parsed */
@@ -38,5 +42,9 @@ FU_ParseStatus fu_parse_hex32(const char *s, size_t len, uint32_t *out,
  * side of the point may be empty. */
 FU_ParseStatus fu_parse_q16(const char *s, size_t len, int32_t *out,
                             size_t *used);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* FU_PARSE_H */

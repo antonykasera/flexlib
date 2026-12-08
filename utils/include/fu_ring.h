@@ -20,6 +20,10 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /** Byte ring; opaque. */
 typedef struct {
   /** @privatesection */
@@ -123,5 +127,9 @@ bool fu_queue_pop(FU_Queue *q, void *e);
 
 /** Elements waiting. */
 FX_INLINE size_t fu_queue_used(const FU_Queue *q) { return q->head - q->tail; }
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* FU_RING_H */

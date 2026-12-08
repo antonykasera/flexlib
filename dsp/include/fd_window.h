@@ -17,6 +17,10 @@
 #include <stdbool.h>
 #include <stdint.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /**
  * @name Fixed windows
  * @{
@@ -66,5 +70,9 @@ void fd_window_gains_q31(const fm_q31 *w, uint32_t n, fm_q16 *coherent,
                          fm_q16 *power);
 
 /** @} */
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* FD_WINDOW_H */

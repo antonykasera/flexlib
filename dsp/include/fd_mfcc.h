@@ -16,6 +16,10 @@
 #include "fm_fixed.h"
 #include <stdint.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /** A mel filter bank; opaque. */
 typedef struct {
   /** @privatesection */
@@ -71,5 +75,9 @@ FD_Status fd_dct2_init(FD_Dct *d, fm_q31 *c, uint32_t n, uint32_t k);
 
 /** The k outputs in x's format, each exact, rounded once and saturated. */
 void fd_dct2_q31(const FD_Dct *d, const fm_q31 *x, fm_q31 *y);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* FD_MFCC_H */

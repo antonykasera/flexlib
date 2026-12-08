@@ -16,6 +16,10 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /** Start value for fu_crc8_smbus(). */
 #define FU_CRC8_SMBUS_INIT 0x00U
 /** Start value for fu_crc8_maxim(). */
@@ -47,5 +51,9 @@ uint16_t fu_crc16_modbus(uint16_t crc, const void *data, size_t len);
  * XOR 0xFFFFFFFF applied inside, as zlib's `crc32()`. `"123456789"` gives
  * 0xCBF43926. */
 uint32_t fu_crc32(uint32_t crc, const void *data, size_t len);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* FU_CRC_H */

@@ -18,6 +18,10 @@
 #include "fm_fixed.h"
 #include <stdint.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /**
  * @name Transform size
  * @{
@@ -111,5 +115,9 @@ void fd_fft_db_q15(const fd_cq15 *x, int32_t e, fm_q16 *y, uint32_t n);
 void fd_fft_db_q31(const fd_cq31 *x, int32_t e, fm_q16 *y, uint32_t n);
 
 /** @} */
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* FD_FFT_H */

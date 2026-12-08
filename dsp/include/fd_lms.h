@@ -16,6 +16,10 @@
 #include "fm_fixed.h"
 #include <stdint.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /** Weight update. */
 typedef enum {
   FD_LMS_PLAIN, /**< $w += mu e x$ */
@@ -99,5 +103,9 @@ void fd_lms_coefs_q31(FD_LmsQ31 *f, fm_q31 *h);
 void fd_lms_reset_q31(FD_LmsQ31 *f);
 /** q31 form of fd_lms_set_mu_q15(). */
 void fd_lms_set_mu_q31(FD_LmsQ31 *f, fm_q31 mu);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* FD_LMS_H */

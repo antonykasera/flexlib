@@ -19,6 +19,10 @@
 #include "fx_arch.h"
 #include <stdint.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /** @cond */
 /* FNN_RULE_FC is how this build rounds fully connected layers, and FNN_RULE
  * the other layers. */
@@ -121,5 +125,9 @@ FNN_Status fnn_quant_from_scale(double scale, int32_t *mult, int8_t *rsh);
  */
 FNN_Status fnn_quant_from_tflite(int32_t tfl_mult, int32_t tfl_shift,
                                  int32_t *mult, int8_t *rsh);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* FNN_QUANT_H */

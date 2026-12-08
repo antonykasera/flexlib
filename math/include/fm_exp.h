@@ -11,6 +11,10 @@
 
 #include "fm_fixed.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /**
  * @name Logarithms
  * Within 0.501 LSB; $x <= 0$ gives `INT32_MIN`.
@@ -52,5 +56,9 @@ fm_q16 fm_exp_q16(fm_q16 x);
 fm_q16 fm_pow_q16(fm_q16 x, fm_q16 y);
 
 /** @} */
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* FM_EXP_H */

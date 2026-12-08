@@ -9,6 +9,10 @@
 #ifndef FM_QUAT_H
 #define FM_QUAT_H
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /** Quaternion $w + x i + y j + z k$. */
 typedef struct {
   float w; /**< scalar part */
@@ -31,5 +35,9 @@ void fm_quat_rotate(float r[3], const FM_Quat *q, const float v[3]);
  * renormalised; within 2^-22 for a unit q. */
 void fm_quat_integrate(FM_Quat *r, const FM_Quat *q, const float w[3],
                        float dt);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* FM_QUAT_H */

@@ -16,6 +16,10 @@
 #include "fm_fixed.h"
 #include <stdint.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /** Q16.16 controller; opaque. */
 typedef struct {
   /** @privatesection */
@@ -54,5 +58,9 @@ void fm_pid_reset_f32(FM_PidF32 *p, float pv);
  * each within 0.5 ULP + 2^-32 sum of their |terms|. A NaN or inf input gives
  * NaN and leaves the state unchanged. */
 float fm_pid_f32(FM_PidF32 *p, float sp, float pv);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* FM_PID_H */

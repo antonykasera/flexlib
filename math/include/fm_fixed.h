@@ -14,6 +14,10 @@
 #include "fx_arch.h"
 #include <stdint.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /** Q15: $[-1, 1)$ in steps of 2^-15. */
 typedef int16_t fm_q15;
 /** Q31: $[-1, 1)$ in steps of 2^-31. */
@@ -146,5 +150,9 @@ float fm_q31_to_f32(fm_q31 q);
 float fm_q16_to_f32(fm_q16 q);
 
 /** @} */
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* FM_FIXED_H */

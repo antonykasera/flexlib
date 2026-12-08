@@ -18,6 +18,10 @@
 #include "fm_fixed.h"
 #include <stdint.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /**
  * @name Convolution
  * @{
@@ -166,5 +170,9 @@ FD_Status fd_levinson_q31(const fm_q31 *r, uint32_t order, uint32_t ashift,
                           fm_q31 *a, fm_q31 *k, fm_q31 *err);
 
 /** @} */
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* FD_CORR_H */

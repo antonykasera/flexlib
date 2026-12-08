@@ -30,6 +30,7 @@ guide, the API reference and the measured cycles and errors.
 | Component | Version |
 | --- | --- |
 | C compiler | C11, tested with arm-none-eabi-gcc 13 and 16, host gcc and clang |
+| C++ compiler (optional) | C++11 or later to include the headers, tested with arm-none-eabi-g++ 13 and 16, host g++ |
 | CMake (optional) | 3.16 or later |
 | Python (flexnn converter) | 3.10 or later |
 | [flex](https://github.com/antonykasera/STM32F1-HAL) (optional) | 1.1.2 or later |

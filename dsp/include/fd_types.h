@@ -31,8 +31,8 @@ typedef struct {
   float im; /**< imaginary part */
 } fd_cf32;
 
-_Static_assert(sizeof(fd_cq15) == 4U, "fd_cq15 is one word");
-_Static_assert(sizeof(fd_cq31) == 8U, "fd_cq31 is two words");
+FX_STATIC_ASSERT(sizeof(fd_cq15) == 4U, "fd_cq15 is one word");
+FX_STATIC_ASSERT(sizeof(fd_cq31) == 8U, "fd_cq31 is two words");
 
 /** Result of the init and design functions; processing functions return
  * void. */

@@ -12,6 +12,10 @@
 #include "fx_arch.h"
 #include <stdint.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /** xorshift32 (Marsaglia 13/17/5): period 2^32 - 1, weak low bits;
  * opaque. */
 typedef struct {
@@ -90,5 +94,9 @@ FX_INLINE uint32_t fu_xoshiro128_below(FU_Xoshiro128 *r, uint32_t n) {
   }
   return (uint32_t)(m >> 32);
 }
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* FU_RAND_H */

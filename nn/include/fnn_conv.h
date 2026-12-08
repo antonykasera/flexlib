@@ -18,6 +18,10 @@
 #include "fnn_types.h"
 #include <stdint.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /** @name Layer
  * @{ */
 /** A convolution layer. */
@@ -108,5 +112,9 @@ FNN_Status fnn_conv_check(const FNN_Conv *l);
 void fnn_conv_s8(const FNN_Conv *l, const int8_t *x, int8_t *y,
                  int8_t *scratch);
 /** @} */
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* FNN_CONV_H */

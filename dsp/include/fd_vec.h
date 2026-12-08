@@ -18,6 +18,10 @@
 #include "fm_fixed.h"
 #include <stdint.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /**
  * @name Element-wise
  * @{
@@ -254,5 +258,9 @@ void fd_deinterleave_q15(const fd_cq15 *x, fm_q15 *re, fm_q15 *im, uint32_t n);
 void fd_deinterleave_q31(const fd_cq31 *x, fm_q31 *re, fm_q31 *im, uint32_t n);
 
 /** @} */
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* FD_VEC_H */

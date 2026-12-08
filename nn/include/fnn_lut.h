@@ -16,6 +16,10 @@
 #include "fnn_types.h"
 #include <stdint.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /**
  * Fill a table with f, from an input scale and zero point to an output
  * scale and zero point. Each entry is $f(s_x (q - z_x)) / s_y + z_y$ rounded to
@@ -36,5 +40,9 @@ FNN_Status fnn_lut_s8_build(double (*f)(double), double s_x, int32_t z_x,
 /** Map n values through a table; x and y may be the same. The table holds the
  * output for input q at `(uint8_t)q`, the order TFLite uses. */
 void fnn_lut_s8(const int8_t *x, int8_t *y, uint32_t n, const int8_t lut[256]);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* FNN_LUT_H */

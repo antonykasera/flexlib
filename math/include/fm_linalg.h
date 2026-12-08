@@ -14,6 +14,10 @@
 
 #include "fm_fixed.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /**
  * @name q31
  * Rounded to nearest (ties up) and saturated: within 0.5 LSB.
@@ -67,5 +71,9 @@ void fm_mat4_mul_f32(float r[16], const float a[16], const float b[16]);
 void fm_mat4_vec_f32(float r[4], const float m[16], const float v[4]);
 
 /** @} */
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* FM_LINALG_H */

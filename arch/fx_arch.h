@@ -138,6 +138,14 @@
   } while (0)
 #endif
 
+#ifdef __cplusplus
+/** A compile-time assert in C and C++. */
+#define FX_STATIC_ASSERT(cond, msg) static_assert(cond, msg)
+#else
+/** A compile-time assert in C and C++. */
+#define FX_STATIC_ASSERT(cond, msg) _Static_assert(cond, msg)
+#endif
+
 /** @} */
 
 /**

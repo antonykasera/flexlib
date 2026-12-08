@@ -17,6 +17,10 @@
 #include "fnn_types.h"
 #include <stdint.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /** A depthwise convolution layer. */
 typedef struct {
   const int8_t *w;  /**< filter, `[kh][kw][c_out]` */
@@ -58,5 +62,9 @@ void fnn_dwconv_s8(const FNN_DwConv *l, const int8_t *x, int8_t *y);
  */
 void fnn_dwconv_fold_bias_s8(const int8_t *w, uint32_t taps, uint32_t c,
                              const int32_t *b, int32_t zx, int32_t *b_out);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* FNN_DWCONV_H */

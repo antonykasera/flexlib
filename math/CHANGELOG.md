@@ -1,5 +1,9 @@
 # flexmath changelog
 
+## Unreleased
+
+- The headers declare C linkage when compiled as C++.
+
 ## 0.2.6 (2026-12-05)
 
 - `fm_sqrtf` and `fm_recipf` use VSQRT and VDIV on cores with an FPU, with the same results. On a Cortex-M33 `fm_sqrtf` takes 73% fewer cycles.

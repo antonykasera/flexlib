@@ -14,6 +14,10 @@
 #include "fm_fixed.h"
 #include <stdint.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /**
  * @name DC blocker
  * $y = x - x1 + a y1$.
@@ -148,5 +152,9 @@ FX_INLINE int32_t fd_median5(int32_t a, int32_t b, int32_t c, int32_t d,
 #undef FD_SWAP
 
 /** @} */
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* FD_FILT_H */

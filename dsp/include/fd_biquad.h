@@ -19,6 +19,10 @@
 #include "fm_fixed.h"
 #include <stdint.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /** State length for nsec sections. */
 #define FD_BIQUAD_STATE_LEN(nsec) (3U * (nsec) + 2U)
 
@@ -176,5 +180,9 @@ FD_Status fd_biquad_quantize_q15(const FD_BiquadDesign *s, uint32_t nsec,
                                  fm_q15 *c, uint32_t *bshift);
 
 /** @} */
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* FD_BIQUAD_H */

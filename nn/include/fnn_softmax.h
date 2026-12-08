@@ -18,6 +18,10 @@
 #include "fnn_types.h"
 #include <stdint.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /**
  * Fill the table of exponentials softmax uses. Entry d is
  * $2^{31} e^{-beta s d}$ rounded to the nearest integer, ties up, or TFLite's
@@ -50,5 +54,9 @@ void fnn_softmax_s8(const int8_t *x, int8_t *y, uint32_t n,
 /** The index of the largest of n values, n at least 1; the first of equal
  * ones. */
 uint32_t fnn_argmax_s8(const int8_t *x, uint32_t n);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* FNN_SOFTMAX_H */

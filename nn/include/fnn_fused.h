@@ -19,6 +19,10 @@
 #include "fnn_types.h"
 #include <stdint.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /** Scratch bytes fnn_dwpw_s8() needs: kh rows of the input and one row of the
  * depthwise output. */
 #define FNN_DWPW_SCRATCH(kh, w, c_in, c_dw) ((kh) * (w) * (c_in) + (w) * (c_dw))
@@ -77,5 +81,9 @@ FNN_Status fnn_convpool_check(const FNN_Conv *c, const FNN_Pool *p);
  */
 void fnn_convpool_s8(const FNN_Conv *c, const FNN_Pool *p, const int8_t *x,
                      int8_t *y, int8_t *scratch);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* FNN_FUSED_H */

@@ -13,6 +13,10 @@
 
 #include "fm_fixed.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /** $floor(sqrt(x))$, exact. */
 uint32_t fm_isqrt32(uint32_t x);
 /** $floor(sqrt(x))$ of a 64-bit value, exact. */
@@ -27,5 +31,9 @@ fm_q16 fm_sqrt_q16(fm_q16 x);
 
 /** $1 / sqrt(x)$; $x <= 0$ gives `INT32_MAX`. */
 fm_q16 fm_rsqrt_q16(fm_q16 x);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* FM_SQRT_H */
