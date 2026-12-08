@@ -29,7 +29,7 @@ guide, the API reference and the measured cycles and errors.
 
 | Component | Version |
 | --- | --- |
-| C compiler | C11, tested with arm-none-eabi-gcc 13 and 16, host gcc and clang |
+| C compiler | C11 (GCC 10 or later on Arm), tested with arm-none-eabi-gcc 10, 13, 14 and 16, host gcc and clang |
 | C++ compiler (optional) | C++11 or later to include the headers, tested with arm-none-eabi-g++ 13 and 16, host g++ |
 | CMake (optional) | 3.16 or later |
 | Python (flexnn converter) | 3.10 or later |
@@ -93,6 +93,22 @@ FetchContent_MakeAvailable(flexlib)
 
 Compile with `-ffunction-sections -fdata-sections` and link with
 `--gc-sections` to remove unused functions.
+
+### PlatformIO
+
+The registry package builds all four libraries. Build options go in
+`build_flags`, which also apply to the library. The STM32 platform's default
+toolchain is GCC 7, and flexlib needs GCC 10 or later.
+
+```ini
+[env:bluepill]
+platform = ststm32
+board = bluepill_f103c8
+framework = cmsis
+platform_packages = platformio/toolchain-gccarmnoneeabi@~1.140201.0
+lib_deps = antonykasera/flexlib@^0.14.1
+build_flags = -DFU_CRC_SMALL
+```
 
 ### Example
 

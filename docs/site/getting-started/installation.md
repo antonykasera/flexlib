@@ -71,6 +71,25 @@ FetchContent_Declare(flexlib
 FetchContent_MakeAvailable(flexlib)
 ```
 
+## PlatformIO
+
+flexlib is in the PlatformIO registry. Add it to `lib_deps` and put build
+options in `build_flags`, which reach the library's sources too:
+
+```ini
+[env:bluepill]
+platform = ststm32
+board = bluepill_f103c8
+framework = cmsis
+platform_packages = platformio/toolchain-gccarmnoneeabi@~1.140201.0
+lib_deps = antonykasera/flexlib@^@VERSION@
+build_flags = -DFU_CRC_SMALL
+```
+
+The package builds all four libraries. Keep the `platform_packages` line on
+the STM32 platform. Its default toolchain is GCC 7, and flexlib needs GCC 10
+or later. With an older one, the build stops at an `#error` in `fx_arch.h`.
+
 ## Unused functions
 
 `FLEXLIB_SRCS` lists all source files of the libraries you name. To keep the
