@@ -367,7 +367,7 @@ FD_Status fd_fir_design(float *h, uint32_t ntaps, FD_Band band, float f1,
       v = (m == 0.0f ? 1.0f : 0.0f) - (sinc_lp(f2, m) - v);
     }
     h[k] = v * win_value(win, k, ntaps);
-    g += h[k] * fm_cosf(2.0f * PI_F * f0 * m);
+    g += fx_unfusedf(h[k] * fm_cosf(2.0f * PI_F * f0 * m));
   }
   if (!(g > 1e-6f || g < -1e-6f)) {
     return FD_ERR_RANGE;

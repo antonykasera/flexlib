@@ -90,7 +90,7 @@ void fd_onepole_q31(FD_OnePoleQ31 *p, const fm_q31 *x, fm_q31 *y, uint32_t n) {
 static float onepole_coef(float fc) {
   float s = fm_sinf(3.14159265358979f * fc);
   float c = 2.0f * s * s;
-  return fm_sqrtf(c * c + 2.0f * c) - c;
+  return fm_sqrtf(fx_unfusedf(c * c) + fx_unfusedf(2.0f * c)) - c;
 }
 
 fm_q15 fd_onepole_coef_q15(float fc) {

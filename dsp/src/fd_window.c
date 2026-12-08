@@ -127,7 +127,7 @@ typedef enum { KAISER, GAUSS, TUKEY } Param;
 static float bessel_i0(float x) {
   float t = 1.0f, s = 1.0f, h = 0.25f * x * x;
   for (uint32_t m = 1U; m < 200U && t > 1e-9f * s; m++) {
-    t *= h / ((float)m * (float)m);
+    t = fx_unfusedf(t * (h / ((float)m * (float)m)));
     s += t;
   }
   return s;
@@ -141,9 +141,9 @@ static void param(fm_q31 *w31, fm_q15 *w15, uint32_t n, Param kind, float p,
   for (uint32_t k = 0U; k <= d / 2U && k < n; k++) {
     float v = 1.0f;
     if (d != 0U) {
-      float r = (2.0f * (float)k - (float)d) / (float)d; /* -1 .. 0 */
+      float r = ((float)(2U * k) - (float)d) / (float)d; /* -1 .. 0 */
       if (kind == KAISER) {
-        v = bessel_i0(p * fm_sqrtf(1.0f - r * r)) / i0b;
+        v = bessel_i0(p * fm_sqrtf(1.0f - fx_unfusedf(r * r))) / i0b;
       } else if (kind == GAUSS) {
         float z = r / p;
         v = fm_expf(-0.5f * z * z);

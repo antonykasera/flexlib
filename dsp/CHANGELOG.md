@@ -1,5 +1,9 @@
 # flexdsp changelog
 
+## Unreleased
+
+- The design functions, the Kaiser, Gauss and Tukey windows and `fd_onepole_coef_q15` / `fd_onepole_coef_q31` give the same coefficients with `-ffp-contract=fast`, the default of GNU C modes. On cores with an FPU, the compiler fused their multiply-adds and changed the coefficients.
+
 ## 0.8.1 (2026-12-08)
 
 - The headers declare C linkage when compiled as C++. `fd_types.h` failed to compile as C++ because of its C11 static asserts.

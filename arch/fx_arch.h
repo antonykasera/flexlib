@@ -114,6 +114,20 @@
 
 /** @} */
 
+/** @cond */
+/* A volatile store and load rounds x where it stands, which keeps it out of a
+ * fused multiply-add under all -ffp-contract settings. */
+FX_INLINE float fx_unfusedf(float x) {
+  volatile float v = x;
+  return v;
+}
+
+FX_INLINE double fx_unfused(double x) {
+  volatile double v = x;
+  return v;
+}
+/** @endcond */
+
 /**
  * @name Asserts
  * Programmer errors trap. Define `FX_ASSERT_FAIL` to report them instead, or

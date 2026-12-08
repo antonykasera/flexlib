@@ -516,13 +516,15 @@ FIR_LOCAL float win_value(FD_Window win, uint32_t k, uint32_t n) {
     return 1.0f;
   }
   if (win == FD_WIN_BARTLETT) {
-    float r = (2.0f * (float)k - (float)(n - 1U)) / (float)(n - 1U);
+    float r = ((float)(2U * k) - (float)(n - 1U)) / (float)(n - 1U);
     return 1.0f - (r < 0.0f ? -r : r);
   }
   float t = 2.0f * PI_F * (float)k / (float)(n - 1U);
   const float *c = a[win];
-  return c[0] - c[1] * fm_cosf(t) + c[2] * fm_cosf(2.0f * t) -
-         c[3] * fm_cosf(3.0f * t) + c[4] * fm_cosf(4.0f * t);
+  return c[0] - fx_unfusedf(c[1] * fm_cosf(t)) +
+         fx_unfusedf(c[2] * fm_cosf(2.0f * t)) -
+         fx_unfusedf(c[3] * fm_cosf(3.0f * t)) +
+         fx_unfusedf(c[4] * fm_cosf(4.0f * t));
 }
 
 #endif /* FD_FIR_CORE_H */

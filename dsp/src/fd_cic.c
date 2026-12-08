@@ -230,7 +230,7 @@ FD_Status fd_cic_comp_design(float *h, uint32_t ntaps, uint32_t order,
         }
       }
       float wgt = i == 0U || i == steps ? 0.5f : 1.0f; /* trapezoid */
-      acc += wgt * d * fm_cosf(2.0f * PI_F * f * m);
+      acc += fx_unfusedf(wgt * d * fm_cosf(2.0f * PI_F * f * m));
     }
     h[k] = 2.0f * acc * df * win_value(win, k, ntaps);
     sum += h[k];

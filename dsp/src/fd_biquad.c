@@ -556,7 +556,7 @@ FD_Status fd_biquad_design(FD_BiquadDesign *d, FD_BiquadType type, float f0,
     ap = al / A;
   }
   p0 = 1.0f + ap;
-  q1 = 2.0f * omc + 2.0f * ap;
+  q1 = fx_unfusedf(2.0f * omc) + fx_unfusedf(2.0f * ap);
   q2 = 2.0f * ap;
   switch (type) {
   case FD_BQ_LOWPASS:
@@ -577,9 +577,9 @@ FD_Status fd_biquad_design(FD_BiquadDesign *d, FD_BiquadType type, float f0,
     b1 = -2.0f * cs;
     break;
   case FD_BQ_PEAK:
-    b0 = 1.0f + al * A;
+    b0 = 1.0f + fx_unfusedf(al * A);
     b1 = -2.0f * cs;
-    b2 = 1.0f - al * A;
+    b2 = 1.0f - fx_unfusedf(al * A);
     break;
   case FD_BQ_ALLPASS:
     b0 = 1.0f - al;
@@ -589,18 +589,19 @@ FD_Status fd_biquad_design(FD_BiquadDesign *d, FD_BiquadType type, float f0,
   default: { /* shelves */
     const float sa = 2.0f * fm_sqrtf(A) * al;
     const float pp = A + 1.0f, mm = A - 1.0f;
+    const float mc = fx_unfusedf(mm * cs), pc = fx_unfusedf(pp * cs);
     if (type == FD_BQ_LOWSHELF) {
-      b0 = A * (pp - mm * cs + sa);
-      b1 = 2.0f * A * (mm - pp * cs);
-      b2 = A * (pp - mm * cs - sa);
-      p0 = pp + mm * cs + sa;
-      q1 = 4.0f * omc + 2.0f * sa;
+      b0 = A * (pp - mc + sa);
+      b1 = 2.0f * A * (mm - pc);
+      b2 = A * (pp - mc - sa);
+      p0 = pp + mc + sa;
+      q1 = fx_unfusedf(4.0f * omc) + fx_unfusedf(2.0f * sa);
     } else {
-      b0 = A * (pp + mm * cs + sa);
-      b1 = -2.0f * A * (mm + pp * cs);
-      b2 = A * (pp + mm * cs - sa);
-      p0 = pp - mm * cs + sa;
-      q1 = 4.0f * A * omc + 2.0f * sa;
+      b0 = A * (pp + mc + sa);
+      b1 = -2.0f * A * (mm + pc);
+      b2 = A * (pp + mc - sa);
+      p0 = pp - mc + sa;
+      q1 = fx_unfusedf(4.0f * A * omc) + fx_unfusedf(2.0f * sa);
     }
     q2 = 2.0f * sa;
     break;
