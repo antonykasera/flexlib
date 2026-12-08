@@ -1,7 +1,7 @@
 # Testing
 
-`make` runs the host tests, the Cortex-M0+ / M3 / M4 / M7 / M33 builds, the lint pass and
-the disassembly checks. CI runs them with GCC 13, and the host tests again
+`make` runs the host tests, the Cortex-M0+ / M3 / M4 / M7 / M33 builds, the lint pass,
+the disassembly checks and the C++ check. CI runs them with GCC 13, and the host tests again
 with clang.
 
 Make runs on all cores unless `-j` is given, and keeps the objects of previous
@@ -14,7 +14,7 @@ failing runner prints it.
 
 | command | what it does |
 | --- | --- |
-| `make` | host tests, cross builds, lint, asm-audit (`make help` lists the targets) |
+| `make` | host tests, cross builds, lint, asm-audit, cxx-check (`make help` lists the targets) |
 | `make host-test [HOST_CC=clang]` | host tests with ASan and UBSan |
 | `make exhaustive` | all 2^32 inputs of the 32-bit functions where feasible (~14 min) |
 | `make exhaustive-slow` | the same for text formatting and the float block conversions (~15 min) |
@@ -26,6 +26,7 @@ failing runner prints it.
 | `make deps` | fetches the submodules the bench needs |
 | `make dist`, `make consumer` | the release archive, and a blank project built against it |
 | `make cmake-check` | a CMake project builds against the archive, on the host and for the Cortex-M3 |
+| `make cxx-check` | the headers compiled as C++11 and C++20, and a C++ program linked against the C libraries |
 | `make nn-check` | flexnn and its converter against the TFLite interpreter's reference kernels, on models written without TensorFlow and on the ones in `test/nn/models/` (needs uv) |
 | `python3 test/nn/gen_models.py` | rewrites `test/nn/models/` with TensorFlow's own converter (needs TensorFlow) |
 | `make nn-oldest` | the converter's `--check` on Python 3.10, the oldest the README states (needs uv) |

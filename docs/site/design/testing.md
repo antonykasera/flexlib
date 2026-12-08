@@ -75,6 +75,10 @@ The host tests run again with `FX_EMULATE_DSP` and `FX_EMULATE_FPU`.
 `FX_EMULATE_FPU` runs the FPU paths in the host's float arithmetic. The
 DSP-extension paths must give the same results as the Cortex-M3 code.
 
+`make cxx-check` compiles the public headers as C++11 and C++20 for the same
+cores. A C++ program then takes the address of all functions they declare
+and links against the C build. A header without C linkage fails that link.
+
 A disassembly check reads the compiled Cortex-M code. It fails when a
 function calls soft float or library division where it should not, or misses
 the instructions it should use.
