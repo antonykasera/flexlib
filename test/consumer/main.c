@@ -74,7 +74,8 @@ static void transform(void) {
 }
 
 #if defined(__arm__)
-void SystemInit(void) {}
+/* PlatformIO's CMSIS framework defines SystemInit too. */
+__attribute__((weak)) void SystemInit(void) {}
 
 int main(void) {
   for (;;) {

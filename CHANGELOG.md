@@ -6,6 +6,7 @@ Repository releases. Per library: [utils/CHANGELOG.md](utils/CHANGELOG.md),
 
 ## Unreleased
 
+- flexlib is a PlatformIO package, described by `library.json`.
 - Builds with GCC older than 10 on Arm stop at an `#error`. They failed at link, because the older `arm_acle.h` lacks `__ssat` and the DSP intrinsics.
 
 ## v0.14.1 (2026-12-08)

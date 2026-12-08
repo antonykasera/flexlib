@@ -5,7 +5,7 @@
 DIST_NAME  = flexlib-$(FLEXLIB_VERSION)
 DIST       = $(BUILD)/dist/$(DIST_NAME).tar.gz
 DIST_FILES = LICENSE NOTICE README.md CHANGELOG.md flexlib.mk flexutils.mk flexmath.mk \
-             flexdsp.mk flexnn.mk CMakeLists.txt \
+             flexdsp.mk flexnn.mk CMakeLists.txt library.json \
              $(wildcard arch/*.h utils/*.md utils/include/*.h utils/src/*.[ch] \
                         math/*.md math/include/*.h math/src/*.[ch] \
                         dsp/*.md dsp/include/*.h dsp/src/*.[ch] \
@@ -22,6 +22,8 @@ deps:
 		third_party/cmsis-nn
 
 dist:
+	@grep -q '"version": "$(FLEXLIB_VERSION)"' library.json || \
+	  { echo "library.json: the version is not $(FLEXLIB_VERSION)"; exit 1; }
 	@mkdir -p $(BUILD)/dist
 	tar --sort=name --owner=0 --group=0 --numeric-owner \
 		--transform 's,^,flexlib/,' -cf - $(DIST_FILES) | gzip -n > $(DIST)
