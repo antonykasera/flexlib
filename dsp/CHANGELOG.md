@@ -3,6 +3,7 @@
 ## Unreleased
 
 - The design functions, the Kaiser, Gauss and Tukey windows and `fd_onepole_coef_q15` / `fd_onepole_coef_q31` give the same coefficients with `-ffp-contract=fast`, the default of GNU C modes. On cores with an FPU, the compiler fused their multiply-adds and changed the coefficients.
+- `FD_ERR_GAIN` is removed, because the FIR filters and biquads pick a wider sum instead of failing on a large gain. `FD_ERR_UNSTABLE` and `FD_ERR_RANGE` keep their values.
 
 ## 0.8.1 (2026-12-08)
 

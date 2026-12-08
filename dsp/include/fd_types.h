@@ -37,10 +37,9 @@ FX_STATIC_ASSERT(sizeof(fd_cq31) == 8U, "fd_cq31 is two words");
 /** Result of the init and design functions; processing functions return
  * void. */
 typedef enum {
-  FD_OK = 0,       /**< done */
-  FD_ERR_GAIN,     /**< the coefficients' gain exceeds the kernel's headroom */
-  FD_ERR_UNSTABLE, /**< quantised poles on or outside the unit circle */
-  FD_ERR_RANGE,    /**< a parameter outside its stated range */
+  FD_OK = 0,           /**< done */
+  FD_ERR_UNSTABLE = 2, /**< quantised poles on or outside the unit circle */
+  FD_ERR_RANGE = 3,    /**< a parameter outside its stated range */
 } FD_Status;
 
 /** Filter band for the design functions. */
