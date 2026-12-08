@@ -110,6 +110,25 @@ lib_deps = antonykasera/flexlib@^0.14.1
 build_flags = -DFU_CRC_SMALL
 ```
 
+### Zephyr
+
+The repository is a Zephyr module. List it in the application's `west.yml`
+and enable it in `prj.conf`. The `CONFIG_FLEXLIB_*` options pick the libraries
+and set the build options. flexlib selects a full C library.
+
+```yaml
+manifest:
+  projects:
+    - name: flexlib
+      url: https://github.com/antonykasera/flexlib
+      revision: v0.14.1
+      path: modules/lib/flexlib
+```
+
+```
+CONFIG_FLEXLIB=y
+```
+
 ### Example
 
 ```c

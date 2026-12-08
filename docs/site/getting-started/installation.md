@@ -90,6 +90,33 @@ The package builds all four libraries. Keep the `platform_packages` line on
 the STM32 platform. Its default toolchain is GCC 7, and flexlib needs GCC 10
 or later. With an older one, the build stops at an `#error` in `fx_arch.h`.
 
+## Zephyr
+
+flexlib is a Zephyr module. Add it to your application's `west.yml` and run
+`west update`:
+
+```yaml
+manifest:
+  projects:
+    - name: flexlib
+      url: https://github.com/antonykasera/flexlib
+      revision: v@VERSION@
+      path: modules/lib/flexlib
+```
+
+Then enable it in `prj.conf`:
+
+```
+CONFIG_FLEXLIB=y
+```
+
+All four libraries are on by default. The `CONFIG_FLEXLIB_*` options pick the
+libraries and set the [build options](configuration.md), such as
+`CONFIG_FLEXLIB_FFT_MAX` for `FD_FFT_MAX`.
+
+flexnn's setup functions call `frexp` and `ldexp`, which Zephyr's minimal C
+library lacks. flexlib therefore selects a full one, picolibc or newlib.
+
 ## Unused functions
 
 `FLEXLIB_SRCS` lists all source files of the libraries you name. To keep the
