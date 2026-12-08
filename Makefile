@@ -32,7 +32,7 @@ M33_FLAGS = -mcpu=cortex-m33 -mthumb -mfloat-abi=hard -mfpu=fpv5-sp-d16
 
 all: check
 
-check: host-test cross lint asm-audit cxx-check
+check: host-test cross lint asm-audit cxx-check contract-check
 
 include mk/host.mk
 include mk/accuracy.mk
@@ -47,7 +47,7 @@ include mk/cmake.mk
 include mk/nn.mk
 
 help:
-	@echo "make [check]         host-test, cross, lint, asm-audit, cxx-check"
+	@echo "make [check]         host-test, cross, lint, asm-audit, cxx-check, contract-check"
 	@echo "make host-test       host tests, ASan + UBSan (HOST_CC=clang for the other compiler)"
 	@echo "make exhaustive      all 32-bit inputs (exhaustive-slow: the text checks, ~13 min)"
 	@echo "make accuracy        flexmath, flexdsp and CMSIS-DSP errors -> docs/accuracy.md"
@@ -55,6 +55,7 @@ help:
 	@echo "make lint            -Wpedantic on all sources, each header on its own"
 	@echo "make asm-audit       the M3 / M4 disassembly against test/asm/audit*.txt"
 	@echo "make cxx-check       the headers as C++11 and C++20, and a C++ link"
+	@echo "make contract-check  the M7 / M33 code unchanged by -ffp-contract=fast"
 	@echo "make docs-check      Doxygen over the documented headers, warnings as errors"
 	@echo "make size            flash / RAM per library object (M3, -O2)"
 	@echo "make golden          bench hashes on the host -> bench/core/golden.c"

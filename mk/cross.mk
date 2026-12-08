@@ -24,6 +24,21 @@ $(eval $(call CROSS_RULE,m33,$(M33_FLAGS)))
 
 cross: $(CROSS_OBJS) $(NOASSERT_OBJS) $(MORE_OBJS)
 
+# GNU C modes default to -ffp-contract=fast, which fuses a product into the
+# add after it. The library's code must come out the same either way.
+CONTRACT_OBJS = $(foreach c,m7 m33,$(patsubst %.c,$(BUILD)/cross/$(c)-fast/%.o,$(LIB_SRCS)))
+$(eval $(call CROSS_RULE,m7-fast,$(M7_FLAGS) -ffp-contract=fast))
+$(eval $(call CROSS_RULE,m33-fast,$(M33_FLAGS) -ffp-contract=fast))
+
+contract-check: $(CONTRACT_OBJS) $(subst -fast/,/,$(CONTRACT_OBJS))
+	@for o in $(CONTRACT_OBJS); do \
+	  b=$$(echo $$o | sed 's|-fast/|/|'); \
+	  $(ARM_OBJDUMP) -d $$o | sed 1,3d > $$o.dis; \
+	  $(ARM_OBJDUMP) -d $$b | sed 1,3d > $$o.base.dis; \
+	  cmp -s $$o.dis $$o.base.dis || { echo "$$b: code changes with -ffp-contract=fast"; exit 1; }; \
+	done
+	@echo "contract-check: $(words $(CONTRACT_OBJS)) objects unchanged by -ffp-contract=fast"
+
 # disassembly checks: M3 objects (audit.txt), M4 DSP-extension paths (audit_m4.txt)
 asm-audit: $(M3_OBJS) $(M4_OBJS)
 	$(PYTHON) tools/asm_audit.py --objdump $(ARM_OBJDUMP) --spec test/asm/audit.txt \
@@ -36,6 +51,6 @@ size: $(M3_OBJS)
 	@objs="$(filter-out $(BUILD)/cross/m3/test/%,$^)"; \
 	if [ -n "$$objs" ]; then $(ARM_SIZE) -t $$objs; else echo "no library objects yet"; fi
 
--include $(CROSS_OBJS:.o=.d) $(NOASSERT_OBJS:.o=.d) $(MORE_OBJS:.o=.d)
+-include $(CROSS_OBJS:.o=.d) $(NOASSERT_OBJS:.o=.d) $(MORE_OBJS:.o=.d) $(CONTRACT_OBJS:.o=.d)
 
-.PHONY: cross asm-audit size
+.PHONY: cross asm-audit size contract-check

@@ -78,6 +78,9 @@ jobs:
       - name: asm-audit
         run: make asm-audit
 
+      - name: Code unchanged by -ffp-contract=fast (M7, M33)
+        run: make contract-check
+
       - name: API docs (Doxygen, warnings as errors)
         run: make docs-check
 
