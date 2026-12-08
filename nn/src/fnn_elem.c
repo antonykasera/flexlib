@@ -59,7 +59,7 @@ FNN_Status fnn_add_init(FNN_Add *a, double s1, int32_t z1, double s2,
   int32_t *msmall = s1 > s2 ? &a->m[1] : &a->m[0];
   (void)fnn_quant_from_scale(m1 > m2 ? m1 : m2, mbig, &r[0]);
   double small = (m1 > m2 ? m2 : m1) * pow2(32 + r[0]);
-  *msmall = (int32_t)(int64_t)(small + 0.5);
+  *msmall = (int32_t)(int64_t)(fx_unfused(small) + 0.5);
   if (r[0] > 22) {
     /* Every sum is then under half a step, and rounds to 0. */
     a->m[0] = a->m[1] = 0;
