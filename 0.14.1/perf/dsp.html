@@ -1,0 +1,3449 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>flexdsp on the STM32F103 | flexlib</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=fd345fa6" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../_static/documentation_options.js?v=49218dbd"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=529101c1"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'perf/dsp';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://antonykasera.github.io/flexlib/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.14.1';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="flexnn on the STM32F103" href="nn.html" />
+    <link rel="prev" title="flexmath on the STM32F103" href="math.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.14.1" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">flexlib</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../quickref/index.html">
+    Quick reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Performance and accuracy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../design/index.html">
+    Design notes
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/antonykasera/flexlib" title="Repository" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">Repository</span></a>
+        </li>
+</ul></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../quickref/index.html">
+    Quick reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Performance and accuracy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../design/index.html">
+    Design notes
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/antonykasera/flexlib" title="Repository" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">Repository</span></a>
+        </li>
+</ul></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="utils.html">flexutils on the STM32F103</a></li>
+<li class="toctree-l1"><a class="reference internal" href="math.html">flexmath on the STM32F103</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">flexdsp on the STM32F103</a></li>
+<li class="toctree-l1"><a class="reference internal" href="nn.html">flexnn on the STM32F103</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="h562/index.html">STM32H562</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="h562/utils.html">flexutils on the STM32H562</a></li>
+<li class="toctree-l2"><a class="reference internal" href="h562/math.html">flexmath on the STM32H562</a></li>
+<li class="toctree-l2"><a class="reference internal" href="h562/dsp.html">flexdsp on the STM32H562</a></li>
+<li class="toctree-l2"><a class="reference internal" href="h562/nn.html">flexnn on the STM32H562</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none"></div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="flexdsp-on-the-stm32f103">
+<h1>flexdsp on the STM32F103<a class="headerlink" href="#flexdsp-on-the-stm32f103" title="Link to this heading">#</a></h1>
+<section id="vectors">
+<h2>Vectors<a class="headerlink" href="#vectors" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="../api/dsp/fd_vec.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">fd_vec.h</span></code></span></a></p>
+<div class="pst-scrollable-table-container"><table class="fl-bench table">
+<thead>
+<tr class="row-odd"><th class="head"><p>case</p></th>
+<th class="head"><p>impl</p></th>
+<th class="head text-right"><p>min</p></th>
+<th class="head text-right"><p>median</p></th>
+<th class="head text-right"><p>max</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_add_q15</span></code>, 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>516</p></td>
+<td class="text-right"><p>516</p></td>
+<td class="text-right"><p>516</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_add_q31</span></code>, 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>595</p></td>
+<td class="text-right"><p>595</p></td>
+<td class="text-right"><p>595</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_mul_q15</span></code>, 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>611</p></td>
+<td class="text-right"><p>611</p></td>
+<td class="text-right"><p>611</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_mul_q31</span></code>, 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>1331</p></td>
+<td class="text-right"><p>1331</p></td>
+<td class="text-right"><p>1331</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_scale_q15</span></code>, 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>590</p></td>
+<td class="text-right"><p>590</p></td>
+<td class="text-right"><p>590</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_scale_q31</span></code>, 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>1270</p></td>
+<td class="text-right"><p>1280</p></td>
+<td class="text-right"><p>1293</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_shift_q15</span></code> -3, 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>521</p></td>
+<td class="text-right"><p>521</p></td>
+<td class="text-right"><p>521</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_offset_q15</span></code>, 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>413</p></td>
+<td class="text-right"><p>413</p></td>
+<td class="text-right"><p>413</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_negate_q15</span></code>, 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>410</p></td>
+<td class="text-right"><p>410</p></td>
+<td class="text-right"><p>410</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_abs_q15</span></code>, 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>585</p></td>
+<td class="text-right"><p>585</p></td>
+<td class="text-right"><p>585</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_clip_q15</span></code>, 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>571</p></td>
+<td class="text-right"><p>576</p></td>
+<td class="text-right"><p>582</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_fill_q15</span></code>, 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>144</p></td>
+<td class="text-right"><p>144</p></td>
+<td class="text-right"><p>144</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_copy_q15</span></code>, 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>214</p></td>
+<td class="text-right"><p>214</p></td>
+<td class="text-right"><p>214</p></td>
+</tr>
+<tr class="row-odd"><td><p>memcpy 128 B</p></td>
+<td><p>newlib</p></td>
+<td class="text-right"><p>918</p></td>
+<td class="text-right"><p>918</p></td>
+<td class="text-right"><p>918</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_q31_to_q15</span></code>, 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>431</p></td>
+<td class="text-right"><p>431</p></td>
+<td class="text-right"><p>431</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_q15_to_f32</span></code>, 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>1401</p></td>
+<td class="text-right"><p>1401</p></td>
+<td class="text-right"><p>1401</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_f32_to_q15</span></code>, 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>2359</p></td>
+<td class="text-right"><p>2359</p></td>
+<td class="text-right"><p>2359</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_db_q15</span></code>, 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>3651</p></td>
+<td class="text-right"><p>3963</p></td>
+<td class="text-right"><p>4195</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_sum_q15</span></code>, 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>318</p></td>
+<td class="text-right"><p>318</p></td>
+<td class="text-right"><p>318</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_mean_q15</span></code>, 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>351</p></td>
+<td class="text-right"><p>352</p></td>
+<td class="text-right"><p>352</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_dot_q15</span></code>, 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>647</p></td>
+<td class="text-right"><p>654</p></td>
+<td class="text-right"><p>661</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_dot_q31</span></code>, 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>1278</p></td>
+<td class="text-right"><p>1284</p></td>
+<td class="text-right"><p>1292</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_power_q15</span></code>, 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>534</p></td>
+<td class="text-right"><p>546</p></td>
+<td class="text-right"><p>562</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_power_q31</span></code>, 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>1199</p></td>
+<td class="text-right"><p>1205</p></td>
+<td class="text-right"><p>1213</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_rms_q15</span></code>, 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>853</p></td>
+<td class="text-right"><p>865</p></td>
+<td class="text-right"><p>881</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_rms_q31</span></code>, 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>1552</p></td>
+<td class="text-right"><p>1592</p></td>
+<td class="text-right"><p>1600</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_var_q15</span></code>, 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>1351</p></td>
+<td class="text-right"><p>1362</p></td>
+<td class="text-right"><p>1376</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_std_q15</span></code>, 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>1365</p></td>
+<td class="text-right"><p>1411</p></td>
+<td class="text-right"><p>1428</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_std_q31</span></code>, 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>2247</p></td>
+<td class="text-right"><p>2291</p></td>
+<td class="text-right"><p>2299</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_max_q15</span></code>, 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>559</p></td>
+<td class="text-right"><p>559</p></td>
+<td class="text-right"><p>559</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_absmax_q15</span></code>, 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>850</p></td>
+<td class="text-right"><p>850</p></td>
+<td class="text-right"><p>850</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_cmul_q15</span></code>, 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>1712</p></td>
+<td class="text-right"><p>1712</p></td>
+<td class="text-right"><p>1712</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_cmul_q31</span></code>, 32</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>2145</p></td>
+<td class="text-right"><p>2150</p></td>
+<td class="text-right"><p>2153</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_cmag_q15</span></code>, 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>3326</p></td>
+<td class="text-right"><p>3331</p></td>
+<td class="text-right"><p>3334</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_cmag_q31</span></code>, 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>7376</p></td>
+<td class="text-right"><p>7384</p></td>
+<td class="text-right"><p>7389</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_cmag2_q15</span></code>, 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>718</p></td>
+<td class="text-right"><p>718</p></td>
+<td class="text-right"><p>718</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_cdot_q15</span></code>, 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>1800</p></td>
+<td class="text-right"><p>1806</p></td>
+<td class="text-right"><p>1810</p></td>
+</tr>
+<tr class="row-odd"><td><p>arm_add_q15, 64</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>539</p></td>
+<td class="text-right"><p>539</p></td>
+<td class="text-right"><p>539</p></td>
+</tr>
+<tr class="row-even"><td><p>arm_add_q31, 64</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>1120</p></td>
+<td class="text-right"><p>1137</p></td>
+<td class="text-right"><p>1155</p></td>
+</tr>
+<tr class="row-odd"><td><p>arm_mult_q15, 64</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>667</p></td>
+<td class="text-right"><p>667</p></td>
+<td class="text-right"><p>667</p></td>
+</tr>
+<tr class="row-even"><td><p>arm_mult_q31, 64</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>843</p></td>
+<td class="text-right"><p>843</p></td>
+<td class="text-right"><p>843</p></td>
+</tr>
+<tr class="row-odd"><td><p>arm_scale_q15, 64</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>510</p></td>
+<td class="text-right"><p>510</p></td>
+<td class="text-right"><p>510</p></td>
+</tr>
+<tr class="row-even"><td><p>arm_scale_q31, 64</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>983</p></td>
+<td class="text-right"><p>986</p></td>
+<td class="text-right"><p>990</p></td>
+</tr>
+<tr class="row-odd"><td><p>arm_shift_q15 -3, 64</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>380</p></td>
+<td class="text-right"><p>380</p></td>
+<td class="text-right"><p>380</p></td>
+</tr>
+<tr class="row-even"><td><p>arm_offset_q15, 64</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>452</p></td>
+<td class="text-right"><p>452</p></td>
+<td class="text-right"><p>452</p></td>
+</tr>
+<tr class="row-odd"><td><p>arm_negate_q15, 64</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>562</p></td>
+<td class="text-right"><p>562</p></td>
+<td class="text-right"><p>562</p></td>
+</tr>
+<tr class="row-even"><td><p>arm_abs_q15, 64</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>607</p></td>
+<td class="text-right"><p>619</p></td>
+<td class="text-right"><p>635</p></td>
+</tr>
+<tr class="row-odd"><td><p>arm_clip_q15, 64</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>688</p></td>
+<td class="text-right"><p>692</p></td>
+<td class="text-right"><p>698</p></td>
+</tr>
+<tr class="row-even"><td><p>arm_fill_q15, 64</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>138</p></td>
+<td class="text-right"><p>138</p></td>
+<td class="text-right"><p>138</p></td>
+</tr>
+<tr class="row-odd"><td><p>arm_copy_q15, 64</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>231</p></td>
+<td class="text-right"><p>231</p></td>
+<td class="text-right"><p>231</p></td>
+</tr>
+<tr class="row-even"><td><p>arm_q31_to_q15, 64</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>365</p></td>
+<td class="text-right"><p>365</p></td>
+<td class="text-right"><p>365</p></td>
+</tr>
+<tr class="row-odd"><td><p>arm_q15_to_float, 64</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>4051</p></td>
+<td class="text-right"><p>4051</p></td>
+<td class="text-right"><p>4051</p></td>
+</tr>
+<tr class="row-even"><td><p>arm_float_to_q15, 64</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>3283</p></td>
+<td class="text-right"><p>3283</p></td>
+<td class="text-right"><p>3283</p></td>
+</tr>
+<tr class="row-odd"><td><p>arm_mean_q15, 64</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>265</p></td>
+<td class="text-right"><p>266</p></td>
+<td class="text-right"><p>266</p></td>
+</tr>
+<tr class="row-even"><td><p>arm_dot_prod_q15, 64</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>663</p></td>
+<td class="text-right"><p>670</p></td>
+<td class="text-right"><p>677</p></td>
+</tr>
+<tr class="row-odd"><td><p>arm_dot_prod_q31, 64</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>914</p></td>
+<td class="text-right"><p>914</p></td>
+<td class="text-right"><p>914</p></td>
+</tr>
+<tr class="row-even"><td><p>arm_power_q15, 64</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>505</p></td>
+<td class="text-right"><p>517</p></td>
+<td class="text-right"><p>533</p></td>
+</tr>
+<tr class="row-odd"><td><p>arm_power_q31, 64</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>817</p></td>
+<td class="text-right"><p>817</p></td>
+<td class="text-right"><p>817</p></td>
+</tr>
+<tr class="row-even"><td><p>arm_rms_q15, 64</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>696</p></td>
+<td class="text-right"><p>708</p></td>
+<td class="text-right"><p>724</p></td>
+</tr>
+<tr class="row-odd"><td><p>arm_rms_q31, 64</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>958</p></td>
+<td class="text-right"><p>961</p></td>
+<td class="text-right"><p>964</p></td>
+</tr>
+<tr class="row-even"><td><p>arm_var_q15, 64</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>828</p></td>
+<td class="text-right"><p>838</p></td>
+<td class="text-right"><p>853</p></td>
+</tr>
+<tr class="row-odd"><td><p>arm_std_q15, 64</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>906</p></td>
+<td class="text-right"><p>916</p></td>
+<td class="text-right"><p>931</p></td>
+</tr>
+<tr class="row-even"><td><p>arm_max_q15, 64</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>530</p></td>
+<td class="text-right"><p>530</p></td>
+<td class="text-right"><p>530</p></td>
+</tr>
+<tr class="row-odd"><td><p>arm_absmax_q15, 64</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>1085</p></td>
+<td class="text-right"><p>1097</p></td>
+<td class="text-right"><p>1113</p></td>
+</tr>
+<tr class="row-even"><td><p>arm_cmplx_mult_cmplx_q15, 64</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>1300</p></td>
+<td class="text-right"><p>1300</p></td>
+<td class="text-right"><p>1300</p></td>
+</tr>
+<tr class="row-odd"><td><p>arm_cmplx_mult_cmplx_q31, 32</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>1167</p></td>
+<td class="text-right"><p>1167</p></td>
+<td class="text-right"><p>1167</p></td>
+</tr>
+<tr class="row-even"><td><p>arm_cmplx_mag_q15, 64</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>8601</p></td>
+<td class="text-right"><p>8612</p></td>
+<td class="text-right"><p>8618</p></td>
+</tr>
+<tr class="row-odd"><td><p>arm_cmplx_mag_q31, 64</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>8840</p></td>
+<td class="text-right"><p>8848</p></td>
+<td class="text-right"><p>8861</p></td>
+</tr>
+<tr class="row-even"><td><p>arm_cmplx_mag_squared_q15, 64</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>934</p></td>
+<td class="text-right"><p>958</p></td>
+<td class="text-right"><p>970</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_dot_f32</span></code>, 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>4502</p></td>
+<td class="text-right"><p>4504</p></td>
+<td class="text-right"><p>4508</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_power_f32</span></code>, 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>3910</p></td>
+<td class="text-right"><p>3911</p></td>
+<td class="text-right"><p>3912</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_sum_f32</span></code>, 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>3593</p></td>
+<td class="text-right"><p>3597</p></td>
+<td class="text-right"><p>3607</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_mean_f32</span></code>, 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>3789</p></td>
+<td class="text-right"><p>3799</p></td>
+<td class="text-right"><p>3816</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_rms_f32</span></code>, 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>4175</p></td>
+<td class="text-right"><p>4176</p></td>
+<td class="text-right"><p>4180</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_add_f32</span></code>, 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>4099</p></td>
+<td class="text-right"><p>4121</p></td>
+<td class="text-right"><p>4138</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_mul_f32</span></code>, 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>2861</p></td>
+<td class="text-right"><p>2861</p></td>
+<td class="text-right"><p>2861</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_abs_f32</span></code>, 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>410</p></td>
+<td class="text-right"><p>410</p></td>
+<td class="text-right"><p>410</p></td>
+</tr>
+<tr class="row-odd"><td><p>arm_dot_prod_f32, 64</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>6363</p></td>
+<td class="text-right"><p>6427</p></td>
+<td class="text-right"><p>6528</p></td>
+</tr>
+<tr class="row-even"><td><p>arm_power_f32, 64</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>6318</p></td>
+<td class="text-right"><p>6318</p></td>
+<td class="text-right"><p>6326</p></td>
+</tr>
+<tr class="row-odd"><td><p>arm_mean_f32, 64</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>3801</p></td>
+<td class="text-right"><p>3896</p></td>
+<td class="text-right"><p>3938</p></td>
+</tr>
+<tr class="row-even"><td><p>arm_rms_f32, 64</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>7033</p></td>
+<td class="text-right"><p>7033</p></td>
+<td class="text-right"><p>7041</p></td>
+</tr>
+<tr class="row-odd"><td><p>arm_add_f32, 64</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>4098</p></td>
+<td class="text-right"><p>4120</p></td>
+<td class="text-right"><p>4137</p></td>
+</tr>
+<tr class="row-even"><td><p>arm_mult_f32, 64</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>2860</p></td>
+<td class="text-right"><p>2860</p></td>
+<td class="text-right"><p>2860</p></td>
+</tr>
+<tr class="row-odd"><td><p>arm_abs_f32, 64</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>404</p></td>
+<td class="text-right"><p>404</p></td>
+<td class="text-right"><p>404</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="fir-filters">
+<h2>FIR filters<a class="headerlink" href="#fir-filters" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="../api/dsp/fd_fir.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">fd_fir.h</span></code></span></a></p>
+<div class="pst-scrollable-table-container"><table class="fl-bench table">
+<thead>
+<tr class="row-odd"><th class="head"><p>case</p></th>
+<th class="head"><p>impl</p></th>
+<th class="head text-right"><p>min</p></th>
+<th class="head text-right"><p>median</p></th>
+<th class="head text-right"><p>max</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_fir_q15</span></code>, 32 taps x 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>8078</p></td>
+<td class="text-right"><p>8078</p></td>
+<td class="text-right"><p>8078</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_fir_q15</span></code>, gain 2 or more (64-bit)</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>17741</p></td>
+<td class="text-right"><p>18134</p></td>
+<td class="text-right"><p>18334</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_fir_q31</span></code>, 32 taps x 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>17755</p></td>
+<td class="text-right"><p>17836</p></td>
+<td class="text-right"><p>17888</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_fir_decim_q15</span></code> by 4, 32 taps x 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>3686</p></td>
+<td class="text-right"><p>3686</p></td>
+<td class="text-right"><p>3686</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_fir_interp_q15</span></code> by 4, 32 taps x 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>12522</p></td>
+<td class="text-right"><p>12522</p></td>
+<td class="text-right"><p>12522</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_fir_sample_q15</span></code>, 32 taps</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>453</p></td>
+<td class="text-right"><p>453</p></td>
+<td class="text-right"><p>453</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_fir_design</span></code> + quantize, 32 taps</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>67448</p></td>
+<td class="text-right"><p>67448</p></td>
+<td class="text-right"><p>67448</p></td>
+</tr>
+<tr class="row-odd"><td><p>arm_fir_q15, 32 taps x 64</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>19564</p></td>
+<td class="text-right"><p>19863</p></td>
+<td class="text-right"><p>20018</p></td>
+</tr>
+<tr class="row-even"><td><p>arm_fir_fast_q15, 32 taps x 64</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>13941</p></td>
+<td class="text-right"><p>13941</p></td>
+<td class="text-right"><p>13941</p></td>
+</tr>
+<tr class="row-odd"><td><p>arm_fir_q31, 32 taps x 64</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>16506</p></td>
+<td class="text-right"><p>16593</p></td>
+<td class="text-right"><p>16659</p></td>
+</tr>
+<tr class="row-even"><td><p>arm_fir_fast_q31, 32 taps x 64</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>22338</p></td>
+<td class="text-right"><p>22446</p></td>
+<td class="text-right"><p>22511</p></td>
+</tr>
+<tr class="row-odd"><td><p>arm_fir_decimate_q15 by 4, 32 × 64</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>4757</p></td>
+<td class="text-right"><p>4854</p></td>
+<td class="text-right"><p>4903</p></td>
+</tr>
+<tr class="row-even"><td><p>arm_fir_interpolate_q15 by 4, 32 × 64</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>20558</p></td>
+<td class="text-right"><p>20806</p></td>
+<td class="text-right"><p>21026</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_fir_decim_q15</span></code> by 2, the same 31 taps x 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>6386</p></td>
+<td class="text-right"><p>6386</p></td>
+<td class="text-right"><p>6386</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_fir_interp_q15</span></code> by 2, the same 31 taps x 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>10384</p></td>
+<td class="text-right"><p>10384</p></td>
+<td class="text-right"><p>10384</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_fir_f32</span></code>, 32 taps x 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>22719</p></td>
+<td class="text-right"><p>22735</p></td>
+<td class="text-right"><p>22754</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_fir_sample_f32</span></code>, 32 taps</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>686</p></td>
+<td class="text-right"><p>686</p></td>
+<td class="text-right"><p>694</p></td>
+</tr>
+<tr class="row-odd"><td><p>arm_fir_f32, 32 taps x 64</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>179841</p></td>
+<td class="text-right"><p>180335</p></td>
+<td class="text-right"><p>180691</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="biquads">
+<h2>Biquads<a class="headerlink" href="#biquads" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="../api/dsp/fd_biquad.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">fd_biquad.h</span></code></span></a></p>
+<div class="pst-scrollable-table-container"><table class="fl-bench table">
+<thead>
+<tr class="row-odd"><th class="head"><p>case</p></th>
+<th class="head"><p>impl</p></th>
+<th class="head text-right"><p>min</p></th>
+<th class="head text-right"><p>median</p></th>
+<th class="head text-right"><p>max</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_biquad_q15</span></code>, 4 sections x 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>6120</p></td>
+<td class="text-right"><p>6120</p></td>
+<td class="text-right"><p>6120</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_biquad_q15</span></code>, sum of c ≥ 4 (64-bit)</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>8336</p></td>
+<td class="text-right"><p>8336</p></td>
+<td class="text-right"><p>8336</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_biquad_q31</span></code>, 4 sections x 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>14153</p></td>
+<td class="text-right"><p>14200</p></td>
+<td class="text-right"><p>14200</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_biquad_q31</span></code> error feedback, 4 × 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>17996</p></td>
+<td class="text-right"><p>18052</p></td>
+<td class="text-right"><p>18052</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_biquad_q15</span></code>, 48 kHz EQ, 4 × 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>8070</p></td>
+<td class="text-right"><p>8070</p></td>
+<td class="text-right"><p>8070</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_biquad_q15</span></code>, 48 kHz EQ, bshift 1, 4 × 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>9908</p></td>
+<td class="text-right"><p>9908</p></td>
+<td class="text-right"><p>9908</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_biquad_q31</span></code>, 48 kHz EQ, 4 × 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>16814</p></td>
+<td class="text-right"><p>16815</p></td>
+<td class="text-right"><p>16815</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_biquad_q31</span></code>, 48 kHz EQ, bshift 1, 4 × 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>22804</p></td>
+<td class="text-right"><p>22818</p></td>
+<td class="text-right"><p>22836</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_biquad_q31</span></code> error feedback, 48 kHz EQ, 4 × 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>17830</p></td>
+<td class="text-right"><p>17831</p></td>
+<td class="text-right"><p>17831</p></td>
+</tr>
+<tr class="row-odd"><td><p>arm_biquad_cascade_df1_q15, 4 × 64</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>12674</p></td>
+<td class="text-right"><p>13291</p></td>
+<td class="text-right"><p>14070</p></td>
+</tr>
+<tr class="row-even"><td><p>arm_biquad_cascade_df1_fast_q15, 4 × 64</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>8746</p></td>
+<td class="text-right"><p>8778</p></td>
+<td class="text-right"><p>8778</p></td>
+</tr>
+<tr class="row-odd"><td><p>arm_biquad_cascade_df1_q31, 4 × 64</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>11834</p></td>
+<td class="text-right"><p>11883</p></td>
+<td class="text-right"><p>11888</p></td>
+</tr>
+<tr class="row-even"><td><p>arm_biquad_cascade_df1_fast_q31, 4 × 64</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>16581</p></td>
+<td class="text-right"><p>16631</p></td>
+<td class="text-right"><p>16639</p></td>
+</tr>
+<tr class="row-odd"><td><p>arm_biquad_cas_df1_32x64_q31, 4 × 64</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>25701</p></td>
+<td class="text-right"><p>25739</p></td>
+<td class="text-right"><p>25739</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_biquad_f32</span></code>, 4 × 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>57475</p></td>
+<td class="text-right"><p>57635</p></td>
+<td class="text-right"><p>57851</p></td>
+</tr>
+<tr class="row-odd"><td><p>arm_biquad_cascade_df2T_f32, 4 × 64</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>113442</p></td>
+<td class="text-right"><p>113574</p></td>
+<td class="text-right"><p>113690</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="small-filters">
+<h2>Small filters<a class="headerlink" href="#small-filters" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="../api/dsp/fd_filt.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">fd_filt.h</span></code></span></a></p>
+<div class="pst-scrollable-table-container"><table class="fl-bench table">
+<thead>
+<tr class="row-odd"><th class="head"><p>case</p></th>
+<th class="head"><p>impl</p></th>
+<th class="head text-right"><p>min</p></th>
+<th class="head text-right"><p>median</p></th>
+<th class="head text-right"><p>max</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_dcblock_q15</span></code>, 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>1064</p></td>
+<td class="text-right"><p>1064</p></td>
+<td class="text-right"><p>1064</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_dcblock_q31</span></code>, 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>2025</p></td>
+<td class="text-right"><p>2027</p></td>
+<td class="text-right"><p>2027</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_onepole_q15</span></code>, 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>796</p></td>
+<td class="text-right"><p>796</p></td>
+<td class="text-right"><p>796</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_onepole_q31</span></code>, 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>1389</p></td>
+<td class="text-right"><p>1404</p></td>
+<td class="text-right"><p>1434</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_movavg_q15</span></code> n = 32, 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>1264</p></td>
+<td class="text-right"><p>1264</p></td>
+<td class="text-right"><p>1264</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_movavg_q15</span></code> n = 30, 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>2421</p></td>
+<td class="text-right"><p>2429</p></td>
+<td class="text-right"><p>2447</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_movavg_q31</span></code> n = 32, 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>2309</p></td>
+<td class="text-right"><p>2309</p></td>
+<td class="text-right"><p>2309</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_median5</span></code></p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>30</p></td>
+<td class="text-right"><p>30</p></td>
+<td class="text-right"><p>30</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="windows">
+<h2>Windows<a class="headerlink" href="#windows" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="../api/dsp/fd_window.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">fd_window.h</span></code></span></a></p>
+<div class="pst-scrollable-table-container"><table class="fl-bench table">
+<thead>
+<tr class="row-odd"><th class="head"><p>case</p></th>
+<th class="head"><p>impl</p></th>
+<th class="head text-right"><p>min</p></th>
+<th class="head text-right"><p>median</p></th>
+<th class="head text-right"><p>max</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_window_q15</span></code> Hann, 256</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>23464</p></td>
+<td class="text-right"><p>23464</p></td>
+<td class="text-right"><p>23464</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_window_q31</span></code> Blackman-Harris, 256</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>54203</p></td>
+<td class="text-right"><p>54203</p></td>
+<td class="text-right"><p>54203</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_window_kaiser_q15</span></code> beta 8, 256</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>750638</p></td>
+<td class="text-right"><p>750638</p></td>
+<td class="text-right"><p>750638</p></td>
+</tr>
+<tr class="row-odd"><td><p>arm_hanning_f32, 256</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>396495</p></td>
+<td class="text-right"><p>396495</p></td>
+<td class="text-right"><p>396495</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="tones">
+<h2>Tones<a class="headerlink" href="#tones" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="../api/dsp/fd_tone.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">fd_tone.h</span></code></span></a></p>
+<div class="pst-scrollable-table-container"><table class="fl-bench table">
+<thead>
+<tr class="row-odd"><th class="head"><p>case</p></th>
+<th class="head"><p>impl</p></th>
+<th class="head text-right"><p>min</p></th>
+<th class="head text-right"><p>median</p></th>
+<th class="head text-right"><p>max</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_goertzel_q15</span></code>, 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>1346</p></td>
+<td class="text-right"><p>1374</p></td>
+<td class="text-right"><p>1384</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_goertzel_q31</span></code>, 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>1917</p></td>
+<td class="text-right"><p>1921</p></td>
+<td class="text-right"><p>1921</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_nco_q15</span></code> sin, 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>5303</p></td>
+<td class="text-right"><p>5303</p></td>
+<td class="text-right"><p>5303</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_nco_q31</span></code> sin + cos, 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>7067</p></td>
+<td class="text-right"><p>7067</p></td>
+<td class="text-right"><p>7067</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_osc_q15</span></code> sin, 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>2694</p></td>
+<td class="text-right"><p>2694</p></td>
+<td class="text-right"><p>2694</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_osc_q31</span></code> sin + cos, 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>3925</p></td>
+<td class="text-right"><p>3925</p></td>
+<td class="text-right"><p>3925</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="noise">
+<h2>Noise<a class="headerlink" href="#noise" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="../api/dsp/fd_noise.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">fd_noise.h</span></code></span></a></p>
+<div class="pst-scrollable-table-container"><table class="fl-bench table">
+<thead>
+<tr class="row-odd"><th class="head"><p>case</p></th>
+<th class="head"><p>impl</p></th>
+<th class="head text-right"><p>min</p></th>
+<th class="head text-right"><p>median</p></th>
+<th class="head text-right"><p>max</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_noise_uniform_q15</span></code>, 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>631</p></td>
+<td class="text-right"><p>631</p></td>
+<td class="text-right"><p>631</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_noise_gauss_q15</span></code> (Box-Muller), 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>14112</p></td>
+<td class="text-right"><p>14112</p></td>
+<td class="text-right"><p>14112</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_noise_tpdf_q15</span></code>, 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>1203</p></td>
+<td class="text-right"><p>1203</p></td>
+<td class="text-right"><p>1203</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="fft">
+<h2>FFT<a class="headerlink" href="#fft" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="../api/dsp/fd_fft.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">fd_fft.h</span></code></span></a></p>
+<div class="pst-scrollable-table-container"><table class="fl-bench table">
+<thead>
+<tr class="row-odd"><th class="head"><p>case</p></th>
+<th class="head"><p>impl</p></th>
+<th class="head text-right"><p>min</p></th>
+<th class="head text-right"><p>median</p></th>
+<th class="head text-right"><p>max</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_cfft_q15</span></code>, 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>6574</p></td>
+<td class="text-right"><p>6574</p></td>
+<td class="text-right"><p>6601</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_cfft_q15</span></code>, 256</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>32433</p></td>
+<td class="text-right"><p>32433</p></td>
+<td class="text-right"><p>32532</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_cfft_q15</span></code>, 1024</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>156694</p></td>
+<td class="text-right"><p>157075</p></td>
+<td class="text-right"><p>157450</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_cfft_q15</span></code>, 256, tone</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>32627</p></td>
+<td class="text-right"><p>32627</p></td>
+<td class="text-right"><p>32627</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_icfft_q15</span></code>, 256</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>33849</p></td>
+<td class="text-right"><p>33849</p></td>
+<td class="text-right"><p>33948</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_cfft_q31</span></code>, 256</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>59671</p></td>
+<td class="text-right"><p>59677</p></td>
+<td class="text-right"><p>61429</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_cfft_q31</span></code>, 1024</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>295228</p></td>
+<td class="text-right"><p>295942</p></td>
+<td class="text-right"><p>304775</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_rfft_q15</span></code>, 512</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>39976</p></td>
+<td class="text-right"><p>40107</p></td>
+<td class="text-right"><p>40206</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_irfft_q15</span></code>, 512</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>39721</p></td>
+<td class="text-right"><p>39724</p></td>
+<td class="text-right"><p>39823</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_rfft_q31</span></code>, 512</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>81088</p></td>
+<td class="text-right"><p>81801</p></td>
+<td class="text-right"><p>83553</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_cfft_q15</span></code>, 512</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>76804</p></td>
+<td class="text-right"><p>76804</p></td>
+<td class="text-right"><p>76804</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_cfft_q15</span></code>, 256, -60 dB</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>32430</p></td>
+<td class="text-right"><p>32430</p></td>
+<td class="text-right"><p>32529</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_cfft_q31</span></code>, 128</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>27961</p></td>
+<td class="text-right"><p>28064</p></td>
+<td class="text-right"><p>28815</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_cfft_q31</span></code>, 256, -60 dB</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>56720</p></td>
+<td class="text-right"><p>56727</p></td>
+<td class="text-right"><p>58479</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_icfft_q31</span></code>, 256</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>62252</p></td>
+<td class="text-right"><p>62258</p></td>
+<td class="text-right"><p>64010</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_irfft_q31</span></code>, 512</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>81211</p></td>
+<td class="text-right"><p>81263</p></td>
+<td class="text-right"><p>83346</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_fft_db_q31</span></code>, 128 bins</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>17847</p></td>
+<td class="text-right"><p>17849</p></td>
+<td class="text-right"><p>17849</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_fft_db_q15</span></code>, 128 bins</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>15158</p></td>
+<td class="text-right"><p>15160</p></td>
+<td class="text-right"><p>15160</p></td>
+</tr>
+<tr class="row-even"><td><p>arm_cfft_q15, 256</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>32665</p></td>
+<td class="text-right"><p>32665</p></td>
+<td class="text-right"><p>32665</p></td>
+</tr>
+<tr class="row-odd"><td><p>arm_cfft_q15, 1024</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>159716</p></td>
+<td class="text-right"><p>159716</p></td>
+<td class="text-right"><p>159716</p></td>
+</tr>
+<tr class="row-even"><td><p>arm_cfft_q31, 256</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>36219</p></td>
+<td class="text-right"><p>36223</p></td>
+<td class="text-right"><p>36223</p></td>
+</tr>
+<tr class="row-odd"><td><p>arm_cfft_q31, 1024</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>182142</p></td>
+<td class="text-right"><p>182148</p></td>
+<td class="text-right"><p>182150</p></td>
+</tr>
+<tr class="row-even"><td><p>arm_rfft_q15, 512</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>109567</p></td>
+<td class="text-right"><p>109567</p></td>
+<td class="text-right"><p>109567</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_cfft_f32</span></code>, 256</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>85313</p></td>
+<td class="text-right"><p>85313</p></td>
+<td class="text-right"><p>85313</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_icfft_f32</span></code>, 256</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>87894</p></td>
+<td class="text-right"><p>87894</p></td>
+<td class="text-right"><p>87894</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_rfft_f32</span></code>, 512</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>107463</p></td>
+<td class="text-right"><p>107463</p></td>
+<td class="text-right"><p>107463</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_irfft_f32</span></code>, 512</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>106925</p></td>
+<td class="text-right"><p>106925</p></td>
+<td class="text-right"><p>106925</p></td>
+</tr>
+<tr class="row-odd"><td><p>arm_cfft_f32, 256</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>418737</p></td>
+<td class="text-right"><p>418737</p></td>
+<td class="text-right"><p>418737</p></td>
+</tr>
+<tr class="row-even"><td><p>arm_rfft_fast_f32, 512</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>604927</p></td>
+<td class="text-right"><p>604927</p></td>
+<td class="text-right"><p>604927</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="correlation">
+<h2>Correlation<a class="headerlink" href="#correlation" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="../api/dsp/fd_corr.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">fd_corr.h</span></code></span></a></p>
+<div class="pst-scrollable-table-container"><table class="fl-bench table">
+<thead>
+<tr class="row-odd"><th class="head"><p>case</p></th>
+<th class="head"><p>impl</p></th>
+<th class="head text-right"><p>min</p></th>
+<th class="head text-right"><p>median</p></th>
+<th class="head text-right"><p>max</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_conv_q15</span></code>, 64 × 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>20270</p></td>
+<td class="text-right"><p>20270</p></td>
+<td class="text-right"><p>20270</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_conv_q15</span></code>, 256 × 32</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>32765</p></td>
+<td class="text-right"><p>32765</p></td>
+<td class="text-right"><p>32765</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_conv_q15</span></code>, 64 × 64, both full scale (64-bit)</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>45852</p></td>
+<td class="text-right"><p>46388</p></td>
+<td class="text-right"><p>46890</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_conv_q31</span></code>, 64 × 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>47073</p></td>
+<td class="text-right"><p>47073</p></td>
+<td class="text-right"><p>47073</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_conv_q31</span></code>, 64 × 64, both full scale (96-bit)</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>93103</p></td>
+<td class="text-right"><p>93149</p></td>
+<td class="text-right"><p>93174</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_corr_q15</span></code>, 256 × 256, lags 0..63</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>130653</p></td>
+<td class="text-right"><p>131959</p></td>
+<td class="text-right"><p>132417</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_corr_q15</span></code>, 256 × 256, lags 0..31</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>70048</p></td>
+<td class="text-right"><p>70614</p></td>
+<td class="text-right"><p>71051</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_corr_q15</span></code>, 256 × 256, lags 0..31, 12-bit data</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>32637</p></td>
+<td class="text-right"><p>32637</p></td>
+<td class="text-right"><p>32637</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_conv_q31</span></code>, 128 × 32</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>45033</p></td>
+<td class="text-right"><p>45033</p></td>
+<td class="text-right"><p>45033</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_corr_q15</span></code>, 256 × 256, all lags</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>609374</p></td>
+<td class="text-right"><p>614396</p></td>
+<td class="text-right"><p>618338</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_corr_fft_q15</span></code>, 256 × 256 in 512</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>131301</p></td>
+<td class="text-right"><p>131431</p></td>
+<td class="text-right"><p>131515</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_autocorr_q15</span></code>, 256, 16 lags</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>38156</p></td>
+<td class="text-right"><p>38605</p></td>
+<td class="text-right"><p>38765</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_autocorr_q15</span></code>, 256, 16 lags, 12-bit data</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>16849</p></td>
+<td class="text-right"><p>16850</p></td>
+<td class="text-right"><p>16850</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_autocorr_q31</span></code>, 128, 16 lags</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>44387</p></td>
+<td class="text-right"><p>44395</p></td>
+<td class="text-right"><p>44598</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_peak_q15</span></code>, 128</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>1090</p></td>
+<td class="text-right"><p>1325</p></td>
+<td class="text-right"><p>1325</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_levinson_q31</span></code>, order 10</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>4909</p></td>
+<td class="text-right"><p>4909</p></td>
+<td class="text-right"><p>4909</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_corr_q31</span></code>, 64 × 64, all lags</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>46647</p></td>
+<td class="text-right"><p>46647</p></td>
+<td class="text-right"><p>46647</p></td>
+</tr>
+<tr class="row-odd"><td><p>arm_conv_q15, 64 × 64</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>123115</p></td>
+<td class="text-right"><p>123619</p></td>
+<td class="text-right"><p>124123</p></td>
+</tr>
+<tr class="row-even"><td><p>arm_conv_fast_q15, 64 × 64</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>41316</p></td>
+<td class="text-right"><p>42252</p></td>
+<td class="text-right"><p>42252</p></td>
+</tr>
+<tr class="row-odd"><td><p>arm_conv_q15, 256 × 32</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>516465</p></td>
+<td class="text-right"><p>516899</p></td>
+<td class="text-right"><p>517147</p></td>
+</tr>
+<tr class="row-even"><td><p>arm_conv_q31, 64 × 64</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>49642</p></td>
+<td class="text-right"><p>49642</p></td>
+<td class="text-right"><p>49642</p></td>
+</tr>
+<tr class="row-odd"><td><p>arm_correlate_q15, 256 × 256</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>1733926</p></td>
+<td class="text-right"><p>1738429</p></td>
+<td class="text-right"><p>1742421</p></td>
+</tr>
+<tr class="row-even"><td><p>arm_correlate_q31, 64 × 64</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>51009</p></td>
+<td class="text-right"><p>51009</p></td>
+<td class="text-right"><p>51009</p></td>
+</tr>
+<tr class="row-odd"><td><p>arm_levinson_durbin_q31, order 10</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>3779</p></td>
+<td class="text-right"><p>3779</p></td>
+<td class="text-right"><p>3779</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_conv_f32</span></code>, 64 × 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>61086</p></td>
+<td class="text-right"><p>61126</p></td>
+<td class="text-right"><p>61155</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_corr_f32</span></code>, 64 × 64, all lags</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>62435</p></td>
+<td class="text-right"><p>62492</p></td>
+<td class="text-right"><p>62540</p></td>
+</tr>
+<tr class="row-even"><td><p>arm_conv_f32, 64 × 64</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>500299</p></td>
+<td class="text-right"><p>500890</p></td>
+<td class="text-right"><p>501539</p></td>
+</tr>
+<tr class="row-odd"><td><p>arm_correlate_f32, 64 × 64</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>480272</p></td>
+<td class="text-right"><p>481099</p></td>
+<td class="text-right"><p>481864</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="lms">
+<h2>LMS<a class="headerlink" href="#lms" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="../api/dsp/fd_lms.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">fd_lms.h</span></code></span></a></p>
+<div class="pst-scrollable-table-container"><table class="fl-bench table">
+<thead>
+<tr class="row-odd"><th class="head"><p>case</p></th>
+<th class="head"><p>impl</p></th>
+<th class="head text-right"><p>min</p></th>
+<th class="head text-right"><p>median</p></th>
+<th class="head text-right"><p>max</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_lms_q15</span></code>, 32 taps x 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>35585</p></td>
+<td class="text-right"><p>35585</p></td>
+<td class="text-right"><p>35585</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_lms_q15</span></code> normalised, 32 taps x 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>39969</p></td>
+<td class="text-right"><p>40057</p></td>
+<td class="text-right"><p>40101</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_lms_q15</span></code> sign-error, 32 taps x 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>35546</p></td>
+<td class="text-right"><p>35550</p></td>
+<td class="text-right"><p>35557</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_lms_q31</span></code>, 32 taps x 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>63972</p></td>
+<td class="text-right"><p>64066</p></td>
+<td class="text-right"><p>64087</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_lms_q31</span></code> normalised, 32 taps x 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>80415</p></td>
+<td class="text-right"><p>80848</p></td>
+<td class="text-right"><p>81131</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_lms_q31</span></code> sign-error, 32 taps x 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>62304</p></td>
+<td class="text-right"><p>62360</p></td>
+<td class="text-right"><p>62431</p></td>
+</tr>
+<tr class="row-even"><td><p>arm_lms_q15, 32 taps x 64</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>42418</p></td>
+<td class="text-right"><p>42696</p></td>
+<td class="text-right"><p>43001</p></td>
+</tr>
+<tr class="row-odd"><td><p>arm_lms_norm_q15, 32 taps x 64</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>48262</p></td>
+<td class="text-right"><p>48624</p></td>
+<td class="text-right"><p>49102</p></td>
+</tr>
+<tr class="row-even"><td><p>arm_lms_q31, 32 taps x 64</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>71550</p></td>
+<td class="text-right"><p>71613</p></td>
+<td class="text-right"><p>71621</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="block-floating-point">
+<h2>Block floating point<a class="headerlink" href="#block-floating-point" title="Link to this heading">#</a></h2>
+<p>The float forms convert between float blocks and q31 at one exponent. These
+conversions are internal to flexdsp.</p>
+<div class="pst-scrollable-table-container"><table class="fl-bench table">
+<thead>
+<tr class="row-odd"><th class="head"><p>case</p></th>
+<th class="head"><p>impl</p></th>
+<th class="head text-right"><p>min</p></th>
+<th class="head text-right"><p>median</p></th>
+<th class="head text-right"><p>max</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_bfp_exp</span></code>, 256 floats</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>1758</p></td>
+<td class="text-right"><p>1758</p></td>
+<td class="text-right"><p>1758</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_bfp_to_q31</span></code>, 256 floats</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>5053</p></td>
+<td class="text-right"><p>5057</p></td>
+<td class="text-right"><p>5062</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_bfp_to_f32</span></code>, 256 floats</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>6058</p></td>
+<td class="text-right"><p>6058</p></td>
+<td class="text-right"><p>6058</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="resampling">
+<h2>Resampling<a class="headerlink" href="#resampling" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="../api/dsp/fd_resample.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">fd_resample.h</span></code></span></a></p>
+<div class="pst-scrollable-table-container"><table class="fl-bench table">
+<thead>
+<tr class="row-odd"><th class="head"><p>case</p></th>
+<th class="head"><p>impl</p></th>
+<th class="head text-right"><p>min</p></th>
+<th class="head text-right"><p>median</p></th>
+<th class="head text-right"><p>max</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_resample_q15</span></code> 3/2, 24 taps x 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>6577</p></td>
+<td class="text-right"><p>6577</p></td>
+<td class="text-right"><p>6577</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_resample_q31</span></code> 3/2, 24 taps x 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>12345</p></td>
+<td class="text-right"><p>12347</p></td>
+<td class="text-right"><p>12350</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_resample_q15</span></code> 160/147, 1280 taps x 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>7923</p></td>
+<td class="text-right"><p>7923</p></td>
+<td class="text-right"><p>7923</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_halfband_decim_q15</span></code>, 31 taps x 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>2988</p></td>
+<td class="text-right"><p>2988</p></td>
+<td class="text-right"><p>2988</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_halfband_decim_q31</span></code>, 31 taps x 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>6064</p></td>
+<td class="text-right"><p>6075</p></td>
+<td class="text-right"><p>6083</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_halfband_interp_q15</span></code>, 31 taps x 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>5293</p></td>
+<td class="text-right"><p>5293</p></td>
+<td class="text-right"><p>5293</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_halfband_interp_q31</span></code>, 31 taps x 64</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>11731</p></td>
+<td class="text-right"><p>11738</p></td>
+<td class="text-right"><p>11742</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_cic_decim_q15</span></code> order 3 by 64, 12-bit x 256</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>2012</p></td>
+<td class="text-right"><p>2012</p></td>
+<td class="text-right"><p>2012</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_cic_decim_q15</span></code> order 3 by 64, 16-bit x 256</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>2932</p></td>
+<td class="text-right"><p>2932</p></td>
+<td class="text-right"><p>2932</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_cic_decim_q15</span></code> order 5 by 16, 12-bit x 256</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>4688</p></td>
+<td class="text-right"><p>4688</p></td>
+<td class="text-right"><p>4688</p></td>
+</tr>
+<tr class="row-even"><td><p>arm_fir_interpolate_q15 by 3, keep 1 in 2</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>17974</p></td>
+<td class="text-right"><p>18188</p></td>
+<td class="text-right"><p>18292</p></td>
+</tr>
+<tr class="row-odd"><td><p>arm_fir_interpolate_q31 by 3, keep 1 in 2</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>19674</p></td>
+<td class="text-right"><p>19674</p></td>
+<td class="text-right"><p>19674</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="audio-features">
+<h2>Audio features<a class="headerlink" href="#audio-features" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="../api/dsp/fd_mfcc.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">fd_mfcc.h</span></code></span></a></p>
+<div class="pst-scrollable-table-container"><table class="fl-bench table">
+<thead>
+<tr class="row-odd"><th class="head"><p>case</p></th>
+<th class="head"><p>impl</p></th>
+<th class="head text-right"><p>min</p></th>
+<th class="head text-right"><p>median</p></th>
+<th class="head text-right"><p>max</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_mel_q15</span></code>, 512, 40 bands</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>4774</p></td>
+<td class="text-right"><p>4774</p></td>
+<td class="text-right"><p>4774</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_log_q16</span></code>, 40</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>4651</p></td>
+<td class="text-right"><p>4651</p></td>
+<td class="text-right"><p>4651</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_dct2_q31</span></code>, 40 to 10</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>6235</p></td>
+<td class="text-right"><p>6235</p></td>
+<td class="text-right"><p>6235</p></td>
+</tr>
+<tr class="row-odd"><td><p>MFCC frame: window, fd_rfft_q15, mel, log, DCT; 512, 40, 10</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>60247</p></td>
+<td class="text-right"><p>60247</p></td>
+<td class="text-right"><p>60247</p></td>
+</tr>
+<tr class="row-even"><td><p>arm_mfcc_q15, 512, 40, 10</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>199630</p></td>
+<td class="text-right"><p>199630</p></td>
+<td class="text-right"><p>199630</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="accuracy">
+<h2>Accuracy<a class="headerlink" href="#accuracy" title="Link to this heading">#</a></h2>
+<p>These errors come from host runs against a <code class="fl-type docutils literal notranslate"><span class="pre">double</span></code> or exact reference. They
+are in LSB of each function's output format, or in ULP for float. Bias is the
+mean signed error. CMSIS-DSP is built from the same sources as on the bench,
+with its default flags.</p>
+<div class="pst-scrollable-table-container"><table class="fl-bench table">
+<thead>
+<tr class="row-odd"><th class="head"><p>function</p></th>
+<th class="head"><p>impl</p></th>
+<th class="head"><p>inputs</p></th>
+<th class="head text-right"><p>max</p></th>
+<th class="head text-right"><p>mean</p></th>
+<th class="head text-right"><p>bias</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>scale q15</p></td>
+<td><p>flexdsp</p></td>
+<td><p>10<sup>5</sup> blocks of 64, random k</p></td>
+<td class="text-right"><p>0.5</p></td>
+<td class="text-right"><p>0.25</p></td>
+<td class="text-right"><p>+0.00012</p></td>
+</tr>
+<tr class="row-odd"><td><p>scale q15</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>10<sup>5</sup> blocks of 64, random k</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>0.5</p></td>
+<td class="text-right"><p>-0.5</p></td>
+</tr>
+<tr class="row-even"><td><p>q31 to q15</p></td>
+<td><p>flexdsp</p></td>
+<td><p>10<sup>5</sup> blocks of 64</p></td>
+<td class="text-right"><p>0.5</p></td>
+<td class="text-right"><p>0.25</p></td>
+<td class="text-right"><p>-5.4e-05</p></td>
+</tr>
+<tr class="row-odd"><td><p>q31 to q15</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>10<sup>5</sup> blocks of 64</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>0.5</p></td>
+<td class="text-right"><p>-0.5</p></td>
+</tr>
+<tr class="row-even"><td><p>dot q31, Q16.48 out</p></td>
+<td><p>flexdsp</p></td>
+<td><p>10<sup>5</sup> blocks of 64</p></td>
+<td class="text-right"><p>0.5</p></td>
+<td class="text-right"><p>0.25</p></td>
+<td class="text-right"><p>+0.0016</p></td>
+</tr>
+<tr class="row-odd"><td><p>dot q31, Q16.48 out</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>10<sup>5</sup> blocks of 64</p></td>
+<td class="text-right"><p>41.8</p></td>
+<td class="text-right"><p>32</p></td>
+<td class="text-right"><p>-32</p></td>
+</tr>
+<tr class="row-even"><td><p>power q31, Q16.48 out</p></td>
+<td><p>flexdsp</p></td>
+<td><p>10<sup>5</sup> blocks of 64</p></td>
+<td class="text-right"><p>0.5</p></td>
+<td class="text-right"><p>0.25</p></td>
+<td class="text-right"><p>-0.0011</p></td>
+</tr>
+<tr class="row-odd"><td><p>power q31, Q16.48 out</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>10<sup>5</sup> blocks of 64</p></td>
+<td class="text-right"><p>41.1</p></td>
+<td class="text-right"><p>31.3</p></td>
+<td class="text-right"><p>-31</p></td>
+</tr>
+<tr class="row-even"><td><p>rms q15</p></td>
+<td><p>flexdsp</p></td>
+<td><p>10<sup>5</sup> blocks of 64, all amplitudes</p></td>
+<td class="text-right"><p>0.5</p></td>
+<td class="text-right"><p>0.25</p></td>
+<td class="text-right"><p>+0.00094</p></td>
+</tr>
+<tr class="row-odd"><td><p>rms q15</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>10<sup>5</sup> blocks of 64, all amplitudes</p></td>
+<td class="text-right"><p>179</p></td>
+<td class="text-right"><p>26.4</p></td>
+<td class="text-right"><p>-26</p></td>
+</tr>
+<tr class="row-even"><td><p>var q15</p></td>
+<td><p>flexdsp</p></td>
+<td><p>10<sup>5</sup> blocks of 64, all amplitudes</p></td>
+<td class="text-right"><p>0.5</p></td>
+<td class="text-right"><p>0.263</p></td>
+<td class="text-right"><p>+0.046</p></td>
+</tr>
+<tr class="row-odd"><td><p>var q15</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>10<sup>5</sup> blocks of 64, all amplitudes</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>0.526</p></td>
+<td class="text-right"><p>-0.53</p></td>
+</tr>
+<tr class="row-even"><td><p>std q15</p></td>
+<td><p>flexdsp</p></td>
+<td><p>10<sup>5</sup> blocks of 64, all amplitudes</p></td>
+<td class="text-right"><p>0.5</p></td>
+<td class="text-right"><p>0.25</p></td>
+<td class="text-right"><p>+0.0012</p></td>
+</tr>
+<tr class="row-odd"><td><p>std q15</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>10<sup>5</sup> blocks of 64, all amplitudes</p></td>
+<td class="text-right"><p>178</p></td>
+<td class="text-right"><p>26.4</p></td>
+<td class="text-right"><p>-26</p></td>
+</tr>
+<tr class="row-even"><td><p>complex magnitude q15, UQ1.15 out</p></td>
+<td><p>flexdsp</p></td>
+<td><p>10<sup>5</sup> blocks of 64</p></td>
+<td class="text-right"><p>0.5</p></td>
+<td class="text-right"><p>0.249</p></td>
+<td class="text-right"><p>-0.00094</p></td>
+</tr>
+<tr class="row-odd"><td><p>complex magnitude q15, Q2.14 out</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>10<sup>5</sup> blocks of 64</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>0.498</p></td>
+<td class="text-right"><p>-0.5</p></td>
+</tr>
+<tr class="row-even"><td><p>complex multiply q15, q15 out</p></td>
+<td><p>flexdsp</p></td>
+<td><p>10<sup>5</sup> blocks of 64</p></td>
+<td class="text-right"><p>0.5</p></td>
+<td class="text-right"><p>0.241</p></td>
+<td class="text-right"><p>-3.4e-05</p></td>
+</tr>
+<tr class="row-odd"><td><p>complex multiply q15, Q3.13 out</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>10<sup>5</sup> blocks of 64</p></td>
+<td class="text-right"><p>2</p></td>
+<td class="text-right"><p>0.667</p></td>
+<td class="text-right"><p>-0.5</p></td>
+</tr>
+<tr class="row-even"><td><p>dot f32, 64</p></td>
+<td><p>flexdsp</p></td>
+<td><p>10<sup>5</sup> blocks, values 2<sup>−10</sup> to 2<sup>10</sup></p></td>
+<td class="text-right"><p>0.5</p></td>
+<td class="text-right"><p>0.25</p></td>
+<td class="text-right"><p>-0.00073</p></td>
+</tr>
+<tr class="row-odd"><td><p>dot f32, 64</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>10<sup>5</sup> blocks, values 2<sup>−10</sup> to 2<sup>10</sup></p></td>
+<td class="text-right"><p>1.7e+04</p></td>
+<td class="text-right"><p>3.73</p></td>
+<td class="text-right"><p>+0.42</p></td>
+</tr>
+<tr class="row-even"><td><p>power f32, 64</p></td>
+<td><p>flexdsp</p></td>
+<td><p>10<sup>5</sup> blocks, values 2<sup>−10</sup> to 2<sup>10</sup></p></td>
+<td class="text-right"><p>0.5</p></td>
+<td class="text-right"><p>0.25</p></td>
+<td class="text-right"><p>+0.0027</p></td>
+</tr>
+<tr class="row-odd"><td><p>power f32, 64</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>10<sup>5</sup> blocks, values 2<sup>−10</sup> to 2<sup>10</sup></p></td>
+<td class="text-right"><p>7.48</p></td>
+<td class="text-right"><p>0.979</p></td>
+<td class="text-right"><p>-0.4</p></td>
+</tr>
+<tr class="row-even"><td><p>sum f32, 64</p></td>
+<td><p>flexdsp</p></td>
+<td><p>10<sup>5</sup> blocks, values 2<sup>−10</sup> to 2<sup>10</sup></p></td>
+<td class="text-right"><p>0.5</p></td>
+<td class="text-right"><p>0.25</p></td>
+<td class="text-right"><p>-0.00039</p></td>
+</tr>
+<tr class="row-odd"><td><p>mean f32, 64</p></td>
+<td><p>flexdsp</p></td>
+<td><p>10<sup>5</sup> blocks, values 2<sup>−10</sup> to 2<sup>10</sup></p></td>
+<td class="text-right"><p>0.5</p></td>
+<td class="text-right"><p>0.25</p></td>
+<td class="text-right"><p>-0.00039</p></td>
+</tr>
+<tr class="row-even"><td><p>mean f32, 64</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>10<sup>5</sup> blocks, values 2<sup>−10</sup> to 2<sup>10</sup></p></td>
+<td class="text-right"><p>1.27e+05</p></td>
+<td class="text-right"><p>8.14</p></td>
+<td class="text-right"><p>+1.5</p></td>
+</tr>
+<tr class="row-odd"><td><p>rms f32, 64</p></td>
+<td><p>flexdsp</p></td>
+<td><p>10<sup>5</sup> blocks, values 2<sup>−10</sup> to 2<sup>10</sup></p></td>
+<td class="text-right"><p>0.842</p></td>
+<td class="text-right"><p>0.272</p></td>
+<td class="text-right"><p>+0.0021</p></td>
+</tr>
+<tr class="row-even"><td><p>rms f32, 64</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>10<sup>5</sup> blocks, values 2<sup>−10</sup> to 2<sup>10</sup></p></td>
+<td class="text-right"><p>4.26</p></td>
+<td class="text-right"><p>0.543</p></td>
+<td class="text-right"><p>-0.2</p></td>
+</tr>
+<tr class="row-odd"><td><p>FIR q15, 32 taps</p></td>
+<td><p>flexdsp</p></td>
+<td><p>10<sup>6</sup> random samples, Hamming lowpass</p></td>
+<td class="text-right"><p>0.5</p></td>
+<td class="text-right"><p>0.25</p></td>
+<td class="text-right"><p>-9.3e-05</p></td>
+</tr>
+<tr class="row-even"><td><p>FIR q15, 32 taps</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>10<sup>6</sup> random samples, Hamming lowpass</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>0.5</p></td>
+<td class="text-right"><p>-0.5</p></td>
+</tr>
+<tr class="row-odd"><td><p>FIR q15, 32 taps (fast)</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>10<sup>6</sup> random samples, Hamming lowpass</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>0.5</p></td>
+<td class="text-right"><p>-0.5</p></td>
+</tr>
+<tr class="row-even"><td><p>FIR q31, 32 taps</p></td>
+<td><p>flexdsp</p></td>
+<td><p>10<sup>6</sup> random samples, Hamming lowpass</p></td>
+<td class="text-right"><p>0.5</p></td>
+<td class="text-right"><p>0.25</p></td>
+<td class="text-right"><p>-8.1e-05</p></td>
+</tr>
+<tr class="row-odd"><td><p>FIR q31, 32 taps</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>10<sup>6</sup> random samples, Hamming lowpass</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>0.5</p></td>
+<td class="text-right"><p>-0.5</p></td>
+</tr>
+<tr class="row-even"><td><p>FIR q31, 32 taps (fast)</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>10<sup>6</sup> random samples, Hamming lowpass</p></td>
+<td class="text-right"><p>17</p></td>
+<td class="text-right"><p>2.61</p></td>
+<td class="text-right"><p>-0.005</p></td>
+</tr>
+<tr class="row-odd"><td><p>FIR f32, 32 taps</p></td>
+<td><p>flexdsp</p></td>
+<td><p>10<sup>6</sup> samples of white noise, Hamming lowpass</p></td>
+<td class="text-right"><p>5.42e+04</p></td>
+<td class="text-right"><p>0.365</p></td>
+<td class="text-right"><p>-0.063</p></td>
+</tr>
+<tr class="row-even"><td><p>FIR f32, 32 taps</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>10<sup>6</sup> samples of white noise, Hamming lowpass</p></td>
+<td class="text-right"><p>5.41e+05</p></td>
+<td class="text-right"><p>4.38</p></td>
+<td class="text-right"><p>+0.65</p></td>
+</tr>
+<tr class="row-odd"><td><p>FIR f32, 32 taps</p></td>
+<td><p>flexdsp</p></td>
+<td><p>the same in 300-sample bursts 42 dB apart</p></td>
+<td class="text-right"><p>5.42e+04</p></td>
+<td class="text-right"><p>0.761</p></td>
+<td class="text-right"><p>-0.07</p></td>
+</tr>
+<tr class="row-even"><td><p>FIR f32, 32 taps</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>the same in 300-sample bursts 42 dB apart</p></td>
+<td class="text-right"><p>5.41e+05</p></td>
+<td class="text-right"><p>4.42</p></td>
+<td class="text-right"><p>+0.62</p></td>
+</tr>
+<tr class="row-odd"><td><p>FIR f32, 32 taps</p></td>
+<td><p>flexdsp</p></td>
+<td><p>the same in 300-sample bursts 120 dB apart</p></td>
+<td class="text-right"><p>1.12e+08</p></td>
+<td class="text-right"><p>3.39e+03</p></td>
+<td class="text-right"><p>-1.6e+02</p></td>
+</tr>
+<tr class="row-even"><td><p>FIR f32, 32 taps</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>the same in 300-sample bursts 120 dB apart</p></td>
+<td class="text-right"><p>5.41e+05</p></td>
+<td class="text-right"><p>4.44</p></td>
+<td class="text-right"><p>+0.7</p></td>
+</tr>
+<tr class="row-odd"><td><p>biquad f32, Butterworth 8, fc 0.1</p></td>
+<td><p>flexdsp</p></td>
+<td><p>10<sup>6</sup> samples of white noise</p></td>
+<td class="text-right"><p>3.56e+05</p></td>
+<td class="text-right"><p>7.94</p></td>
+<td class="text-right"><p>+0.31</p></td>
+</tr>
+<tr class="row-even"><td><p>biquad f32, Butterworth 8, fc 0.1</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>10<sup>6</sup> samples of white noise (DF2T)</p></td>
+<td class="text-right"><p>1.6e+06</p></td>
+<td class="text-right"><p>20.8</p></td>
+<td class="text-right"><p>-0.33</p></td>
+</tr>
+<tr class="row-odd"><td><p>biquad f32, Butterworth 8, fc 0.01</p></td>
+<td><p>flexdsp</p></td>
+<td><p>10<sup>6</sup> samples of white noise</p></td>
+<td class="text-right"><p>5.85e+06</p></td>
+<td class="text-right"><p>207</p></td>
+<td class="text-right"><p>-1.6</p></td>
+</tr>
+<tr class="row-even"><td><p>biquad f32, Butterworth 8, fc 0.01</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>10<sup>6</sup> samples of white noise (DF2T)</p></td>
+<td class="text-right"><p>1.86e+07</p></td>
+<td class="text-right"><p>574</p></td>
+<td class="text-right"><p>-16</p></td>
+</tr>
+<tr class="row-odd"><td><p>biquad q31, Butterworth 4, fc 0.01</p></td>
+<td><p>flexdsp</p></td>
+<td><p>10<sup>6</sup> samples of half-scale noise</p></td>
+<td class="text-right"><p>79.7</p></td>
+<td class="text-right"><p>15</p></td>
+<td class="text-right"><p>-0.008</p></td>
+</tr>
+<tr class="row-even"><td><p>biquad q31, Butterworth 4, fc 0.01</p></td>
+<td><p>flexdsp error feedback</p></td>
+<td><p>10<sup>6</sup> samples of half-scale noise</p></td>
+<td class="text-right"><p>4.98</p></td>
+<td class="text-right"><p>0.842</p></td>
+<td class="text-right"><p>-3e-06</p></td>
+</tr>
+<tr class="row-odd"><td><p>biquad q31, Butterworth 4, fc 0.01</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>10<sup>6</sup> samples of half-scale noise</p></td>
+<td class="text-right"><p>349</p></td>
+<td class="text-right"><p>264</p></td>
+<td class="text-right"><p>-2.6e+02</p></td>
+</tr>
+<tr class="row-even"><td><p>biquad q31, Butterworth 4, fc 0.01</p></td>
+<td><p>CMSIS-DSP fast</p></td>
+<td><p>10<sup>6</sup> samples of half-scale noise</p></td>
+<td class="text-right"><p>794</p></td>
+<td class="text-right"><p>148</p></td>
+<td class="text-right"><p>+0.61</p></td>
+</tr>
+<tr class="row-odd"><td><p>biquad q31, Butterworth 4, fc 0.01</p></td>
+<td><p>CMSIS-DSP 32×64</p></td>
+<td><p>10<sup>6</sup> samples of half-scale noise</p></td>
+<td class="text-right"><p>1.74</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>-1</p></td>
+</tr>
+<tr class="row-even"><td><p>biquad q15, Butterworth 4, fc 0.01</p></td>
+<td><p>flexdsp</p></td>
+<td><p>10<sup>6</sup> samples of half-scale noise</p></td>
+<td class="text-right"><p>96.4</p></td>
+<td class="text-right"><p>15.7</p></td>
+<td class="text-right"><p>-0.02</p></td>
+</tr>
+<tr class="row-odd"><td><p>biquad q15, Butterworth 4, fc 0.01</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>10<sup>6</sup> samples of half-scale noise</p></td>
+<td class="text-right"><p>355</p></td>
+<td class="text-right"><p>266</p></td>
+<td class="text-right"><p>-2.7e+02</p></td>
+</tr>
+<tr class="row-even"><td><p>biquad q31, Butterworth 4, fc 5e-4</p></td>
+<td><p>flexdsp</p></td>
+<td><p>10<sup>6</sup> samples of half-scale noise</p></td>
+<td class="text-right"><p>8.17e+03</p></td>
+<td class="text-right"><p>1.33e+03</p></td>
+<td class="text-right"><p>-59</p></td>
+</tr>
+<tr class="row-odd"><td><p>biquad q31, Butterworth 4, fc 5e-4</p></td>
+<td><p>flexdsp error feedback</p></td>
+<td><p>10<sup>6</sup> samples of half-scale noise</p></td>
+<td class="text-right"><p>115</p></td>
+<td class="text-right"><p>3.79</p></td>
+<td class="text-right"><p>-0.037</p></td>
+</tr>
+<tr class="row-even"><td><p>biquad q31, Butterworth 4, fc 5e-4</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>10<sup>6</sup> samples of half-scale noise</p></td>
+<td class="text-right"><p>1.1e+05</p></td>
+<td class="text-right"><p>1.02e+05</p></td>
+<td class="text-right"><p>-1e+05</p></td>
+</tr>
+<tr class="row-odd"><td><p>biquad q31, Butterworth 4, fc 5e-4</p></td>
+<td><p>CMSIS-DSP fast</p></td>
+<td><p>10<sup>6</sup> samples of half-scale noise</p></td>
+<td class="text-right"><p>1.21e+05</p></td>
+<td class="text-right"><p>2.55e+04</p></td>
+<td class="text-right"><p>+7.3e+02</p></td>
+</tr>
+<tr class="row-even"><td><p>biquad q31, Butterworth 4, fc 5e-4</p></td>
+<td><p>CMSIS-DSP 32×64</p></td>
+<td><p>10<sup>6</sup> samples of half-scale noise</p></td>
+<td class="text-right"><p>1.64</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>-1</p></td>
+</tr>
+<tr class="row-odd"><td><p>conv q15, 64 × 64</p></td>
+<td><p>flexdsp</p></td>
+<td><p>4000 pairs: full scale, sum abs(b) &lt; 2</p></td>
+<td class="text-right"><p>0.5</p></td>
+<td class="text-right"><p>0.25</p></td>
+<td class="text-right"><p>+4.3e-05</p></td>
+</tr>
+<tr class="row-even"><td><p>conv q15, 64 × 64</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>4000 pairs: full scale, sum abs(b) &lt; 2</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>0.5</p></td>
+<td class="text-right"><p>-0.5</p></td>
+</tr>
+<tr class="row-odd"><td><p>conv q15, 64 × 64 (fast)</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>4000 pairs: full scale, sum abs(b) &lt; 2</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>0.5</p></td>
+<td class="text-right"><p>-0.5</p></td>
+</tr>
+<tr class="row-even"><td><p>conv q31, 64 × 64</p></td>
+<td><p>flexdsp</p></td>
+<td><p>4000 pairs: full scale, sum abs(b) &lt; 2</p></td>
+<td class="text-right"><p>0.5</p></td>
+<td class="text-right"><p>0.25</p></td>
+<td class="text-right"><p>+1.8e-05</p></td>
+</tr>
+<tr class="row-odd"><td><p>conv q31, 64 × 64</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>4000 pairs: full scale, sum abs(b) &lt; 2</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>0.5</p></td>
+<td class="text-right"><p>-0.5</p></td>
+</tr>
+<tr class="row-even"><td><p>correlate q15, 64 × 64</p></td>
+<td><p>flexdsp</p></td>
+<td><p>4000 pairs, all 127 lags</p></td>
+<td class="text-right"><p>0.5</p></td>
+<td class="text-right"><p>0.25</p></td>
+<td class="text-right"><p>+0.00054</p></td>
+</tr>
+<tr class="row-odd"><td><p>correlate q15, 64 × 64</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>4000 pairs, all 127 lags</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>0.5</p></td>
+<td class="text-right"><p>-0.5</p></td>
+</tr>
+<tr class="row-even"><td><p>conv f32, 64 × 64</p></td>
+<td><p>flexdsp</p></td>
+<td><p>4000 pairs of white noise</p></td>
+<td class="text-right"><p>9.39e+03</p></td>
+<td class="text-right"><p>0.418</p></td>
+<td class="text-right"><p>+0.026</p></td>
+</tr>
+<tr class="row-odd"><td><p>conv f32, 64 × 64</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>4000 pairs of white noise</p></td>
+<td class="text-right"><p>3.04e+05</p></td>
+<td class="text-right"><p>6.92</p></td>
+<td class="text-right"><p>+0.097</p></td>
+</tr>
+<tr class="row-even"><td><p>correlate f32, 64 × 64</p></td>
+<td><p>flexdsp</p></td>
+<td><p>4000 pairs of white noise</p></td>
+<td class="text-right"><p>8.61e+03</p></td>
+<td class="text-right"><p>0.384</p></td>
+<td class="text-right"><p>+0.0011</p></td>
+</tr>
+<tr class="row-odd"><td><p>correlate f32, 64 × 64</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>4000 pairs of white noise</p></td>
+<td class="text-right"><p>2.51e+05</p></td>
+<td class="text-right"><p>6.15</p></td>
+<td class="text-right"><p>+1.2</p></td>
+</tr>
+<tr class="row-even"><td><p>conv f32, 64 × 64</p></td>
+<td><p>flexdsp</p></td>
+<td><p>the same, a's second half 42 dB down</p></td>
+<td class="text-right"><p>9.09e+04</p></td>
+<td class="text-right"><p>1.35</p></td>
+<td class="text-right"><p>-0.15</p></td>
+</tr>
+<tr class="row-odd"><td><p>conv f32, 64 × 64</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>the same, a's second half 42 dB down</p></td>
+<td class="text-right"><p>2.02e+05</p></td>
+<td class="text-right"><p>5.69</p></td>
+<td class="text-right"><p>-0.2</p></td>
+</tr>
+<tr class="row-even"><td><p>correlate f32, 64 × 64</p></td>
+<td><p>flexdsp</p></td>
+<td><p>the same, a's second half 42 dB down</p></td>
+<td class="text-right"><p>4.77e+06</p></td>
+<td class="text-right"><p>10.4</p></td>
+<td class="text-right"><p>-9.4</p></td>
+</tr>
+<tr class="row-odd"><td><p>correlate f32, 64 × 64</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>the same, a's second half 42 dB down</p></td>
+<td class="text-right"><p>2.58e+05</p></td>
+<td class="text-right"><p>6.25</p></td>
+<td class="text-right"><p>+0.31</p></td>
+</tr>
+<tr class="row-even"><td><p>conv f32, 64 × 64</p></td>
+<td><p>flexdsp</p></td>
+<td><p>the same, a's second half 120 dB down</p></td>
+<td class="text-right"><p>4.87e+08</p></td>
+<td class="text-right"><p>7.64e+03</p></td>
+<td class="text-right"><p>-2e+02</p></td>
+</tr>
+<tr class="row-odd"><td><p>conv f32, 64 × 64</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>the same, a's second half 120 dB down</p></td>
+<td class="text-right"><p>4.21e+05</p></td>
+<td class="text-right"><p>5.94</p></td>
+<td class="text-right"><p>+1</p></td>
+</tr>
+<tr class="row-even"><td><p>correlate f32, 64 × 64</p></td>
+<td><p>flexdsp</p></td>
+<td><p>the same, a's second half 120 dB down</p></td>
+<td class="text-right"><p>5.16e+09</p></td>
+<td class="text-right"><p>1.73e+04</p></td>
+<td class="text-right"><p>-1.1e+04</p></td>
+</tr>
+<tr class="row-odd"><td><p>correlate f32, 64 × 64</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>the same, a's second half 120 dB down</p></td>
+<td class="text-right"><p>2.51e+05</p></td>
+<td class="text-right"><p>5.66</p></td>
+<td class="text-right"><p>+1.4</p></td>
+</tr>
+<tr class="row-even"><td><p>Levinson q31, order 10</p></td>
+<td><p>flexdsp</p></td>
+<td><p>2000 AR(2) blocks of 1024 (poles 0.3-0.7)</p></td>
+<td class="text-right"><p>7.65</p></td>
+<td class="text-right"><p>1.12</p></td>
+<td class="text-right"><p>-0.012</p></td>
+</tr>
+<tr class="row-odd"><td><p>Levinson q31, order 10</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>2000 AR(2) blocks of 1024 (poles 0.3-0.7)</p></td>
+<td class="text-right"><p>82.3</p></td>
+<td class="text-right"><p>5.5</p></td>
+<td class="text-right"><p>-0.098</p></td>
+</tr>
+<tr class="row-even"><td><p>resample q15 3/2, 24 taps</p></td>
+<td><p>flexdsp</p></td>
+<td><p>10<sup>6</sup> half-scale inputs, Hamming lowpass</p></td>
+<td class="text-right"><p>0.5</p></td>
+<td class="text-right"><p>0.25</p></td>
+<td class="text-right"><p>-0.00036</p></td>
+</tr>
+<tr class="row-odd"><td><p>resample q15 3/2, 24 taps</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>10<sup>6</sup> half-scale inputs, interpolate by 3, keep 1 in 2</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>0.5</p></td>
+<td class="text-right"><p>-0.5</p></td>
+</tr>
+<tr class="row-even"><td><p>resample q31 3/2, 24 taps</p></td>
+<td><p>flexdsp</p></td>
+<td><p>10<sup>6</sup> half-scale inputs, Hamming lowpass</p></td>
+<td class="text-right"><p>0.5</p></td>
+<td class="text-right"><p>0.25</p></td>
+<td class="text-right"><p>+4.6e-05</p></td>
+</tr>
+<tr class="row-odd"><td><p>resample q31 3/2, 24 taps</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>10<sup>6</sup> half-scale inputs, interpolate by 3, keep 1 in 2</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>0.5</p></td>
+<td class="text-right"><p>-0.5</p></td>
+</tr>
+<tr class="row-even"><td><p>half-band decimate q15, 31 taps</p></td>
+<td><p>flexdsp</p></td>
+<td><p>10<sup>6</sup> half-scale inputs, Blackman</p></td>
+<td class="text-right"><p>0.5</p></td>
+<td class="text-right"><p>0.25</p></td>
+<td class="text-right"><p>-0.00038</p></td>
+</tr>
+<tr class="row-odd"><td><p>half-band interpolate q15, 31 taps</p></td>
+<td><p>flexdsp</p></td>
+<td><p>10<sup>6</sup> half-scale inputs, Blackman (odd outputs exact)</p></td>
+<td class="text-right"><p>0.5</p></td>
+<td class="text-right"><p>0.25</p></td>
+<td class="text-right"><p>+0.0004</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="pst-scrollable-table-container"><table class="fl-bench table">
+<thead>
+<tr class="row-odd"><th class="head"><p>samples</p></th>
+<th class="head"><p>flexdsp q15</p></th>
+<th class="head"><p>cmsis-dsp q15</p></th>
+<th class="head"><p>flexdsp q31</p></th>
+<th class="head"><p>cmsis-dsp q31</p></th>
+<th class="head"><p>double</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>2048</p></td>
+<td><p>1.3</p></td>
+<td><p>0.9</p></td>
+<td><p>1.3</p></td>
+<td><p>1.3</p></td>
+<td><p>1.3</p></td>
+</tr>
+<tr class="row-odd"><td><p>8192</p></td>
+<td><p>5.8</p></td>
+<td><p>2.0</p></td>
+<td><p>5.8</p></td>
+<td><p>5.8</p></td>
+<td><p>5.8</p></td>
+</tr>
+<tr class="row-even"><td><p>32768</p></td>
+<td><p>22.8</p></td>
+<td><p>-0.1</p></td>
+<td><p>22.9</p></td>
+<td><p>22.9</p></td>
+<td><p>22.9</p></td>
+</tr>
+<tr class="row-odd"><td><p>59968</p></td>
+<td><p>42.9</p></td>
+<td><p>-0.5</p></td>
+<td><p>42.3</p></td>
+<td><p>42.3</p></td>
+<td><p>42.2</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="pst-scrollable-table-container"><table class="fl-bench table">
+<thead>
+<tr class="row-odd"><th class="head"><p>function</p></th>
+<th class="head"><p>impl</p></th>
+<th class="head"><p>inputs</p></th>
+<th class="head"><p>snr db</p></th>
+<th class="head"><p>worst pair db</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>correlate q15 through FFT, 256 × 256 in 512</p></td>
+<td><p>flexdsp</p></td>
+<td><p>200 pairs of full-scale noise, all 511 lags</p></td>
+<td><p>46.3</p></td>
+<td><p>44.7</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The transforms are measured as signal-to-noise ratios.</p>
+<div class="pst-scrollable-table-container"><table class="fl-bench table">
+<thead>
+<tr class="row-odd"><th class="head"><p>transform</p></th>
+<th class="head"><p>impl</p></th>
+<th class="head"><p>n</p></th>
+<th class="head"><p>input</p></th>
+<th class="head"><p>snr db</p></th>
+<th class="head"><p>peak / max error db</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>cfft q15</p></td>
+<td><p>flexdsp</p></td>
+<td><p>64</p></td>
+<td><p>white</p></td>
+<td><p>74.7</p></td>
+<td><p>75.1</p></td>
+</tr>
+<tr class="row-odd"><td><p>cfft q15</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>64</p></td>
+<td><p>white</p></td>
+<td><p>66.1</p></td>
+<td><p>64.7</p></td>
+</tr>
+<tr class="row-even"><td><p>cfft q31</p></td>
+<td><p>flexdsp</p></td>
+<td><p>64</p></td>
+<td><p>white</p></td>
+<td><p>170.5</p></td>
+<td><p>170.2</p></td>
+</tr>
+<tr class="row-odd"><td><p>cfft q31</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>64</p></td>
+<td><p>white</p></td>
+<td><p>156.6</p></td>
+<td><p>153.9</p></td>
+</tr>
+<tr class="row-even"><td><p>cfft q15</p></td>
+<td><p>flexdsp</p></td>
+<td><p>64</p></td>
+<td><p>tone</p></td>
+<td><p>73.2</p></td>
+<td><p>81.5</p></td>
+</tr>
+<tr class="row-odd"><td><p>cfft q15</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>64</p></td>
+<td><p>tone</p></td>
+<td><p>67.7</p></td>
+<td><p>73.3</p></td>
+</tr>
+<tr class="row-even"><td><p>cfft q31</p></td>
+<td><p>flexdsp</p></td>
+<td><p>64</p></td>
+<td><p>tone</p></td>
+<td><p>169.0</p></td>
+<td><p>177.2</p></td>
+</tr>
+<tr class="row-odd"><td><p>cfft q31</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>64</p></td>
+<td><p>tone</p></td>
+<td><p>158.3</p></td>
+<td><p>162.9</p></td>
+</tr>
+<tr class="row-even"><td><p>cfft q15</p></td>
+<td><p>flexdsp</p></td>
+<td><p>64</p></td>
+<td><p>two tones</p></td>
+<td><p>72.1</p></td>
+<td><p>80.3</p></td>
+</tr>
+<tr class="row-odd"><td><p>cfft q15</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>64</p></td>
+<td><p>two tones</p></td>
+<td><p>64.7</p></td>
+<td><p>69.9</p></td>
+</tr>
+<tr class="row-even"><td><p>cfft q31</p></td>
+<td><p>flexdsp</p></td>
+<td><p>64</p></td>
+<td><p>two tones</p></td>
+<td><p>169.0</p></td>
+<td><p>178.1</p></td>
+</tr>
+<tr class="row-odd"><td><p>cfft q31</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>64</p></td>
+<td><p>two tones</p></td>
+<td><p>155.3</p></td>
+<td><p>162.1</p></td>
+</tr>
+<tr class="row-even"><td><p>cfft q15</p></td>
+<td><p>flexdsp</p></td>
+<td><p>64</p></td>
+<td><p>white, -40 dB</p></td>
+<td><p>74.5</p></td>
+<td><p>74.6</p></td>
+</tr>
+<tr class="row-odd"><td><p>cfft q15</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>64</p></td>
+<td><p>white, -40 dB</p></td>
+<td><p>26.0</p></td>
+<td><p>25.4</p></td>
+</tr>
+<tr class="row-even"><td><p>cfft q31</p></td>
+<td><p>flexdsp</p></td>
+<td><p>64</p></td>
+<td><p>white, -40 dB</p></td>
+<td><p>170.9</p></td>
+<td><p>169.7</p></td>
+</tr>
+<tr class="row-odd"><td><p>cfft q31</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>64</p></td>
+<td><p>white, -40 dB</p></td>
+<td><p>116.5</p></td>
+<td><p>114.5</p></td>
+</tr>
+<tr class="row-even"><td><p>cfft q15</p></td>
+<td><p>flexdsp</p></td>
+<td><p>256</p></td>
+<td><p>white</p></td>
+<td><p>72.4</p></td>
+<td><p>70.9</p></td>
+</tr>
+<tr class="row-odd"><td><p>cfft q15</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>256</p></td>
+<td><p>white</p></td>
+<td><p>60.1</p></td>
+<td><p>57.4</p></td>
+</tr>
+<tr class="row-even"><td><p>cfft q31</p></td>
+<td><p>flexdsp</p></td>
+<td><p>256</p></td>
+<td><p>white</p></td>
+<td><p>167.8</p></td>
+<td><p>167.5</p></td>
+</tr>
+<tr class="row-odd"><td><p>cfft q31</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>256</p></td>
+<td><p>white</p></td>
+<td><p>152.6</p></td>
+<td><p>147.7</p></td>
+</tr>
+<tr class="row-even"><td><p>cfft q15</p></td>
+<td><p>flexdsp</p></td>
+<td><p>256</p></td>
+<td><p>tone</p></td>
+<td><p>66.5</p></td>
+<td><p>81.5</p></td>
+</tr>
+<tr class="row-odd"><td><p>cfft q15</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>256</p></td>
+<td><p>tone</p></td>
+<td><p>61.8</p></td>
+<td><p>72.3</p></td>
+</tr>
+<tr class="row-even"><td><p>cfft q31</p></td>
+<td><p>flexdsp</p></td>
+<td><p>256</p></td>
+<td><p>tone</p></td>
+<td><p>163.3</p></td>
+<td><p>177.8</p></td>
+</tr>
+<tr class="row-odd"><td><p>cfft q31</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>256</p></td>
+<td><p>tone</p></td>
+<td><p>154.3</p></td>
+<td><p>162.2</p></td>
+</tr>
+<tr class="row-even"><td><p>cfft q15</p></td>
+<td><p>flexdsp</p></td>
+<td><p>256</p></td>
+<td><p>two tones</p></td>
+<td><p>66.4</p></td>
+<td><p>78.4</p></td>
+</tr>
+<tr class="row-odd"><td><p>cfft q15</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>256</p></td>
+<td><p>two tones</p></td>
+<td><p>58.7</p></td>
+<td><p>69.0</p></td>
+</tr>
+<tr class="row-even"><td><p>cfft q31</p></td>
+<td><p>flexdsp</p></td>
+<td><p>256</p></td>
+<td><p>two tones</p></td>
+<td><p>163.8</p></td>
+<td><p>175.3</p></td>
+</tr>
+<tr class="row-odd"><td><p>cfft q31</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>256</p></td>
+<td><p>two tones</p></td>
+<td><p>151.4</p></td>
+<td><p>158.9</p></td>
+</tr>
+<tr class="row-even"><td><p>cfft q15</p></td>
+<td><p>flexdsp</p></td>
+<td><p>256</p></td>
+<td><p>white, -40 dB</p></td>
+<td><p>70.4</p></td>
+<td><p>70.9</p></td>
+</tr>
+<tr class="row-odd"><td><p>cfft q15</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>256</p></td>
+<td><p>white, -40 dB</p></td>
+<td><p>20.1</p></td>
+<td><p>18.5</p></td>
+</tr>
+<tr class="row-even"><td><p>cfft q31</p></td>
+<td><p>flexdsp</p></td>
+<td><p>256</p></td>
+<td><p>white, -40 dB</p></td>
+<td><p>166.6</p></td>
+<td><p>167.6</p></td>
+</tr>
+<tr class="row-odd"><td><p>cfft q31</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>256</p></td>
+<td><p>white, -40 dB</p></td>
+<td><p>112.6</p></td>
+<td><p>108.3</p></td>
+</tr>
+<tr class="row-even"><td><p>cfft q15</p></td>
+<td><p>flexdsp</p></td>
+<td><p>1024</p></td>
+<td><p>white</p></td>
+<td><p>68.3</p></td>
+<td><p>65.2</p></td>
+</tr>
+<tr class="row-odd"><td><p>cfft q15</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>1024</p></td>
+<td><p>white</p></td>
+<td><p>54.0</p></td>
+<td><p>50.5</p></td>
+</tr>
+<tr class="row-even"><td><p>cfft q31</p></td>
+<td><p>flexdsp</p></td>
+<td><p>1024</p></td>
+<td><p>white</p></td>
+<td><p>164.4</p></td>
+<td><p>162.7</p></td>
+</tr>
+<tr class="row-odd"><td><p>cfft q31</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>1024</p></td>
+<td><p>white</p></td>
+<td><p>147.5</p></td>
+<td><p>142.7</p></td>
+</tr>
+<tr class="row-even"><td><p>cfft q15</p></td>
+<td><p>flexdsp</p></td>
+<td><p>1024</p></td>
+<td><p>tone</p></td>
+<td><p>60.7</p></td>
+<td><p>80.0</p></td>
+</tr>
+<tr class="row-odd"><td><p>cfft q15</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>1024</p></td>
+<td><p>tone</p></td>
+<td><p>55.7</p></td>
+<td><p>70.4</p></td>
+</tr>
+<tr class="row-even"><td><p>cfft q31</p></td>
+<td><p>flexdsp</p></td>
+<td><p>1024</p></td>
+<td><p>tone</p></td>
+<td><p>156.9</p></td>
+<td><p>174.1</p></td>
+</tr>
+<tr class="row-odd"><td><p>cfft q31</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>1024</p></td>
+<td><p>tone</p></td>
+<td><p>149.2</p></td>
+<td><p>161.3</p></td>
+</tr>
+<tr class="row-even"><td><p>cfft q15</p></td>
+<td><p>flexdsp</p></td>
+<td><p>1024</p></td>
+<td><p>two tones</p></td>
+<td><p>62.7</p></td>
+<td><p>78.9</p></td>
+</tr>
+<tr class="row-odd"><td><p>cfft q15</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>1024</p></td>
+<td><p>two tones</p></td>
+<td><p>52.6</p></td>
+<td><p>67.2</p></td>
+</tr>
+<tr class="row-even"><td><p>cfft q31</p></td>
+<td><p>flexdsp</p></td>
+<td><p>1024</p></td>
+<td><p>two tones</p></td>
+<td><p>158.8</p></td>
+<td><p>174.6</p></td>
+</tr>
+<tr class="row-odd"><td><p>cfft q31</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>1024</p></td>
+<td><p>two tones</p></td>
+<td><p>146.2</p></td>
+<td><p>157.9</p></td>
+</tr>
+<tr class="row-even"><td><p>cfft q15</p></td>
+<td><p>flexdsp</p></td>
+<td><p>1024</p></td>
+<td><p>white, -40 dB</p></td>
+<td><p>68.7</p></td>
+<td><p>68.9</p></td>
+</tr>
+<tr class="row-odd"><td><p>cfft q15</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>1024</p></td>
+<td><p>white, -40 dB</p></td>
+<td><p>14.0</p></td>
+<td><p>11.7</p></td>
+</tr>
+<tr class="row-even"><td><p>cfft q31</p></td>
+<td><p>flexdsp</p></td>
+<td><p>1024</p></td>
+<td><p>white, -40 dB</p></td>
+<td><p>164.9</p></td>
+<td><p>165.1</p></td>
+</tr>
+<tr class="row-odd"><td><p>cfft q31</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>1024</p></td>
+<td><p>white, -40 dB</p></td>
+<td><p>107.5</p></td>
+<td><p>101.8</p></td>
+</tr>
+<tr class="row-even"><td><p>rfft q15</p></td>
+<td><p>flexdsp</p></td>
+<td><p>512</p></td>
+<td><p>white</p></td>
+<td><p>69.8</p></td>
+<td><p>65.4</p></td>
+</tr>
+<tr class="row-odd"><td><p>rfft q15</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>512</p></td>
+<td><p>white</p></td>
+<td><p>57.1</p></td>
+<td><p>51.9</p></td>
+</tr>
+<tr class="row-even"><td><p>rfft q31</p></td>
+<td><p>flexdsp</p></td>
+<td><p>512</p></td>
+<td><p>white</p></td>
+<td><p>166.7</p></td>
+<td><p>159.7</p></td>
+</tr>
+<tr class="row-odd"><td><p>rfft q31</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>512</p></td>
+<td><p>white</p></td>
+<td><p>150.8</p></td>
+<td><p>141.6</p></td>
+</tr>
+<tr class="row-even"><td><p>rfft q15</p></td>
+<td><p>flexdsp</p></td>
+<td><p>512</p></td>
+<td><p>tone</p></td>
+<td><p>60.6</p></td>
+<td><p>72.6</p></td>
+</tr>
+<tr class="row-odd"><td><p>rfft q15</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>512</p></td>
+<td><p>tone</p></td>
+<td><p>58.7</p></td>
+<td><p>65.6</p></td>
+</tr>
+<tr class="row-even"><td><p>rfft q31</p></td>
+<td><p>flexdsp</p></td>
+<td><p>512</p></td>
+<td><p>tone</p></td>
+<td><p>157.1</p></td>
+<td><p>169.2</p></td>
+</tr>
+<tr class="row-odd"><td><p>rfft q31</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>512</p></td>
+<td><p>tone</p></td>
+<td><p>152.5</p></td>
+<td><p>156.2</p></td>
+</tr>
+<tr class="row-even"><td><p>rfft q15</p></td>
+<td><p>flexdsp</p></td>
+<td><p>512</p></td>
+<td><p>two tones</p></td>
+<td><p>62.1</p></td>
+<td><p>71.5</p></td>
+</tr>
+<tr class="row-odd"><td><p>rfft q15</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>512</p></td>
+<td><p>two tones</p></td>
+<td><p>55.6</p></td>
+<td><p>62.6</p></td>
+</tr>
+<tr class="row-even"><td><p>rfft q31</p></td>
+<td><p>flexdsp</p></td>
+<td><p>512</p></td>
+<td><p>two tones</p></td>
+<td><p>158.5</p></td>
+<td><p>168.4</p></td>
+</tr>
+<tr class="row-odd"><td><p>rfft q31</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>512</p></td>
+<td><p>two tones</p></td>
+<td><p>149.5</p></td>
+<td><p>153.0</p></td>
+</tr>
+<tr class="row-even"><td><p>rfft q15</p></td>
+<td><p>flexdsp</p></td>
+<td><p>512</p></td>
+<td><p>white, -40 dB</p></td>
+<td><p>69.0</p></td>
+<td><p>69.9</p></td>
+</tr>
+<tr class="row-odd"><td><p>rfft q15</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>512</p></td>
+<td><p>white, -40 dB</p></td>
+<td><p>17.1</p></td>
+<td><p>11.7</p></td>
+</tr>
+<tr class="row-even"><td><p>rfft q31</p></td>
+<td><p>flexdsp</p></td>
+<td><p>512</p></td>
+<td><p>white, -40 dB</p></td>
+<td><p>165.2</p></td>
+<td><p>166.3</p></td>
+</tr>
+<tr class="row-odd"><td><p>rfft q31</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>512</p></td>
+<td><p>white, -40 dB</p></td>
+<td><p>110.8</p></td>
+<td><p>103.5</p></td>
+</tr>
+<tr class="row-even"><td><p>cfft f32</p></td>
+<td><p>flexdsp</p></td>
+<td><p>256</p></td>
+<td><p>white</p></td>
+<td><p>151.8</p></td>
+<td><p>148.6</p></td>
+</tr>
+<tr class="row-odd"><td><p>cfft f32</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>256</p></td>
+<td><p>white</p></td>
+<td><p>140.5</p></td>
+<td><p>138.8</p></td>
+</tr>
+<tr class="row-even"><td><p>cfft f32</p></td>
+<td><p>flexdsp</p></td>
+<td><p>256</p></td>
+<td><p>tone</p></td>
+<td><p>154.6</p></td>
+<td><p>153.4</p></td>
+</tr>
+<tr class="row-odd"><td><p>cfft f32</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>256</p></td>
+<td><p>tone</p></td>
+<td><p>140.3</p></td>
+<td><p>140.8</p></td>
+</tr>
+<tr class="row-even"><td><p>cfft f32</p></td>
+<td><p>flexdsp</p></td>
+<td><p>256</p></td>
+<td><p>two tones</p></td>
+<td><p>152.0</p></td>
+<td><p>150.4</p></td>
+</tr>
+<tr class="row-odd"><td><p>cfft f32</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>256</p></td>
+<td><p>two tones</p></td>
+<td><p>140.8</p></td>
+<td><p>141.7</p></td>
+</tr>
+<tr class="row-even"><td><p>cfft f32</p></td>
+<td><p>flexdsp</p></td>
+<td><p>256</p></td>
+<td><p>white, -40 dB</p></td>
+<td><p>151.7</p></td>
+<td><p>148.1</p></td>
+</tr>
+<tr class="row-odd"><td><p>cfft f32</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>256</p></td>
+<td><p>white, -40 dB</p></td>
+<td><p>141.1</p></td>
+<td><p>137.2</p></td>
+</tr>
+<tr class="row-even"><td><p>cfft f32</p></td>
+<td><p>flexdsp</p></td>
+<td><p>1024</p></td>
+<td><p>white</p></td>
+<td><p>151.6</p></td>
+<td><p>147.1</p></td>
+</tr>
+<tr class="row-odd"><td><p>cfft f32</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>1024</p></td>
+<td><p>white</p></td>
+<td><p>139.2</p></td>
+<td><p>137.2</p></td>
+</tr>
+<tr class="row-even"><td><p>cfft f32</p></td>
+<td><p>flexdsp</p></td>
+<td><p>1024</p></td>
+<td><p>tone</p></td>
+<td><p>149.0</p></td>
+<td><p>148.9</p></td>
+</tr>
+<tr class="row-odd"><td><p>cfft f32</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>1024</p></td>
+<td><p>tone</p></td>
+<td><p>139.8</p></td>
+<td><p>143.5</p></td>
+</tr>
+<tr class="row-even"><td><p>cfft f32</p></td>
+<td><p>flexdsp</p></td>
+<td><p>1024</p></td>
+<td><p>two tones</p></td>
+<td><p>151.4</p></td>
+<td><p>146.6</p></td>
+</tr>
+<tr class="row-odd"><td><p>cfft f32</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>1024</p></td>
+<td><p>two tones</p></td>
+<td><p>139.4</p></td>
+<td><p>141.8</p></td>
+</tr>
+<tr class="row-even"><td><p>cfft f32</p></td>
+<td><p>flexdsp</p></td>
+<td><p>1024</p></td>
+<td><p>white, -40 dB</p></td>
+<td><p>151.7</p></td>
+<td><p>149.0</p></td>
+</tr>
+<tr class="row-odd"><td><p>cfft f32</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>1024</p></td>
+<td><p>white, -40 dB</p></td>
+<td><p>139.5</p></td>
+<td><p>138.2</p></td>
+</tr>
+<tr class="row-even"><td><p>rfft f32</p></td>
+<td><p>flexdsp</p></td>
+<td><p>512</p></td>
+<td><p>white</p></td>
+<td><p>151.7</p></td>
+<td><p>148.7</p></td>
+</tr>
+<tr class="row-odd"><td><p>rfft f32</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>512</p></td>
+<td><p>white</p></td>
+<td><p>139.4</p></td>
+<td><p>139.5</p></td>
+</tr>
+<tr class="row-even"><td><p>rfft f32</p></td>
+<td><p>flexdsp</p></td>
+<td><p>512</p></td>
+<td><p>tone</p></td>
+<td><p>150.4</p></td>
+<td><p>147.3</p></td>
+</tr>
+<tr class="row-odd"><td><p>rfft f32</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>512</p></td>
+<td><p>tone</p></td>
+<td><p>139.4</p></td>
+<td><p>138.5</p></td>
+</tr>
+<tr class="row-even"><td><p>rfft f32</p></td>
+<td><p>flexdsp</p></td>
+<td><p>512</p></td>
+<td><p>two tones</p></td>
+<td><p>151.8</p></td>
+<td><p>150.5</p></td>
+</tr>
+<tr class="row-odd"><td><p>rfft f32</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>512</p></td>
+<td><p>two tones</p></td>
+<td><p>139.5</p></td>
+<td><p>138.7</p></td>
+</tr>
+<tr class="row-even"><td><p>rfft f32</p></td>
+<td><p>flexdsp</p></td>
+<td><p>512</p></td>
+<td><p>white, -40 dB</p></td>
+<td><p>151.7</p></td>
+<td><p>148.4</p></td>
+</tr>
+<tr class="row-odd"><td><p>rfft f32</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>512</p></td>
+<td><p>white, -40 dB</p></td>
+<td><p>140.0</p></td>
+<td><p>136.9</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="pst-scrollable-table-container"><table class="fl-bench table">
+<thead>
+<tr class="row-odd"><th class="head"><p>transform</p></th>
+<th class="head"><p>impl</p></th>
+<th class="head"><p>n</p></th>
+<th class="head"><p>dc, real part</p></th>
+<th class="head"><p>other bins, largest</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>cfft q15</p></td>
+<td><p>flexdsp</p></td>
+<td><p>256</p></td>
+<td><p>-1.10</p></td>
+<td><p>0.58</p></td>
+</tr>
+<tr class="row-odd"><td><p>cfft q15</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>256</p></td>
+<td><p>-4.99</p></td>
+<td><p>3.51</p></td>
+</tr>
+<tr class="row-even"><td><p>cfft q31</p></td>
+<td><p>flexdsp</p></td>
+<td><p>256</p></td>
+<td><p>-1.07</p></td>
+<td><p>0.55</p></td>
+</tr>
+<tr class="row-odd"><td><p>cfft q31</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>256</p></td>
+<td><p>-10.51</p></td>
+<td><p>10.44</p></td>
+</tr>
+<tr class="row-even"><td><p>cfft q15</p></td>
+<td><p>flexdsp</p></td>
+<td><p>1024</p></td>
+<td><p>-1.92</p></td>
+<td><p>0.86</p></td>
+</tr>
+<tr class="row-odd"><td><p>cfft q15</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>1024</p></td>
+<td><p>-6.00</p></td>
+<td><p>4.51</p></td>
+</tr>
+<tr class="row-even"><td><p>cfft q31</p></td>
+<td><p>flexdsp</p></td>
+<td><p>1024</p></td>
+<td><p>-1.90</p></td>
+<td><p>0.85</p></td>
+</tr>
+<tr class="row-odd"><td><p>cfft q31</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>1024</p></td>
+<td><p>-12.00</p></td>
+<td><p>12.02</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#vectors">Vectors</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fir-filters">FIR filters</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#biquads">Biquads</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#small-filters">Small filters</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#windows">Windows</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tones">Tones</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#noise">Noise</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fft">FFT</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#correlation">Correlation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#lms">LMS</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#block-floating-point">Block floating point</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#resampling">Resampling</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#audio-features">Audio features</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#accuracy">Accuracy</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item"><p class="fl-footer">flexlib 0.14.1 (1d1c95c)
+  &middot; Apache-2.0
+  &middot; <a href="https://github.com/antonykasera/flexlib/blob/master/CHANGELOG.md">Changelog</a></p></div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

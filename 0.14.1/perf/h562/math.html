@@ -1,0 +1,2281 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>flexmath on the STM32H562 | flexlib</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=fd345fa6" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../_static/documentation_options.js?v=49218dbd"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=529101c1"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'perf/h562/math';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://antonykasera.github.io/flexlib/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.14.1';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="flexdsp on the STM32H562" href="dsp.html" />
+    <link rel="prev" title="flexutils on the STM32H562" href="utils.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.14.1" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">flexlib</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../quickref/index.html">
+    Quick reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Performance and accuracy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../design/index.html">
+    Design notes
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/antonykasera/flexlib" title="Repository" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">Repository</span></a>
+        </li>
+</ul></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../quickref/index.html">
+    Quick reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    Performance and accuracy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../design/index.html">
+    Design notes
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/antonykasera/flexlib" title="Repository" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">Repository</span></a>
+        </li>
+</ul></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../utils.html">flexutils on the STM32F103</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../math.html">flexmath on the STM32F103</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../dsp.html">flexdsp on the STM32F103</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../nn.html">flexnn on the STM32F103</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">STM32H562</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="utils.html">flexutils on the STM32H562</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">flexmath on the STM32H562</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dsp.html">flexdsp on the STM32H562</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nn.html">flexnn on the STM32H562</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none"></div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="flexmath-on-the-stm32h562">
+<h1>flexmath on the STM32H562<a class="headerlink" href="#flexmath-on-the-stm32h562" title="Link to this heading">#</a></h1>
+<p>The tables list the same cases as the <a class="reference internal" href="../math.html"><span class="std std-doc">STM32F103 page</span></a>, with the
+cycles measured on the STM32H562. The float rows of the accuracy tables
+give the errors of the FPU paths.</p>
+<section id="fixed-point">
+<h2>Fixed point<a class="headerlink" href="#fixed-point" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="../../api/math/fm_fixed.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">fm_fixed.h</span></code></span></a></p>
+<div class="pst-scrollable-table-container"><table class="fl-bench table">
+<thead>
+<tr class="row-odd"><th class="head"><p>case</p></th>
+<th class="head"><p>impl</p></th>
+<th class="head text-right"><p>min</p></th>
+<th class="head text-right"><p>median</p></th>
+<th class="head text-right"><p>max</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_add_q31</span></code> (inline)</p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>1</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_mul_q15</span></code> (inline)</p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>5</p></td>
+<td class="text-right"><p>5</p></td>
+<td class="text-right"><p>5</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_mul_q31</span></code> (inline)</p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>12</p></td>
+<td class="text-right"><p>12</p></td>
+<td class="text-right"><p>12</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_mul_q16</span></code> (inline)</p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>13</p></td>
+<td class="text-right"><p>13</p></td>
+<td class="text-right"><p>13</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_f32_to_q15</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>37</p></td>
+<td class="text-right"><p>37</p></td>
+<td class="text-right"><p>37</p></td>
+</tr>
+<tr class="row-odd"><td><p>(q15)(x * 32768.0f), saturated</p></td>
+<td><p>soft-float</p></td>
+<td class="text-right"><p>6</p></td>
+<td class="text-right"><p>6</p></td>
+<td class="text-right"><p>6</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_q15_to_f32</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>20</p></td>
+<td class="text-right"><p>20</p></td>
+<td class="text-right"><p>20</p></td>
+</tr>
+<tr class="row-odd"><td><p>(float)q * 2<sup>−15</sup></p></td>
+<td><p>soft-float</p></td>
+<td class="text-right"><p>7</p></td>
+<td class="text-right"><p>7</p></td>
+<td class="text-right"><p>7</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_f32_to_q31</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>35</p></td>
+<td class="text-right"><p>37</p></td>
+<td class="text-right"><p>39</p></td>
+</tr>
+<tr class="row-odd"><td><p>(q31)(x * 2<sup>31</sup>), saturated</p></td>
+<td><p>soft-float</p></td>
+<td class="text-right"><p>222</p></td>
+<td class="text-right"><p>229</p></td>
+<td class="text-right"><p>235</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_q31_to_f32</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>29</p></td>
+<td class="text-right"><p>29</p></td>
+<td class="text-right"><p>31</p></td>
+</tr>
+<tr class="row-odd"><td><p>(float)q * 2<sup>−31</sup></p></td>
+<td><p>soft-float</p></td>
+<td class="text-right"><p>6</p></td>
+<td class="text-right"><p>6</p></td>
+<td class="text-right"><p>6</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="square-roots">
+<h2>Square roots<a class="headerlink" href="#square-roots" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="../../api/math/fm_sqrt.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">fm_sqrt.h</span></code></span></a></p>
+<div class="pst-scrollable-table-container"><table class="fl-bench table">
+<thead>
+<tr class="row-odd"><th class="head"><p>case</p></th>
+<th class="head"><p>impl</p></th>
+<th class="head text-right"><p>min</p></th>
+<th class="head text-right"><p>median</p></th>
+<th class="head text-right"><p>max</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_isqrt32</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>7</p></td>
+<td class="text-right"><p>30</p></td>
+<td class="text-right"><p>31</p></td>
+</tr>
+<tr class="row-odd"><td><p>(uint32_t)sqrtf((float)x)</p></td>
+<td><p>soft-float</p></td>
+<td class="text-right"><p>21</p></td>
+<td class="text-right"><p>21</p></td>
+<td class="text-right"><p>21</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_isqrt64</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>13</p></td>
+<td class="text-right"><p>38</p></td>
+<td class="text-right"><p>76</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_sqrt_q15</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>38</p></td>
+<td class="text-right"><p>39</p></td>
+<td class="text-right"><p>39</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_sqrt_q31</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>9</p></td>
+<td class="text-right"><p>92</p></td>
+<td class="text-right"><p>93</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_sqrt_q16</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>13</p></td>
+<td class="text-right"><p>94</p></td>
+<td class="text-right"><p>98</p></td>
+</tr>
+<tr class="row-even"><td><p>sqrtf on Q16.16 via float</p></td>
+<td><p>soft-float</p></td>
+<td class="text-right"><p>28</p></td>
+<td class="text-right"><p>28</p></td>
+<td class="text-right"><p>28</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_rsqrt_q16</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>9</p></td>
+<td class="text-right"><p>81</p></td>
+<td class="text-right"><p>81</p></td>
+</tr>
+<tr class="row-even"><td><p>1/sqrtf on Q16.16 via float</p></td>
+<td><p>soft-float</p></td>
+<td class="text-right"><p>42</p></td>
+<td class="text-right"><p>42</p></td>
+<td class="text-right"><p>42</p></td>
+</tr>
+<tr class="row-odd"><td><p>arm_sqrt_q15</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>70</p></td>
+<td class="text-right"><p>70</p></td>
+<td class="text-right"><p>73</p></td>
+</tr>
+<tr class="row-even"><td><p>arm_sqrt_q31</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>21</p></td>
+<td class="text-right"><p>84</p></td>
+<td class="text-right"><p>91</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Cold: calls start from an invalidated instruction cache.</p>
+<div class="pst-scrollable-table-container"><table class="fl-bench table">
+<thead>
+<tr class="row-odd"><th class="head"><p>case</p></th>
+<th class="head"><p>impl</p></th>
+<th class="head text-right"><p>warm</p></th>
+<th class="head text-right"><p>cold min</p></th>
+<th class="head text-right"><p>cold median</p></th>
+<th class="head text-right"><p>cold max</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_isqrt32</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>30</p></td>
+<td class="text-right"><p>34</p></td>
+<td class="text-right"><p>78</p></td>
+<td class="text-right"><p>79</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_sqrt_q15</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>39</p></td>
+<td class="text-right"><p>80</p></td>
+<td class="text-right"><p>81</p></td>
+<td class="text-right"><p>81</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_rsqrt_q16</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>81</p></td>
+<td class="text-right"><p>31</p></td>
+<td class="text-right"><p>137</p></td>
+<td class="text-right"><p>137</p></td>
+</tr>
+<tr class="row-odd"><td><p>arm_sqrt_q15</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>70</p></td>
+<td class="text-right"><p>119</p></td>
+<td class="text-right"><p>119</p></td>
+<td class="text-right"><p>123</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="division">
+<h2>Division<a class="headerlink" href="#division" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="../../api/math/fm_div.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">fm_div.h</span></code></span></a></p>
+<div class="pst-scrollable-table-container"><table class="fl-bench table">
+<thead>
+<tr class="row-odd"><th class="head"><p>case</p></th>
+<th class="head"><p>impl</p></th>
+<th class="head text-right"><p>min</p></th>
+<th class="head text-right"><p>median</p></th>
+<th class="head text-right"><p>max</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_div_q15</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>19</p></td>
+<td class="text-right"><p>29</p></td>
+<td class="text-right"><p>31</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_div_q31</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>26</p></td>
+<td class="text-right"><p>85</p></td>
+<td class="text-right"><p>109</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_div_q16</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>29</p></td>
+<td class="text-right"><p>50</p></td>
+<td class="text-right"><p>106</p></td>
+</tr>
+<tr class="row-odd"><td><p>(int64_t)a * 65536 / b, truncating</p></td>
+<td><p>libgcc</p></td>
+<td class="text-right"><p>110</p></td>
+<td class="text-right"><p>121</p></td>
+<td class="text-right"><p>161</p></td>
+</tr>
+<tr class="row-even"><td><p>a / b in float, to Q16.16</p></td>
+<td><p>soft-float</p></td>
+<td class="text-right"><p>49</p></td>
+<td class="text-right"><p>49</p></td>
+<td class="text-right"><p>54</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_recip_q16</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>19</p></td>
+<td class="text-right"><p>25</p></td>
+<td class="text-right"><p>28</p></td>
+</tr>
+<tr class="row-even"><td><p>2<sup>32</sup> / (int64_t)x, truncating</p></td>
+<td><p>libgcc</p></td>
+<td class="text-right"><p>110</p></td>
+<td class="text-right"><p>116</p></td>
+<td class="text-right"><p>123</p></td>
+</tr>
+<tr class="row-odd"><td><p>1 / x in float, to Q16.16</p></td>
+<td><p>soft-float</p></td>
+<td class="text-right"><p>46</p></td>
+<td class="text-right"><p>46</p></td>
+<td class="text-right"><p>51</p></td>
+</tr>
+<tr class="row-even"><td><p>arm_divide_q15</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>74</p></td>
+<td class="text-right"><p>82</p></td>
+<td class="text-right"><p>86</p></td>
+</tr>
+<tr class="row-odd"><td><p>arm_divide_q31</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>170</p></td>
+<td class="text-right"><p>174</p></td>
+<td class="text-right"><p>229</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="sine-and-cosine">
+<h2>Sine and cosine<a class="headerlink" href="#sine-and-cosine" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="../../api/math/fm_trig.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">fm_trig.h</span></code></span></a></p>
+<div class="pst-scrollable-table-container"><table class="fl-bench table">
+<thead>
+<tr class="row-odd"><th class="head"><p>case</p></th>
+<th class="head"><p>impl</p></th>
+<th class="head text-right"><p>min</p></th>
+<th class="head text-right"><p>median</p></th>
+<th class="head text-right"><p>max</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_sin_q15</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>26</p></td>
+<td class="text-right"><p>26</p></td>
+<td class="text-right"><p>26</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_cos_q15</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>28</p></td>
+<td class="text-right"><p>28</p></td>
+<td class="text-right"><p>28</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_sincos_q15</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>60</p></td>
+<td class="text-right"><p>60</p></td>
+<td class="text-right"><p>60</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_sin_q31</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>51</p></td>
+<td class="text-right"><p>51</p></td>
+<td class="text-right"><p>53</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_cos_q31</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>54</p></td>
+<td class="text-right"><p>56</p></td>
+<td class="text-right"><p>56</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_sincos_q31</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>77</p></td>
+<td class="text-right"><p>81</p></td>
+<td class="text-right"><p>81</p></td>
+</tr>
+<tr class="row-even"><td><p>arm_sin_q15</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>29</p></td>
+<td class="text-right"><p>29</p></td>
+<td class="text-right"><p>29</p></td>
+</tr>
+<tr class="row-odd"><td><p>arm_sin_q31</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>34</p></td>
+<td class="text-right"><p>34</p></td>
+<td class="text-right"><p>34</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Cold: calls start from an invalidated instruction cache.</p>
+<div class="pst-scrollable-table-container"><table class="fl-bench table">
+<thead>
+<tr class="row-odd"><th class="head"><p>case</p></th>
+<th class="head"><p>impl</p></th>
+<th class="head text-right"><p>warm</p></th>
+<th class="head text-right"><p>cold min</p></th>
+<th class="head text-right"><p>cold median</p></th>
+<th class="head text-right"><p>cold max</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_sin_q15</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>26</p></td>
+<td class="text-right"><p>69</p></td>
+<td class="text-right"><p>69</p></td>
+<td class="text-right"><p>75</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_sin_q31</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>51</p></td>
+<td class="text-right"><p>109</p></td>
+<td class="text-right"><p>114</p></td>
+<td class="text-right"><p>115</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_sincos_q31</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>81</p></td>
+<td class="text-right"><p>143</p></td>
+<td class="text-right"><p>167</p></td>
+<td class="text-right"><p>171</p></td>
+</tr>
+<tr class="row-odd"><td><p>arm_sin_q15</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>29</p></td>
+<td class="text-right"><p>74</p></td>
+<td class="text-right"><p>74</p></td>
+<td class="text-right"><p>80</p></td>
+</tr>
+<tr class="row-even"><td><p>arm_sin_q31</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>34</p></td>
+<td class="text-right"><p>80</p></td>
+<td class="text-right"><p>80</p></td>
+<td class="text-right"><p>89</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="inverse-trigonometry">
+<h2>Inverse trigonometry<a class="headerlink" href="#inverse-trigonometry" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="../../api/math/fm_atan.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">fm_atan.h</span></code></span></a></p>
+<div class="pst-scrollable-table-container"><table class="fl-bench table">
+<thead>
+<tr class="row-odd"><th class="head"><p>case</p></th>
+<th class="head"><p>impl</p></th>
+<th class="head text-right"><p>min</p></th>
+<th class="head text-right"><p>median</p></th>
+<th class="head text-right"><p>max</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_atan2_q15</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>59</p></td>
+<td class="text-right"><p>61</p></td>
+<td class="text-right"><p>62</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_asin_q15</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>93</p></td>
+<td class="text-right"><p>95</p></td>
+<td class="text-right"><p>96</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_acos_q15</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>94</p></td>
+<td class="text-right"><p>97</p></td>
+<td class="text-right"><p>98</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_atan2_q31</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>153</p></td>
+<td class="text-right"><p>160</p></td>
+<td class="text-right"><p>190</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_asin_q31</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>243</p></td>
+<td class="text-right"><p>255</p></td>
+<td class="text-right"><p>279</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_acos_q31</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>244</p></td>
+<td class="text-right"><p>254</p></td>
+<td class="text-right"><p>283</p></td>
+</tr>
+<tr class="row-even"><td><p>arm_atan2_q15</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>188</p></td>
+<td class="text-right"><p>195</p></td>
+<td class="text-right"><p>200</p></td>
+</tr>
+<tr class="row-odd"><td><p>arm_atan2_q31</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>401</p></td>
+<td class="text-right"><p>424</p></td>
+<td class="text-right"><p>439</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Cold: calls start from an invalidated instruction cache.</p>
+<div class="pst-scrollable-table-container"><table class="fl-bench table">
+<thead>
+<tr class="row-odd"><th class="head"><p>case</p></th>
+<th class="head"><p>impl</p></th>
+<th class="head text-right"><p>warm</p></th>
+<th class="head text-right"><p>cold min</p></th>
+<th class="head text-right"><p>cold median</p></th>
+<th class="head text-right"><p>cold max</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_atan2_q15</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>61</p></td>
+<td class="text-right"><p>106</p></td>
+<td class="text-right"><p>108</p></td>
+<td class="text-right"><p>115</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_atan2_q31</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>160</p></td>
+<td class="text-right"><p>217</p></td>
+<td class="text-right"><p>240</p></td>
+<td class="text-right"><p>273</p></td>
+</tr>
+<tr class="row-even"><td><p>arm_atan2_q15</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>195</p></td>
+<td class="text-right"><p>290</p></td>
+<td class="text-right"><p>325</p></td>
+<td class="text-right"><p>371</p></td>
+</tr>
+<tr class="row-odd"><td><p>arm_atan2_q31</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>424</p></td>
+<td class="text-right"><p>597</p></td>
+<td class="text-right"><p>633</p></td>
+<td class="text-right"><p>698</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="logarithms-and-exponentials">
+<h2>Logarithms and exponentials<a class="headerlink" href="#logarithms-and-exponentials" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="../../api/math/fm_exp.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">fm_exp.h</span></code></span></a></p>
+<div class="pst-scrollable-table-container"><table class="fl-bench table">
+<thead>
+<tr class="row-odd"><th class="head"><p>case</p></th>
+<th class="head"><p>impl</p></th>
+<th class="head text-right"><p>min</p></th>
+<th class="head text-right"><p>median</p></th>
+<th class="head text-right"><p>max</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_log2_q16</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>61</p></td>
+<td class="text-right"><p>61</p></td>
+<td class="text-right"><p>61</p></td>
+</tr>
+<tr class="row-odd"><td><p>log2f via float</p></td>
+<td><p>libm</p></td>
+<td class="text-right"><p>205</p></td>
+<td class="text-right"><p>215</p></td>
+<td class="text-right"><p>223</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_ln_q16</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>70</p></td>
+<td class="text-right"><p>70</p></td>
+<td class="text-right"><p>70</p></td>
+</tr>
+<tr class="row-odd"><td><p>logf via float</p></td>
+<td><p>libm</p></td>
+<td class="text-right"><p>188</p></td>
+<td class="text-right"><p>198</p></td>
+<td class="text-right"><p>206</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_log10_q16</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>70</p></td>
+<td class="text-right"><p>70</p></td>
+<td class="text-right"><p>70</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_db_q16</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>70</p></td>
+<td class="text-right"><p>70</p></td>
+<td class="text-right"><p>70</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_exp2_q16</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>57</p></td>
+<td class="text-right"><p>57</p></td>
+<td class="text-right"><p>57</p></td>
+</tr>
+<tr class="row-odd"><td><p>exp2f via float</p></td>
+<td><p>libm</p></td>
+<td class="text-right"><p>494</p></td>
+<td class="text-right"><p>518</p></td>
+<td class="text-right"><p>522</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_exp_q16</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>68</p></td>
+<td class="text-right"><p>68</p></td>
+<td class="text-right"><p>68</p></td>
+</tr>
+<tr class="row-odd"><td><p>expf via float</p></td>
+<td><p>libm</p></td>
+<td class="text-right"><p>185</p></td>
+<td class="text-right"><p>227</p></td>
+<td class="text-right"><p>227</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_pow_q16</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>80</p></td>
+<td class="text-right"><p>123</p></td>
+<td class="text-right"><p>123</p></td>
+</tr>
+<tr class="row-odd"><td><p>powf via float</p></td>
+<td><p>libm</p></td>
+<td class="text-right"><p>529</p></td>
+<td class="text-right"><p>559</p></td>
+<td class="text-right"><p>575</p></td>
+</tr>
+<tr class="row-even"><td><p>arm_vlog_q31, one value (ln, q5.26 out)</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>449</p></td>
+<td class="text-right"><p>449</p></td>
+<td class="text-right"><p>449</p></td>
+</tr>
+<tr class="row-odd"><td><p>arm_vlog_q15, one value (ln, q4.11 out)</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>271</p></td>
+<td class="text-right"><p>271</p></td>
+<td class="text-right"><p>271</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Cold: calls start from an invalidated instruction cache.</p>
+<div class="pst-scrollable-table-container"><table class="fl-bench table">
+<thead>
+<tr class="row-odd"><th class="head"><p>case</p></th>
+<th class="head"><p>impl</p></th>
+<th class="head text-right"><p>warm</p></th>
+<th class="head text-right"><p>cold min</p></th>
+<th class="head text-right"><p>cold median</p></th>
+<th class="head text-right"><p>cold max</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_log2_q16</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>61</p></td>
+<td class="text-right"><p>135</p></td>
+<td class="text-right"><p>135</p></td>
+<td class="text-right"><p>135</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_exp2_q16</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>57</p></td>
+<td class="text-right"><p>130</p></td>
+<td class="text-right"><p>130</p></td>
+<td class="text-right"><p>130</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="float-functions">
+<h2>Float functions<a class="headerlink" href="#float-functions" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="../../api/math/fm_float.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">fm_float.h</span></code></span></a></p>
+<div class="pst-scrollable-table-container"><table class="fl-bench table">
+<thead>
+<tr class="row-odd"><th class="head"><p>case</p></th>
+<th class="head"><p>impl</p></th>
+<th class="head text-right"><p>min</p></th>
+<th class="head text-right"><p>median</p></th>
+<th class="head text-right"><p>max</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_sqrtf</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>19</p></td>
+<td class="text-right"><p>19</p></td>
+<td class="text-right"><p>19</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_sqrtf</span></code>, subnormal inputs</p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>19</p></td>
+<td class="text-right"><p>19</p></td>
+<td class="text-right"><p>19</p></td>
+</tr>
+<tr class="row-even"><td><p>sqrtf, same inputs</p></td>
+<td><p>libm</p></td>
+<td class="text-right"><p>21</p></td>
+<td class="text-right"><p>21</p></td>
+<td class="text-right"><p>21</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_recipf</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>20</p></td>
+<td class="text-right"><p>20</p></td>
+<td class="text-right"><p>20</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_recipf</span></code>, subnormal inputs</p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>20</p></td>
+<td class="text-right"><p>20</p></td>
+<td class="text-right"><p>20</p></td>
+</tr>
+<tr class="row-odd"><td><p>1.0f / x</p></td>
+<td><p>libgcc</p></td>
+<td class="text-right"><p>17</p></td>
+<td class="text-right"><p>17</p></td>
+<td class="text-right"><p>17</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_rsqrtf</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>63</p></td>
+<td class="text-right"><p>63</p></td>
+<td class="text-right"><p>81</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_rsqrtf</span></code>, subnormal inputs</p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>84</p></td>
+<td class="text-right"><p>84</p></td>
+<td class="text-right"><p>99</p></td>
+</tr>
+<tr class="row-even"><td><p>1.0f / sqrtf(x)</p></td>
+<td><p>libm</p></td>
+<td class="text-right"><p>36</p></td>
+<td class="text-right"><p>36</p></td>
+<td class="text-right"><p>36</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_sinf</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>73</p></td>
+<td class="text-right"><p>114</p></td>
+<td class="text-right"><p>123</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_sinf</span></code>, |x| π/4 .. 2<sup>22</sup></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>115</p></td>
+<td class="text-right"><p>122</p></td>
+<td class="text-right"><p>124</p></td>
+</tr>
+<tr class="row-odd"><td><p>sinf, |x| π/4 .. 2<sup>22</sup></p></td>
+<td><p>libm</p></td>
+<td class="text-right"><p>127</p></td>
+<td class="text-right"><p>1933</p></td>
+<td class="text-right"><p>2486</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_cosf</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>65</p></td>
+<td class="text-right"><p>118</p></td>
+<td class="text-right"><p>124</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_sincosf</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>101</p></td>
+<td class="text-right"><p>150</p></td>
+<td class="text-right"><p>156</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_sinf</span></code> + fm_cosf</p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>141</p></td>
+<td class="text-right"><p>240</p></td>
+<td class="text-right"><p>244</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_atan2f</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>142</p></td>
+<td class="text-right"><p>169</p></td>
+<td class="text-right"><p>193</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_atan2f</span></code>, any magnitudes</p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>136</p></td>
+<td class="text-right"><p>147</p></td>
+<td class="text-right"><p>192</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_asinf</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>204</p></td>
+<td class="text-right"><p>228</p></td>
+<td class="text-right"><p>251</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_acosf</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>213</p></td>
+<td class="text-right"><p>236</p></td>
+<td class="text-right"><p>262</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_log2f</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>95</p></td>
+<td class="text-right"><p>95</p></td>
+<td class="text-right"><p>102</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_log2f</span></code>, within 2<sup>−7</sup> of 1</p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>73</p></td>
+<td class="text-right"><p>79</p></td>
+<td class="text-right"><p>79</p></td>
+</tr>
+<tr class="row-odd"><td><p>log2f, same inputs</p></td>
+<td><p>libm</p></td>
+<td class="text-right"><p>152</p></td>
+<td class="text-right"><p>162</p></td>
+<td class="text-right"><p>168</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_logf</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>104</p></td>
+<td class="text-right"><p>106</p></td>
+<td class="text-right"><p>108</p></td>
+</tr>
+<tr class="row-odd"><td><p>logf, same inputs</p></td>
+<td><p>libm</p></td>
+<td class="text-right"><p>131</p></td>
+<td class="text-right"><p>141</p></td>
+<td class="text-right"><p>147</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_exp2f</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>80</p></td>
+<td class="text-right"><p>87</p></td>
+<td class="text-right"><p>87</p></td>
+</tr>
+<tr class="row-odd"><td><p>exp2f, same inputs</p></td>
+<td><p>libm</p></td>
+<td class="text-right"><p>445</p></td>
+<td class="text-right"><p>447</p></td>
+<td class="text-right"><p>472</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_expf</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>94</p></td>
+<td class="text-right"><p>101</p></td>
+<td class="text-right"><p>101</p></td>
+</tr>
+<tr class="row-odd"><td><p>expf, same inputs</p></td>
+<td><p>libm</p></td>
+<td class="text-right"><p>126</p></td>
+<td class="text-right"><p>150</p></td>
+<td class="text-right"><p>168</p></td>
+</tr>
+<tr class="row-even"><td><p>sinf</p></td>
+<td><p>libm</p></td>
+<td class="text-right"><p>57</p></td>
+<td class="text-right"><p>133</p></td>
+<td class="text-right"><p>173</p></td>
+</tr>
+<tr class="row-odd"><td><p>cosf</p></td>
+<td><p>libm</p></td>
+<td class="text-right"><p>70</p></td>
+<td class="text-right"><p>122</p></td>
+<td class="text-right"><p>185</p></td>
+</tr>
+<tr class="row-even"><td><p>sqrtf</p></td>
+<td><p>libm</p></td>
+<td class="text-right"><p>21</p></td>
+<td class="text-right"><p>21</p></td>
+<td class="text-right"><p>21</p></td>
+</tr>
+<tr class="row-odd"><td><p>atan2f</p></td>
+<td><p>libm</p></td>
+<td class="text-right"><p>166</p></td>
+<td class="text-right"><p>224</p></td>
+<td class="text-right"><p>230</p></td>
+</tr>
+<tr class="row-even"><td><p>asinf</p></td>
+<td><p>libm</p></td>
+<td class="text-right"><p>124</p></td>
+<td class="text-right"><p>124</p></td>
+<td class="text-right"><p>206</p></td>
+</tr>
+<tr class="row-odd"><td><p>acosf</p></td>
+<td><p>libm</p></td>
+<td class="text-right"><p>129</p></td>
+<td class="text-right"><p>129</p></td>
+<td class="text-right"><p>176</p></td>
+</tr>
+<tr class="row-even"><td><p>arm_sin_f32</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>45</p></td>
+<td class="text-right"><p>48</p></td>
+<td class="text-right"><p>48</p></td>
+</tr>
+<tr class="row-odd"><td><p>arm_cos_f32</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>49</p></td>
+<td class="text-right"><p>49</p></td>
+<td class="text-right"><p>52</p></td>
+</tr>
+<tr class="row-even"><td><p>arm_atan2_f32</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>114</p></td>
+<td class="text-right"><p>128</p></td>
+<td class="text-right"><p>138</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Cold: calls start from an invalidated instruction cache.</p>
+<div class="pst-scrollable-table-container"><table class="fl-bench table">
+<thead>
+<tr class="row-odd"><th class="head"><p>case</p></th>
+<th class="head"><p>impl</p></th>
+<th class="head text-right"><p>warm</p></th>
+<th class="head text-right"><p>cold min</p></th>
+<th class="head text-right"><p>cold median</p></th>
+<th class="head text-right"><p>cold max</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_sqrtf</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>19</p></td>
+<td class="text-right"><p>31</p></td>
+<td class="text-right"><p>31</p></td>
+<td class="text-right"><p>31</p></td>
+</tr>
+<tr class="row-odd"><td><p>sqrtf, same inputs</p></td>
+<td><p>libm</p></td>
+<td class="text-right"><p>21</p></td>
+<td class="text-right"><p>21</p></td>
+<td class="text-right"><p>21</p></td>
+<td class="text-right"><p>21</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_recipf</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>20</p></td>
+<td class="text-right"><p>32</p></td>
+<td class="text-right"><p>32</p></td>
+<td class="text-right"><p>32</p></td>
+</tr>
+<tr class="row-odd"><td><p>1.0f / x</p></td>
+<td><p>libgcc</p></td>
+<td class="text-right"><p>17</p></td>
+<td class="text-right"><p>20</p></td>
+<td class="text-right"><p>20</p></td>
+<td class="text-right"><p>20</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_rsqrtf</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>63</p></td>
+<td class="text-right"><p>119</p></td>
+<td class="text-right"><p>119</p></td>
+<td class="text-right"><p>143</p></td>
+</tr>
+<tr class="row-odd"><td><p>1.0f / sqrtf(x)</p></td>
+<td><p>libm</p></td>
+<td class="text-right"><p>36</p></td>
+<td class="text-right"><p>36</p></td>
+<td class="text-right"><p>36</p></td>
+<td class="text-right"><p>36</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_sinf</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>114</p></td>
+<td class="text-right"><p>162</p></td>
+<td class="text-right"><p>235</p></td>
+<td class="text-right"><p>242</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_sincosf</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>150</p></td>
+<td class="text-right"><p>204</p></td>
+<td class="text-right"><p>283</p></td>
+<td class="text-right"><p>308</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_atan2f</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>169</p></td>
+<td class="text-right"><p>223</p></td>
+<td class="text-right"><p>278</p></td>
+<td class="text-right"><p>322</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_asinf</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>228</p></td>
+<td class="text-right"><p>313</p></td>
+<td class="text-right"><p>363</p></td>
+<td class="text-right"><p>404</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_log2f</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>95</p></td>
+<td class="text-right"><p>194</p></td>
+<td class="text-right"><p>194</p></td>
+<td class="text-right"><p>212</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_exp2f</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>87</p></td>
+<td class="text-right"><p>156</p></td>
+<td class="text-right"><p>174</p></td>
+<td class="text-right"><p>187</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_expf</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>101</p></td>
+<td class="text-right"><p>208</p></td>
+<td class="text-right"><p>227</p></td>
+<td class="text-right"><p>227</p></td>
+</tr>
+<tr class="row-odd"><td><p>expf, same inputs</p></td>
+<td><p>libm</p></td>
+<td class="text-right"><p>150</p></td>
+<td class="text-right"><p>276</p></td>
+<td class="text-right"><p>316</p></td>
+<td class="text-right"><p>366</p></td>
+</tr>
+<tr class="row-even"><td><p>sinf</p></td>
+<td><p>libm</p></td>
+<td class="text-right"><p>133</p></td>
+<td class="text-right"><p>143</p></td>
+<td class="text-right"><p>309</p></td>
+<td class="text-right"><p>393</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="vectors-and-matrices">
+<h2>Vectors and matrices<a class="headerlink" href="#vectors-and-matrices" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="../../api/math/fm_linalg.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">fm_linalg.h</span></code></span></a></p>
+<div class="pst-scrollable-table-container"><table class="fl-bench table">
+<thead>
+<tr class="row-odd"><th class="head"><p>case</p></th>
+<th class="head"><p>impl</p></th>
+<th class="head text-right"><p>min</p></th>
+<th class="head text-right"><p>median</p></th>
+<th class="head text-right"><p>max</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_dot3_q31</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>54</p></td>
+<td class="text-right"><p>54</p></td>
+<td class="text-right"><p>54</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_cross3_q31</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>121</p></td>
+<td class="text-right"><p>121</p></td>
+<td class="text-right"><p>121</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_mat3_vec_q31</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>166</p></td>
+<td class="text-right"><p>166</p></td>
+<td class="text-right"><p>166</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_mat3_mul_q31</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>382</p></td>
+<td class="text-right"><p>382</p></td>
+<td class="text-right"><p>383</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_mat4_vec_q31</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>233</p></td>
+<td class="text-right"><p>233</p></td>
+<td class="text-right"><p>234</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_mat4_mul_q31</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>797</p></td>
+<td class="text-right"><p>797</p></td>
+<td class="text-right"><p>798</p></td>
+</tr>
+<tr class="row-even"><td><p>arm_mat_mult_q31, 4×4</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>766</p></td>
+<td class="text-right"><p>766</p></td>
+<td class="text-right"><p>767</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_dot3_f32</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>183</p></td>
+<td class="text-right"><p>183</p></td>
+<td class="text-right"><p>188</p></td>
+</tr>
+<tr class="row-even"><td><p>dot3, float loop</p></td>
+<td><p>libgcc</p></td>
+<td class="text-right"><p>20</p></td>
+<td class="text-right"><p>20</p></td>
+<td class="text-right"><p>20</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_cross3_f32</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>385</p></td>
+<td class="text-right"><p>387</p></td>
+<td class="text-right"><p>388</p></td>
+</tr>
+<tr class="row-even"><td><p>cross3, float</p></td>
+<td><p>libgcc</p></td>
+<td class="text-right"><p>42</p></td>
+<td class="text-right"><p>42</p></td>
+<td class="text-right"><p>42</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_mat3_vec_f32</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>516</p></td>
+<td class="text-right"><p>517</p></td>
+<td class="text-right"><p>519</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_mat3_mul_f32</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>1209</p></td>
+<td class="text-right"><p>1212</p></td>
+<td class="text-right"><p>1216</p></td>
+</tr>
+<tr class="row-odd"><td><p>mat3 mul, float loop</p></td>
+<td><p>libgcc</p></td>
+<td class="text-right"><p>361</p></td>
+<td class="text-right"><p>361</p></td>
+<td class="text-right"><p>361</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_mat4_vec_f32</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>851</p></td>
+<td class="text-right"><p>853</p></td>
+<td class="text-right"><p>855</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_mat4_mul_f32</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>2541</p></td>
+<td class="text-right"><p>2547</p></td>
+<td class="text-right"><p>2552</p></td>
+</tr>
+<tr class="row-even"><td><p>mat4 mul, float loop</p></td>
+<td><p>libgcc</p></td>
+<td class="text-right"><p>751</p></td>
+<td class="text-right"><p>751</p></td>
+<td class="text-right"><p>753</p></td>
+</tr>
+<tr class="row-odd"><td><p>arm_mat_mult_f32, 4×4</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>767</p></td>
+<td class="text-right"><p>767</p></td>
+<td class="text-right"><p>767</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Cold: calls start from an invalidated instruction cache.</p>
+<div class="pst-scrollable-table-container"><table class="fl-bench table">
+<thead>
+<tr class="row-odd"><th class="head"><p>case</p></th>
+<th class="head"><p>impl</p></th>
+<th class="head text-right"><p>warm</p></th>
+<th class="head text-right"><p>cold min</p></th>
+<th class="head text-right"><p>cold median</p></th>
+<th class="head text-right"><p>cold max</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_mat4_mul_q31</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>797</p></td>
+<td class="text-right"><p>869</p></td>
+<td class="text-right"><p>870</p></td>
+<td class="text-right"><p>878</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_mat4_mul_f32</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>2547</p></td>
+<td class="text-right"><p>2694</p></td>
+<td class="text-right"><p>2699</p></td>
+<td class="text-right"><p>2703</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="quaternions">
+<h2>Quaternions<a class="headerlink" href="#quaternions" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="../../api/math/fm_quat.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">fm_quat.h</span></code></span></a></p>
+<div class="pst-scrollable-table-container"><table class="fl-bench table">
+<thead>
+<tr class="row-odd"><th class="head"><p>case</p></th>
+<th class="head"><p>impl</p></th>
+<th class="head text-right"><p>min</p></th>
+<th class="head text-right"><p>median</p></th>
+<th class="head text-right"><p>max</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_quat_mul</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>630</p></td>
+<td class="text-right"><p>632</p></td>
+<td class="text-right"><p>638</p></td>
+</tr>
+<tr class="row-odd"><td><p>quat mul, float</p></td>
+<td><p>libgcc</p></td>
+<td class="text-right"><p>56</p></td>
+<td class="text-right"><p>56</p></td>
+<td class="text-right"><p>56</p></td>
+</tr>
+<tr class="row-even"><td><p>arm_quaternion_product_single_f32</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>90</p></td>
+<td class="text-right"><p>90</p></td>
+<td class="text-right"><p>90</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_quat_normalize</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>463</p></td>
+<td class="text-right"><p>471</p></td>
+<td class="text-right"><p>479</p></td>
+</tr>
+<tr class="row-even"><td><p>quat normalize, 1 / sqrtf and 4 multiplies</p></td>
+<td><p>libm</p></td>
+<td class="text-right"><p>61</p></td>
+<td class="text-right"><p>61</p></td>
+<td class="text-right"><p>61</p></td>
+</tr>
+<tr class="row-odd"><td><p>arm_quaternion_normalize_f32, one</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>113</p></td>
+<td class="text-right"><p>113</p></td>
+<td class="text-right"><p>114</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_quat_rotate</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>722</p></td>
+<td class="text-right"><p>740</p></td>
+<td class="text-right"><p>752</p></td>
+</tr>
+<tr class="row-odd"><td><p>quat rotate, float</p></td>
+<td><p>libgcc</p></td>
+<td class="text-right"><p>66</p></td>
+<td class="text-right"><p>66</p></td>
+<td class="text-right"><p>66</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_quat_integrate</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>1782</p></td>
+<td class="text-right"><p>1796</p></td>
+<td class="text-right"><p>1827</p></td>
+</tr>
+<tr class="row-odd"><td><p>quat integrate, float with sqrtf / sinf / cosf</p></td>
+<td><p>libm</p></td>
+<td class="text-right"><p>314</p></td>
+<td class="text-right"><p>314</p></td>
+<td class="text-right"><p>314</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Cold: calls start from an invalidated instruction cache.</p>
+<div class="pst-scrollable-table-container"><table class="fl-bench table">
+<thead>
+<tr class="row-odd"><th class="head"><p>case</p></th>
+<th class="head"><p>impl</p></th>
+<th class="head text-right"><p>warm</p></th>
+<th class="head text-right"><p>cold min</p></th>
+<th class="head text-right"><p>cold median</p></th>
+<th class="head text-right"><p>cold max</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_quat_integrate</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>1796</p></td>
+<td class="text-right"><p>2235</p></td>
+<td class="text-right"><p>2275</p></td>
+<td class="text-right"><p>2302</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="pid">
+<h2>PID<a class="headerlink" href="#pid" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="../../api/math/fm_pid.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">fm_pid.h</span></code></span></a></p>
+<div class="pst-scrollable-table-container"><table class="fl-bench table">
+<thead>
+<tr class="row-odd"><th class="head"><p>case</p></th>
+<th class="head"><p>impl</p></th>
+<th class="head text-right"><p>min</p></th>
+<th class="head text-right"><p>median</p></th>
+<th class="head text-right"><p>max</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_pid_q16</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>143</p></td>
+<td class="text-right"><p>143</p></td>
+<td class="text-right"><p>193</p></td>
+</tr>
+<tr class="row-odd"><td><p>arm_pid_q31 (no clamps, no anti-windup)</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>28</p></td>
+<td class="text-right"><p>28</p></td>
+<td class="text-right"><p>28</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_pid_f32</span></code></p></td>
+<td><p>flexmath</p></td>
+<td class="text-right"><p>442</p></td>
+<td class="text-right"><p>448</p></td>
+<td class="text-right"><p>797</p></td>
+</tr>
+<tr class="row-odd"><td><p>pid f32, the same in plain float</p></td>
+<td><p>libgcc</p></td>
+<td class="text-right"><p>43</p></td>
+<td class="text-right"><p>46</p></td>
+<td class="text-right"><p>46</p></td>
+</tr>
+<tr class="row-even"><td><p>arm_pid_f32 (no clamps, no anti-windup)</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td class="text-right"><p>25</p></td>
+<td class="text-right"><p>25</p></td>
+<td class="text-right"><p>25</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="accuracy">
+<h2>Accuracy<a class="headerlink" href="#accuracy" title="Link to this heading">#</a></h2>
+<p>These errors come from host runs against a <code class="fl-type docutils literal notranslate"><span class="pre">double</span></code> or exact reference. They
+are in LSB of each function's output format, or in ULP for float. Bias is the
+mean signed error. CMSIS-DSP is built from the same sources as on the bench,
+with its default flags.</p>
+<div class="pst-scrollable-table-container"><table class="fl-bench table">
+<thead>
+<tr class="row-odd"><th class="head"><p>function</p></th>
+<th class="head"><p>impl</p></th>
+<th class="head"><p>inputs</p></th>
+<th class="head text-right"><p>max</p></th>
+<th class="head text-right"><p>mean</p></th>
+<th class="head text-right"><p>bias</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>multiply q15</p></td>
+<td><p>flexmath</p></td>
+<td><p>all 2<sup>32</sup> pairs</p></td>
+<td class="text-right"><p>0.5</p></td>
+<td class="text-right"><p>0.25</p></td>
+<td class="text-right"><p>+0.00011</p></td>
+</tr>
+<tr class="row-odd"><td><p>multiply q15</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>all 2<sup>32</sup> pairs</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>0.5</p></td>
+<td class="text-right"><p>-0.5</p></td>
+</tr>
+<tr class="row-even"><td><p>multiply q31</p></td>
+<td><p>flexmath</p></td>
+<td><p>10<sup>7</sup> random</p></td>
+<td class="text-right"><p>0.5</p></td>
+<td class="text-right"><p>0.25</p></td>
+<td class="text-right"><p>-8e-05</p></td>
+</tr>
+<tr class="row-odd"><td><p>multiply q31</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>10<sup>7</sup> random</p></td>
+<td class="text-right"><p>2</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>-1</p></td>
+</tr>
+<tr class="row-even"><td><p>float to q15</p></td>
+<td><p>flexmath</p></td>
+<td><p>floats in [-1, 1), every ~128th</p></td>
+<td class="text-right"><p>0.5</p></td>
+<td class="text-right"><p>0.0374</p></td>
+<td class="text-right"><p>-2.3e-10</p></td>
+</tr>
+<tr class="row-odd"><td><p>float to q15</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>floats in [-1, 1), every ~128th</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>0.0748</p></td>
+<td class="text-right"><p>+1.2e-07</p></td>
+</tr>
+<tr class="row-even"><td><p>q31 to float</p></td>
+<td><p>flexmath</p></td>
+<td><p>every ~128th q31</p></td>
+<td class="text-right"><p>0.5</p></td>
+<td class="text-right"><p>0.0273</p></td>
+<td class="text-right"><p>+0.027</p></td>
+</tr>
+<tr class="row-odd"><td><p>q31 to float</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>every ~128th q31</p></td>
+<td class="text-right"><p>0.5</p></td>
+<td class="text-right"><p>0.0273</p></td>
+<td class="text-right"><p>+0.027</p></td>
+</tr>
+<tr class="row-even"><td><p>sqrt q15</p></td>
+<td><p>flexmath</p></td>
+<td><p>all 32767 positive</p></td>
+<td class="text-right"><p>0.5</p></td>
+<td class="text-right"><p>0.249</p></td>
+<td class="text-right"><p>+0.0011</p></td>
+</tr>
+<tr class="row-odd"><td><p>sqrt q15</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>all 32767 positive</p></td>
+<td class="text-right"><p>7.15</p></td>
+<td class="text-right"><p>1.25</p></td>
+<td class="text-right"><p>-0.017</p></td>
+</tr>
+<tr class="row-even"><td><p>sqrt q31</p></td>
+<td><p>flexmath</p></td>
+<td><p>10<sup>7</sup> random, all magnitudes</p></td>
+<td class="text-right"><p>0.5</p></td>
+<td class="text-right"><p>0.237</p></td>
+<td class="text-right"><p>+0.023</p></td>
+</tr>
+<tr class="row-odd"><td><p>sqrt q31</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>10<sup>7</sup> random, all magnitudes</p></td>
+<td class="text-right"><p>9</p></td>
+<td class="text-right"><p>0.584</p></td>
+<td class="text-right"><p>-0.51</p></td>
+</tr>
+<tr class="row-even"><td><p>divide q15</p></td>
+<td><p>flexmath</p></td>
+<td><p>all pairs with abs(a) &lt; abs(b)</p></td>
+<td class="text-right"><p>0.5</p></td>
+<td class="text-right"><p>0.25</p></td>
+<td class="text-right"><p>+0</p></td>
+</tr>
+<tr class="row-odd"><td><p>divide q15</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>all pairs with abs(a) &lt; abs(b)</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>0.5</p></td>
+<td class="text-right"><p>+1.4e-19</p></td>
+</tr>
+<tr class="row-even"><td><p>divide q31</p></td>
+<td><p>flexmath</p></td>
+<td><p>10<sup>7</sup> random with abs(a) &lt; abs(b)</p></td>
+<td class="text-right"><p>0.5</p></td>
+<td class="text-right"><p>0.241</p></td>
+<td class="text-right"><p>+0.00016</p></td>
+</tr>
+<tr class="row-odd"><td><p>divide q31</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>10<sup>7</sup> random with abs(a) &lt; abs(b)</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>0.477</p></td>
+<td class="text-right"><p>-0.00023</p></td>
+</tr>
+<tr class="row-even"><td><p>sin q15</p></td>
+<td><p>flexmath</p></td>
+<td><p>all 32768 even angles</p></td>
+<td class="text-right"><p>0.65</p></td>
+<td class="text-right"><p>0.255</p></td>
+<td class="text-right"><p>+0.0001</p></td>
+</tr>
+<tr class="row-odd"><td><p>sin q15</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>all 32768 even angles</p></td>
+<td class="text-right"><p>4.58</p></td>
+<td class="text-right"><p>1.94</p></td>
+<td class="text-right"><p>-1.9</p></td>
+</tr>
+<tr class="row-even"><td><p>sin q31</p></td>
+<td><p>flexmath</p></td>
+<td><p>10<sup>7</sup> random even angles</p></td>
+<td class="text-right"><p>1.09</p></td>
+<td class="text-right"><p>0.336</p></td>
+<td class="text-right"><p>+0.00011</p></td>
+</tr>
+<tr class="row-odd"><td><p>sin q31</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>10<sup>7</sup> random even angles</p></td>
+<td class="text-right"><p>4.04e+04</p></td>
+<td class="text-right"><p>1.72e+04</p></td>
+<td class="text-right"><p>-0.68</p></td>
+</tr>
+<tr class="row-even"><td><p>atan2 q15</p></td>
+<td><p>flexmath</p></td>
+<td><p>every 3rd y, 5th x</p></td>
+<td class="text-right"><p>0.615</p></td>
+<td class="text-right"><p>0.252</p></td>
+<td class="text-right"><p>-1.3e-07</p></td>
+</tr>
+<tr class="row-odd"><td><p>atan2 q15</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>every 3rd y, 5th x</p></td>
+<td class="text-right"><p>3.68</p></td>
+<td class="text-right"><p>1.22</p></td>
+<td class="text-right"><p>+1.2e-06</p></td>
+</tr>
+<tr class="row-even"><td><p>atan2 q31</p></td>
+<td><p>flexmath</p></td>
+<td><p>10<sup>7</sup> random, all magnitudes, not (0, 0)</p></td>
+<td class="text-right"><p>0.643</p></td>
+<td class="text-right"><p>0.237</p></td>
+<td class="text-right"><p>-0.00014</p></td>
+</tr>
+<tr class="row-odd"><td><p>atan2 q31</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>10<sup>7</sup> random, all magnitudes, not (0, 0)</p></td>
+<td class="text-right"><p>4.81</p></td>
+<td class="text-right"><p>1.15</p></td>
+<td class="text-right"><p>-0.0014</p></td>
+</tr>
+<tr class="row-even"><td><p>ln, Q16.16 out</p></td>
+<td><p>flexmath</p></td>
+<td><p>10<sup>7</sup> random Q16.16, all magnitudes</p></td>
+<td class="text-right"><p>0.5</p></td>
+<td class="text-right"><p>0.27</p></td>
+<td class="text-right"><p>+0.052</p></td>
+</tr>
+<tr class="row-odd"><td><p>ln, q5.26 out</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>10<sup>7</sup> random q31, all magnitudes</p></td>
+<td class="text-right"><p>1.71</p></td>
+<td class="text-right"><p>0.465</p></td>
+<td class="text-right"><p>-0.41</p></td>
+</tr>
+<tr class="row-even"><td><p>ln, q4.11 out</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>all 32767 positive q15</p></td>
+<td class="text-right"><p>1.75</p></td>
+<td class="text-right"><p>0.884</p></td>
+<td class="text-right"><p>-0.88</p></td>
+</tr>
+<tr class="row-odd"><td><p>sinf</p></td>
+<td><p>flexmath</p></td>
+<td><p>10<sup>7</sup> random, x in [-π, π]</p></td>
+<td class="text-right"><p>0.508</p></td>
+<td class="text-right"><p>0.25</p></td>
+<td class="text-right"><p>+2.6e-05</p></td>
+</tr>
+<tr class="row-even"><td><p>sinf</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>10<sup>7</sup> random, x in [-π, π]</p></td>
+<td class="text-right"><p>1.27e+07</p></td>
+<td class="text-right"><p>175</p></td>
+<td class="text-right"><p>-0.21</p></td>
+</tr>
+<tr class="row-odd"><td><p>cosf</p></td>
+<td><p>flexmath</p></td>
+<td><p>10<sup>7</sup> random, x in [-π, π]</p></td>
+<td class="text-right"><p>0.513</p></td>
+<td class="text-right"><p>0.25</p></td>
+<td class="text-right"><p>+0.0011</p></td>
+</tr>
+<tr class="row-even"><td><p>cosf</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>10<sup>7</sup> random, x in [-π, π]</p></td>
+<td class="text-right"><p>1.23e+07</p></td>
+<td class="text-right"><p>178</p></td>
+<td class="text-right"><p>+7.4</p></td>
+</tr>
+<tr class="row-odd"><td><p>sinf, absolute (2<sup>−24</sup>)</p></td>
+<td><p>flexmath</p></td>
+<td><p>10<sup>7</sup> random, x in [-π, π]</p></td>
+<td class="text-right"><p>0.508</p></td>
+<td class="text-right"><p>0.195</p></td>
+<td class="text-right"><p>+2.7e-05</p></td>
+</tr>
+<tr class="row-even"><td><p>sinf, absolute (2<sup>−24</sup>)</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>10<sup>7</sup> random, x in [-π, π]</p></td>
+<td class="text-right"><p>317</p></td>
+<td class="text-right"><p>134</p></td>
+<td class="text-right"><p>+0.01</p></td>
+</tr>
+<tr class="row-odd"><td><p>cosf, absolute (2<sup>−24</sup>)</p></td>
+<td><p>flexmath</p></td>
+<td><p>10<sup>7</sup> random, x in [-π, π]</p></td>
+<td class="text-right"><p>0.513</p></td>
+<td class="text-right"><p>0.195</p></td>
+<td class="text-right"><p>+0.0011</p></td>
+</tr>
+<tr class="row-even"><td><p>cosf, absolute (2<sup>−24</sup>)</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>10<sup>7</sup> random, x in [-π, π]</p></td>
+<td class="text-right"><p>317</p></td>
+<td class="text-right"><p>134</p></td>
+<td class="text-right"><p>+0.74</p></td>
+</tr>
+<tr class="row-odd"><td><p>sinf</p></td>
+<td><p>flexmath</p></td>
+<td><p>10<sup>7</sup> random, abs(x) π/4 .. 2<sup>22</sup></p></td>
+<td class="text-right"><p>0.508</p></td>
+<td class="text-right"><p>0.25</p></td>
+<td class="text-right"><p>+1.8e-05</p></td>
+</tr>
+<tr class="row-even"><td><p>sinf</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>10<sup>7</sup> random, abs(x) π/4 .. 2<sup>22</sup></p></td>
+<td class="text-right"><p>1.08e+11</p></td>
+<td class="text-right"><p>4.22e+05</p></td>
+<td class="text-right"><p>-1.7e+04</p></td>
+</tr>
+<tr class="row-odd"><td><p>cosf</p></td>
+<td><p>flexmath</p></td>
+<td><p>10<sup>7</sup> random, abs(x) π/4 .. 2<sup>22</sup></p></td>
+<td class="text-right"><p>0.508</p></td>
+<td class="text-right"><p>0.25</p></td>
+<td class="text-right"><p>-0.00013</p></td>
+</tr>
+<tr class="row-even"><td><p>cosf</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>10<sup>7</sup> random, abs(x) π/4 .. 2<sup>22</sup></p></td>
+<td class="text-right"><p>1.08e+11</p></td>
+<td class="text-right"><p>4.4e+05</p></td>
+<td class="text-right"><p>-3.1e+04</p></td>
+</tr>
+<tr class="row-odd"><td><p>sinf, absolute (2<sup>−24</sup>)</p></td>
+<td><p>flexmath</p></td>
+<td><p>10<sup>7</sup> random, abs(x) π/4 .. 2<sup>22</sup></p></td>
+<td class="text-right"><p>0.508</p></td>
+<td class="text-right"><p>0.197</p></td>
+<td class="text-right"><p>-9e-06</p></td>
+</tr>
+<tr class="row-even"><td><p>sinf, absolute (2<sup>−24</sup>)</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>10<sup>7</sup> random, abs(x) π/4 .. 2<sup>22</sup></p></td>
+<td class="text-right"><p>3.04e+06</p></td>
+<td class="text-right"><p>6.17e+04</p></td>
+<td class="text-right"><p>+62</p></td>
+</tr>
+<tr class="row-odd"><td><p>cosf, absolute (2<sup>−24</sup>)</p></td>
+<td><p>flexmath</p></td>
+<td><p>10<sup>7</sup> random, abs(x) π/4 .. 2<sup>22</sup></p></td>
+<td class="text-right"><p>0.507</p></td>
+<td class="text-right"><p>0.193</p></td>
+<td class="text-right"><p>-0.00017</p></td>
+</tr>
+<tr class="row-even"><td><p>cosf, absolute (2<sup>−24</sup>)</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>10<sup>7</sup> random, abs(x) π/4 .. 2<sup>22</sup></p></td>
+<td class="text-right"><p>3.03e+06</p></td>
+<td class="text-right"><p>6.18e+04</p></td>
+<td class="text-right"><p>-25</p></td>
+</tr>
+<tr class="row-odd"><td><p>atan2f</p></td>
+<td><p>flexmath</p></td>
+<td><p>10<sup>7</sup> random pairs in [-1, 1]</p></td>
+<td class="text-right"><p>0.535</p></td>
+<td class="text-right"><p>0.25</p></td>
+<td class="text-right"><p>+5.8e-05</p></td>
+</tr>
+<tr class="row-even"><td><p>atan2f</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>10<sup>7</sup> random pairs in [-1, 1]</p></td>
+<td class="text-right"><p>5.18</p></td>
+<td class="text-right"><p>0.743</p></td>
+<td class="text-right"><p>+0.00022</p></td>
+</tr>
+<tr class="row-odd"><td><p>atan2f, absolute (2<sup>−24</sup>)</p></td>
+<td><p>flexmath</p></td>
+<td><p>10<sup>7</sup> random pairs in [-1, 1]</p></td>
+<td class="text-right"><p>2.02</p></td>
+<td class="text-right"><p>0.586</p></td>
+<td class="text-right"><p>+0.00013</p></td>
+</tr>
+<tr class="row-even"><td><p>atan2f, absolute (2<sup>−24</sup>)</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>10<sup>7</sup> random pairs in [-1, 1]</p></td>
+<td class="text-right"><p>7.24</p></td>
+<td class="text-right"><p>1.28</p></td>
+<td class="text-right"><p>+0.00071</p></td>
+</tr>
+<tr class="row-odd"><td><p>atan2f</p></td>
+<td><p>flexmath</p></td>
+<td><p>10<sup>7</sup> random pairs, all magnitudes</p></td>
+<td class="text-right"><p>0.529</p></td>
+<td class="text-right"><p>0.335</p></td>
+<td class="text-right"><p>-0.029</p></td>
+</tr>
+<tr class="row-even"><td><p>atan2f</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>10<sup>7</sup> random pairs, all magnitudes</p></td>
+<td class="text-right"><p>4.83</p></td>
+<td class="text-right"><p>0.508</p></td>
+<td class="text-right"><p>+0.092</p></td>
+</tr>
+<tr class="row-odd"><td><p>atan2f, absolute (2<sup>−24</sup>)</p></td>
+<td><p>flexmath</p></td>
+<td><p>10<sup>7</sup> random pairs, all magnitudes</p></td>
+<td class="text-right"><p>2.02</p></td>
+<td class="text-right"><p>0.865</p></td>
+<td class="text-right"><p>+0.058</p></td>
+</tr>
+<tr class="row-even"><td><p>atan2f, absolute (2<sup>−24</sup>)</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>10<sup>7</sup> random pairs, all magnitudes</p></td>
+<td class="text-right"><p>7</p></td>
+<td class="text-right"><p>0.928</p></td>
+<td class="text-right"><p>+0.00051</p></td>
+</tr>
+<tr class="row-odd"><td><p>4×4 multiply q31</p></td>
+<td><p>flexmath</p></td>
+<td><p>200000 random matrices in [-1/4, 1/4)</p></td>
+<td class="text-right"><p>0.5</p></td>
+<td class="text-right"><p>0.25</p></td>
+<td class="text-right"><p>+3.9e-06</p></td>
+</tr>
+<tr class="row-even"><td><p>4×4 multiply q31</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>200000 random matrices in [-1/4, 1/4)</p></td>
+<td class="text-right"><p>1</p></td>
+<td class="text-right"><p>0.5</p></td>
+<td class="text-right"><p>-0.5</p></td>
+</tr>
+<tr class="row-odd"><td><p>4×4 multiply f32</p></td>
+<td><p>flexmath</p></td>
+<td><p>100000 random matrices</p></td>
+<td class="text-right"><p>0.5</p></td>
+<td class="text-right"><p>0.25</p></td>
+<td class="text-right"><p>+0.00013</p></td>
+</tr>
+<tr class="row-even"><td><p>4×4 multiply f32</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>100000 random matrices</p></td>
+<td class="text-right"><p>8.05e+05</p></td>
+<td class="text-right"><p>2.48</p></td>
+<td class="text-right"><p>-0.66</p></td>
+</tr>
+<tr class="row-odd"><td><p>4×4 multiply f32</p></td>
+<td><p>flexmath</p></td>
+<td><p>100000 with row 0 . column 0 nearly cancelling</p></td>
+<td class="text-right"><p>0.5</p></td>
+<td class="text-right"><p>0.247</p></td>
+<td class="text-right"><p>+5.6e-05</p></td>
+</tr>
+<tr class="row-even"><td><p>4×4 multiply f32</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>100000 with row 0 . column 0 nearly cancelling</p></td>
+<td class="text-right"><p>6.87e+10</p></td>
+<td class="text-right"><p>1.17e+06</p></td>
+<td class="text-right"><p>-7.7e+04</p></td>
+</tr>
+<tr class="row-odd"><td><p>quaternion product f32</p></td>
+<td><p>flexmath</p></td>
+<td><p>10<sup>6</sup> random quaternions</p></td>
+<td class="text-right"><p>0.5</p></td>
+<td class="text-right"><p>0.25</p></td>
+<td class="text-right"><p>+0.00014</p></td>
+</tr>
+<tr class="row-even"><td><p>quaternion product f32</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>10<sup>6</sup> random quaternions</p></td>
+<td class="text-right"><p>1.96e+06</p></td>
+<td class="text-right"><p>2.17</p></td>
+<td class="text-right"><p>-0.39</p></td>
+</tr>
+<tr class="row-odd"><td><p>quaternion normalize f32</p></td>
+<td><p>flexmath</p></td>
+<td><p>10<sup>6</sup> random quaternions</p></td>
+<td class="text-right"><p>0.543</p></td>
+<td class="text-right"><p>0.25</p></td>
+<td class="text-right"><p>-2.1e-05</p></td>
+</tr>
+<tr class="row-even"><td><p>quaternion normalize f32</p></td>
+<td><p>CMSIS-DSP</p></td>
+<td><p>10<sup>6</sup> random quaternions</p></td>
+<td class="text-right"><p>2.79</p></td>
+<td class="text-right"><p>0.411</p></td>
+<td class="text-right"><p>-0.00028</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fixed-point">Fixed point</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#square-roots">Square roots</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#division">Division</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sine-and-cosine">Sine and cosine</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#inverse-trigonometry">Inverse trigonometry</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#logarithms-and-exponentials">Logarithms and exponentials</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#float-functions">Float functions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#vectors-and-matrices">Vectors and matrices</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#quaternions">Quaternions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pid">PID</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#accuracy">Accuracy</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item"><p class="fl-footer">flexlib 0.14.1 (1d1c95c)
+  &middot; Apache-2.0
+  &middot; <a href="https://github.com/antonykasera/flexlib/blob/master/CHANGELOG.md">Changelog</a></p></div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

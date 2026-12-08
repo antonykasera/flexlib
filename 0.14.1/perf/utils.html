@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>flexutils on the STM32F103 | flexlib</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=fd345fa6" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../_static/documentation_options.js?v=49218dbd"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=529101c1"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'perf/utils';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://antonykasera.github.io/flexlib/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.14.1';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="flexmath on the STM32F103" href="math.html" />
+    <link rel="prev" title="Performance and accuracy" href="index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.14.1" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">flexlib</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../quickref/index.html">
+    Quick reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Performance and accuracy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../design/index.html">
+    Design notes
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/antonykasera/flexlib" title="Repository" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">Repository</span></a>
+        </li>
+</ul></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../quickref/index.html">
+    Quick reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Performance and accuracy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../design/index.html">
+    Design notes
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/antonykasera/flexlib" title="Repository" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">Repository</span></a>
+        </li>
+</ul></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">flexutils on the STM32F103</a></li>
+<li class="toctree-l1"><a class="reference internal" href="math.html">flexmath on the STM32F103</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dsp.html">flexdsp on the STM32F103</a></li>
+<li class="toctree-l1"><a class="reference internal" href="nn.html">flexnn on the STM32F103</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="h562/index.html">STM32H562</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="h562/utils.html">flexutils on the STM32H562</a></li>
+<li class="toctree-l2"><a class="reference internal" href="h562/math.html">flexmath on the STM32H562</a></li>
+<li class="toctree-l2"><a class="reference internal" href="h562/dsp.html">flexdsp on the STM32H562</a></li>
+<li class="toctree-l2"><a class="reference internal" href="h562/nn.html">flexnn on the STM32H562</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none"></div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="flexutils-on-the-stm32f103">
+<h1>flexutils on the STM32F103<a class="headerlink" href="#flexutils-on-the-stm32f103" title="Link to this heading">#</a></h1>
+<section id="bits-and-bytes">
+<h2>Bits and bytes<a class="headerlink" href="#bits-and-bytes" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="../api/utils/fu_bits.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">fu_bits.h</span></code></span></a></p>
+<div class="pst-scrollable-table-container"><table class="fl-bench table">
+<thead>
+<tr class="row-odd"><th class="head"><p>case</p></th>
+<th class="head"><p>impl</p></th>
+<th class="head text-right"><p>min</p></th>
+<th class="head text-right"><p>median</p></th>
+<th class="head text-right"><p>max</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fu_popcount</span></code></p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>13</p></td>
+<td class="text-right"><p>13</p></td>
+<td class="text-right"><p>13</p></td>
+</tr>
+<tr class="row-odd"><td><p>popcount SWAR, call</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>17</p></td>
+<td class="text-right"><p>17</p></td>
+<td class="text-right"><p>17</p></td>
+</tr>
+<tr class="row-even"><td><p>popcount __builtin</p></td>
+<td><p>libgcc</p></td>
+<td class="text-right"><p>17</p></td>
+<td class="text-right"><p>17</p></td>
+<td class="text-right"><p>17</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fu_clz64</span></code>, half hi = 0</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>3</p></td>
+<td class="text-right"><p>9</p></td>
+<td class="text-right"><p>9</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fu_clz64</span></code>, hi ≠ 0</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>3</p></td>
+<td class="text-right"><p>3</p></td>
+<td class="text-right"><p>3</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fu_ctz64</span></code>, half lo = 0</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>11</p></td>
+<td class="text-right"><p>11</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fu_ctz64</span></code>, lo ≠ 0</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>4</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fu_load_be32</span></code>, aligned</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>4</p></td>
+<td class="text-right"><p>4</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fu_load_be32</span></code>, +1</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>6</p></td>
+<td class="text-right"><p>6</p></td>
+<td class="text-right"><p>6</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fu_load_be32</span></code>, +2</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>5</p></td>
+<td class="text-right"><p>5</p></td>
+<td class="text-right"><p>5</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fu_sext</span></code>(x, 12)</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>2</p></td>
+<td class="text-right"><p>2</p></td>
+<td class="text-right"><p>2</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fu_sext</span></code>(x, n)</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>7</p></td>
+<td class="text-right"><p>7</p></td>
+<td class="text-right"><p>7</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="formatting">
+<h2>Formatting<a class="headerlink" href="#formatting" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="../api/utils/fu_fmt.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">fu_fmt.h</span></code></span></a></p>
+<div class="pst-scrollable-table-container"><table class="fl-bench table">
+<thead>
+<tr class="row-odd"><th class="head"><p>case</p></th>
+<th class="head"><p>impl</p></th>
+<th class="head text-right"><p>min</p></th>
+<th class="head text-right"><p>median</p></th>
+<th class="head text-right"><p>max</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fu_fmt_u32</span></code>, 10 digits</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>116</p></td>
+<td class="text-right"><p>116</p></td>
+<td class="text-right"><p>116</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fu_fmt_u32</span></code>, log</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>46</p></td>
+<td class="text-right"><p>83</p></td>
+<td class="text-right"><p>120</p></td>
+</tr>
+<tr class="row-even"><td><p>snprintf %lu, 10 digits</p></td>
+<td><p>newlib</p></td>
+<td class="text-right"><p>1022</p></td>
+<td class="text-right"><p>1024</p></td>
+<td class="text-right"><p>1027</p></td>
+</tr>
+<tr class="row-odd"><td><p>snprintf %lu, log</p></td>
+<td><p>newlib</p></td>
+<td class="text-right"><p>788</p></td>
+<td class="text-right"><p>887</p></td>
+<td class="text-right"><p>1027</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fu_fmt_i32</span></code>, log</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>56</p></td>
+<td class="text-right"><p>93</p></td>
+<td class="text-right"><p>130</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fu_fmt_hex32</span></code>, 8 digits</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>78</p></td>
+<td class="text-right"><p>78</p></td>
+<td class="text-right"><p>78</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fu_fmt_hex32</span></code>, minimal</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>56</p></td>
+<td class="text-right"><p>56</p></td>
+<td class="text-right"><p>78</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fu_fmt_dec_digits</span></code></p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>20</p></td>
+<td class="text-right"><p>20</p></td>
+<td class="text-right"><p>20</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fu_fmt_q16</span></code>, %.4f, log</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>151</p></td>
+<td class="text-right"><p>154</p></td>
+<td class="text-right"><p>190</p></td>
+</tr>
+<tr class="row-odd"><td><p>snprintf %.4f of q16, log</p></td>
+<td><p>newlib</p></td>
+<td class="text-right"><p>1836</p></td>
+<td class="text-right"><p>4281</p></td>
+<td class="text-right"><p>6349</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fu_fmt_f32</span></code>, %.2f, 2<sup>−7</sup>..2<sup>13</sup></p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>178</p></td>
+<td class="text-right"><p>182</p></td>
+<td class="text-right"><p>203</p></td>
+</tr>
+<tr class="row-odd"><td><p>snprintf %.2f, 2<sup>−7</sup>..2<sup>13</sup></p></td>
+<td><p>newlib</p></td>
+<td class="text-right"><p>3229</p></td>
+<td class="text-right"><p>4285</p></td>
+<td class="text-right"><p>5448</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fu_fmt_f32</span></code>, %.0f, ≥ 2<sup>32</sup></p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>334</p></td>
+<td class="text-right"><p>746</p></td>
+<td class="text-right"><p>1485</p></td>
+</tr>
+<tr class="row-odd"><td><p>snprintf %.0f, ≥ 2<sup>32</sup></p></td>
+<td><p>newlib</p></td>
+<td class="text-right"><p>5962</p></td>
+<td class="text-right"><p>9699</p></td>
+<td class="text-right"><p>17070</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fu_snprintf</span></code> u32 + i32 + hex line</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>705</p></td>
+<td class="text-right"><p>763</p></td>
+<td class="text-right"><p>838</p></td>
+</tr>
+<tr class="row-odd"><td><p>snprintf u32 + i32 + hex line</p></td>
+<td><p>newlib</p></td>
+<td class="text-right"><p>3232</p></td>
+<td class="text-right"><p>3279</p></td>
+<td class="text-right"><p>3334</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="parsing">
+<h2>Parsing<a class="headerlink" href="#parsing" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="../api/utils/fu_parse.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">fu_parse.h</span></code></span></a></p>
+<div class="pst-scrollable-table-container"><table class="fl-bench table">
+<thead>
+<tr class="row-odd"><th class="head"><p>case</p></th>
+<th class="head"><p>impl</p></th>
+<th class="head text-right"><p>min</p></th>
+<th class="head text-right"><p>median</p></th>
+<th class="head text-right"><p>max</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fu_parse_u32</span></code>, log</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>80</p></td>
+<td class="text-right"><p>111</p></td>
+<td class="text-right"><p>152</p></td>
+</tr>
+<tr class="row-odd"><td><p>strtoul, log</p></td>
+<td><p>newlib</p></td>
+<td class="text-right"><p>129</p></td>
+<td class="text-right"><p>217</p></td>
+<td class="text-right"><p>327</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fu_parse_u32</span></code>, 10 digits</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>153</p></td>
+<td class="text-right"><p>153</p></td>
+<td class="text-right"><p>153</p></td>
+</tr>
+<tr class="row-odd"><td><p>strtoul, 10 digits</p></td>
+<td><p>newlib</p></td>
+<td class="text-right"><p>327</p></td>
+<td class="text-right"><p>327</p></td>
+<td class="text-right"><p>327</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fu_parse_i32</span></code>, log</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>100</p></td>
+<td class="text-right"><p>133</p></td>
+<td class="text-right"><p>174</p></td>
+</tr>
+<tr class="row-odd"><td><p>strtol, log</p></td>
+<td><p>newlib</p></td>
+<td class="text-right"><p>136</p></td>
+<td class="text-right"><p>228</p></td>
+<td class="text-right"><p>345</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fu_parse_hex32</span></code>, 8 digits</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>196</p></td>
+<td class="text-right"><p>196</p></td>
+<td class="text-right"><p>201</p></td>
+</tr>
+<tr class="row-odd"><td><p>strtoul base 16, 8 digits</p></td>
+<td><p>newlib</p></td>
+<td class="text-right"><p>290</p></td>
+<td class="text-right"><p>314</p></td>
+<td class="text-right"><p>356</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fu_parse_q16</span></code>, 4 decimals</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>247</p></td>
+<td class="text-right"><p>275</p></td>
+<td class="text-right"><p>316</p></td>
+</tr>
+<tr class="row-odd"><td><p>strtod * 65536 + lrint, 4 decimals</p></td>
+<td><p>newlib</p></td>
+<td class="text-right"><p>786</p></td>
+<td class="text-right"><p>1332</p></td>
+<td class="text-right"><p>1413</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="crcs">
+<h2>CRCs<a class="headerlink" href="#crcs" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="../api/utils/fu_crc.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">fu_crc.h</span></code></span></a></p>
+<div class="pst-scrollable-table-container"><table class="fl-bench table">
+<thead>
+<tr class="row-odd"><th class="head"><p>case</p></th>
+<th class="head"><p>impl</p></th>
+<th class="head text-right"><p>min</p></th>
+<th class="head text-right"><p>median</p></th>
+<th class="head text-right"><p>max</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fu_crc32</span></code>, 256 B</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>1456</p></td>
+<td class="text-right"><p>1584</p></td>
+<td class="text-right"><p>1584</p></td>
+</tr>
+<tr class="row-odd"><td><p>crc32 F1 CRC unit + RBIT, 256 B</p></td>
+<td><p>hardware</p></td>
+<td class="text-right"><p>596</p></td>
+<td class="text-right"><p>724</p></td>
+<td class="text-right"><p>724</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fu_crc32</span></code>, 8 B</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>93</p></td>
+<td class="text-right"><p>97</p></td>
+<td class="text-right"><p>97</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fu_crc16_ccitt</span></code>, 64 B</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>552</p></td>
+<td class="text-right"><p>568</p></td>
+<td class="text-right"><p>568</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fu_crc16_modbus</span></code>, 64 B</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>506</p></td>
+<td class="text-right"><p>523</p></td>
+<td class="text-right"><p>525</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fu_crc8_smbus</span></code>, 64 B</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>441</p></td>
+<td class="text-right"><p>453</p></td>
+<td class="text-right"><p>455</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fu_crc8_maxim</span></code>, 64 B</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>441</p></td>
+<td class="text-right"><p>453</p></td>
+<td class="text-right"><p>455</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Cold: calls start from a flushed flash cache.</p>
+<div class="pst-scrollable-table-container"><table class="fl-bench table">
+<thead>
+<tr class="row-odd"><th class="head"><p>case</p></th>
+<th class="head"><p>impl</p></th>
+<th class="head text-right"><p>warm</p></th>
+<th class="head text-right"><p>cold min</p></th>
+<th class="head text-right"><p>cold median</p></th>
+<th class="head text-right"><p>cold max</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fu_crc32</span></code>, 256 B</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>1584</p></td>
+<td class="text-right"><p>13599</p></td>
+<td class="text-right"><p>14793</p></td>
+<td class="text-right"><p>15810</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fu_crc32</span></code>, 8 B</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>97</p></td>
+<td class="text-right"><p>1441</p></td>
+<td class="text-right"><p>1665</p></td>
+<td class="text-right"><p>1667</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="rings">
+<h2>Rings<a class="headerlink" href="#rings" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="../api/utils/fu_ring.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">fu_ring.h</span></code></span></a></p>
+<div class="pst-scrollable-table-container"><table class="fl-bench table">
+<thead>
+<tr class="row-odd"><th class="head"><p>case</p></th>
+<th class="head"><p>impl</p></th>
+<th class="head text-right"><p>min</p></th>
+<th class="head text-right"><p>median</p></th>
+<th class="head text-right"><p>max</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fu_ring</span></code> write + read, 64 B</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>324</p></td>
+<td class="text-right"><p>392</p></td>
+<td class="text-right"><p>530</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fu_ring</span></code> write + read, 8 B</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>199</p></td>
+<td class="text-right"><p>209</p></td>
+<td class="text-right"><p>260</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fu_ring_put</span></code> + fu_ring_get (inline)</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>33</p></td>
+<td class="text-right"><p>33</p></td>
+<td class="text-right"><p>33</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fu_queue</span></code> push + pop, 12 B</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>166</p></td>
+<td class="text-right"><p>166</p></td>
+<td class="text-right"><p>166</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fu_ring_from_dma</span></code> + read, 64 B</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>380</p></td>
+<td class="text-right"><p>480</p></td>
+<td class="text-right"><p>659</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="cobs-framing">
+<h2>COBS framing<a class="headerlink" href="#cobs-framing" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="../api/utils/fu_cobs.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">fu_cobs.h</span></code></span></a></p>
+<div class="pst-scrollable-table-container"><table class="fl-bench table">
+<thead>
+<tr class="row-odd"><th class="head"><p>case</p></th>
+<th class="head"><p>impl</p></th>
+<th class="head text-right"><p>min</p></th>
+<th class="head text-right"><p>median</p></th>
+<th class="head text-right"><p>max</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fu_cobs_encode</span></code>, 64 B random</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>329</p></td>
+<td class="text-right"><p>329</p></td>
+<td class="text-right"><p>423</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fu_cobs_encode</span></code>, 64 B 1/4 zeros</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>705</p></td>
+<td class="text-right"><p>858</p></td>
+<td class="text-right"><p>914</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fu_cobs_encode</span></code>, 256 B random</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>1223</p></td>
+<td class="text-right"><p>1234</p></td>
+<td class="text-right"><p>1270</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fu_cobs_decode</span></code>, 64 B random</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>310</p></td>
+<td class="text-right"><p>342</p></td>
+<td class="text-right"><p>399</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fu_cobs_decode</span></code>, 64 B 1/4 zeros</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>877</p></td>
+<td class="text-right"><p>981</p></td>
+<td class="text-right"><p>1115</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fu_cobs_rx_byte</span></code>, 64 B frame + 0</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>2217</p></td>
+<td class="text-right"><p>2217</p></td>
+<td class="text-right"><p>2227</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="debouncing">
+<h2>Debouncing<a class="headerlink" href="#debouncing" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="../api/utils/fu_debounce.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">fu_debounce.h</span></code></span></a></p>
+<div class="pst-scrollable-table-container"><table class="fl-bench table">
+<thead>
+<tr class="row-odd"><th class="head"><p>case</p></th>
+<th class="head"><p>impl</p></th>
+<th class="head text-right"><p>min</p></th>
+<th class="head text-right"><p>median</p></th>
+<th class="head text-right"><p>max</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fu_debounce32</span></code>, 32 inputs per tick (inline)</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>20</p></td>
+<td class="text-right"><p>20</p></td>
+<td class="text-right"><p>20</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fu_debounce</span></code>, 1 input per tick (inline)</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>18</p></td>
+<td class="text-right"><p>18</p></td>
+<td class="text-right"><p>24</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="random-numbers">
+<h2>Random numbers<a class="headerlink" href="#random-numbers" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="../api/utils/fu_rand.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">fu_rand.h</span></code></span></a></p>
+<div class="pst-scrollable-table-container"><table class="fl-bench table">
+<thead>
+<tr class="row-odd"><th class="head"><p>case</p></th>
+<th class="head"><p>impl</p></th>
+<th class="head text-right"><p>min</p></th>
+<th class="head text-right"><p>median</p></th>
+<th class="head text-right"><p>max</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fu_xorshift32</span></code> (inline)</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>8</p></td>
+<td class="text-right"><p>8</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fu_xoshiro128ss</span></code> (inline)</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>22</p></td>
+<td class="text-right"><p>22</p></td>
+<td class="text-right"><p>22</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fu_xoshiro128_below</span></code>(100), unbiased</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>33</p></td>
+<td class="text-right"><p>33</p></td>
+<td class="text-right"><p>33</p></td>
+</tr>
+<tr class="row-odd"><td><p>rand()</p></td>
+<td><p>newlib</p></td>
+<td class="text-right"><p>43</p></td>
+<td class="text-right"><p>44</p></td>
+<td class="text-right"><p>44</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fu_xoshiro128_jump</span></code> (2<sup>64</sup> steps)</p></td>
+<td><p>flexlib</p></td>
+<td class="text-right"><p>3268</p></td>
+<td class="text-right"><p>3268</p></td>
+<td class="text-right"><p>3268</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bits-and-bytes">Bits and bytes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#formatting">Formatting</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#parsing">Parsing</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#crcs">CRCs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rings">Rings</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cobs-framing">COBS framing</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#debouncing">Debouncing</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#random-numbers">Random numbers</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item"><p class="fl-footer">flexlib 0.14.1 (1d1c95c)
+  &middot; Apache-2.0
+  &middot; <a href="https://github.com/antonykasera/flexlib/blob/master/CHANGELOG.md">Changelog</a></p></div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

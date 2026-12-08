@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Accuracy and rounding | flexlib</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=fd345fa6" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../_static/documentation_options.js?v=49218dbd"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=529101c1"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'guide/accuracy';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://antonykasera.github.io/flexlib/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.14.1';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="State, buffers and aliasing" href="state.html" />
+    <link rel="prev" title="Fixed-point numbers" href="fixed-point.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.14.1" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">flexlib</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../quickref/index.html">
+    Quick reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../perf/index.html">
+    Performance and accuracy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../design/index.html">
+    Design notes
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/antonykasera/flexlib" title="Repository" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">Repository</span></a>
+        </li>
+</ul></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../quickref/index.html">
+    Quick reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../perf/index.html">
+    Performance and accuracy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../design/index.html">
+    Design notes
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/antonykasera/flexlib" title="Repository" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">Repository</span></a>
+        </li>
+</ul></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="fixed-point.html">Fixed-point numbers</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Accuracy and rounding</a></li>
+<li class="toctree-l1"><a class="reference internal" href="state.html">State, buffers and aliasing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="math-functions.html">Math functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="filtering.html">Filtering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="spectral.html">Spectral analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="correlation.html">Correlation, adaptive filters and resampling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio-features.html">Audio features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="neural-networks.html">Neural networks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="utilities.html">Firmware utilities</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none"></div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="accuracy-and-rounding">
+<h1>Accuracy and rounding<a class="headerlink" href="#accuracy-and-rounding" title="Link to this heading">#</a></h1>
+<p>Suppose a filter needs <span class="fl-math"><span class="fl-var">e</span><sup>−1</sup></span> in Q16.16. The true value is 24109.347 steps of
+<span class="fl-math">2<sup>−16</sup></span>. A result of 24109 is the nearest value the format holds, and 24110
+is one step further off.</p>
+<p>The headers bound the distance between each result and the true value. The
+bounds come in two units, LSB and ULP, and the tests enforce them.</p>
+<section id="errors-in-lsb">
+<h2>Errors in LSB<a class="headerlink" href="#errors-in-lsb" title="Link to this heading">#</a></h2>
+<p>This example computes three values in Q16.16 and compares each one with a
+<code class="fl-type docutils literal notranslate"><span class="pre">double</span></code> reference:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;math.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"fm_exp.h"</span>
+
+<span class="cm">/* error in LSB */</span>
+<span class="k">static</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="nf">err</span><span class="p">(</span><span class="n">fm_q16</span><span class="w"> </span><span class="n">got</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">want</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">fabs</span><span class="p">((</span><span class="kt">double</span><span class="p">)</span><span class="n">got</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">want</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">65536.0</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">fm_q16</span><span class="w"> </span><span class="n">tenth</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">FM_Q16_ONE</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+<span class="w">  </span><span class="cm">/* RMS level in dB */</span>
+<span class="w">  </span><span class="n">fm_q16</span><span class="w"> </span><span class="n">db</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fm_db_q16</span><span class="p">(</span><span class="n">tenth</span><span class="p">);</span>
+<span class="w">  </span><span class="cm">/* RC decay after one time constant */</span>
+<span class="w">  </span><span class="n">fm_q16</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fm_exp_q16</span><span class="p">(</span><span class="o">-</span><span class="n">FM_Q16_ONE</span><span class="p">);</span>
+<span class="w">  </span><span class="cm">/* fractional exponent */</span>
+<span class="w">  </span><span class="n">fm_q16</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fm_pow_q16</span><span class="p">(</span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">FM_Q16_ONE</span><span class="p">,</span><span class="w"> </span><span class="n">FM_Q16_ONE</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span>
+<span class="w">  </span><span class="n">printf</span><span class="p">(</span><span class="s">"%.4f %.4f %.4f</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">db</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">65536.0</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">65536.0</span><span class="p">,</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">65536.0</span><span class="p">);</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">err</span><span class="p">(</span><span class="n">db</span><span class="p">,</span><span class="w"> </span><span class="mf">20.0</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">log10</span><span class="p">(</span><span class="n">tenth</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">65536.0</span><span class="p">))</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mf">0.501</span><span class="w"> </span><span class="o">&amp;&amp;</span>
+<span class="w">                 </span><span class="n">err</span><span class="p">(</span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="n">exp</span><span class="p">(</span><span class="mf">-1.0</span><span class="p">))</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mf">0.54</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">err</span><span class="p">(</span><span class="n">r</span><span class="p">,</span><span class="w"> </span><span class="n">sqrt</span><span class="p">(</span><span class="mf">2.0</span><span class="p">))</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mf">0.66</span>
+<span class="w">             </span><span class="o">?</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">             </span><span class="o">:</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>It prints:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>-20.0008 0.3679 1.4142
+</pre></div>
+</div>
+<p><code class="fl-fn docutils literal notranslate"><span class="pre">err()</span></code> measures the distance in LSB, the step of the output format. For
+Q16.16 that step is <span class="fl-math">2<sup>−16</sup></span>.</p>
+<p>The first input is not quite 0.1. <code class="docutils literal notranslate"><span class="pre">FM_Q16_ONE</span> <span class="pre">/</span> <span class="pre">10</span></code> truncates to 6553, which
+is 0.0999908…, and its level is -20.000795 dB. The program prints it as
+-20.0008.</p>
+<p>The three results are 0.12, 0.35 and 0.10 LSB from their references. Their
+bounds in <code class="docutils literal notranslate"><span class="pre">fm_exp.h</span></code> are 0.501, 0.54 and 0.65 LSB, and the program returns 0
+when all three hold.</p>
+<p>A bound of 0.5 LSB means the result is the nearest value the format holds.
+The fixed-point square roots and quotients round to nearest, which puts them
+at that bound.</p>
+</section>
+<section id="errors-in-ulp">
+<h2>Errors in ULP<a class="headerlink" href="#errors-in-ulp" title="Link to this heading">#</a></h2>
+<p>Float results are measured in ULP. One ULP is the gap between a float and the
+next one of the same sign, which grows with the magnitude of the value.</p>
+<p><a class="reference internal" href="../api/math/fm_float.html#c.fm_sqrtf" title="fm_sqrtf"><code class="xref c c-func fl-fn docutils literal notranslate"><span class="pre">fm_sqrtf()</span></code></a>, <a class="reference internal" href="../api/math/fm_float.html#c.fm_recipf" title="fm_recipf"><code class="xref c c-func fl-fn docutils literal notranslate"><span class="pre">fm_recipf()</span></code></a> and <a class="reference internal" href="../api/math/fm_float.html#c.fm_rsqrtf" title="fm_rsqrtf"><code class="xref c c-func fl-fn docutils literal notranslate"><span class="pre">fm_rsqrtf()</span></code></a> are correctly
+rounded. <a class="reference internal" href="../api/math/fm_float.html#c.fm_sinf" title="fm_sinf"><code class="xref c c-func fl-fn docutils literal notranslate"><span class="pre">fm_sinf()</span></code></a> and <a class="reference internal" href="../api/math/fm_float.html#c.fm_cosf" title="fm_cosf"><code class="xref c c-func fl-fn docutils literal notranslate"><span class="pre">fm_cosf()</span></code></a> stay within 0.515 ULP of the
+true value.</p>
+</section>
+<section id="rounded-once">
+<h2>Rounded once<a class="headerlink" href="#rounded-once" title="Link to this heading">#</a></h2>
+<p>Many flexlib functions compute an exact intermediate result and round it a
+single time. A dot product built with <a class="reference internal" href="../api/math/fm_fixed.html#c.fm_mac_q31" title="fm_mac_q31"><code class="xref c c-func fl-fn docutils literal notranslate"><span class="pre">fm_mac_q31()</span></code></a> keeps all its
+products exact, and the final conversion rounds once.</p>
+<p>That leaves one rounding error of at most 0.5 LSB per output, however many
+terms the sum has. The FIR filters, biquads and correlations work the same
+way. <a class="reference internal" href="../design/exact-sums.html"><span class="std std-doc">Exact sums</span></a> describes how.</p>
+</section>
+<section id="ties">
+<h2>Ties<a class="headerlink" href="#ties" title="Link to this heading">#</a></h2>
+<p>A value halfway between two steps is a tie, and functions break ties in
+different ways. The fixed-point multiplies round ties toward +inf.
+Conversions from float round them to even, and the FFT stages round them
+down.</p>
+</section>
+<section id="how-the-bounds-are-checked">
+<h2>How the bounds are checked<a class="headerlink" href="#how-the-bounds-are-checked" title="Link to this heading">#</a></h2>
+<p>A test fails when a result passes its bound. Functions of one 16-bit
+argument are checked on all 65536 inputs. <code class="docutils literal notranslate"><span class="pre">make</span> <span class="pre">exhaustive</span></code> runs most scalar
+functions over all <span class="fl-math">2<sup>32</sup></span> inputs, or all pairs of 16-bit arguments.</p>
+<p>The other functions run on <span class="fl-math">10<sup>6</sup></span> to <span class="fl-math">10<sup>7</sup></span> seeded inputs, plus their edge
+cases. <a class="reference internal" href="../design/measurement.html"><span class="std std-doc">Measurement</span></a> gives the details. The
+measured maxima are in the accuracy tables of the
+<a class="reference internal" href="../perf/math.html"><span class="std std-doc">flexmath</span></a> and <a class="reference internal" href="../perf/dsp.html"><span class="std std-doc">flexdsp</span></a> performance pages.</p>
+</section>
+<section id="float-on-a-core-with-an-fpu">
+<h2>Float on a core with an FPU<a class="headerlink" href="#float-on-a-core-with-an-fpu" title="Link to this heading">#</a></h2>
+<p>On a core with an FPU, the float functions of flexdsp compute in float
+arithmetic. Without one, they run on the integer kernels. The two paths have
+different errors, and the headers state a bound for both.</p>
+<p>The sums change the most. Without an FPU, <a class="reference internal" href="../api/dsp/fd_vec.html#c.fd_dot_f32" title="fd_dot_f32"><code class="xref c c-func fl-fn docutils literal notranslate"><span class="pre">fd_dot_f32()</span></code></a> keeps its sum
+of products exact and rounds once. Over blocks of 64 values between <span class="fl-math">2<sup>−10</sup></span>
+and <span class="fl-math">2<sup>10</sup></span>, its largest error is <span class="fl-data">0.5</span> ULP.</p>
+<p>With the FPU, it rounds after a multiply and after an add, and the largest
+error is <span class="fl-data">24100</span> ULP. The header's bound for this
+path is relative to the sum of <span class="fl-math">|<span class="fl-var">a</span> <span class="fl-var">b</span>|</span>. A sum whose products cancel carries a
+large error in its own ULP.</p>
+<p>The FIR filter goes the other way. A block of the integer path shares one
+exponent. On bursts whose levels differ by 120 dB, <a class="reference internal" href="../api/dsp/fd_fir.html#c.fd_fir_f32" title="fd_fir_f32"><code class="xref c c-func fl-fn docutils literal notranslate"><span class="pre">fd_fir_f32()</span></code></a> errs
+by up to
+<span class="fl-data">1.12 × 10<sup>8</sup></span>
+ULP. With the FPU the error stays at
+<span class="fl-data">34200</span>
+ULP.</p>
+<p><a class="reference internal" href="../api/math/fm_float.html#c.fm_sqrtf" title="fm_sqrtf"><code class="xref c c-func fl-fn docutils literal notranslate"><span class="pre">fm_sqrtf()</span></code></a> and <a class="reference internal" href="../api/math/fm_float.html#c.fm_recipf" title="fm_recipf"><code class="xref c c-func fl-fn docutils literal notranslate"><span class="pre">fm_recipf()</span></code></a> use the FPU's square root and
+divide, with the same results on both paths. The integer functions give the
+same results on all cores, with or without the DSP extension. The accuracy
+tables of the <a class="reference internal" href="../perf/h562/dsp.html"><span class="std std-doc">STM32H562 pages</span></a> list the errors with
+the FPU.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#errors-in-lsb">Errors in LSB</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#errors-in-ulp">Errors in ULP</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rounded-once">Rounded once</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ties">Ties</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-the-bounds-are-checked">How the bounds are checked</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#float-on-a-core-with-an-fpu">Float on a core with an FPU</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item"><p class="fl-footer">flexlib 0.14.1 (1d1c95c)
+  &middot; Apache-2.0
+  &middot; <a href="https://github.com/antonykasera/flexlib/blob/master/CHANGELOG.md">Changelog</a></p></div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>
