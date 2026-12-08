@@ -1,6 +1,6 @@
 # flexdsp changelog
 
-## Unreleased
+## 0.8.0 (2026-12-08)
 
 - `fd_add_q15`, `fd_sub_q15`, `fd_offset_q15` and `fd_negate_q15` use QADD16 and QSUB16 on cores with the DSP extension, with the same results. On a Cortex-M33 `fd_add_q15` over 64 values takes 54% fewer cycles.
 - `fd_sum_q15`, `fd_dot_q15` and `fd_power_q15` add two products in one instruction on cores with the DSP extension, with the same results, and the q15 mean, variance, deviation and RMS use them. On a Cortex-M33 `fd_dot_q15` over 64 values takes 44% fewer cycles.

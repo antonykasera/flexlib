@@ -4,16 +4,13 @@ Repository releases. Per library: [utils/CHANGELOG.md](utils/CHANGELOG.md),
 [math/CHANGELOG.md](math/CHANGELOG.md), [dsp/CHANGELOG.md](dsp/CHANGELOG.md),
 [nn/CHANGELOG.md](nn/CHANGELOG.md).
 
-## Unreleased
+## v0.14.0 (2026-12-08)
 
-- arch: `fx_smlabb` and `fx_smlatt`, SMLABB and SMLATT, single instructions with the DSP extension and plain C with the same results elsewhere.
-
-## v0.14.0 (2026-12-05)
-
-flexdsp 0.8.0.
+flexdsp 0.8.0 and flexnn 0.7.0.
 
 - flexdsp: the q15 element-wise operations, sums, complex products, FIR, biquad, convolution and correlation use the DSP extension on cores that have it, with the same results ([dsp/CHANGELOG.md](dsp/CHANGELOG.md)).
-- arch: `fx_smlsld`, `fx_smlaldx`, `fx_smladx`, `fx_smusd` and `fx_smuadx`, single instructions with the DSP extension and plain C with the same results elsewhere.
+- flexnn: `fnn_dwconv_s8` runs 3 x 3 filters with SMLABB and SMLATT on cores with the DSP extension, with the same outputs ([nn/CHANGELOG.md](nn/CHANGELOG.md)).
+- arch: `fx_smlsld`, `fx_smlaldx`, `fx_smladx`, `fx_smusd`, `fx_smuadx`, `fx_smlabb` and `fx_smlatt`, single instructions with the DSP extension and plain C with the same results elsewhere.
 
 ## v0.13.0 (2026-12-05)
 
