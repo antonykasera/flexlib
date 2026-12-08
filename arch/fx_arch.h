@@ -2,8 +2,9 @@
  * @file fx_arch.h
  * @brief Single-instruction wrappers (Arm on target, plain C on host)
  *
- * Each wrapper is one instruction on a Cortex-M3 or later. The header also
- * defines the attribute macros and the assert the libraries use.
+ * The wrappers compile to one or two instructions on the cores that have them,
+ * and to plain C with the same results on the others. The header also defines
+ * the attribute macros and the assert the libraries use.
  *
  * Copyright (c) 2026 Antony Kasera
  * SPDX-License-Identifier: Apache-2.0
@@ -30,10 +31,10 @@
 #endif
 
 #if defined(__ARM_FEATURE_DSP)
-/** 1 with the M4 / M7 DSP extension. */
+/** 1 with the DSP extension (M4, M7, M33). */
 #define FX_HAVE_DSP 1
 #else
-/** 1 with the M4 / M7 DSP extension. */
+/** 1 with the DSP extension (M4, M7, M33). */
 #define FX_HAVE_DSP 0
 #endif
 
@@ -47,10 +48,10 @@
 /** @endcond */
 
 #if defined(__ARM_FP) && (__ARM_FP & 4)
-/** 1 with a single-precision FPU (M4F, M7). */
+/** 1 with a single-precision FPU (M4F, M7, M33). */
 #define FX_HAVE_FPU 1
 #else
-/** 1 with a single-precision FPU (M4F, M7). */
+/** 1 with a single-precision FPU (M4F, M7, M33). */
 #define FX_HAVE_FPU 0
 #endif
 
@@ -276,7 +277,7 @@ FX_INLINE uint32_t fx_umull_hi(uint32_t a, uint32_t b) {
 /**
  * @name int16 pairs
  * Two int16 in a word, the low element in bits 0-15: the SIMD32 instructions
- * on M4 / M7, plain C elsewhere.
+ * with the DSP extension, plain C elsewhere.
  * @{
  */
 
