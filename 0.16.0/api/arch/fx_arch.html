@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>fx_arch.h | flexlib</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=fd345fa6" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../_static/documentation_options.js?v=086225cd"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=529101c1"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'api/arch/fx_arch';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://antonykasera.github.io/flexlib/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.16.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="fx_version.h" href="fx_version.html" />
+    <link rel="prev" title="Shared layer" href="index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.16.0" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">flexlib</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../quickref/index.html">
+    Quick reference
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../perf/index.html">
+    Performance and accuracy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../design/index.html">
+    Design notes
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/antonykasera/flexlib" title="Repository" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">Repository</span></a>
+        </li>
+</ul></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../quickref/index.html">
+    Quick reference
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../perf/index.html">
+    Performance and accuracy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../design/index.html">
+    Design notes
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/antonykasera/flexlib" title="Repository" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">Repository</span></a>
+        </li>
+</ul></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Shared layer</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">fx_arch.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fx_version.html">fx_version.h</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../utils/index.html">flexutils</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../utils/fu_bits.html">fu_bits.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../utils/fu_fmt.html">fu_fmt.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../utils/fu_parse.html">fu_parse.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../utils/fu_crc.html">fu_crc.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../utils/fu_ring.html">fu_ring.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../utils/fu_cobs.html">fu_cobs.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../utils/fu_debounce.html">fu_debounce.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../utils/fu_rand.html">fu_rand.h</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../math/index.html">flexmath</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../math/fm_fixed.html">fm_fixed.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../math/fm_sqrt.html">fm_sqrt.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../math/fm_div.html">fm_div.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../math/fm_trig.html">fm_trig.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../math/fm_atan.html">fm_atan.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../math/fm_exp.html">fm_exp.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../math/fm_float.html">fm_float.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../math/fm_linalg.html">fm_linalg.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../math/fm_quat.html">fm_quat.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../math/fm_pid.html">fm_pid.h</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../dsp/index.html">flexdsp</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../dsp/fd_types.html">fd_types.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dsp/fd_vec.html">fd_vec.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dsp/fd_fir.html">fd_fir.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dsp/fd_biquad.html">fd_biquad.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dsp/fd_filt.html">fd_filt.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dsp/fd_window.html">fd_window.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dsp/fd_tone.html">fd_tone.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dsp/fd_noise.html">fd_noise.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dsp/fd_fft.html">fd_fft.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dsp/fd_corr.html">fd_corr.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dsp/fd_lms.html">fd_lms.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dsp/fd_resample.html">fd_resample.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../dsp/fd_mfcc.html">fd_mfcc.h</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../nn/index.html">flexnn</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../nn/fnn.html">fnn.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nn/fnn_types.html">fnn_types.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nn/fnn_quant.html">fnn_quant.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nn/fnn_dense.html">fnn_dense.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nn/fnn_conv.html">fnn_conv.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nn/fnn_dwconv.html">fnn_dwconv.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nn/fnn_fused.html">fnn_fused.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nn/fnn_stream.html">fnn_stream.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nn/fnn_pool.html">fnn_pool.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nn/fnn_elem.html">fnn_elem.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nn/fnn_shape.html">fnn_shape.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nn/fnn_lut.html">fnn_lut.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nn/fnn_softmax.html">fnn_softmax.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../nn/fnn_convert.html">fnn_convert.h</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none"></div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="fx-arch-h">
+<span id="fx_archh"></span><h1>fx_arch.h<a class="headerlink" href="#fx-arch-h" title="Link to this heading">#</a></h1>
+<p>Declared in <code class="docutils literal notranslate"><span class="pre">arch/fx_arch.h</span></code>.</p>
+<p>Single-instruction wrappers (Arm on target, plain C on host)</p>
+<p>The wrappers compile to one or two instructions on the cores that have them, and to plain C with the same results on the others. The header also defines the attribute macros and the assert the libraries use.</p>
+<section id="target">
+<h2>Target<a class="headerlink" href="#target" title="Link to this heading">#</a></h2>
+<p>1 or 0, from the compiler's predefined macros.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.FX_ARM">
+<span class="target" id="fx__arch_8h_1a5634f7bb9fb8a6c38b4392cbf5461845"></span><span class="sig-name descname"><span class="n"><span class="pre">FX_ARM</span></span></span><a class="headerlink" href="#c.FX_ARM" title="Link to this definition">#</a><br /></dt>
+<dd><p>1 when compiling for Arm. </p>
+</dd></dl>
+
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.FX_HAVE_DSP">
+<span class="target" id="fx__arch_8h_1ab92f3e3eeca59ac0ea0f50348197600c"></span><span class="sig-name descname"><span class="n"><span class="pre">FX_HAVE_DSP</span></span></span><a class="headerlink" href="#c.FX_HAVE_DSP" title="Link to this definition">#</a><br /></dt>
+<dd><p>1 with the DSP extension (M4, M7, M33). </p>
+</dd></dl>
+
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.FX_HAVE_FPU">
+<span class="target" id="fx__arch_8h_1a08767ef328451f955d999ee2213f35ab"></span><span class="sig-name descname"><span class="n"><span class="pre">FX_HAVE_FPU</span></span></span><a class="headerlink" href="#c.FX_HAVE_FPU" title="Link to this definition">#</a><br /></dt>
+<dd><p>1 with a single-precision FPU (M4F, M7, M33). </p>
+</dd></dl>
+
+</section>
+<section id="attributes">
+<h2>Attributes<a class="headerlink" href="#attributes" title="Link to this heading">#</a></h2>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.FX_INLINE">
+<span class="target" id="fx__arch_8h_1ab5751f7eec8dc80033bb54993c3dbe6b"></span><span class="sig-name descname"><span class="n"><span class="pre">FX_INLINE</span></span></span><a class="headerlink" href="#c.FX_INLINE" title="Link to this definition">#</a><br /></dt>
+<dd><p>static inline with the always_inline attribute. </p>
+</dd></dl>
+
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.FX_ALIGN_LINE">
+<span class="target" id="fx__arch_8h_1a9c40f0c940d4c64c71ccd36e212b2fda"></span><span class="sig-name descname"><span class="n"><span class="pre">FX_ALIGN_LINE</span></span></span><a class="headerlink" href="#c.FX_ALIGN_LINE" title="Link to this definition">#</a><br /></dt>
+<dd><p>32-byte alignment, an M7 cache line: for tables of 64 bytes or more. </p>
+</dd></dl>
+
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.FX_COLD">
+<span class="target" id="fx__arch_8h_1a5ff590a58455c6981cb2e855fb64ba96"></span><span class="sig-name descname"><span class="n"><span class="pre">FX_COLD</span></span></span><a class="headerlink" href="#c.FX_COLD" title="Link to this definition">#</a><br /></dt>
+<dd><p>A rare path, kept out of line. </p>
+</dd></dl>
+
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.FX_OPAQUE">
+<span class="target" id="fx__arch_8h_1a64a9aa0d0c3c1050f7b320622348d5a4"></span><span class="sig-name descname"><span class="n"><span class="pre">FX_OPAQUE</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">x</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.FX_OPAQUE" title="Link to this definition">#</a><br /></dt>
+<dd><p>Hides x's value from the optimiser. </p>
+</dd></dl>
+
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.FX_ALIGN">
+<span class="target" id="fx__arch_8h_1afb6c75e86a53a81c68313eeafa9872c3"></span><span class="sig-name descname"><span class="n"><span class="pre">FX_ALIGN</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.FX_ALIGN" title="Link to this definition">#</a><br /></dt>
+<dd><p>n-byte alignment. </p>
+</dd></dl>
+
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.FX_LIKELY">
+<span class="target" id="fx__arch_8h_1a89e861dbc54fd71f0ca1dd4c16e432aa"></span><span class="sig-name descname"><span class="n"><span class="pre">FX_LIKELY</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">x</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.FX_LIKELY" title="Link to this definition">#</a><br /></dt>
+<dd><p>x is usually true. </p>
+</dd></dl>
+
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.FX_UNLIKELY">
+<span class="target" id="fx__arch_8h_1a70389f5711faaedf6f0bb690672f4643"></span><span class="sig-name descname"><span class="n"><span class="pre">FX_UNLIKELY</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">x</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.FX_UNLIKELY" title="Link to this definition">#</a><br /></dt>
+<dd><p>x is usually false. </p>
+</dd></dl>
+
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.FX_PRAGMA">
+<span class="target" id="fx__arch_8h_1ab55c299214ff712b01513df6ed802802"></span><span class="sig-name descname"><span class="n"><span class="pre">FX_PRAGMA</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">x</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.FX_PRAGMA" title="Link to this definition">#</a><br /></dt>
+<dd><p>A pragma from a macro. </p>
+</dd></dl>
+
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.FX_UNROLL">
+<span class="target" id="fx__arch_8h_1a0c01f26fe5a2c1c750bb84528fab2eee"></span><span class="sig-name descname"><span class="n"><span class="pre">FX_UNROLL</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.FX_UNROLL" title="Link to this definition">#</a><br /></dt>
+<dd><p>Unroll the next loop n times (GCC). </p>
+</dd></dl>
+
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.FX_RESTRICT">
+<span class="fl-pp k"><span class="pre">#define</span> </span><span class="target" id="fx__arch_8h_1ad227e453051ab64b33541273b99539d8"></span><span class="sig-name descname"><span class="n"><span class="pre">FX_RESTRICT</span></span></span><span class="w"> </span><span class="fl-val m"><span class="pre">restrict</span></span><a class="headerlink" href="#c.FX_RESTRICT" title="Link to this definition">#</a><br /></dt>
+<dd><p>restrict, also in C++. </p>
+</dd></dl>
+
+</section>
+<section id="asserts">
+<h2>Asserts<a class="headerlink" href="#asserts" title="Link to this heading">#</a></h2>
+<p>Programmer errors trap.</p>
+<p>Define <code class="fl-macro docutils literal notranslate"><span class="pre">FX_ASSERT_FAIL</span></code> to report them instead, or <code class="fl-macro docutils literal notranslate"><span class="pre">FX_DISABLE_ASSERT</span></code> to compile the checks out.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.FX_ASSERT_FAIL">
+<span class="target" id="fx__arch_8h_1a44d1ea8ee01cdd5e6d37ed91a19dc0cc"></span><span class="sig-name descname"><span class="n"><span class="pre">FX_ASSERT_FAIL</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">file</span></span>, <span class="n"><span class="pre">line</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.FX_ASSERT_FAIL" title="Link to this definition">#</a><br /></dt>
+<dd><p>Called on a failed assert; traps unless defined first. </p>
+</dd></dl>
+
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.FX_ASSERT">
+<span class="target" id="fx__arch_8h_1a4aa8249fb4b381aafeb1ed817c431643"></span><span class="sig-name descname"><span class="n"><span class="pre">FX_ASSERT</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">cond</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.FX_ASSERT" title="Link to this definition">#</a><br /></dt>
+<dd><p>Calls <code class="fl-macro docutils literal notranslate"><span class="pre">FX_ASSERT_FAIL</span></code> when cond is false. </p>
+</dd></dl>
+
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.FX_STATIC_ASSERT">
+<span class="target" id="fx__arch_8h_1abc9107bbefe3bde0cbaf6b7802e2fccb"></span><span class="sig-name descname"><span class="n"><span class="pre">FX_STATIC_ASSERT</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">cond</span></span>, <span class="n"><span class="pre">msg</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.FX_STATIC_ASSERT" title="Link to this definition">#</a><br /></dt>
+<dd><p>A compile-time assert in C and C++. </p>
+</dd></dl>
+
+</section>
+<section id="bits">
+<h2>Bits<a class="headerlink" href="#bits" title="Link to this heading">#</a></h2>
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fx_clz">
+<span class="target" id="fx__arch_8h_1a771307b33b6e5479f6672380937601f3"></span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fx_clz</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">x</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fx_clz" title="Link to this definition">#</a><br /></dt>
+<dd><p>Leading zeros; 32 for 0. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fx_ctz">
+<span class="target" id="fx__arch_8h_1af24a93684ec0adef38d37bc422915394"></span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fx_ctz</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">x</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fx_ctz" title="Link to this definition">#</a><br /></dt>
+<dd><p>Trailing zeros; 32 for 0. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fx_rbit">
+<span class="target" id="fx__arch_8h_1ae89392556f273b091544a7848d60f63e"></span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fx_rbit</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">x</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fx_rbit" title="Link to this definition">#</a><br /></dt>
+<dd><p>The bits in reverse order. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fx_rev">
+<span class="target" id="fx__arch_8h_1a04e00e6ec23eb861c5eeb850eb858978"></span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fx_rev</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">x</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fx_rev" title="Link to this definition">#</a><br /></dt>
+<dd><p>The bytes in reverse order. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fx_rotl32">
+<span class="target" id="fx__arch_8h_1a300b317602a88ff59a5bba63f21b965c"></span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fx_rotl32</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">x</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">k</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fx_rotl32" title="Link to this definition">#</a><br /></dt>
+<dd><p>Rotate left by k, <span class="fl-math">0 ≤ <span class="fl-var">k</span> ≤ 31</span>. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fx_rev16">
+<span class="target" id="fx__arch_8h_1ac864954b16b876cb0ca8458bf889c09d"></span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fx_rev16</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">x</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fx_rev16" title="Link to this definition">#</a><br /></dt>
+<dd><p>Swap the bytes within each halfword. </p>
+</dd></dl>
+
+</section>
+<section id="saturation">
+<h2>Saturation<a class="headerlink" href="#saturation" title="Link to this heading">#</a></h2>
+<p>n must be a constant: it is the instruction's immediate.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.FX_SSAT">
+<span class="target" id="fx__arch_8h_1ad2c983963c5be653a2fff2985f5917b4"></span><span class="sig-name descname"><span class="n"><span class="pre">FX_SSAT</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">x</span></span>, <span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.FX_SSAT" title="Link to this definition">#</a><br /></dt>
+<dd><p>x clamped to n-bit signed, <span class="fl-math">1 ≤ <span class="fl-var">n</span> ≤ 32</span>. </p>
+</dd></dl>
+
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.FX_USAT">
+<span class="target" id="fx__arch_8h_1a4efba032841cadccb1247fe256e1582b"></span><span class="sig-name descname"><span class="n"><span class="pre">FX_USAT</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">x</span></span>, <span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.FX_USAT" title="Link to this definition">#</a><br /></dt>
+<dd><p>x clamped to n-bit unsigned, <span class="fl-math">0 ≤ <span class="fl-var">n</span> ≤ 31</span>. </p>
+</dd></dl>
+
+</section>
+<section id="x-32-64-multiplies">
+<span id="32-x-32---64-multiplies"></span><h2>32 × 32 -&gt; 64 multiplies<a class="headerlink" href="#x-32-64-multiplies" title="Link to this heading">#</a></h2>
+<p>SMULL, UMULL, SMLAL, UMLAL.</p>
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fx_smull">
+<span class="target" id="fx__arch_8h_1a82c5d58fc10a8fc9268020000f01e59c"></span><span class="n"><span class="pre">int64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fx_smull</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="n"><span class="pre">a</span></span>, <span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="n"><span class="pre">b</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fx_smull" title="Link to this definition">#</a><br /></dt>
+<dd><p><span class="fl-math"><span class="fl-var">a</span> <span class="fl-var">b</span></span>, signed. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fx_umull">
+<span class="target" id="fx__arch_8h_1a40b8074bf61f4e0c8f07059d657547a2"></span><span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fx_umull</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">a</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">b</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fx_umull" title="Link to this definition">#</a><br /></dt>
+<dd><p><span class="fl-math"><span class="fl-var">a</span> <span class="fl-var">b</span></span>, unsigned. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fx_smlal">
+<span class="target" id="fx__arch_8h_1a37d9cda2d9523f67693fe9bdb7f57f6a"></span><span class="n"><span class="pre">int64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fx_smlal</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">int64_t</span></span><span class="w"> </span><span class="n"><span class="pre">acc</span></span>, <span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="n"><span class="pre">a</span></span>, <span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="n"><span class="pre">b</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fx_smlal" title="Link to this definition">#</a><br /></dt>
+<dd><p><span class="fl-math"><span class="fl-var">acc</span> + <span class="fl-var">a</span> <span class="fl-var">b</span></span>, signed; wraps past 64 bits. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fx_umlal">
+<span class="target" id="fx__arch_8h_1aaec399c1b79461d8b74bf4473bc9563d"></span><span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fx_umlal</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">uint64_t</span></span><span class="w"> </span><span class="n"><span class="pre">acc</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">a</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">b</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fx_umlal" title="Link to this definition">#</a><br /></dt>
+<dd><p><span class="fl-math"><span class="fl-var">acc</span> + <span class="fl-var">a</span> <span class="fl-var">b</span></span>, unsigned; wraps past 64 bits. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fx_smull_hi">
+<span class="target" id="fx__arch_8h_1a5e7d46b3b46d9d59496914d945318581"></span><span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fx_smull_hi</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="n"><span class="pre">a</span></span>, <span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="n"><span class="pre">b</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fx_smull_hi" title="Link to this definition">#</a><br /></dt>
+<dd><p>High word of <span class="fl-math"><span class="fl-var">a</span> <span class="fl-var">b</span></span>, signed. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fx_umull_hi">
+<span class="target" id="fx__arch_8h_1a38387e8fd6b7b8e6cd597fe557bef1d7"></span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fx_umull_hi</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">a</span></span>, <span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="n"><span class="pre">b</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fx_umull_hi" title="Link to this definition">#</a><br /></dt>
+<dd><p>High word of <span class="fl-math"><span class="fl-var">a</span> <span class="fl-var">b</span></span>, unsigned. </p>
+</dd></dl>
+
+</section>
+<section id="int16-pairs">
+<h2>int16 pairs<a class="headerlink" href="#int16-pairs" title="Link to this heading">#</a></h2>
+<p>Two int16 in a word, the low element in bits 0-15: the SIMD32 instructions with the DSP extension, plain C elsewhere.</p>
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fx_lo16">
+<span class="target" id="fx__arch_8h_1aeefce59c166724ae00237e81a4c0ee61"></span><span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fx_lo16</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="n"><span class="pre">x</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fx_lo16" title="Link to this definition">#</a><br /></dt>
+<dd><p>The low element, sign-extended. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fx_hi16">
+<span class="target" id="fx__arch_8h_1a763b6fd9530a6f7c26ab6ae7e60c610c"></span><span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fx_hi16</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="n"><span class="pre">x</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fx_hi16" title="Link to this definition">#</a><br /></dt>
+<dd><p>The high element, sign-extended. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fx_pack16">
+<span class="target" id="fx__arch_8h_1a522480a0c12e0235edb1c53933e31d09"></span><span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fx_pack16</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="n"><span class="pre">lo</span></span>, <span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="n"><span class="pre">hi</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fx_pack16" title="Link to this definition">#</a><br /></dt>
+<dd><p>lo and hi, each taken mod 2<sup>16</sup>, as a pair. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fx_pkhbt">
+<span class="target" id="fx__arch_8h_1a0c9f710c284fcbf1219dc221fc5bdd8c"></span><span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fx_pkhbt</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="n"><span class="pre">a</span></span>, <span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="n"><span class="pre">b</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fx_pkhbt" title="Link to this definition">#</a><br /></dt>
+<dd><p>PKHBT: a's low half, b's low half on top. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fx_pkhtb">
+<span class="target" id="fx__arch_8h_1afbf5ae513eca665d9e364b9d4aac4963"></span><span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fx_pkhtb</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="n"><span class="pre">a</span></span>, <span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="n"><span class="pre">b</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fx_pkhtb" title="Link to this definition">#</a><br /></dt>
+<dd><p>PKHTB: a's high half on top, b's high half below. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fx_smlad">
+<span class="target" id="fx__arch_8h_1a72a4e5a5e3e241ffed83a6fb3255bbef"></span><span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fx_smlad</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="n"><span class="pre">acc</span></span>, <span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="n"><span class="pre">a</span></span>, <span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="n"><span class="pre">b</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fx_smlad" title="Link to this definition">#</a><br /></dt>
+<dd><p>SMLAD: <span class="fl-math"><span class="fl-var">acc</span> + <span class="fl-var">a</span><sub>lo</sub> <span class="fl-var">b</span><sub>lo</sub> + <span class="fl-var">a</span><sub>hi</sub> <span class="fl-var">b</span><sub>hi</sub></span>, wrapping. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fx_smladx">
+<span class="target" id="fx__arch_8h_1a8b3a663ccc43a6192d72c35d9c4c9490"></span><span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fx_smladx</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="n"><span class="pre">acc</span></span>, <span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="n"><span class="pre">a</span></span>, <span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="n"><span class="pre">b</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fx_smladx" title="Link to this definition">#</a><br /></dt>
+<dd><p>SMLADX: <span class="fl-math"><span class="fl-var">acc</span> + <span class="fl-var">a</span><sub>lo</sub> <span class="fl-var">b</span><sub>hi</sub> + <span class="fl-var">a</span><sub>hi</sub> <span class="fl-var">b</span><sub>lo</sub></span>, wrapping. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fx_smlabb">
+<span class="target" id="fx__arch_8h_1a1ff22981a52c2e1eba49c058635b61a4"></span><span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fx_smlabb</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="n"><span class="pre">acc</span></span>, <span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="n"><span class="pre">a</span></span>, <span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="n"><span class="pre">b</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fx_smlabb" title="Link to this definition">#</a><br /></dt>
+<dd><p>SMLABB: <span class="fl-math"><span class="fl-var">acc</span> + <span class="fl-var">a</span><sub>lo</sub> <span class="fl-var">b</span><sub>lo</sub></span>, wrapping. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fx_smlatt">
+<span class="target" id="fx__arch_8h_1a71c284c3373c42753a822d7f1a320708"></span><span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fx_smlatt</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="n"><span class="pre">acc</span></span>, <span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="n"><span class="pre">a</span></span>, <span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="n"><span class="pre">b</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fx_smlatt" title="Link to this definition">#</a><br /></dt>
+<dd><p>SMLATT: <span class="fl-math"><span class="fl-var">acc</span> + <span class="fl-var">a</span><sub>hi</sub> <span class="fl-var">b</span><sub>hi</sub></span>, wrapping. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fx_smlald">
+<span class="target" id="fx__arch_8h_1aa028cf5f8d586325ece1fd60a2297a6b"></span><span class="n"><span class="pre">int64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fx_smlald</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">int64_t</span></span><span class="w"> </span><span class="n"><span class="pre">acc</span></span>, <span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="n"><span class="pre">a</span></span>, <span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="n"><span class="pre">b</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fx_smlald" title="Link to this definition">#</a><br /></dt>
+<dd><p>SMLALD: <a class="reference internal" href="#fx__arch_8h_1a72a4e5a5e3e241ffed83a6fb3255bbef"><code class="std std-ref fl-fn docutils literal notranslate"><span class="pre">fx_smlad()</span></code></a> into 64 bits, exact. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fx_smlsld">
+<span class="target" id="fx__arch_8h_1a5a65d93615f2416b02c47da3060889c0"></span><span class="n"><span class="pre">int64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fx_smlsld</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">int64_t</span></span><span class="w"> </span><span class="n"><span class="pre">acc</span></span>, <span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="n"><span class="pre">a</span></span>, <span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="n"><span class="pre">b</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fx_smlsld" title="Link to this definition">#</a><br /></dt>
+<dd><p>SMLSLD: <span class="fl-math"><span class="fl-var">acc</span> + <span class="fl-var">a</span><sub>lo</sub> <span class="fl-var">b</span><sub>lo</sub> − <span class="fl-var">a</span><sub>hi</sub> <span class="fl-var">b</span><sub>hi</sub></span> in 64 bits, exact. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fx_smlaldx">
+<span class="target" id="fx__arch_8h_1aa1400305a7aa151a98537071b6b68f83"></span><span class="n"><span class="pre">int64_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fx_smlaldx</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">int64_t</span></span><span class="w"> </span><span class="n"><span class="pre">acc</span></span>, <span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="n"><span class="pre">a</span></span>, <span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="n"><span class="pre">b</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fx_smlaldx" title="Link to this definition">#</a><br /></dt>
+<dd><p>SMLALDX: <span class="fl-math"><span class="fl-var">acc</span> + <span class="fl-var">a</span><sub>lo</sub> <span class="fl-var">b</span><sub>hi</sub> + <span class="fl-var">a</span><sub>hi</sub> <span class="fl-var">b</span><sub>lo</sub></span> in 64 bits, exact. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fx_smuad">
+<span class="target" id="fx__arch_8h_1af00ce506b02f9edfa3281cd3501fed8b"></span><span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fx_smuad</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="n"><span class="pre">a</span></span>, <span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="n"><span class="pre">b</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fx_smuad" title="Link to this definition">#</a><br /></dt>
+<dd><p>SMUAD: <span class="fl-math"><span class="fl-var">a</span><sub>lo</sub> <span class="fl-var">b</span><sub>lo</sub> + <span class="fl-var">a</span><sub>hi</sub> <span class="fl-var">b</span><sub>hi</sub></span>, which wraps when all four are -32768. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fx_smusd">
+<span class="target" id="fx__arch_8h_1a0129f05da26fa43ad24b06dbe1209aa0"></span><span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fx_smusd</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="n"><span class="pre">a</span></span>, <span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="n"><span class="pre">b</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fx_smusd" title="Link to this definition">#</a><br /></dt>
+<dd><p>SMUSD: <span class="fl-math"><span class="fl-var">a</span><sub>lo</sub> <span class="fl-var">b</span><sub>lo</sub> − <span class="fl-var">a</span><sub>hi</sub> <span class="fl-var">b</span><sub>hi</sub></span>, the real part of a complex product. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fx_smuadx">
+<span class="target" id="fx__arch_8h_1ac2ad3a76d900b06dce87363304804b36"></span><span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fx_smuadx</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="n"><span class="pre">a</span></span>, <span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="n"><span class="pre">b</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fx_smuadx" title="Link to this definition">#</a><br /></dt>
+<dd><p>SMUADX: <span class="fl-math"><span class="fl-var">a</span><sub>lo</sub> <span class="fl-var">b</span><sub>hi</sub> + <span class="fl-var">a</span><sub>hi</sub> <span class="fl-var">b</span><sub>lo</sub></span>, which wraps when all four are -32768. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fx_smusdx">
+<span class="target" id="fx__arch_8h_1af61ab7c842a2cd8bb1927c212fd49736"></span><span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fx_smusdx</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="n"><span class="pre">a</span></span>, <span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="n"><span class="pre">b</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fx_smusdx" title="Link to this definition">#</a><br /></dt>
+<dd><p>SMUSDX: <span class="fl-math"><span class="fl-var">a</span><sub>lo</sub> <span class="fl-var">b</span><sub>hi</sub> − <span class="fl-var">a</span><sub>hi</sub> <span class="fl-var">b</span><sub>lo</sub></span>, the imaginary part of a complex product. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fx_qadd16">
+<span class="target" id="fx__arch_8h_1a7f38bd50ba335c0f28e6879e7832a85a"></span><span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fx_qadd16</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="n"><span class="pre">a</span></span>, <span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="n"><span class="pre">b</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fx_qadd16" title="Link to this definition">#</a><br /></dt>
+<dd><p>QADD16: <span class="fl-math"><span class="fl-var">a</span> + <span class="fl-var">b</span></span> per half, saturated. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fx_qsub16">
+<span class="target" id="fx__arch_8h_1a23da2e6439a049c9d1824cafc7e84394"></span><span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fx_qsub16</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="n"><span class="pre">a</span></span>, <span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="n"><span class="pre">b</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fx_qsub16" title="Link to this definition">#</a><br /></dt>
+<dd><p>QSUB16: <span class="fl-math"><span class="fl-var">a</span> − <span class="fl-var">b</span></span> per half, saturated. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fx_shadd16">
+<span class="target" id="fx__arch_8h_1ab795b15384231a2189ab5ce7514c457c"></span><span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fx_shadd16</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="n"><span class="pre">a</span></span>, <span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="n"><span class="pre">b</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fx_shadd16" title="Link to this definition">#</a><br /></dt>
+<dd><p>SHADD16: <span class="fl-math">(<span class="fl-var">a</span> + <span class="fl-var">b</span>) / 2</span> per half, rounded down, without overflow. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fx_sxtb16">
+<span class="target" id="fx__arch_8h_1a8397d2427461fac179089652f600b067"></span><span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fx_sxtb16</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="n"><span class="pre">x</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fx_sxtb16" title="Link to this definition">#</a><br /></dt>
+<dd><p>SXTB16: bytes 0 and 2, sign-extended into a pair. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fx_sxtb16_ror8">
+<span class="target" id="fx__arch_8h_1a009c64b94c30bca473bec6a5b453788d"></span><span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fx_sxtb16_ror8</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="n"><span class="pre">x</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fx_sxtb16_ror8" title="Link to this definition">#</a><br /></dt>
+<dd><p>SXTB16 with ROR #8: bytes 1 and 3, sign-extended into a pair. </p>
+</dd></dl>
+
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.FX_SSAT16">
+<span class="target" id="fx__arch_8h_1a3f6fdecfd237351fd4426465fbf6ce61"></span><span class="sig-name descname"><span class="n"><span class="pre">FX_SSAT16</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">x</span></span>, <span class="n"><span class="pre">n</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.FX_SSAT16" title="Link to this definition">#</a><br /></dt>
+<dd><p>Each half clamped to n-bit signed, <span class="fl-math">1 ≤ <span class="fl-var">n</span> ≤ 16</span>, n constant. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fx_smmulr">
+<span class="target" id="fx__arch_8h_1a4f0ee4fdbc3b4f3cce40b2ed7020f330"></span><span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fx_smmulr</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="n"><span class="pre">a</span></span>, <span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="n"><span class="pre">b</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fx_smmulr" title="Link to this definition">#</a><br /></dt>
+<dd><p>SMMULR: high word of <span class="fl-math"><span class="fl-var">a</span> <span class="fl-var">b</span></span>, rounded half up. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fx_smulwb">
+<span class="target" id="fx__arch_8h_1a5036596051acd1c9a89fb71ee79ba69f"></span><span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fx_smulwb</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="n"><span class="pre">a</span></span>, <span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="n"><span class="pre">b</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fx_smulwb" title="Link to this definition">#</a><br /></dt>
+<dd><p>SMULWB: <span class="fl-math"><span class="fl-var">a</span> <span class="fl-var">b</span><sub>lo</sub> / 2<sup>16</sup></span>, rounded down. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fx_smlawb">
+<span class="target" id="fx__arch_8h_1acf7cb682fadc8cc8a5c514523b3e3fae"></span><span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fx_smlawb</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="n"><span class="pre">acc</span></span>, <span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="n"><span class="pre">a</span></span>, <span class="n"><span class="pre">int32_t</span></span><span class="w"> </span><span class="n"><span class="pre">b</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fx_smlawb" title="Link to this definition">#</a><br /></dt>
+<dd><p>SMLAWB: <span class="fl-math"><span class="fl-var">acc</span> + <span class="fl-var">a</span> <span class="fl-var">b</span><sub>lo</sub> / 2<sup>16</sup></span>, wrapping. </p>
+</dd></dl>
+
+</section>
+<section id="barriers">
+<h2>Barriers<a class="headerlink" href="#barriers" title="Link to this heading">#</a></h2>
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fx_compiler_barrier">
+<span class="target" id="fx__arch_8h_1a78b29cb17811edb869cfd491018177b1"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fx_compiler_barrier</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fx_compiler_barrier" title="Link to this definition">#</a><br /></dt>
+<dd><p>Orders accesses in the compiler, not in the hardware. </p>
+<p>That suffices between an interrupt and the main loop on one core. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fx_dmb">
+<span class="target" id="fx__arch_8h_1ab559ee2d23b8889cc8122fd37cc2379b"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fx_dmb</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fx_dmb" title="Link to this definition">#</a><br /></dt>
+<dd><p>DMB: memory accesses complete in order. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fx_dsb">
+<span class="target" id="fx__arch_8h_1a2b6b0f5bc07f43e152835cf6e675998b"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fx_dsb</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fx_dsb" title="Link to this definition">#</a><br /></dt>
+<dd><p>DSB: memory accesses complete before the next instruction. </p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.fx_isb">
+<span class="target" id="fx__arch_8h_1ab178a7a583df2a89fad2ce43b9311e91"></span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">fx_isb</span></span></span><span class="sig-paren">(</span><span class="kt"><span class="pre">void</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.fx_isb" title="Link to this definition">#</a><br /></dt>
+<dd><p>ISB: the pipeline refetches. </p>
+</dd></dl>
+
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#target">Target</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.FX_ARM"><code class="docutils literal notranslate"><span class="pre">FX_ARM</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.FX_HAVE_DSP"><code class="docutils literal notranslate"><span class="pre">FX_HAVE_DSP</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.FX_HAVE_FPU"><code class="docutils literal notranslate"><span class="pre">FX_HAVE_FPU</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#attributes">Attributes</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.FX_INLINE"><code class="docutils literal notranslate"><span class="pre">FX_INLINE</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.FX_ALIGN_LINE"><code class="docutils literal notranslate"><span class="pre">FX_ALIGN_LINE</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.FX_COLD"><code class="docutils literal notranslate"><span class="pre">FX_COLD</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.FX_OPAQUE"><code class="docutils literal notranslate"><span class="pre">FX_OPAQUE</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.FX_ALIGN"><code class="docutils literal notranslate"><span class="pre">FX_ALIGN</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.FX_LIKELY"><code class="docutils literal notranslate"><span class="pre">FX_LIKELY</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.FX_UNLIKELY"><code class="docutils literal notranslate"><span class="pre">FX_UNLIKELY</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.FX_PRAGMA"><code class="docutils literal notranslate"><span class="pre">FX_PRAGMA</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.FX_UNROLL"><code class="docutils literal notranslate"><span class="pre">FX_UNROLL</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.FX_RESTRICT"><code class="docutils literal notranslate"><span class="pre">FX_RESTRICT</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#asserts">Asserts</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.FX_ASSERT_FAIL"><code class="docutils literal notranslate"><span class="pre">FX_ASSERT_FAIL</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.FX_ASSERT"><code class="docutils literal notranslate"><span class="pre">FX_ASSERT</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.FX_STATIC_ASSERT"><code class="docutils literal notranslate"><span class="pre">FX_STATIC_ASSERT</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bits">Bits</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fx_clz"><code class="docutils literal notranslate"><span class="pre">fx_clz()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fx_ctz"><code class="docutils literal notranslate"><span class="pre">fx_ctz()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fx_rbit"><code class="docutils literal notranslate"><span class="pre">fx_rbit()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fx_rev"><code class="docutils literal notranslate"><span class="pre">fx_rev()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fx_rotl32"><code class="docutils literal notranslate"><span class="pre">fx_rotl32()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fx_rev16"><code class="docutils literal notranslate"><span class="pre">fx_rev16()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#saturation">Saturation</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.FX_SSAT"><code class="docutils literal notranslate"><span class="pre">FX_SSAT</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.FX_USAT"><code class="docutils literal notranslate"><span class="pre">FX_USAT</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#x-32-64-multiplies">32 x 32 -&gt; 64 multiplies</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fx_smull"><code class="docutils literal notranslate"><span class="pre">fx_smull()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fx_umull"><code class="docutils literal notranslate"><span class="pre">fx_umull()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fx_smlal"><code class="docutils literal notranslate"><span class="pre">fx_smlal()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fx_umlal"><code class="docutils literal notranslate"><span class="pre">fx_umlal()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fx_smull_hi"><code class="docutils literal notranslate"><span class="pre">fx_smull_hi()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fx_umull_hi"><code class="docutils literal notranslate"><span class="pre">fx_umull_hi()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#int16-pairs">int16 pairs</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fx_lo16"><code class="docutils literal notranslate"><span class="pre">fx_lo16()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fx_hi16"><code class="docutils literal notranslate"><span class="pre">fx_hi16()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fx_pack16"><code class="docutils literal notranslate"><span class="pre">fx_pack16()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fx_pkhbt"><code class="docutils literal notranslate"><span class="pre">fx_pkhbt()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fx_pkhtb"><code class="docutils literal notranslate"><span class="pre">fx_pkhtb()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fx_smlad"><code class="docutils literal notranslate"><span class="pre">fx_smlad()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fx_smladx"><code class="docutils literal notranslate"><span class="pre">fx_smladx()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fx_smlabb"><code class="docutils literal notranslate"><span class="pre">fx_smlabb()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fx_smlatt"><code class="docutils literal notranslate"><span class="pre">fx_smlatt()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fx_smlald"><code class="docutils literal notranslate"><span class="pre">fx_smlald()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fx_smlsld"><code class="docutils literal notranslate"><span class="pre">fx_smlsld()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fx_smlaldx"><code class="docutils literal notranslate"><span class="pre">fx_smlaldx()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fx_smuad"><code class="docutils literal notranslate"><span class="pre">fx_smuad()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fx_smusd"><code class="docutils literal notranslate"><span class="pre">fx_smusd()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fx_smuadx"><code class="docutils literal notranslate"><span class="pre">fx_smuadx()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fx_smusdx"><code class="docutils literal notranslate"><span class="pre">fx_smusdx()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fx_qadd16"><code class="docutils literal notranslate"><span class="pre">fx_qadd16()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fx_qsub16"><code class="docutils literal notranslate"><span class="pre">fx_qsub16()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fx_shadd16"><code class="docutils literal notranslate"><span class="pre">fx_shadd16()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fx_sxtb16"><code class="docutils literal notranslate"><span class="pre">fx_sxtb16()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fx_sxtb16_ror8"><code class="docutils literal notranslate"><span class="pre">fx_sxtb16_ror8()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.FX_SSAT16"><code class="docutils literal notranslate"><span class="pre">FX_SSAT16</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fx_smmulr"><code class="docutils literal notranslate"><span class="pre">fx_smmulr()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fx_smulwb"><code class="docutils literal notranslate"><span class="pre">fx_smulwb()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fx_smlawb"><code class="docutils literal notranslate"><span class="pre">fx_smlawb()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#barriers">Barriers</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fx_compiler_barrier"><code class="docutils literal notranslate"><span class="pre">fx_compiler_barrier()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fx_dmb"><code class="docutils literal notranslate"><span class="pre">fx_dmb()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fx_dsb"><code class="docutils literal notranslate"><span class="pre">fx_dsb()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#c.fx_isb"><code class="docutils literal notranslate"><span class="pre">fx_isb()</span></code></a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item"><p class="fl-footer">flexlib 0.16.0 (4824c34)
+  &middot; Apache-2.0
+  &middot; <a href="https://github.com/antonykasera/flexlib/blob/master/CHANGELOG.md">Changelog</a></p></div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>
