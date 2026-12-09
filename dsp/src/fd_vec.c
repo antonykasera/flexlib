@@ -200,13 +200,25 @@ void fd_shift_q15(const fm_q15 *x, int32_t shift, fm_q15 *y, uint32_t n) {
   if (shift >= 0) {
     const uint32_t s = (uint32_t)shift;
 #define SHL15(v) fm_sat_q15((int32_t)((uint32_t)(v) << s))
+#if FX_DSP_PATH
+#define SHLW(v) fx_pkhbt(SHL15((int16_t)(v)), SHL15((v) >> 16))
+    FD_MAP1W(x, y, n, SHLW, SHL15);
+#undef SHLW
+#else
     FD_MAP1(fm_q15, x, y, n, SHL15);
+#endif
 #undef SHL15
   } else {
     const uint32_t s = (uint32_t)-shift;
     const int32_t half = (int32_t)(1UL << (s - 1U));
 #define SHR15(v) (fm_q15)(((v) + half) >> s)
+#if FX_DSP_PATH
+#define SHRW(v) fx_pkhbt((half + (int16_t)(v)) >> s, (half + ((v) >> 16)) >> s)
+    FD_MAP1W(x, y, n, SHRW, SHR15);
+#undef SHRW
+#else
     FD_MAP1(fm_q15, x, y, n, SHR15);
+#endif
 #undef SHR15
   }
 }
@@ -343,6 +355,21 @@ void fd_q15_to_q31(const fm_q15 *x, fm_q31 *y, uint32_t n) {
 void fd_q31_to_q15(const fm_q31 *x, fm_q15 *y, uint32_t n) {
   int32_t half = 0x4000;
   FX_OPAQUE(half); /* in a register: ADD with an ASR operand, one instruction */
+#if FX_DSP_PATH
+  /* QADD(v, 2^15) >> 16 equals Q31_TO_Q15(v), saturated the same way. */
+  const int32_t h = 2 * half;
+  for (uint32_t k = n >> 3; k != 0U; k--) {
+    fm_q31 x0 = x[0], x1 = x[1], x2 = x[2], x3 = x[3];
+    fm_q31 x4 = x[4], x5 = x[5], x6 = x[6], x7 = x[7];
+    st2(y, fx_pkhtb(fm_add_q31(x1, h), fm_add_q31(x0, h)));
+    st2(y + 2, fx_pkhtb(fm_add_q31(x3, h), fm_add_q31(x2, h)));
+    st2(y + 4, fx_pkhtb(fm_add_q31(x5, h), fm_add_q31(x4, h)));
+    st2(y + 6, fx_pkhtb(fm_add_q31(x7, h), fm_add_q31(x6, h)));
+    x += 8;
+    y += 8;
+  }
+  n &= 7U;
+#endif
   FD_MAP1(fm_q31, x, y, n, Q31_TO_Q15);
 }
 

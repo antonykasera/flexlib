@@ -64,6 +64,10 @@ fd_sub_q15      no-calls  qsub16
 fd_offset_q15   no-calls  qadd16
 fd_negate_q15   no-calls  qsub16
 
+# The q15 shift and the q31 to q15 conversion store two results a word
+fd_shift_q15    no-calls  pkhbt
+fd_q31_to_q15   no-calls  qadd pkhtb
+
 # The q15 sums take a pair of products in one instruction
 fd_sum_q15      no-calls  smlald
 fd_dot_q15      no-calls  smlald

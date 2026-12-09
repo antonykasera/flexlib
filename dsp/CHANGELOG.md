@@ -1,5 +1,10 @@
 # flexdsp changelog
 
+## Unreleased
+
+- `fd_shift_q15` works on two values at a time on cores with the DSP extension, with the same results. On a Cortex-M33 a block of 64 takes 30% fewer cycles.
+- `fd_q31_to_q15` converts two values at a time on cores with the DSP extension, with the same results. On a Cortex-M33 a block of 64 takes 19% fewer cycles.
+
 ## 0.9.0 (2026-12-08)
 
 - The design functions, the Kaiser, Gauss and Tukey windows and `fd_onepole_coef_q15` / `fd_onepole_coef_q31` give the same coefficients with `-ffp-contract=fast`, the default of GNU C modes. On cores with an FPU, the compiler fused their multiply-adds and changed the coefficients.
