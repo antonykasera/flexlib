@@ -506,6 +506,12 @@ void test_fd_vec_stats(void) {
   check_stats15(tie_rms, 4U);
   check_stats15(tie_std, 4U);
   check_stats15(tie_var, 3U);
+  /* q31 rms: a root of 1/2, and v = r (r + 1) rounded down and up by rem */
+  static const fm_q31 tie31[4] = {1, 0, 0, 0}, down31[2] = {2, 0};
+  static const fm_q31 up31[2] = {2, 1};
+  check_stats31(tie31, 4U);
+  check_stats31(down31, 2U);
+  check_stats31(up31, 2U);
   check_stats31(BIG, 70000U);
   ASSERT_TRUE(fd_dot_q31(BIG, BIG, 40000U) == INT64_MAX);
   ASSERT_TRUE(fd_power_q31(BIG, 60000U) != UINT64_MAX);

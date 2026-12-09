@@ -179,9 +179,33 @@ int64_t fd_dot_q31(const fm_q31 *a, const fm_q31 *b, uint32_t n) {
   return sum96_q48(sum96_dot(a, b, n));
 }
 
+/* Two squares fit 64 bits. The low and high words of these pair sums add up in
+ * separate 64-bit totals, which cannot overflow. */
 static FD_U128 power96_q31(const fm_q31 *x, uint32_t n) {
-  Sum96 s = sum96_dot(x, x, n);
-  return fd_u128((uint32_t)s.hi, s.lo);
+  uint64_t lo = 0U, hi = 0U;
+  for (uint32_t k = n >> 2; k != 0U; k--) {
+    int64_t t = (int64_t)x[0] * x[0], u = (int64_t)x[2] * x[2];
+    uint64_t a = (uint64_t)t + (uint64_t)((int64_t)x[1] * x[1]);
+    uint64_t b = (uint64_t)u + (uint64_t)((int64_t)x[3] * x[3]);
+    lo += (uint32_t)a;
+    hi += (uint32_t)(a >> 32);
+    lo += (uint32_t)b;
+    hi += (uint32_t)(b >> 32);
+    x += 4;
+  }
+  if ((n & 2U) != 0U) {
+    uint64_t t =
+        (uint64_t)((int64_t)x[0] * x[0]) + (uint64_t)((int64_t)x[1] * x[1]);
+    lo += (uint32_t)t;
+    hi += (uint32_t)(t >> 32);
+    x += 2;
+  }
+  if ((n & 1U) != 0U) {
+    uint64_t t = (uint64_t)((int64_t)x[0] * x[0]);
+    lo += (uint32_t)t;
+    hi += (uint32_t)(t >> 32);
+  }
+  return fd_u128_add(fd_u128(0U, lo), fd_u128_shl(fd_u128(0U, hi), 32U));
 }
 
 uint64_t fd_power_q31(const fm_q31 *x, uint32_t n) {
@@ -212,6 +236,21 @@ static uint32_t sqrt_round64(uint64_t num, uint32_t d) {
   uint32_t r = fm_isqrt32(v);
   uint64_t t = 2U * (uint64_t)r + 1U;
   return 4U * num >= t * t * d ? r + 1U : r;
+}
+
+/* round(sqrt(num / n)) for num <= n 2^62. With num = v n + rem and
+ * D = 4v - (2r + 1)^2, rounding up needs D >= 0, or D = -1 and 4 rem >= n. */
+static uint32_t rms_round96(FD_U128 num, uint32_t n) {
+  uint32_t rem;
+  uint32_t q1 = fd_divlu((uint32_t)num.hi, (uint32_t)(num.lo >> 32), n, &rem);
+  uint32_t q0 = fd_divlu(rem, (uint32_t)num.lo, n, &rem);
+  uint64_t v = ((uint64_t)q1 << 32) | q0;
+  uint32_t r = fm_isqrt64(v);
+  uint64_t t = 2U * (uint64_t)r + 1U;
+  uint64_t d = 4U * v - t * t;
+  return (int64_t)d >= 0 || (d == UINT64_MAX && 4U * (uint64_t)rem >= n)
+             ? r + 1U
+             : r;
 }
 
 /* n sum x^2 - (sum x)^2 for q15 values, below 2^60 when n <= 2^15 */
@@ -258,7 +297,7 @@ fm_q15 fd_rms_q15(const fm_q15 *x, uint32_t n) {
 
 fm_q31 fd_rms_q31(const fm_q31 *x, uint32_t n) {
   FX_ASSERT(n >= 1U);
-  uint32_t r = sqrt_round(power96_q31(x, n), n, 1U);
+  uint32_t r = rms_round96(power96_q31(x, n), n);
   return (fm_q31)(r > (uint32_t)INT32_MAX ? (uint32_t)INT32_MAX : r);
 }
 
