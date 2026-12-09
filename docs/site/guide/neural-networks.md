@@ -197,8 +197,8 @@ On the STM32H562, the gesture model R2 takes
 {cy}`model R2, IMU gesture, converted @ h562` cycles with packed weights and
 {cy}`model R2, converted with --rows @ h562` with `--rows`. The 28 x 28 image
 model R5 takes {cy}`model R5, 28 x 28 CNN, converted @ h562` and
-{cy}`model R5, converted with --rows @ h562`, slightly more in rows. Time your
-own model both ways.
+{cy}`model R5, converted with --rows @ h562` with `--rows`. Time your own
+model both ways.
 
 Depthwise 3 x 3 layers with a channel multiplier of 1 and channels in
 multiples of 4 use the DSP extension with or without `--rows`.

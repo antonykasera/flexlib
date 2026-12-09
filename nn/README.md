@@ -95,8 +95,8 @@ cycles, against 1,445,717 for the full window, with identical outputs.
 With `--rows`, the converter writes int8 weights in rows (`packed` = 0), which
 `fnn_dense_s8` and `fnn_conv_s8` run with SMLAD on cores with the DSP
 extension. On an STM32H562 at 250 MHz (`-O2`, weights in flash, instruction
-cache warm), R2 takes 19% fewer cycles than with packed weights, R3 10% fewer
-and R5 1% more. Results are in [docs/results/h562.md](../docs/results/h562.md).
+cache warm), R2 takes 21% fewer cycles than with packed weights, R3 19% fewer
+and R5 6% fewer. Results are in [docs/results/h562.md](../docs/results/h562.md).
 
 ## Layers
 
