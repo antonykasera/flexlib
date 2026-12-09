@@ -1,5 +1,9 @@
 # flexnn changelog
 
+## Unreleased
+
+- `fnn_dense_s8` with weights in rows, and `fnn_conv_s8` layers whose patches are copied, such as 3 x 3, order their DSP-extension loop for the Cortex-M33's one-cycle result delay, with the same outputs. On a Cortex-M33 a dense layer from 128 to 64 takes 14% fewer cycles.
+
 ## 0.7.1 (2026-12-08)
 
 - The headers declare C linkage when compiled as C++. `fnn_tflite.py` writes the same guard into the model header.

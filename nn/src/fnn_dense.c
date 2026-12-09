@@ -31,11 +31,6 @@ FX_INLINE uint32_t mac(uint32_t a, int32_t xe, int32_t xo, int32_t we,
   return (uint32_t)fx_smlad(fx_smlad((int32_t)a, xe, we), xo, wo);
 }
 
-/* Bytes 0 and 2 of x and w meet in one SMLAD, and bytes 1 and 3 in the
- * other. */
-FX_INLINE uint32_t mac4(uint32_t a, int32_t xe, int32_t xo, int32_t q) {
-  return mac(a, xe, xo, fx_sxtb16(q), fx_sxtb16_ror8(q));
-}
 #endif
 
 /* Eight packed rows: one double word of weights per input. */
@@ -83,21 +78,44 @@ static NOINLINE void dense_r4p(const int8_t *x, const int8_t *w, uint32_t n,
   sum[3] = a3;
 }
 
+#if FX_DSP_PATH && defined(__GNUC__) && !defined(__clang__)
+/* The M33 stalls a cycle when an instruction uses an SXTB16, SMLAD or load
+ * result at once. GCC's schedulers do not know it and undo the order below. */
+#define DSP_ORDER                                                              \
+  __attribute__((optimize("no-schedule-insns", "no-schedule-insns2")))
+#else
+#define DSP_ORDER
+#endif
+
 /* Four rows in TFLite's order, each input loaded once for all four. */
-static NOINLINE void dense_r4(const int8_t *x, const int8_t *w, uint32_t n,
-                              uint32_t *sum) {
+static NOINLINE DSP_ORDER void dense_r4(const int8_t *x, const int8_t *w,
+                                        uint32_t n, uint32_t *sum) {
   const int8_t *w0 = w, *w1 = w + n, *w2 = w1 + n, *w3 = w2 + n;
   uint32_t a0 = sum[0], a1 = sum[1], a2 = sum[2], a3 = sum[3];
   uint32_t i = 0U;
 #if FX_DSP_PATH
-  const uint32_t n2 = 2U * n, n3 = 3U * n;
-  for (const int8_t *p = w, *end = x + (n & ~3U); x != end; x += 4, p += 4) {
-    int32_t v = word(x);
-    int32_t xe = fx_sxtb16(v), xo = fx_sxtb16_ror8(v);
-    a0 = mac4(a0, xe, xo, word(p));
-    a1 = mac4(a1, xe, xo, word(p + n));
-    a2 = mac4(a2, xe, xo, word(p + n2));
-    a3 = mac4(a3, xe, xo, word(p + n3));
+  /* Values are computed two instructions before their use. */
+  for (const int8_t *p = w, *r = w2, *end = x + (n & ~3U); x != end;) {
+    int32_t v = word(x), q0 = word(p), q1 = word(p + n);
+    int32_t xe = fx_sxtb16(v), e0 = fx_sxtb16(q0);
+    int32_t xo = fx_sxtb16_ror8(v), o0 = fx_sxtb16_ror8(q0);
+    a0 = (uint32_t)fx_smlad((int32_t)a0, xe, e0);
+    int32_t e1 = fx_sxtb16(q1), q2 = word(r);
+    a0 = (uint32_t)fx_smlad((int32_t)a0, xo, o0);
+    int32_t o1 = fx_sxtb16_ror8(q1);
+    a1 = (uint32_t)fx_smlad((int32_t)a1, xe, e1);
+    int32_t q3 = word(r + n);
+    a1 = (uint32_t)fx_smlad((int32_t)a1, xo, o1);
+    int32_t e2 = fx_sxtb16(q2), o2 = fx_sxtb16_ror8(q2);
+    a2 = (uint32_t)fx_smlad((int32_t)a2, xe, e2);
+    int32_t e3 = fx_sxtb16(q3);
+    a2 = (uint32_t)fx_smlad((int32_t)a2, xo, o2);
+    int32_t o3 = fx_sxtb16_ror8(q3);
+    a3 = (uint32_t)fx_smlad((int32_t)a3, xe, e3);
+    x += 4;
+    p += 4;
+    r += 4;
+    a3 = (uint32_t)fx_smlad((int32_t)a3, xo, o3);
   }
   i = n & ~3U;
   x -= i;
