@@ -507,6 +507,7 @@ const BenchGolden bench_golden[] = {
     {"fnn_conv_s8, 3 x 3 stride 2, 3 -> 8, 32 x 32, dense alone (27 -> 8 x 256)", 0xAEC70F15U},
     {"fnn_conv_s8, 1 x 1, 64 -> 64, 5 x 5, packed", 0x2966CC66U},
     {"fnn_conv_s8, 3 x 3, 8 -> 16, 12 x 12", 0x152B0693U},
+    {"fnn_conv_s8, 3 x 3, 8 -> 16, 12 x 12, dense alone (72 -> 16 x 144)", 0xEB4236CEU},
     {"fnn_conv_s8, 3 x 3, 8 -> 16, 12 x 12, packed", 0x50055129U},
     {"fnn_conv_s8, 5 taps, 16 -> 32, 64", 0x75229A32U},
     {"fnn_conv_s8, 5 taps, 16 -> 32, 64, packed", 0xD76AE3C0U},

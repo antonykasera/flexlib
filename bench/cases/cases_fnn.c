@@ -248,6 +248,16 @@ static uint32_t cv0_dense_only(uint32_t off) {
   return 0U;
 }
 BLOCK(b_cv0_dense, cv0_dense_only(x), 2048U)
+
+static const FNN_Dense cv3_dense = {
+    wpool + 5000U, bias, 72U, 16U, 0U, {mult, rsh, 16U}, {ZY, -128, 127}};
+static uint32_t cv3_dense_only(uint32_t off) {
+  for (uint32_t p = 0U; p < 144U; p++) {
+    fnn_dense_s8(&cv3_dense, xin + off + (p & 15U) * 72U, yout + p * 16U);
+  }
+  return 0U;
+}
+BLOCK(b_cv3_dense, cv3_dense_only(x), 2304U)
 BLOCK(b_pw64p, conv(x, &pw64p), 1600U)
 BLOCK(b_cv3, conv(x, &cv3), 2304U)
 BLOCK(b_cv3p, conv(x, &cv3p), 2304U)
@@ -1534,6 +1544,8 @@ static const BenchCase cases[] = {
      "kernel", b_cv0_dense, true},
     {"fnn_conv_s8, 1 x 1, 64 -> 64, 5 x 5, packed", "flexlib", b_pw64p, true},
     {"fnn_conv_s8, 3 x 3, 8 -> 16, 12 x 12", "flexlib", b_cv3, true},
+    {"fnn_conv_s8, 3 x 3, 8 -> 16, 12 x 12, dense alone (72 -> 16 x 144)",
+     "kernel", b_cv3_dense, true},
     {"fnn_conv_s8, 3 x 3, 8 -> 16, 12 x 12, packed", "flexlib", b_cv3p, true},
     {"fnn_conv_s8, 5 taps, 16 -> 32, 64", "flexlib", b_cv1d, true},
     {"fnn_conv_s8, 5 taps, 16 -> 32, 64, packed", "flexlib", b_cv1dp, true},
