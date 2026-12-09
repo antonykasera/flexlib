@@ -627,8 +627,11 @@ def case_mcpu():
             r = subprocess.run(
                 ["arm-none-eabi-gcc", f"-mcpu={mcpu}", "-mthumb", "-I", str(root / "arch"),
                  "-E", "-P", "-x", "c", "-"], input='#include "fx_arch.h"\nFX_HAVE_DSP\n',
-                capture_output=True, text=True, check=mcpu == core)
+                capture_output=True, text=True)
             if r.returncode != 0:
+                # Older GCC lacks the newer cores and some +nodsp forms.
+                if mcpu in ("cortex-m0", "cortex-m3", "cortex-m4", "cortex-m33"):
+                    wrong.append(f"{mcpu} (refused by GCC)")
                 continue
             if fnn_tflite.rows_for(mcpu) != (r.stdout.split()[-1] == "1"):
                 wrong.append(mcpu)
