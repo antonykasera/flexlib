@@ -81,9 +81,9 @@ and the error comparison with CMSIS-DSP in
 | `fd_fill_q15`, `fd_copy_q15` | 144, 214 | 138, 231 | | `memcpy` 918 |
 | `fd_add_f32` / `fd_mul_f32` / `fd_abs_f32` | 4121 / 2861 / 410 | 4120 / 2860 / 404 | one rounding / exact | the same |
 
-On cores with the DSP extension, `fd_add_q15`, `fd_sub_q15`, `fd_offset_q15`
-and `fd_negate_q15` work on pairs of values with QADD16 and QSUB16, with the
-same results. On an STM32H562 at 250 MHz (`-O2`, instruction cache warm),
+On cores with the DSP extension, `fd_add_q15`, `fd_sub_q15`, `fd_offset_q15`,
+`fd_negate_q15` and `fd_shift_q15` work on pairs of values, with the same
+results. On an STM32H562 at 250 MHz (`-O2`, instruction cache warm),
 `fd_add_q15` over 64 values takes 214 cycles, 54% fewer than without the
 extension.
 
@@ -95,16 +95,19 @@ extension.
 | `fd_q15_to_f32` / `fd_f32_to_q15` | 1401 / 2359 | 4051 / 3283 | exact / 0.5 LSB | |
 | `fd_db_q15` / `fd_db_q31` | 3963 | | 0.54 / 0.97 LSB | |
 
+On cores with the DSP extension, `fd_q31_to_q15` converts pairs of values, with
+the same results.
+
 ## Statistics
 
 | Function | Cycles | CMSIS-DSP | Error | CMSIS-DSP error |
 | --- | --: | --: | --: | --: |
 | `fd_sum_q15`, `fd_mean_q15` | 318, 352 | -, 266 | exact, 0.5 LSB | |
 | `fd_dot_q15` / `fd_dot_q31` | 654 / 1284 | 670 / 914 | exact / 0.5 LSB | exact / 42 LSB |
-| `fd_power_q15` / `fd_power_q31` | 546 / 1205 | 517 / 817 | exact / 0.5 LSB | exact / 41 LSB |
-| `fd_rms_q15` / `fd_rms_q31` | 865 / 1592 | 708 / 961 | 0.5 LSB | 179 LSB |
-| `fd_var_q15` | 1362 | 838 | 0.5 LSB | 1 LSB |
-| `fd_std_q15` / `fd_std_q31` | 1411 / 2291 | 916 | 0.5 LSB | 178 LSB |
+| `fd_power_q15` / `fd_power_q31` | 546 / 830 | 517 / 817 | exact / 0.5 LSB | exact / 41 LSB |
+| `fd_rms_q15` / `fd_rms_q31` | 701 / 1042 | 708 / 961 | 0.5 LSB | 179 LSB |
+| `fd_var_q15` | 933 | 838 | 0.5 LSB | 1 LSB |
+| `fd_std_q15` / `fd_std_q31` | 1014 / 1918 | 916 | 0.5 LSB | 178 LSB |
 | `fd_max_q15`, `fd_absmax_q15` | 559, 850 | 530, 1097 | exact | exact |
 | `fd_dot_f32` / `fd_power_f32` | 4504 / 3911 | 6427 / 6318 | 0.5 ulp | 1.7e4 / 7.5 ulp |
 | `fd_sum_f32`, `fd_mean_f32` | 3597, 3799 | -, 3896 | 0.5 ulp | -, 1.3e5 ulp |

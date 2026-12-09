@@ -98,8 +98,8 @@ row (`packed` = 0), which `fnn_dense_s8` and `fnn_conv_s8` multiply with SMLAD.
 Other cores keep the packed layout. `--rows` forces the row layout.
 
 On an STM32H562 at 250 MHz (`-O2`, weights in flash, instruction cache warm),
-R2 in rows takes 21% fewer cycles than with packed weights, R3 19% fewer and R5
-6% fewer. Results are in [docs/results/h562.md](../docs/results/h562.md).
+R2 in rows takes 21% fewer cycles than with packed weights, R3 20% fewer and R5
+12% fewer. Results are in [docs/results/h562.md](../docs/results/h562.md).
 
 ## Layers
 
