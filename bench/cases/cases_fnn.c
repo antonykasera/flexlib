@@ -19,6 +19,7 @@
 #include "fnn_shape.h"
 #include "fnn_softmax.h"
 #include <math.h>
+#include <stddef.h>
 #ifdef BENCH_HAVE_CMSIS_NN
 #include "arm_nnfunctions.h"
 #include "arm_nnsupportfunctions.h"
@@ -202,12 +203,21 @@ BLOCK_COLD(b_fc256_cold, dense(x, &fc256), 64U)
 BLOCK_COLD(b_fc256p_cold, dense(x, &fc256p), 64U)
 
 /* These are the CMSIS-NN rows' layers, with weights at the same offsets. */
+#define CONVS(name, ih, iw, ic, oh, ow, oc, k_h, k_w, stride, p_t, p_l, woff,  \
+              pk)                                                              \
+  static const FNN_Conv name = {                                               \
+      wpool + (woff),  bias,           {ih, iw, ic}, {oh, ow, oc}, k_h, k_w,   \
+      stride,          stride,         p_t,          p_l,          pk,  ZX,    \
+      {mult, rsh, oc}, {ZY, -128, 127}}
 #define CONV(name, ih, iw, ic, oh, ow, oc, k_h, k_w, p_t, p_l, woff, pk)       \
-  static const FNN_Conv name = {                                              \
-      wpool + (woff), bias, {ih, iw, ic}, {oh, ow, oc},    k_h,                \
-      k_w,            1U,   1U,           p_t,             p_l,                \
-      pk,             ZX,   {mult, rsh, oc}, {ZY, -128, 127}}
+  CONVS(name, ih, iw, ic, oh, ow, oc, k_h, k_w, 1U, p_t, p_l, woff, pk)
 CONV(pw64, 5U, 5U, 64U, 5U, 5U, 64U, 1U, 1U, 0U, 0U, 300U, 0U);
+CONV(pw8, 12U, 12U, 8U, 12U, 12U, 16U, 1U, 1U, 0U, 0U, 300U, 0U);
+CONV(pw16, 8U, 8U, 16U, 8U, 8U, 32U, 1U, 1U, 0U, 0U, 300U, 0U);
+/* TFLite pads a stride-2 SAME layer at its far edges, which leaves pt and pl
+ * at 0. */
+CONVS(cv0, 32U, 32U, 3U, 16U, 16U, 8U, 3U, 3U, 2U, 0U, 0U, 9000U, 0U);
+CONVS(cv0p, 32U, 32U, 3U, 16U, 16U, 8U, 3U, 3U, 2U, 0U, 0U, 9000U, 1U);
 CONV(pw64p, 5U, 5U, 64U, 5U, 5U, 64U, 1U, 1U, 0U, 0U, 300U, 1U);
 CONV(cv3, 12U, 12U, 8U, 12U, 12U, 16U, 3U, 3U, 1U, 1U, 5000U, 0U);
 CONV(cv3p, 12U, 12U, 8U, 12U, 12U, 16U, 3U, 3U, 1U, 1U, 5000U, 1U);
@@ -224,6 +234,20 @@ static uint32_t conv(uint32_t off, const FNN_Conv *l) {
   return 0U;
 }
 BLOCK(b_pw64, conv(x, &pw64), 1600U)
+BLOCK(b_pw8, conv(x, &pw8), 2304U)
+BLOCK(b_pw16, conv(x, &pw16), 2048U)
+BLOCK(b_cv0, conv(x, &cv0), 2048U)
+BLOCK(b_cv0p, conv(x, &cv0p), 2048U)
+
+static const FNN_Dense cv0_dense = {
+    wpool + 9000U, bias, 27U, 8U, 0U, {mult, rsh, 8U}, {ZY, -128, 127}};
+static uint32_t cv0_dense_only(uint32_t off) {
+  for (uint32_t p = 0U; p < 256U; p++) {
+    fnn_dense_s8(&cv0_dense, xin + off + (p & 63U) * 27U, yout + p * 8U);
+  }
+  return 0U;
+}
+BLOCK(b_cv0_dense, cv0_dense_only(x), 2048U)
 BLOCK(b_pw64p, conv(x, &pw64p), 1600U)
 BLOCK(b_cv3, conv(x, &cv3), 2304U)
 BLOCK(b_cv3p, conv(x, &cv3p), 2304U)
@@ -787,6 +811,157 @@ BLOCK(b_fc_s2, dense_with(x, k_s2, 2U), 64U)
 BLOCK(b_fc_s4x8, dense_with(x, k_s4x8, 4U), 64U)
 BLOCK(b_fc_px2, dense_px2(x), 128U)
 
+/* Copies of the library's dense_r4 and dense_r2x2. Timed without
+ * requantisation, they give a layer's kernel cycles. */
+#if defined(__GNUC__) && !defined(__clang__)
+#define K_ORDER                                                                \
+  __attribute__((optimize("no-schedule-insns", "no-schedule-insns2")))
+#else
+#define K_ORDER
+#endif
+
+BENCH_CALL K_ORDER static void k_lib_r4(const int8_t *x, const int8_t *w,
+                                        uint32_t n, uint32_t *sum) {
+  int32_t a0 = (int32_t)sum[0], a1 = (int32_t)sum[1], a2 = (int32_t)sum[2],
+          a3 = (int32_t)sum[3];
+  for (const int8_t *p = w, *r = w + 2U * n, *end = x + n; x != end;) {
+    int32_t v = wd(x), q0 = wd(p), q1 = wd(p + n);
+    int32_t xe = fx_sxtb16(v), e0 = fx_sxtb16(q0);
+    int32_t xo = fx_sxtb16_ror8(v), o0 = fx_sxtb16_ror8(q0);
+    a0 = fx_smlad(a0, xe, e0);
+    int32_t e1 = fx_sxtb16(q1), q2 = wd(r);
+    a0 = fx_smlad(a0, xo, o0);
+    int32_t o1 = fx_sxtb16_ror8(q1);
+    a1 = fx_smlad(a1, xe, e1);
+    int32_t q3 = wd(r + n);
+    a1 = fx_smlad(a1, xo, o1);
+    int32_t e2 = fx_sxtb16(q2), o2 = fx_sxtb16_ror8(q2);
+    a2 = fx_smlad(a2, xe, e2);
+    int32_t e3 = fx_sxtb16(q3);
+    a2 = fx_smlad(a2, xo, o2);
+    int32_t o3 = fx_sxtb16_ror8(q3);
+    a3 = fx_smlad(a3, xe, e3);
+    x += 4;
+    p += 4;
+    r += 4;
+    a3 = fx_smlad(a3, xo, o3);
+  }
+  sum[0] = (uint32_t)a0;
+  sum[1] = (uint32_t)a1;
+  sum[2] = (uint32_t)a2;
+  sum[3] = (uint32_t)a3;
+}
+
+typedef struct {
+  int32_t a0, a1, c0, c1;
+} KSum2x2;
+
+static inline __attribute__((always_inline)) int32_t k_wia(const int8_t **p) {
+  int32_t v = wd(*p);
+  *p += 4;
+  return v;
+}
+
+static inline __attribute__((always_inline)) void
+k_step2x2(KSum2x2 *s, const int8_t **x, ptrdiff_t du, const int8_t **p,
+          uint32_t n) {
+  int32_t q0 = k_wia(p);
+  int32_t e0 = fx_sxtb16(q0);
+  int32_t v = k_wia(x);
+  int32_t ve = fx_sxtb16(v);
+  int32_t q1 = wd(*p + n - 4);
+  int32_t o0 = fx_sxtb16_ror8(q0);
+  int32_t vo = fx_sxtb16_ror8(v);
+  s->a0 = fx_smlad(s->a0, ve, e0);
+  int32_t e1 = fx_sxtb16(q1), o1 = fx_sxtb16_ror8(q1);
+  s->a0 = fx_smlad(s->a0, vo, o0);
+  s->a1 = fx_smlad(s->a1, ve, e1);
+  v = wd(*x + du - 4);
+  s->a1 = fx_smlad(s->a1, vo, o1);
+  ve = fx_sxtb16(v);
+  vo = fx_sxtb16_ror8(v);
+  s->c0 = fx_smlad(s->c0, ve, e0);
+  s->c1 = fx_smlad(s->c1, ve, e1);
+  s->c0 = fx_smlad(s->c0, vo, o0);
+  s->c1 = fx_smlad(s->c1, vo, o1);
+}
+
+BENCH_CALL K_ORDER static void k_lib_r2x2(const int8_t *x, const int8_t *u,
+                                          const int8_t *w, uint32_t n,
+                                          uint32_t *sum) {
+  const int8_t *p = w;
+  const ptrdiff_t du = u - x;
+  KSum2x2 s = {(int32_t)sum[0], (int32_t)sum[1], (int32_t)sum[2],
+               (int32_t)sum[3]};
+  for (const int8_t *end = x + (n & ~15U); x != end;) {
+    k_step2x2(&s, &x, du, &p, n);
+    k_step2x2(&s, &x, du, &p, n);
+    k_step2x2(&s, &x, du, &p, n);
+    k_step2x2(&s, &x, du, &p, n);
+  }
+  for (const int8_t *end = x + (n & 12U); x != end;) {
+    k_step2x2(&s, &x, du, &p, n);
+  }
+  sum[0] = (uint32_t)s.a0;
+  sum[1] = (uint32_t)s.a1;
+  sum[2] = (uint32_t)s.c0;
+  sum[3] = (uint32_t)s.c1;
+}
+
+static uint32_t fc128_kernel(uint32_t off) {
+  const int8_t *x = xin + off;
+  for (uint32_t o = 0U; o < 64U; o += 4U) {
+    uint32_t a[4] = {(uint32_t)bf128[o], (uint32_t)bf128[o + 1U],
+                     (uint32_t)bf128[o + 2U], (uint32_t)bf128[o + 3U]};
+    k_lib_r4(x, wpool + o * 128U, 128U, a);
+    for (uint32_t j = 0U; j < 4U; j++) {
+      yout[o + j] = (int8_t)a[j];
+    }
+  }
+  return 0U;
+}
+BLOCK(b_fc128_kernel, fc128_kernel(x), 64U)
+
+static const FNN_Quant q1 = {mult, rsh, 1U};
+static uint32_t fc128_requant(uint32_t off) {
+  fnn_requant_s8(acc + off % 4U, yout, 64U, &q1, &out8);
+  return 0U;
+}
+BLOCK(b_fc128_requant, fc128_requant(x), 64U)
+
+static uint32_t pw64_kernel(uint32_t off) {
+  const int8_t *x = xin + off, *w = wpool + 300U;
+  for (uint32_t p = 0U; p + 1U < 25U; p += 2U) {
+    for (uint32_t o = 0U; o < 64U; o += 2U) {
+      uint32_t a[4] = {(uint32_t)bias[o], (uint32_t)bias[o + 1U],
+                       (uint32_t)bias[o], (uint32_t)bias[o + 1U]};
+      k_lib_r2x2(x + p * 64U, x + (p + 1U) * 64U, w + o * 64U, 64U, a);
+      yout[p * 64U + o] = (int8_t)a[0];
+      yout[p * 64U + o + 1U] = (int8_t)a[1];
+      yout[(p + 1U) * 64U + o] = (int8_t)a[2];
+      yout[(p + 1U) * 64U + o + 1U] = (int8_t)a[3];
+    }
+  }
+  for (uint32_t o = 0U; o < 64U; o += 4U) {
+    uint32_t a[4] = {(uint32_t)bias[o], (uint32_t)bias[o + 1U],
+                     (uint32_t)bias[o + 2U], (uint32_t)bias[o + 3U]};
+    k_lib_r4(x + 24U * 64U, w + o * 64U, 64U, a);
+    for (uint32_t j = 0U; j < 4U; j++) {
+      yout[24U * 64U + o + j] = (int8_t)a[j];
+    }
+  }
+  return 0U;
+}
+BLOCK(b_pw64_kernel, pw64_kernel(x), 1600U)
+
+static uint32_t pw64_requant(uint32_t off) {
+  for (uint32_t p = 0U; p < 25U; p++) {
+    fnn_requant_s8(acc + off % 4U, yout + p * 64U, 64U, &q64, &out8);
+  }
+  return 0U;
+}
+BLOCK(b_pw64_requant, pw64_requant(x), 1600U)
+
 static uint32_t lut_lib(uint32_t off) {
   fnn_lut_s8(xin + off, yout, 1024U, lut);
   return 0U;
@@ -1118,6 +1293,8 @@ static const cmsis_nn_conv_params conv_p = {-ZX,    ZY,     {1, 1},
                                             {0, 0}, {1, 1}, {-128, 127}};
 static const cmsis_nn_conv_params conv3_p = {-ZX,    ZY,     {1, 1},
                                              {1, 1}, {1, 1}, {-128, 127}};
+static const cmsis_nn_conv_params conv0_p = {-ZX,    ZY,     {2, 2},
+                                             {0, 0}, {1, 1}, {-128, 127}};
 static const cmsis_nn_dw_conv_params dw_p = {-ZX,    ZY,     1,          {1, 1},
                                              {1, 1}, {1, 1}, {-128, 127}};
 static const cmsis_nn_pool_params mpool_p = {{2, 2}, {0, 0}, {-128, 127}};
@@ -1198,6 +1375,28 @@ static uint32_t c_pw(uint32_t off) {
                                             yout);
 }
 BLOCK(c_pw_64, c_pw(x), 1600U)
+
+static uint32_t c_pw_small(uint32_t off, int32_t hw, int32_t ci, int32_t co) {
+  const cmsis_nn_context ctx = {cbuf, sizeof cbuf};
+  const cmsis_nn_per_channel_quant_params q = pc();
+  const cmsis_nn_dims id = {1, hw, hw, ci}, fd = {co, 1, 1, ci},
+                      bd = {1, 1, 1, co}, od = {1, hw, hw, co};
+  return (uint32_t)arm_convolve_1x1_s8_fast(&ctx, &conv_p, &q, &id, xin + off,
+                                            &fd, wpool + 300, &bd, bias, &od,
+                                            yout);
+}
+BLOCK(c_pw_8, c_pw_small(x, 12, 8, 16), 2304U)
+BLOCK(c_pw_16, c_pw_small(x, 8, 16, 32), 2048U)
+
+static uint32_t c_conv0(uint32_t off) {
+  const cmsis_nn_context ctx = {cbuf, sizeof cbuf};
+  const cmsis_nn_per_channel_quant_params q = pc();
+  const cmsis_nn_dims id = {1, 32, 32, 3}, fd = {8, 3, 3, 3}, bd = {1, 1, 1, 8},
+                      od = {1, 16, 16, 8};
+  return (uint32_t)arm_convolve_s8(&ctx, &conv0_p, &q, &id, xin + off, &fd,
+                                   wpool + 9000, &bd, bias, NULL, &od, yout);
+}
+BLOCK(c_cv0, c_conv0(x), 2048U)
 
 static uint32_t c_conv3(uint32_t off) {
   const cmsis_nn_context ctx = {cbuf, sizeof cbuf};
@@ -1325,11 +1524,28 @@ static const BenchCase cases[] = {
     {"dense 128 -> 32, two rows per multiply (16-bit halves)", "candidate",
      b_fc32_pairs, true},
     {"fnn_conv_s8, 1 x 1, 64 -> 64, 5 x 5", "flexlib", b_pw64, true},
+    {"fnn_conv_s8, 1 x 1, 8 -> 16, 12 x 12", "flexlib", b_pw8, true},
+    {"fnn_conv_s8, 1 x 1, 16 -> 32, 8 x 8", "flexlib", b_pw16, true},
+    {"fnn_conv_s8, 3 x 3 stride 2, 3 -> 8, 32 x 32", "flexlib", b_cv0, true},
+    {"fnn_conv_s8, 3 x 3 stride 2, 3 -> 8, 32 x 32, packed", "flexlib", b_cv0p,
+     true},
+    {"fnn_conv_s8, 3 x 3 stride 2, 3 -> 8, 32 x 32, "
+     "dense alone (27 -> 8 x 256)",
+     "kernel", b_cv0_dense, true},
     {"fnn_conv_s8, 1 x 1, 64 -> 64, 5 x 5, packed", "flexlib", b_pw64p, true},
     {"fnn_conv_s8, 3 x 3, 8 -> 16, 12 x 12", "flexlib", b_cv3, true},
     {"fnn_conv_s8, 3 x 3, 8 -> 16, 12 x 12, packed", "flexlib", b_cv3p, true},
     {"fnn_conv_s8, 5 taps, 16 -> 32, 64", "flexlib", b_cv1d, true},
     {"fnn_conv_s8, 5 taps, 16 -> 32, 64, packed", "flexlib", b_cv1dp, true},
+    {"fnn_dense_s8, 128 -> 64, kernel alone (dense_r4 x 16)", "kernel",
+     b_fc128_kernel, true},
+    {"fnn_dense_s8, 128 -> 64, requantisation alone (64 outputs)", "kernel",
+     b_fc128_requant, true},
+    {"fnn_conv_s8, 1 x 1, 64 -> 64, 5 x 5, "
+     "kernel alone (dense_r2x2 x 384, dense_r4 x 16)",
+     "kernel", b_pw64_kernel, true},
+    {"fnn_conv_s8, 1 x 1, 64 -> 64, 5 x 5, requantisation alone (1600 outputs)",
+     "kernel", b_pw64_requant, true},
     {"conv 1 x 1, 64 -> 64, 5 x 5, two pixels x four rows", "candidate",
      b_pw_px2, true},
     {"conv 1 x 1, 64 -> 64, 5 x 5, two pixels in 16-bit fields (W8)",
@@ -1392,6 +1608,10 @@ static const BenchCase cases[] = {
     {"CMSIS-NN layers, model R4, autoencoder 64 -> 32 -> 8 -> 32 -> 64",
      "CMSIS-NN", c_model_r4, false},
     {"arm_convolve_1x1_s8_fast, 64 -> 64, 5 x 5", "CMSIS-NN", c_pw_64, false},
+    {"arm_convolve_1x1_s8_fast, 8 -> 16, 12 x 12", "CMSIS-NN", c_pw_8, false},
+    {"arm_convolve_1x1_s8_fast, 16 -> 32, 8 x 8", "CMSIS-NN", c_pw_16, false},
+    {"arm_convolve_s8, 3 x 3 stride 2, 3 -> 8, 32 x 32", "CMSIS-NN", c_cv0,
+     false},
     {"arm_convolve_s8, 3 x 3, 8 -> 16, 12 x 12", "CMSIS-NN", c_conv3_8, false},
     {"arm_convolve_1_x_n_s8, 5 taps, 16 -> 32, 64", "CMSIS-NN", c_conv1d_16,
      false},
