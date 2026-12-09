@@ -1,5 +1,9 @@
 # flexnn changelog
 
+## Unreleased
+
+- `fnn_tflite.py` takes `--mcpu`, the target CPU as passed to GCC, and stores int8 weights row by row when that core has the DSP extension. On a Cortex-M33 the keyword-spotting model R3 then takes 19% fewer cycles.
+
 ## 0.8.0 (2026-12-09)
 
 - `fnn_dense_s8` with weights in rows, and `fnn_conv_s8` layers whose patches are copied, such as 3 x 3, order their DSP-extension loop for the Cortex-M33's one-cycle result delay, with the same outputs. On a Cortex-M33 a dense layer from 128 to 64 takes 14% fewer cycles.

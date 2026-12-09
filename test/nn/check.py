@@ -4,6 +4,7 @@ flexnn, and checks that they agree in the rounding mode TFLite uses for each."""
 import ctypes
 import math
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -614,6 +615,24 @@ def case_converter_arith(lib, lib_g, seed=99):
         n += 1
         bad += fnn_tflite.lut_table(f, sx, zx, sy, zy) != [int(v) for v in tab]
     return n, bad
+
+
+def case_mcpu():
+    """Returns the -mcpu values where the converter's layout choice disagrees
+    with FX_HAVE_DSP from GCC."""
+    root = Path(__file__).resolve().parents[2]
+    wrong = []
+    for core in fnn_tflite.DSP_CORES + fnn_tflite.PLAIN_CORES:
+        for mcpu in (core, core + "+nodsp") if core in fnn_tflite.DSP_CORES else (core,):
+            r = subprocess.run(
+                ["arm-none-eabi-gcc", f"-mcpu={mcpu}", "-mthumb", "-I", str(root / "arch"),
+                 "-E", "-P", "-x", "c", "-"], input='#include "fx_arch.h"\nFX_HAVE_DSP\n',
+                capture_output=True, text=True, check=mcpu == core)
+            if r.returncode != 0:
+                continue
+            if fnn_tflite.rows_for(mcpu) != (r.stdout.split()[-1] == "1"):
+                wrong.append(mcpu)
+    return wrong
 
 
 class Add(ctypes.Structure):
@@ -1620,6 +1639,11 @@ def main():
     failed |= bad != 0
     n, wrong = case_convert_errors(models)
     print(f"{'models the converter must refuse':58} {n:8}  {len(wrong):8} converted or wrongly worded")
+    for w in wrong:
+        print("  " + w)
+    failed |= bool(wrong)
+    wrong = case_mcpu()
+    print(f"{'--mcpu cores against FX_HAVE_DSP from GCC':58} {'':8}  {len(wrong):8} disagree")
     for w in wrong:
         print("  " + w)
     failed |= bool(wrong)

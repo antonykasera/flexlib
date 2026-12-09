@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Turns a full-integer int8 TFLite model into C that runs it with flexnn.
 
-    python3 fnn_tflite.py model.tflite -o out/ [--name kws] [--check]
+    python3 fnn_tflite.py model.tflite -o out/ [--name kws] [--mcpu cortex-m33] [--check]
 
 The output is <name>.h and <name>.c: the weights as constant arrays, one
 flexnn layer per operator, and <name>_run(in, out, arena). --check builds the
@@ -202,6 +202,23 @@ class Layer:
         self.macs, self.scratch = macs, scratch
         self.in_place, self.outer, self.packed = in_place, outer, packed
         self.geom, self.ops = geom, (op,)
+
+
+DSP_CORES = ("cortex-m4", "cortex-m7", "cortex-m33", "cortex-m35p", "cortex-m52",
+             "cortex-m55", "cortex-m85", "star-mc1")
+PLAIN_CORES = ("cortex-m0", "cortex-m0plus", "cortex-m1", "cortex-m3", "cortex-m23")
+
+
+def rows_for(mcpu):
+    """Whether weights for this GCC -mcpu value are stored row by row."""
+    core, *ext = mcpu.lower().split("+")
+    core = core.split(".")[0]
+    if core in DSP_CORES:
+        return "nodsp" not in ext
+    if core in PLAIN_CORES:
+        return False
+    raise ConvertError(f"unknown --mcpu value {mcpu!r}, expected a Cortex-M core "
+                       "such as cortex-m4 or cortex-m33")
 
 
 def pack_rows(w):
@@ -1470,16 +1487,22 @@ def main(argv=None):
                     help="also write <name>_step, which runs the model one input "
                          "column at a time; with --check, compare it with the "
                          "batch run")
-    ap.add_argument("--rows", action="store_true",
-                    help="write int8 weights in rows (packed = 0), which cores "
-                         "with the DSP extension run with SMLAD")
+    layout = ap.add_mutually_exclusive_group()
+    layout.add_argument("--mcpu",
+                        help="target CPU as passed to GCC's -mcpu, for example "
+                             "cortex-m33. Selects --rows when the core has the "
+                             "DSP extension")
+    layout.add_argument("--rows", action="store_true",
+                        help="write int8 weights in rows (packed = 0), which cores "
+                             "with the DSP extension run with SMLAD")
     ap.add_argument("--tflite-tables", action="store_true",
                     help="read activation tables from the TFLite interpreter "
                          "instead of computing them exactly")
     a = ap.parse_args(argv)
     try:
+        rows = a.rows or (a.mcpu is not None and rows_for(a.mcpu))
         name, report = convert(a.model, a.out, a.name, a.tflite_tables, a.stream,
-                               a.rows)
+                               rows)
         print(report)
         if a.check:
             feeds = None
