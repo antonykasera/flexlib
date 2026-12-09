@@ -26,11 +26,6 @@ FX_INLINE int32_t word(const int8_t *p) {
   return v;
 }
 
-FX_INLINE uint32_t mac(uint32_t a, int32_t xe, int32_t xo, int32_t we,
-                       int32_t wo) {
-  return (uint32_t)fx_smlad(fx_smlad((int32_t)a, xe, we), xo, wo);
-}
-
 #endif
 
 /* Eight packed rows: one double word of weights per input. */
@@ -143,38 +138,78 @@ static void dense_r1(const int8_t *x, const int8_t *w, uint32_t n,
 }
 
 #if FX_DSP_PATH
-/* Two rows for inputs x and u, which share the weight words. */
-static NOINLINE void dense_r2x2(const int8_t *x, const int8_t *u,
-                                const int8_t *w, uint32_t n, uint32_t *sum) {
+typedef struct {
+  int32_t a0, a1, c0, c1;
+} Sum2x2;
+
+FX_INLINE int32_t word_ia(const int8_t **p) {
+  int32_t v = word(*p);
+  *p += 4;
+  return v;
+}
+
+/* Four columns of two rows for inputs *x and *x + du, which share the weight
+ * words. Values are computed two instructions before their use. */
+FX_INLINE void step2x2(Sum2x2 *s, const int8_t **x, ptrdiff_t du,
+                       const int8_t **p, uint32_t n) {
+  int32_t q0 = word_ia(p);
+  int32_t e0 = fx_sxtb16(q0);
+  int32_t v = word_ia(x);
+  int32_t ve = fx_sxtb16(v);
+  int32_t q1 = word(*p + n - 4);
+  int32_t o0 = fx_sxtb16_ror8(q0);
+  int32_t vo = fx_sxtb16_ror8(v);
+  s->a0 = fx_smlad(s->a0, ve, e0);
+  int32_t e1 = fx_sxtb16(q1), o1 = fx_sxtb16_ror8(q1);
+  s->a0 = fx_smlad(s->a0, vo, o0);
+  s->a1 = fx_smlad(s->a1, ve, e1);
+  v = word(*x + du - 4);
+  s->a1 = fx_smlad(s->a1, vo, o1);
+  ve = fx_sxtb16(v);
+  vo = fx_sxtb16_ror8(v);
+  s->c0 = fx_smlad(s->c0, ve, e0);
+  s->c1 = fx_smlad(s->c1, ve, e1);
+  s->c0 = fx_smlad(s->c0, vo, o0);
+  s->c1 = fx_smlad(s->c1, vo, o1);
+}
+
+static NOINLINE void dense_r2x2_tail(const int8_t *x, const int8_t *u,
+                                     const int8_t *w, uint32_t n, uint32_t i,
+                                     uint32_t *sum) {
   const int8_t *w1 = w + n;
-  uint32_t a0 = sum[0], a1 = sum[1], c0 = sum[2], c1 = sum[3];
-  uint32_t i = 0U;
-  for (const int8_t *p = w, *end = x + (n & ~3U); x != end;
-       x += 4, u += 4, p += 4) {
-    int32_t v = word(x), t = word(u);
-    int32_t xe = fx_sxtb16(v), xo = fx_sxtb16_ror8(v);
-    int32_t ue = fx_sxtb16(t), uo = fx_sxtb16_ror8(t);
-    int32_t q0 = word(p), q1 = word(p + n);
-    int32_t e0 = fx_sxtb16(q0), o0 = fx_sxtb16_ror8(q0);
-    int32_t e1 = fx_sxtb16(q1), o1 = fx_sxtb16_ror8(q1);
-    a0 = mac(a0, xe, xo, e0, o0);
-    a1 = mac(a1, xe, xo, e1, o1);
-    c0 = mac(c0, ue, uo, e0, o0);
-    c1 = mac(c1, ue, uo, e1, o1);
-  }
-  i = n & ~3U;
-  x -= i;
-  u -= i;
   for (; i < n; i++) {
-    a0 += (uint32_t)(x[i] * w[i]);
-    a1 += (uint32_t)(x[i] * w1[i]);
-    c0 += (uint32_t)(u[i] * w[i]);
-    c1 += (uint32_t)(u[i] * w1[i]);
+    sum[0] += (uint32_t)(x[i] * w[i]);
+    sum[1] += (uint32_t)(x[i] * w1[i]);
+    sum[2] += (uint32_t)(u[i] * w[i]);
+    sum[3] += (uint32_t)(u[i] * w1[i]);
   }
-  sum[0] = a0;
-  sum[1] = a1;
-  sum[2] = c0;
-  sum[3] = c1;
+}
+
+/* Two rows for inputs x and u, which share the weight words. */
+static NOINLINE DSP_ORDER void dense_r2x2(const int8_t *x, const int8_t *u,
+                                          const int8_t *w, uint32_t n,
+                                          uint32_t *sum) {
+  const int8_t *p = w;
+  const ptrdiff_t du = u - x;
+  Sum2x2 s = {(int32_t)sum[0], (int32_t)sum[1], (int32_t)sum[2],
+              (int32_t)sum[3]};
+  for (const int8_t *end = x + (n & ~15U); x != end;) {
+    step2x2(&s, &x, du, &p, n);
+    step2x2(&s, &x, du, &p, n);
+    step2x2(&s, &x, du, &p, n);
+    step2x2(&s, &x, du, &p, n);
+  }
+  for (const int8_t *end = x + (n & 12U); x != end;) {
+    step2x2(&s, &x, du, &p, n);
+  }
+  sum[0] = (uint32_t)s.a0;
+  sum[1] = (uint32_t)s.a1;
+  sum[2] = (uint32_t)s.c0;
+  sum[3] = (uint32_t)s.c1;
+  if ((n & 3U) != 0U) {
+    uint32_t i = n & ~3U;
+    dense_r2x2_tail(x - i, x - i + du, p - i, n, i, sum);
+  }
 }
 #endif
 
