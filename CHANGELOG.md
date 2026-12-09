@@ -4,6 +4,13 @@ Repository releases. Per library: [utils/CHANGELOG.md](utils/CHANGELOG.md),
 [math/CHANGELOG.md](math/CHANGELOG.md), [dsp/CHANGELOG.md](dsp/CHANGELOG.md),
 [nn/CHANGELOG.md](nn/CHANGELOG.md).
 
+## v0.17.0 (2026-12-09)
+
+flexdsp 0.10.0 and flexnn 0.9.0.
+
+- flexdsp: `fd_shift_q15` and `fd_q31_to_q15` work on pairs of values on cores with the DSP extension. The q15 and q31 RMS, variance and standard deviation take fewer cycles on all cores, with the same results ([dsp/CHANGELOG.md](dsp/CHANGELOG.md)).
+- flexnn: `fnn_tflite.py --mcpu` chooses the weight layout for the target CPU. `fnn_conv_s8` runs layers such as 3 x 3 with 8 input channels two pixels at a time on cores with the DSP extension ([nn/CHANGELOG.md](nn/CHANGELOG.md)).
+
 ## v0.16.0 (2026-12-09)
 
 flexnn 0.8.0.

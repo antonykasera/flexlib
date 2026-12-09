@@ -1,9 +1,9 @@
 # flexnn changelog
 
-## Unreleased
+## 0.9.0 (2026-12-09)
 
 - `fnn_conv_s8` with weights in rows runs layers such as 3 x 3 with 8 input channels two pixels at a time on cores with the DSP extension, with the same outputs. On a Cortex-M33 a 3 x 3 convolution from 8 to 16 channels takes 15% fewer cycles and 136 more bytes of stack.
-- `fnn_tflite.py` takes `--mcpu`, the target CPU as passed to GCC, and stores int8 weights row by row when that core has the DSP extension. On a Cortex-M33 the keyword-spotting model R3 then takes 19% fewer cycles.
+- `fnn_tflite.py` takes `--mcpu`, the target CPU as passed to GCC, and stores int8 weights row by row when that core has the DSP extension. On a Cortex-M33 the keyword-spotting model R3 then takes 20% fewer cycles.
 
 ## 0.8.0 (2026-12-09)
 

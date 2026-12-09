@@ -1,6 +1,6 @@
 {
   "name": "flexlib",
-  "version": "0.16.0",
+  "version": "0.17.0",
   "description": "Fixed-point and float math, signal processing and int8 neural-network inference for Cortex-M, in C11 with no allocation",
   "keywords": ["dsp", "fixed-point", "fft", "fir", "neural-network", "tflite", "cmsis", "cortex-m"],
   "homepage": "https://antonykasera.github.io/flexlib/",
