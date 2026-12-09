@@ -489,6 +489,23 @@ void test_fd_vec_stats(void) {
     BIG[i] = INT32_MIN;
   }
   check_stats15(big, 70000U);
+  /* the widest spread on both sides of the 64-bit variance path */
+  for (uint32_t i = 0U; i < 70000U; i++) {
+    big[i] = (i & 1U) != 0U ? 32767 : -32768;
+  }
+  check_stats15(big, 32768U);
+  check_stats15(big, 32769U);
+  check_stats15(big, 70000U);
+  fill15(big, 32769U);
+  check_stats15(big, 32768U);
+  check_stats15(big, 32769U);
+  /* exact ties: roots of r + 1/2, and a variance quotient of 2^15 mod 2^16 */
+  static const fm_q15 tie_rms[4] = {1, 0, 0, 0};
+  static const fm_q15 tie_std[4] = {-4, -4, -4, -3};
+  static const fm_q15 tie_var[3] = {-27640, -17912, -5496};
+  check_stats15(tie_rms, 4U);
+  check_stats15(tie_std, 4U);
+  check_stats15(tie_var, 3U);
   check_stats31(BIG, 70000U);
   ASSERT_TRUE(fd_dot_q31(BIG, BIG, 40000U) == INT64_MAX);
   ASSERT_TRUE(fd_power_q31(BIG, 60000U) != UINT64_MAX);

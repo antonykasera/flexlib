@@ -205,6 +205,22 @@ static uint32_t sqrt_round(FD_U128 num, uint32_t d1, uint32_t d2) {
   return fd_u128_ge(fd_u128_shl(num, 2U), up) ? r + 1U : r;
 }
 
+/* round(sqrt(num / d)) for num < 2^61 and num / d < 2^32 */
+static uint32_t sqrt_round64(uint64_t num, uint32_t d) {
+  uint32_t rem;
+  uint32_t v = fd_divlu((uint32_t)(num >> 32), (uint32_t)num, d, &rem);
+  uint32_t r = fm_isqrt32(v);
+  uint64_t t = 2U * (uint64_t)r + 1U;
+  return 4U * num >= t * t * d ? r + 1U : r;
+}
+
+/* n sum x^2 - (sum x)^2 for q15 values, below 2^60 when n <= 2^15 */
+static uint64_t var_num64(const fm_q15 *x, uint32_t n) {
+  int64_t s1 = fd_sum_q15(x, n);
+  uint64_t m = s1 < 0 ? 0U - (uint64_t)s1 : (uint64_t)s1;
+  return n * fd_power_q15(x, n) - m * m;
+}
+
 /* n sum x^2 - (sum x)^2 */
 static FD_U128 var_num(int64_t s1, FD_U128 s2, uint32_t n) {
   uint64_t m = s1 < 0 ? 0U - (uint64_t)s1 : (uint64_t)s1;
@@ -234,7 +250,9 @@ static void moments_q31(const fm_q31 *x, uint32_t n, int64_t *s1, FD_U128 *s2) {
 
 fm_q15 fd_rms_q15(const fm_q15 *x, uint32_t n) {
   FX_ASSERT(n >= 1U);
-  uint32_t r = sqrt_round(fd_u128(0U, fd_power_q15(x, n)), n, 1U);
+  uint64_t s2 = fd_power_q15(x, n);
+  uint32_t r = s2 < (1ULL << 61) ? sqrt_round64(s2, n)
+                                 : sqrt_round(fd_u128(0U, s2), n, 1U);
   return (fm_q15)(r > 32767U ? 32767U : r);
 }
 
@@ -246,6 +264,15 @@ fm_q31 fd_rms_q31(const fm_q31 *x, uint32_t n) {
 
 fm_q15 fd_var_q15(const fm_q15 *x, uint32_t n) {
   FX_ASSERT(n >= 2U && n < (1UL << 24));
+  if (n <= 32768U) {
+    /* round(num / (d 2^15)) = (floor(2 num / d) + 2^15) >> 16 */
+    uint64_t num2 = var_num64(x, n) << 1;
+    uint32_t rem;
+    uint64_t q =
+        fd_divlu((uint32_t)(num2 >> 32), (uint32_t)num2, n * (n - 1U), &rem);
+    q = (q + 32768U) >> 16;
+    return (fm_q15)(q > 32767U ? 32767U : q);
+  }
   int64_t s1;
   FD_U128 s2;
   moments_q15(x, n, &s1, &s2);
@@ -262,6 +289,10 @@ fm_q31 fd_var_q31(const fm_q31 *x, uint32_t n) {
 
 fm_q15 fd_std_q15(const fm_q15 *x, uint32_t n) {
   FX_ASSERT(n >= 2U && n < (1UL << 24));
+  if (n <= 32768U) {
+    uint32_t r = sqrt_round64(var_num64(x, n), n * (n - 1U));
+    return (fm_q15)(r > 32767U ? 32767U : r);
+  }
   int64_t s1;
   FD_U128 s2;
   moments_q15(x, n, &s1, &s2);

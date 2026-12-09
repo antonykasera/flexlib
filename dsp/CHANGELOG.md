@@ -4,6 +4,7 @@
 
 - `fd_shift_q15` works on two values at a time on cores with the DSP extension, with the same results. On a Cortex-M33 a block of 64 takes 30% fewer cycles.
 - `fd_q31_to_q15` converts two values at a time on cores with the DSP extension, with the same results. On a Cortex-M33 a block of 64 takes 19% fewer cycles.
+- `fd_rms_q15`, `fd_var_q15` and `fd_std_q15` round in 64-bit instead of 128-bit arithmetic for blocks of up to 32768 values, with the same results. On a Cortex-M33 `fd_var_q15` on 64 values takes 49% fewer cycles.
 
 ## 0.9.0 (2026-12-08)
 
