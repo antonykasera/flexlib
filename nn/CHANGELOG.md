@@ -1,6 +1,6 @@
 # flexnn changelog
 
-## Unreleased
+## 0.8.0 (2026-12-09)
 
 - `fnn_dense_s8` with weights in rows, and `fnn_conv_s8` layers whose patches are copied, such as 3 x 3, order their DSP-extension loop for the Cortex-M33's one-cycle result delay, with the same outputs. On a Cortex-M33 a dense layer from 128 to 64 takes 14% fewer cycles.
 - `fnn_conv_s8` with weights in rows runs its two-pixel DSP-extension loop 16 columns a pass, ordered for the same delay, with the same outputs. On a Cortex-M33 a 1 x 1 convolution from 64 to 64 channels takes 10% fewer cycles.

@@ -4,6 +4,12 @@ Repository releases. Per library: [utils/CHANGELOG.md](utils/CHANGELOG.md),
 [math/CHANGELOG.md](math/CHANGELOG.md), [dsp/CHANGELOG.md](dsp/CHANGELOG.md),
 [nn/CHANGELOG.md](nn/CHANGELOG.md).
 
+## v0.16.0 (2026-12-09)
+
+flexnn 0.8.0.
+
+- flexnn: `fnn_dense_s8` and `fnn_conv_s8` with weights in rows take 10 to 24% fewer cycles on a Cortex-M33, with the same outputs ([nn/CHANGELOG.md](nn/CHANGELOG.md)).
+
 ## v0.15.0 (2026-12-08)
 
 flexdsp 0.9.0.
