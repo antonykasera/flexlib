@@ -302,6 +302,43 @@ static NOINLINE void conv_rows(const FNN_Conv *l, const int8_t *x, int8_t *y,
     ox = nx;
   }
 }
+
+/* The second patch of a pair is copied to a stack buffer of this size. */
+#define PAIR_MAX 128U
+
+FX_INLINE const int8_t *copied(const FNN_Conv *l, const int8_t *x, uint32_t oy,
+                               uint32_t ox, int8_t *p) {
+  patch(l, x, (int32_t)(oy * l->sh) - (int32_t)l->pt,
+        (int32_t)(ox * l->sw) - (int32_t)l->pl, p);
+  return p;
+}
+
+/* With a byte tail, a pair costs more than two single pixels. */
+FX_INLINE int pairs(const FNN_Conv *l) {
+  uint32_t n = l->kh * l->kw * l->in.c;
+  return n <= PAIR_MAX && (n & 3U) == 0U;
+}
+
+static NOINLINE void conv_copies(const FNN_Conv *l, const int8_t *x, int8_t *y,
+                                 int8_t *scratch) {
+  int8_t two[PAIR_MAX] FX_ALIGN(4);
+  const uint32_t m = l->out.c;
+  const FNN_Dense d = {l->w, l->b, l->kh * l->kw * l->in.c, m, 0U, l->q, l->o};
+  uint32_t oy = 0U, ox = 0U, left = l->out.h * l->out.w;
+  for (; left >= 2U; left -= 2U) {
+    uint32_t ny = oy, nx = ox;
+    next(l, &ny, &nx);
+    fnn_dense2_conv_s8(&d, copied(l, x, oy, ox, scratch),
+                       copied(l, x, ny, nx, two), y);
+    next(l, &ny, &nx);
+    oy = ny;
+    ox = nx;
+    y += 2U * m;
+  }
+  if (left != 0U) {
+    FNN_DENSE_CONV(&d, copied(l, x, oy, ox, scratch), y);
+  }
+}
 #endif
 
 void fnn_conv_s8(const FNN_Conv *l, const int8_t *x, int8_t *y,
@@ -311,6 +348,8 @@ void fnn_conv_s8(const FNN_Conv *l, const int8_t *x, int8_t *y,
 #if FX_DSP_PATH
   } else if (l->packed == 0U && (l->kh == 1U || l->kw == l->in.w)) {
     conv_rows(l, x, y, scratch);
+  } else if (l->packed == 0U && pairs(l)) {
+    conv_copies(l, x, y, scratch);
 #endif
   } else {
     conv_s8(l, x, y, scratch);
