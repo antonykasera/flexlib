@@ -254,13 +254,47 @@ void fnn_dense_conv_s8(const FNN_Dense *l, const int8_t *x, int8_t *y) {
 #endif
 
 #if FX_DSP_PATH
+/* Pairs of rows for at most 16 inputs, in multiples of 4. A call per pair
+ * would cost more than its sums. */
+static NOINLINE void dense2_small(const FNN_Dense *l, const int8_t *x,
+                                  const int8_t *u, int8_t *y) {
+  const int8_t *w = l->w;
+  const int32_t *b = l->b;
+  uint32_t n = l->n_in, m = l->n_out, step = l->q.n == 1U ? 0U : 1U;
+  const ptrdiff_t du = u - x;
+  const int32_t *mult = l->q.mult;
+  const int8_t *rsh = l->q.rsh;
+  const int32_t zp = l->o.zp, lo = l->o.lo, hi = l->o.hi;
+  for (uint32_t o = 0U; o + 1U < m; o += 2U) {
+    int32_t b0 = b != NULL ? b[o] : 0, b1 = b != NULL ? b[o + 1U] : 0;
+    Sum2x2 s = {b0, b1, b0, b1};
+    const int8_t *xp = x, *p = w + o * n;
+    for (const int8_t *end = x + n; xp != end;) {
+      step2x2(&s, &xp, du, &p, n);
+    }
+    const uint32_t c0 = o * step, c1 = (o + 1U) * step;
+    const int32_t m0 = mult[c0], m1 = mult[c1], r0 = rsh[c0], r1 = rsh[c1];
+    y[o] = fnn_clamp_s8(fnn_requant_as(s.a0, m0, r0, FNN_RULE), zp, lo, hi);
+    y[o + 1U] =
+        fnn_clamp_s8(fnn_requant_as(s.a1, m1, r1, FNN_RULE), zp, lo, hi);
+    y[m + o] = fnn_clamp_s8(fnn_requant_as(s.c0, m0, r0, FNN_RULE), zp, lo, hi);
+    y[m + o + 1U] =
+        fnn_clamp_s8(fnn_requant_as(s.c1, m1, r1, FNN_RULE), zp, lo, hi);
+  }
+}
+
 void fnn_dense2_conv_s8(const FNN_Dense *l, const int8_t *x, const int8_t *u,
                         int8_t *y) {
   const int8_t *w = l->w;
   const int32_t *b = l->b;
   uint32_t n = l->n_in, m = l->n_out, step = l->q.n == 1U ? 0U : 1U;
+  uint32_t o = 0U;
   FX_ASSERT(l->packed == 0U && (l->q.n == 1U || l->q.n == m));
-  for (uint32_t o = 0U; o < m;) {
+  if (n <= 16U && (n & 3U) == 0U) {
+    dense2_small(l, x, u, y);
+    o = m & ~1U;
+  }
+  for (; o < m;) {
     uint32_t rows = m - o >= 2U ? 2U : 1U;
     uint32_t sum[4];
     for (uint32_t j = 0U; j < rows; j++) {
