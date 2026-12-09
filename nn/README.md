@@ -92,11 +92,14 @@ from 6284 to 2872 bytes. With `--stream`, the converter also generates a step
 function for causal 1-D models. For R2, a step of 4 samples takes 59,044
 cycles, against 1,445,717 for the full window, with identical outputs.
 
-With `--rows`, the converter writes int8 weights in rows (`packed` = 0), which
-`fnn_dense_s8` and `fnn_conv_s8` run with SMLAD on cores with the DSP
-extension. On an STM32H562 at 250 MHz (`-O2`, weights in flash, instruction
-cache warm), R2 takes 21% fewer cycles than with packed weights, R3 19% fewer
-and R5 6% fewer. Results are in [docs/results/h562.md](../docs/results/h562.md).
+`--mcpu` takes the target CPU as passed to GCC, for example `--mcpu cortex-m33`.
+When the core has the DSP extension, the converter stores int8 weights row by
+row (`packed` = 0), which `fnn_dense_s8` and `fnn_conv_s8` multiply with SMLAD.
+Other cores keep the packed layout. `--rows` forces the row layout.
+
+On an STM32H562 at 250 MHz (`-O2`, weights in flash, instruction cache warm),
+R2 in rows takes 21% fewer cycles than with packed weights, R3 19% fewer and R5
+6% fewer. Results are in [docs/results/h562.md](../docs/results/h562.md).
 
 ## Layers
 

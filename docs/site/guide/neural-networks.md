@@ -188,10 +188,19 @@ The packed layers take less flash and fewer cycles. The
 
 ## Weights in rows
 
-The converter packs int8 weights in groups of eight rows by default, the
-layout the Cortex-M3 reads fastest. On a core with the DSP extension,
-`--rows` keeps them in plain rows. {c:func}`fnn_dense_s8` and
-{c:func}`fnn_conv_s8` then take two products an instruction with SMLAD.
+By default the converter packs int8 weights in groups of eight rows, which is
+the fastest layout on a Cortex-M3. Cores with the DSP extension run faster with
+weights stored row by row, because {c:func}`fnn_dense_s8` and
+{c:func}`fnn_conv_s8` can then multiply two weights per instruction with SMLAD.
+Give the converter the CPU name you pass to GCC, and it chooses the layout for
+you:
+
+```sh
+python3 lib/flexlib/nn/tools/fnn_tflite.py model.tflite -o src/ --mcpu cortex-m33
+```
+
+`--rows` forces the row layout, for example on a core the converter does not
+list.
 
 On the STM32H562, the gesture model R2 takes
 {cy}`model R2, IMU gesture, converted @ h562` cycles with packed weights and

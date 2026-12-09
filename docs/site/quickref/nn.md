@@ -3,8 +3,9 @@
 | Task | Function |
 |---|---|
 | Convert a `.tflite` model to C | `nn/tools/fnn_tflite.py` |
+| Choose the weight layout for the target CPU | `fnn_tflite.py --mcpu cortex-m33` |
 | Run a fully connected layer | {c:func}`fnn_dense_s8` |
-| Reorder weights for the faster kernel | {c:func}`fnn_dense_pack_s8` |
+| Pack weights for a core without the DSP extension | {c:func}`fnn_dense_pack_s8` |
 | Fold the input zero point into the bias | {c:func}`fnn_fold_bias_s8` |
 | Run a convolution | {c:func}`fnn_conv_s8` |
 | Pack 4-bit or ternary weights | {c:func}`fnn_conv_pack_s4`, {c:func}`fnn_conv_pack_s2` |
