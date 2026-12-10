@@ -22,6 +22,7 @@ Error bounds are documented in the public headers. Cycle counts measured on an
 STM32F103 (Cortex-M3, 72 MHz) are in [docs/results/f103.md](docs/results/f103.md),
 and on an STM32H562 (Cortex-M33 with an FPU, 250 MHz) in
 [docs/results/h562.md](docs/results/h562.md).
+
 The [documentation site](https://antonykasera.github.io/flexlib/) has a user
 guide, the API reference and the measured cycles and errors.
 
@@ -98,7 +99,8 @@ Compile with `-ffunction-sections -fdata-sections` and link with
 
 The registry package builds all four libraries. Build options go in
 `build_flags`, which also apply to the library. The STM32 platform's default
-toolchain is GCC 7, and flexlib needs GCC 10 or later.
+toolchain is GCC 7. flexlib needs GCC 10 or later, which the
+`platform_packages` line selects.
 
 ```ini
 [env:bluepill]
@@ -114,7 +116,8 @@ build_flags = -DFU_CRC_SMALL
 
 The repository is a Zephyr module. List it in the application's `west.yml`
 and enable it in `prj.conf`. The `CONFIG_FLEXLIB_*` options pick the libraries
-and set the build options. flexlib selects a full C library.
+and set the build options. flexlib selects a full C library, because flexnn
+calls `frexp` and `ldexp`.
 
 ```yaml
 manifest:
@@ -135,8 +138,10 @@ Releases include a CMSIS-Pack, `AntonyKasera.flexlib.<version>.pack`, with
 each library as a component under `Utility:flexlib` (`flexutils`, `flexmath`,
 `flexdsp`, `flexnn`). flexmath needs flexutils, and flexdsp and flexnn need
 flexmath.
-A csolution project can use the extracted pack, or a checkout of this
-repository, by path:
+
+STM32CubeMX installs the pack from Software Packs > Manage Software Packs and
+copies the selected libraries into the generated project. A csolution project
+can use the extracted pack, or a checkout of this repository, by path:
 
 ```yaml
 packs:
@@ -151,8 +156,9 @@ components:
   - component: AntonyKasera::Utility:flexlib:flexdsp
 ```
 
-Build options are defines in the project (`define:`). In a library project,
-component sources stay out of the build without `build-scope: include`.
+In csolution, build options go under `define:`. A library project needs
+`build-scope: include` on the components, or their sources stay out of the
+build.
 
 ### Example
 

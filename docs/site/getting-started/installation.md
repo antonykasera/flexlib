@@ -25,7 +25,7 @@ Include `flexlib.mk` from your Makefile. It defines variables and adds no
 rules.
 
 ```make
-FLEXLIB_LIBS := dsp                # optional; the default is all four
+FLEXLIB_LIBS := dsp                # optional, all four by default
 FLEXLIB_REQUIRE := @VERSION@       # optional minimum version
 include lib/flexlib/flexlib.mk
 
@@ -120,7 +120,8 @@ library lacks. flexlib therefore selects a full one, picolibc or newlib.
 ## CMSIS-Pack
 
 Releases include a CMSIS-Pack, `AntonyKasera.flexlib.@VERSION@.pack`, for tools
-built on the Open-CMSIS-Pack format. The four libraries are its components:
+that read the Open-CMSIS-Pack format, such as STM32CubeMX and the CMSIS-Toolbox.
+The four libraries are its components:
 
 | Component | Needs |
 | --- | --- |
@@ -128,6 +129,12 @@ built on the Open-CMSIS-Pack format. The four libraries are its components:
 | `AntonyKasera::Utility:flexlib:flexmath` | flexutils |
 | `AntonyKasera::Utility:flexlib:flexdsp` | flexmath |
 | `AntonyKasera::Utility:flexlib:flexnn` | flexmath |
+
+In STM32CubeMX, install the pack file from Software Packs > Manage Software
+Packs > From Local. Select the libraries under Software Packs > Select
+Components, then enable them in the Middleware and Software Packs panel. CubeMX
+copies their files into the generated project's `Utilities/AntonyKasera/` and
+adds the include paths.
 
 In a csolution project, point `packs:` at the extracted pack, or at a checkout
 of the repository, which has the same layout:
@@ -148,8 +155,9 @@ components:
 ```
 
 Set [build options](configuration.md) as defines in the project, under
-`define:`. If the project builds a library rather than an image, give the
-components `build-scope: include`, or their sources stay out of the library.
+`define:`. A project that builds a library rather than an image needs
+`build-scope: include` on the components, or their sources stay out of the
+library.
 
 ## Unused functions
 
