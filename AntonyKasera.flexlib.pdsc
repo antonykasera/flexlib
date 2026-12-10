@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<package schemaVersion="1.7.40" xmlns:xs="http://www.w3.org/2001/XMLSchema-instance" xs:noNamespaceSchemaLocation="https://raw.githubusercontent.com/Open-CMSIS-Pack/Open-CMSIS-Pack-Spec/v1.7.40/schema/PACK.xsd">
+  <vendor>AntonyKasera</vendor>
+  <name>flexlib</name>
+  <description>Fixed-point and float math, signal processing and int8 neural-network inference for Cortex-M, in C11</description>
+  <url>https://github.com/antonykasera/flexlib/releases/download/v0.17.0/</url>
+  <license>LICENSE</license>
+  <repository type="git">https://github.com/antonykasera/flexlib.git</repository>
+  <releases>
+    <release version="0.17.0" date="2026-12-09">flexdsp 0.10.0 and flexnn 0.9.0.</release>
+    <release version="0.16.0" date="2026-12-09">flexnn 0.8.0.</release>
+    <release version="0.15.0" date="2026-12-08">flexdsp 0.9.0.</release>
+    <release version="0.14.1" date="2026-12-08">flexutils 0.1.4, flexmath 0.2.7, flexdsp 0.8.1 and flexnn 0.7.1.</release>
+    <release version="0.14.0" date="2026-12-08">flexdsp 0.8.0 and flexnn 0.7.0.</release>
+    <release version="0.13.0" date="2026-12-05">flexmath 0.2.6, flexdsp 0.7.0 and flexnn 0.6.0.</release>
+    <release version="0.12.0" date="2026-11-30">flexnn 0.5.0 and flexutils 0.1.3.</release>
+    <release version="0.11.1" date="2026-11-26">flexnn 0.4.1.</release>
+    <release version="0.11.0" date="2026-11-25">flexnn 0.4.0.</release>
+    <release version="0.10.1" date="2026-11-24">flexnn 0.3.1.</release>
+    <release version="0.10.0" date="2026-11-23">flexnn 0.3.0, flexdsp 0.6.0.</release>
+    <release version="0.9.0" date="2026-11-23">flexnn 0.2.0.</release>
+    <release version="0.8.0" date="2026-11-22">flexnn 0.1.0.</release>
+    <release version="0.7.0" date="2026-11-21">flexdsp 0.5.0.</release>
+    <release version="0.6.0" date="2026-11-21">flexdsp 0.4.0 and flexmath 0.2.5.</release>
+    <release version="0.5.0" date="2026-11-12">flexdsp 0.3.0, flexmath 0.2.4 and flexutils 0.1.2.</release>
+    <release version="0.4.0" date="2026-11-11">flexdsp 0.2.0 and flexmath 0.2.3.</release>
+    <release version="0.3.1" date="2026-11-11">flexdsp 0.1.1.</release>
+    <release version="0.3.0" date="2026-11-11">flexdsp 0.1.0 (first release), flexmath 0.2.2 and flexutils 0.1.1.</release>
+    <release version="0.2.0" date="2026-11-10">flexutils 0.1.1 and flexmath 0.2.1, and the first release archive.</release>
+    <release version="0.1.0" date="2026-11-09">First release: flexutils 0.1.0 and flexmath 0.2.0, with F103 bench results and the CMSIS-DSP accuracy comparison.</release>
+  </releases>
+  <keywords>
+    <keyword>fixed-point</keyword>
+    <keyword>DSP</keyword>
+    <keyword>FFT</keyword>
+    <keyword>filters</keyword>
+    <keyword>neural network</keyword>
+    <keyword>int8</keyword>
+    <keyword>Cortex-M</keyword>
+  </keywords>
+  <conditions>
+    <condition id="flexmath">
+      <description>Requires the flexmath component</description>
+      <require Cclass="Utility" Cgroup="flexlib" Csub="flexmath"/>
+    </condition>
+    <condition id="flexutils">
+      <description>Requires the flexutils component</description>
+      <require Cclass="Utility" Cgroup="flexlib" Csub="flexutils"/>
+    </condition>
+  </conditions>
+  <components>
+    <component Cclass="Utility" Cgroup="flexlib" Csub="flexutils" Cversion="0.1.4">
+      <description>Bit operations, ring buffers, formatting and parsing, CRCs, COBS, random numbers</description>
+      <files>
+        <file category="doc" name="utils/README.md"/>
+        <file category="include" name="arch/"/>
+        <file category="include" name="utils/include/"/>
+        <file category="header" name="arch/fx_arch.h"/>
+        <file category="header" name="arch/fx_version.h"/>
+        <file category="header" name="utils/include/fu_bits.h"/>
+        <file category="header" name="utils/include/fu_cobs.h"/>
+        <file category="header" name="utils/include/fu_crc.h"/>
+        <file category="header" name="utils/include/fu_debounce.h"/>
+        <file category="header" name="utils/include/fu_fmt.h"/>
+        <file category="header" name="utils/include/fu_parse.h"/>
+        <file category="header" name="utils/include/fu_rand.h"/>
+        <file category="header" name="utils/include/fu_ring.h"/>
+        <file category="header" name="utils/src/fu_crc_tab.h"/>
+        <file category="sourceC" name="utils/src/fu_cobs.c"/>
+        <file category="sourceC" name="utils/src/fu_crc.c"/>
+        <file category="sourceC" name="utils/src/fu_crc_tab.c"/>
+        <file category="sourceC" name="utils/src/fu_fmt.c"/>
+        <file category="sourceC" name="utils/src/fu_parse.c"/>
+        <file category="sourceC" name="utils/src/fu_printf.c"/>
+        <file category="sourceC" name="utils/src/fu_rand.c"/>
+        <file category="sourceC" name="utils/src/fu_ring.c"/>
+      </files>
+    </component>
+    <component Cclass="Utility" Cgroup="flexlib" Csub="flexmath" Cversion="0.2.7" condition="flexutils">
+      <description>Q15, Q31 and Q16.16 arithmetic, float functions, vectors, matrices, quaternions, PID</description>
+      <files>
+        <file category="doc" name="math/README.md"/>
+        <file category="include" name="math/include/"/>
+        <file category="header" name="math/include/fm_atan.h"/>
+        <file category="header" name="math/include/fm_core.h"/>
+        <file category="header" name="math/include/fm_div.h"/>
+        <file category="header" name="math/include/fm_exp.h"/>
+        <file category="header" name="math/include/fm_fixed.h"/>
+        <file category="header" name="math/include/fm_float.h"/>
+        <file category="header" name="math/include/fm_linalg.h"/>
+        <file category="header" name="math/include/fm_pid.h"/>
+        <file category="header" name="math/include/fm_quat.h"/>
+        <file category="header" name="math/include/fm_sqrt.h"/>
+        <file category="header" name="math/include/fm_sum.h"/>
+        <file category="header" name="math/include/fm_trig.h"/>
+        <file category="header" name="math/src/fm_internal.h"/>
+        <file category="header" name="math/src/fm_tables.h"/>
+        <file category="sourceC" name="math/src/fm_atan.c"/>
+        <file category="sourceC" name="math/src/fm_div.c"/>
+        <file category="sourceC" name="math/src/fm_exp.c"/>
+        <file category="sourceC" name="math/src/fm_fixed.c"/>
+        <file category="sourceC" name="math/src/fm_float.c"/>
+        <file category="sourceC" name="math/src/fm_linalg.c"/>
+        <file category="sourceC" name="math/src/fm_pid.c"/>
+        <file category="sourceC" name="math/src/fm_quat.c"/>
+        <file category="sourceC" name="math/src/fm_sqrt.c"/>
+        <file category="sourceC" name="math/src/fm_tables.c"/>
+        <file category="sourceC" name="math/src/fm_trig.c"/>
+      </files>
+    </component>
+    <component Cclass="Utility" Cgroup="flexlib" Csub="flexdsp" Cversion="0.10.0" condition="flexmath">
+      <description>Filters, FFTs, windows, correlation, adaptive filters, resampling, speech features</description>
+      <files>
+        <file category="doc" name="dsp/README.md"/>
+        <file category="include" name="dsp/include/"/>
+        <file category="header" name="dsp/include/fd_biquad.h"/>
+        <file category="header" name="dsp/include/fd_corr.h"/>
+        <file category="header" name="dsp/include/fd_fft.h"/>
+        <file category="header" name="dsp/include/fd_filt.h"/>
+        <file category="header" name="dsp/include/fd_fir.h"/>
+        <file category="header" name="dsp/include/fd_lms.h"/>
+        <file category="header" name="dsp/include/fd_mfcc.h"/>
+        <file category="header" name="dsp/include/fd_noise.h"/>
+        <file category="header" name="dsp/include/fd_resample.h"/>
+        <file category="header" name="dsp/include/fd_tone.h"/>
+        <file category="header" name="dsp/include/fd_types.h"/>
+        <file category="header" name="dsp/include/fd_vec.h"/>
+        <file category="header" name="dsp/include/fd_window.h"/>
+        <file category="header" name="dsp/src/fd_bfp.h"/>
+        <file category="header" name="dsp/src/fd_fft_core.h"/>
+        <file category="header" name="dsp/src/fd_fft_tab.h"/>
+        <file category="header" name="dsp/src/fd_fir_core.h"/>
+        <file category="header" name="dsp/src/fd_wide.h"/>
+        <file category="sourceC" name="dsp/src/fd_bfp.c"/>
+        <file category="sourceC" name="dsp/src/fd_biquad.c"/>
+        <file category="sourceC" name="dsp/src/fd_biquad_f32.c"/>
+        <file category="sourceC" name="dsp/src/fd_cic.c"/>
+        <file category="sourceC" name="dsp/src/fd_corr.c"/>
+        <file category="sourceC" name="dsp/src/fd_cplx.c"/>
+        <file category="sourceC" name="dsp/src/fd_fft.c"/>
+        <file category="sourceC" name="dsp/src/fd_fft_f32.c"/>
+        <file category="sourceC" name="dsp/src/fd_filt.c"/>
+        <file category="sourceC" name="dsp/src/fd_fir.c"/>
+        <file category="sourceC" name="dsp/src/fd_fir_f32.c"/>
+        <file category="sourceC" name="dsp/src/fd_lms.c"/>
+        <file category="sourceC" name="dsp/src/fd_mfcc.c"/>
+        <file category="sourceC" name="dsp/src/fd_noise.c"/>
+        <file category="sourceC" name="dsp/src/fd_resample.c"/>
+        <file category="sourceC" name="dsp/src/fd_rfft.c"/>
+        <file category="sourceC" name="dsp/src/fd_stats.c"/>
+        <file category="sourceC" name="dsp/src/fd_stats_f32.c"/>
+        <file category="sourceC" name="dsp/src/fd_tone.c"/>
+        <file category="sourceC" name="dsp/src/fd_vec.c"/>
+        <file category="sourceC" name="dsp/src/fd_vec_f32.c"/>
+        <file category="sourceC" name="dsp/src/fd_window.c"/>
+      </files>
+    </component>
+    <component Cclass="Utility" Cgroup="flexlib" Csub="flexnn" Cversion="0.9.0" condition="flexmath">
+      <description>int8 neural-network layers with TFLite's arithmetic</description>
+      <files>
+        <file category="doc" name="nn/README.md"/>
+        <file category="include" name="nn/include/"/>
+        <file category="header" name="nn/include/fnn.h"/>
+        <file category="header" name="nn/include/fnn_conv.h"/>
+        <file category="header" name="nn/include/fnn_convert.h"/>
+        <file category="header" name="nn/include/fnn_dense.h"/>
+        <file category="header" name="nn/include/fnn_dwconv.h"/>
+        <file category="header" name="nn/include/fnn_elem.h"/>
+        <file category="header" name="nn/include/fnn_fused.h"/>
+        <file category="header" name="nn/include/fnn_lut.h"/>
+        <file category="header" name="nn/include/fnn_pool.h"/>
+        <file category="header" name="nn/include/fnn_quant.h"/>
+        <file category="header" name="nn/include/fnn_shape.h"/>
+        <file category="header" name="nn/include/fnn_softmax.h"/>
+        <file category="header" name="nn/include/fnn_stream.h"/>
+        <file category="header" name="nn/include/fnn_types.h"/>
+        <file category="header" name="nn/src/fnn_copy.h"/>
+        <file category="header" name="nn/src/fnn_internal.h"/>
+        <file category="sourceC" name="nn/src/fnn_conv.c"/>
+        <file category="sourceC" name="nn/src/fnn_convert.c"/>
+        <file category="sourceC" name="nn/src/fnn_dense.c"/>
+        <file category="sourceC" name="nn/src/fnn_dwconv.c"/>
+        <file category="sourceC" name="nn/src/fnn_elem.c"/>
+        <file category="sourceC" name="nn/src/fnn_fused.c"/>
+        <file category="sourceC" name="nn/src/fnn_lut.c"/>
+        <file category="sourceC" name="nn/src/fnn_pool.c"/>
+        <file category="sourceC" name="nn/src/fnn_quant.c"/>
+        <file category="sourceC" name="nn/src/fnn_shape.c"/>
+        <file category="sourceC" name="nn/src/fnn_softmax.c"/>
+        <file category="sourceC" name="nn/src/fnn_stream.c"/>
+      </files>
+    </component>
+  </components>
+</package>

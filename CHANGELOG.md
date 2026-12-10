@@ -4,6 +4,10 @@ Repository releases. Per library: [utils/CHANGELOG.md](utils/CHANGELOG.md),
 [math/CHANGELOG.md](math/CHANGELOG.md), [dsp/CHANGELOG.md](dsp/CHANGELOG.md),
 [nn/CHANGELOG.md](nn/CHANGELOG.md).
 
+## Unreleased
+
+- flexlib is a CMSIS-Pack, described by `AntonyKasera.flexlib.pdsc`, with each library as a component under `Utility:flexlib`.
+
 ## v0.17.0 (2026-12-09)
 
 flexdsp 0.10.0 and flexnn 0.9.0.

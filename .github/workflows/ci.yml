@@ -79,6 +79,22 @@ jobs:
       - name: The Zephyr module on QEMU (M3, M33, M55)
         run: make zephyr-check ZEPHYR_SDK="$RUNNER_TEMP/zephyr-sdk-1.0.1"
 
+  cmsis-pack:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Toolchain, CMake and Ninja
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends gcc-arm-none-eabi libnewlib-arm-none-eabi
+          # apt's CMake and Ninja are older than cbuild needs
+          pipx install cmake
+          pipx install ninja
+
+      - name: The CMSIS-Pack, checked by packchk and built by cbuild for M3 and M33
+        run: make pack-check
+
   platformio:
     runs-on: ubuntu-24.04
     steps:

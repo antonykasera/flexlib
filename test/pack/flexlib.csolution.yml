@@ -1,0 +1,23 @@
+solution:
+  cdefault:
+  compiler: GCC
+
+  packs:
+    - pack: ARM::CMSIS
+    - pack: ARM::Cortex_DFP
+    - pack: AntonyKasera::flexlib
+      path: ../../build/pack/unpacked
+
+  target-types:
+    - type: CM3
+      device: ARMCM3
+    - type: CM33
+      device: ARMCM33
+
+  build-types:
+    - type: Release
+      optimize: speed
+      debug: off
+
+  projects:
+    - project: flexlib.cproject.yml

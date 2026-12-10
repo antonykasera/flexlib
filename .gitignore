@@ -1,4 +1,6 @@
 build/
+test/pack/RTE/
+test/pack/*.cbuild-pack.yml
 *.o
 *.d
 *.elf

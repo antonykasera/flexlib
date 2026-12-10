@@ -1,0 +1,19 @@
+project:
+  output:
+    type: lib
+
+  # without build-scope: include, a library build leaves component sources out
+  components:
+    - component: AntonyKasera::Utility:flexlib:flexutils
+      build-scope: include
+    - component: AntonyKasera::Utility:flexlib:flexmath
+      build-scope: include
+    - component: AntonyKasera::Utility:flexlib:flexdsp
+      build-scope: include
+    - component: AntonyKasera::Utility:flexlib:flexnn
+      build-scope: include
+
+  groups:
+    - group: Test
+      files:
+        - file: use.c
