@@ -129,6 +129,31 @@ manifest:
 CONFIG_FLEXLIB=y
 ```
 
+### CMSIS-Pack
+
+Releases include a CMSIS-Pack, `AntonyKasera.flexlib.<version>.pack`, with
+each library as a component under `Utility:flexlib` (`flexutils`, `flexmath`,
+`flexdsp`, `flexnn`). flexmath needs flexutils, and flexdsp and flexnn need
+flexmath.
+A csolution project can use the extracted pack, or a checkout of this
+repository, by path:
+
+```yaml
+packs:
+  - pack: AntonyKasera::flexlib
+    path: lib/flexlib
+```
+
+```yaml
+components:
+  - component: AntonyKasera::Utility:flexlib:flexutils
+  - component: AntonyKasera::Utility:flexlib:flexmath
+  - component: AntonyKasera::Utility:flexlib:flexdsp
+```
+
+Build options are defines in the project (`define:`). In a library project,
+component sources stay out of the build without `build-scope: include`.
+
 ### Example
 
 ```c

@@ -117,6 +117,40 @@ libraries and set the [build options](configuration.md), such as
 flexnn's setup functions call `frexp` and `ldexp`, which Zephyr's minimal C
 library lacks. flexlib therefore selects a full one, picolibc or newlib.
 
+## CMSIS-Pack
+
+Releases include a CMSIS-Pack, `AntonyKasera.flexlib.@VERSION@.pack`, for tools
+built on the Open-CMSIS-Pack format. The four libraries are its components:
+
+| Component | Needs |
+| --- | --- |
+| `AntonyKasera::Utility:flexlib:flexutils` | |
+| `AntonyKasera::Utility:flexlib:flexmath` | flexutils |
+| `AntonyKasera::Utility:flexlib:flexdsp` | flexmath |
+| `AntonyKasera::Utility:flexlib:flexnn` | flexmath |
+
+In a csolution project, point `packs:` at the extracted pack, or at a checkout
+of the repository, which has the same layout:
+
+```yaml
+packs:
+  - pack: AntonyKasera::flexlib
+    path: lib/flexlib
+```
+
+Then list the components you use, together with the ones they need:
+
+```yaml
+components:
+  - component: AntonyKasera::Utility:flexlib:flexutils
+  - component: AntonyKasera::Utility:flexlib:flexmath
+  - component: AntonyKasera::Utility:flexlib:flexdsp
+```
+
+Set [build options](configuration.md) as defines in the project, under
+`define:`. If the project builds a library rather than an image, give the
+components `build-scope: include`, or their sources stay out of the library.
+
 ## Unused functions
 
 `FLEXLIB_SRCS` lists all source files of the libraries you name. To keep the
