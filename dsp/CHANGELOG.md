@@ -1,5 +1,9 @@
 # flexdsp changelog
 
+## Unreleased
+
+- On a Cortex-M33, `fd_fir_q31` with 32 taps takes 7% fewer cycles, with the same results. On a Cortex-M3, `fd_autocorr_q31` and `fd_conv_q31` with both inputs at full scale take 4% more.
+
 ## 0.10.0 (2026-12-09)
 
 - `fd_shift_q15` works on two values at a time on cores with the DSP extension, with the same results. On a Cortex-M33 a block of 64 takes 30% fewer cycles.

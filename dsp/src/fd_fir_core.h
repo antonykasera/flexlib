@@ -303,8 +303,9 @@ FX_INLINE void k31(const fm_q31 *h, uint32_t hs, bool up, uint32_t t,
     const fm_q31 *bp = b + 2U - nl;
     uint32_t i = top;
     const uint32_t kr = nt == 0U ? t : (t > nt ? t - nt : 0U);
-    uint32_t k = kr;
-    for (; k >= 3U; k -= 3U) {
+    uint32_t k;
+    /* An end pointer saves GCC a tap counter and its register moves. */
+    for (const fm_q31 *end = bp + kr / 3U * 3U; bp != end;) {
       x2 = *bp++;
       SMLAL3(FIR_H(0U), x0, x1, x2);
       x0 = *bp++;
@@ -313,7 +314,7 @@ FX_INLINE void k31(const fm_q31 *h, uint32_t hs, bool up, uint32_t t,
       SMLAL3(FIR_H(2U), x2, x0, x1);
       FIR_STEP(3U);
     }
-    for (; k != 0U; k--) {
+    for (k = kr % 3U; k != 0U; k--) {
       x2 = *bp++;
       SMLAL3(FIR_H(0U), x0, x1, x2);
       FIR_STEP(1U);
