@@ -12,6 +12,7 @@
 #include "fd_biquad.h"
 #include "fd_filt.h"
 #include "fd_fir.h"
+#include "fd_lms.h"
 #include "fu_ring.h"
 
 #ifdef __cplusplus
@@ -35,6 +36,8 @@ void bq_run(const fm_q31 *x, fm_q31 *y, uint32_t n);
 fm_q31 bq_step(fm_q31 x);
 void bq_reset(void);
 void movavg_run(const fm_q31 *x, fm_q31 *y, uint32_t n);
+void lms_run(const fm_q15 *x, const fm_q15 *d, fm_q15 *y, fm_q15 *e,
+             uint32_t n);
 
 #ifdef __cplusplus
 }
