@@ -10,6 +10,7 @@
 #define COST_H
 
 #include "fd_biquad.h"
+#include "fd_fft.h"
 #include "fd_filt.h"
 #include "fd_fir.h"
 #include "fd_lms.h"
@@ -47,6 +48,7 @@ void nco_run(fm_q15 *s, fm_q15 *c, uint32_t n);
 bool cobs_feed(uint8_t b, size_t *len);
 fm_q16 pid_q16_step(fm_q16 sp, fm_q16 pv);
 float pid_f32_step(float sp, float pv);
+void rfft_forward(float *x);
 
 #ifdef __cplusplus
 }

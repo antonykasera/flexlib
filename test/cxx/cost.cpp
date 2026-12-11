@@ -21,6 +21,7 @@ static flexlib::dsp::Nco nco(0U, 0U);
 static flexlib::utils::CobsRx<64> cobs;
 static flexlib::math::Pid<fm_q16> pid_q16;
 static flexlib::math::Pid<float> pid_f32;
+static flexlib::dsp::RfftF32<256> rfft;
 
 bool ring_put(uint8_t b) { return ring.put(b); }
 bool ring_get(uint8_t *b) { return ring.get(*b); }
@@ -51,3 +52,4 @@ void nco_run(fm_q15 *s, fm_q15 *c, uint32_t n) { nco.generate(s, c, n); }
 bool cobs_feed(uint8_t b, size_t *len) { return cobs.feed(b, *len); }
 fm_q16 pid_q16_step(fm_q16 sp, fm_q16 pv) { return pid_q16.step(sp, pv); }
 float pid_f32_step(float sp, float pv) { return pid_f32.step(sp, pv); }
+void rfft_forward(float *x) { rfft.forward(x); }

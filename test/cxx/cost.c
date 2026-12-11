@@ -46,6 +46,12 @@ static struct {
 } cobs;
 static FM_PidQ16 pid_q16;
 static FM_PidF32 pid_f32;
+#if FX_FPU_PATH
+#define RFFT_WORK NULL
+#else
+static fm_q31 rfft_work[256];
+#define RFFT_WORK rfft_work
+#endif
 
 bool ring_put(uint8_t b) { return fu_ring_put(&ring.r, b); }
 bool ring_get(uint8_t *b) { return fu_ring_get(&ring.r, b); }
@@ -94,3 +100,4 @@ fm_q16 pid_q16_step(fm_q16 sp, fm_q16 pv) {
   return fm_pid_q16(&pid_q16, sp, pv);
 }
 float pid_f32_step(float sp, float pv) { return fm_pid_f32(&pid_f32, sp, pv); }
+void rfft_forward(float *x) { fd_rfft_f32(x, 256U, RFFT_WORK); }
