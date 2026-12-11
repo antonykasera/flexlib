@@ -20,8 +20,8 @@ flexlib checks arguments that would otherwise produce wrong results without
 an error, such as an output buffer that overlaps an input it must not. A
 failed check calls `FX_ASSERT_FAIL(file, line)`.
 
-By default that traps. With a debugger attached, execution stops at the
-failed check.
+By default that traps. With a debugger attached, execution stops on the
+failed check, which is about as direct as a bug report gets.
 
 To report the failure instead, define the macro for the whole build, or
 before the first flexlib header in each file:
@@ -37,12 +37,12 @@ Defining `FX_DISABLE_ASSERT` compiles the checks out.
 
 ## Tables in RAM
 
-On a Cortex-M3 at 72 MHz, flash reads take two wait states, and a table read
-from flash can cost them. `FM_LUT_IN_RAM` and `FD_LUT_IN_RAM` move the tables
+On a Cortex-M3 at 72 MHz, flash reads take two wait states, and a table
+lookup can pay for them. `FM_LUT_IN_RAM` and `FD_LUT_IN_RAM` move the tables
 to `.data`, which the startup code copies to RAM.
 
-The table reads then run without wait states. The tables take 2.8 KB of RAM
-for flexmath and 4 KB for the large FFT table.
+The lookups then run without wait states, at the price of 2.8 KB of RAM for
+flexmath and 4 KB for the large FFT table.
 
 ## FFT size
 
@@ -64,8 +64,8 @@ detail.
 
 ## DSP extension and FPU
 
-flexlib reads the target from the compiler's flags, and none of its macros
-selects a code path. With `-mcpu=cortex-m4`, `cortex-m7` or `cortex-m33`,
+flexlib reads the target from the compiler's flags. There is no macro to
+set. With `-mcpu=cortex-m4`, `cortex-m7` or `cortex-m33`,
 some q15 and int8 loops use the DSP extension. They give the same results
 as on a Cortex-M3.
 

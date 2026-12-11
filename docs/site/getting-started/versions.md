@@ -33,5 +33,5 @@ _Static_assert(FLEXLIB_VERSION_NUM >= 1100, "flexlib 0.11.0 or later");
 ## Models converted by an older release
 
 C written by `fnn_tflite.py` records the data layout it was written for. When
-a release changes that layout, the C stops building with a message to
-convert the model again.
+a release changes that layout, the old C refuses to build and asks for the
+model to be converted again.
