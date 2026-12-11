@@ -1,5 +1,5 @@
-# flexlib as CMake targets: flexlib::utils, flexlib::math, flexlib::dsp and
-# flexlib::nn.
+# flexlib as CMake targets: flexlib::utils, flexlib::math, flexlib::dsp,
+# flexlib::nn, and flexlib::cxx for the C++ classes (C++17 or later).
 #
 #     add_subdirectory(lib/flexlib)
 #     target_link_libraries(app PRIVATE flexlib::dsp)  # brings math and utils
@@ -55,3 +55,9 @@ _flexlib_add(nn nn)
 target_link_libraries(flexlib_math PUBLIC flexlib_utils)
 target_link_libraries(flexlib_dsp PUBLIC flexlib_math)
 target_link_libraries(flexlib_nn PUBLIC flexlib_math)
+
+add_library(flexlib_cxx INTERFACE)
+add_library(flexlib::cxx ALIAS flexlib_cxx)
+target_include_directories(flexlib_cxx INTERFACE "${PROJECT_SOURCE_DIR}/cxx/include")
+target_compile_features(flexlib_cxx INTERFACE cxx_std_17)
+target_link_libraries(flexlib_cxx INTERFACE flexlib_dsp)
