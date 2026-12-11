@@ -9,6 +9,7 @@
 #ifndef FLEXLIB_HPP
 #define FLEXLIB_HPP
 
+#include "flexlib/dsp.hpp"
 #include "flexlib/utils.hpp"
 
 #endif // FLEXLIB_HPP

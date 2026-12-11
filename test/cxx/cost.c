@@ -16,6 +16,14 @@ static struct {
   FU_Queue q;
   uint32_t buf[16];
 } queue;
+static struct {
+  FD_FirQ31 f;
+  fm_q31 state[FD_FIR_STATE_LEN(32U, 32U)];
+} fir;
+static struct {
+  FD_FirDecimQ15 d;
+  fm_q15 state[FD_FIR_STATE_LEN(31U, 32U)];
+} decim;
 
 bool ring_put(uint8_t b) { return fu_ring_put(&ring.r, b); }
 bool ring_get(uint8_t *b) { return fu_ring_get(&ring.r, b); }
@@ -25,3 +33,14 @@ size_t ring_write(const void *src, size_t n) {
 size_t ring_used(void) { return fu_ring_used(&ring.r); }
 bool queue_push(const uint32_t *e) { return fu_queue_push(&queue.q, e); }
 bool queue_pop(uint32_t *e) { return fu_queue_pop(&queue.q, e); }
+void fir_init(void) {
+  fd_fir_init_q31(&fir.f, cost_h, 32U, fir.state, FD_FIR_STATE_LEN(32U, 32U));
+}
+void fir_run(const fm_q31 *x, fm_q31 *y, uint32_t n) {
+  fd_fir_q31(&fir.f, x, y, n);
+}
+fm_q31 fir_step(fm_q31 x) { return fd_fir_sample_q31(&fir.f, x); }
+void fir_reset(void) { fd_fir_reset_q31(&fir.f); }
+uint32_t decim_run(const fm_q15 *x, fm_q15 *y, uint32_t n) {
+  return fd_fir_decim_q15(&decim.d, x, y, n);
+}

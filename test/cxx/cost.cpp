@@ -11,6 +11,8 @@
 
 static flexlib::utils::Ring<64> ring;
 static flexlib::utils::Queue<uint32_t, 16> queue;
+static flexlib::dsp::Fir<fm_q31, 32> fir;
+static flexlib::dsp::FirDecim<fm_q15, 31, 4> decim;
 
 bool ring_put(uint8_t b) { return ring.put(b); }
 bool ring_get(uint8_t *b) { return ring.get(*b); }
@@ -18,3 +20,10 @@ size_t ring_write(const void *src, size_t n) { return ring.write(src, n); }
 size_t ring_used(void) { return ring.used(); }
 bool queue_push(const uint32_t *e) { return queue.push(*e); }
 bool queue_pop(uint32_t *e) { return queue.pop(*e); }
+void fir_init(void) { fir.init(cost_h); }
+void fir_run(const fm_q31 *x, fm_q31 *y, uint32_t n) { fir.process(x, y, n); }
+fm_q31 fir_step(fm_q31 x) { return fir.step(x); }
+void fir_reset(void) { fir.reset(); }
+uint32_t decim_run(const fm_q15 *x, fm_q15 *y, uint32_t n) {
+  return decim.process(x, y, n);
+}

@@ -9,6 +9,7 @@
 #ifndef COST_H
 #define COST_H
 
+#include "fd_fir.h"
 #include "fu_ring.h"
 
 #ifdef __cplusplus
@@ -21,6 +22,13 @@ size_t ring_write(const void *src, size_t n);
 size_t ring_used(void);
 bool queue_push(const uint32_t *e);
 bool queue_pop(uint32_t *e);
+extern const fm_q31 cost_h[32];
+
+void fir_init(void);
+void fir_run(const fm_q31 *x, fm_q31 *y, uint32_t n);
+fm_q31 fir_step(fm_q31 x);
+void fir_reset(void);
+uint32_t decim_run(const fm_q15 *x, fm_q15 *y, uint32_t n);
 
 #ifdef __cplusplus
 }
