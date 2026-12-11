@@ -16,6 +16,8 @@ static flexlib::dsp::FirDecim<fm_q15, 31, 4> decim;
 static flexlib::dsp::Biquad<fm_q31, 2> bq;
 static flexlib::dsp::MovAvg<fm_q31, 8> avg;
 static flexlib::dsp::Lms<fm_q15, 16> lms;
+static flexlib::dsp::Goertzel goertzel(0U, 0U);
+static flexlib::dsp::Nco nco(0U, 0U);
 
 bool ring_put(uint8_t b) { return ring.put(b); }
 bool ring_get(uint8_t *b) { return ring.get(*b); }
@@ -40,3 +42,6 @@ void lms_run(const fm_q15 *x, const fm_q15 *d, fm_q15 *y, fm_q15 *e,
              uint32_t n) {
   lms.process(x, d, y, e, n);
 }
+void goertzel_feed(const fm_q15 *x, uint32_t n) { goertzel.feed(x, n); }
+uint64_t goertzel_power(void) { return goertzel.power(); }
+void nco_run(fm_q15 *s, fm_q15 *c, uint32_t n) { nco.generate(s, c, n); }

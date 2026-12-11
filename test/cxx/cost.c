@@ -38,6 +38,8 @@ static struct {
   int32_t w[16];
   fm_q15 state[FD_LMS_STATE_LEN(16U, 32U)];
 } lms;
+static FD_Goertzel goertzel;
+static FD_Nco nco;
 
 bool ring_put(uint8_t b) { return fu_ring_put(&ring.r, b); }
 bool ring_get(uint8_t *b) { return fu_ring_get(&ring.r, b); }
@@ -74,3 +76,8 @@ void lms_run(const fm_q15 *x, const fm_q15 *d, fm_q15 *y, fm_q15 *e,
              uint32_t n) {
   fd_lms_q15(&lms.f, x, d, y, e, n);
 }
+void goertzel_feed(const fm_q15 *x, uint32_t n) {
+  fd_goertzel_q15(&goertzel, x, n);
+}
+uint64_t goertzel_power(void) { return fd_goertzel_power(&goertzel); }
+void nco_run(fm_q15 *s, fm_q15 *c, uint32_t n) { fd_nco_q15(&nco, s, c, n); }

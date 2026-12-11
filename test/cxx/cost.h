@@ -13,6 +13,7 @@
 #include "fd_filt.h"
 #include "fd_fir.h"
 #include "fd_lms.h"
+#include "fd_tone.h"
 #include "fu_ring.h"
 
 #ifdef __cplusplus
@@ -38,6 +39,9 @@ void bq_reset(void);
 void movavg_run(const fm_q31 *x, fm_q31 *y, uint32_t n);
 void lms_run(const fm_q15 *x, const fm_q15 *d, fm_q15 *y, fm_q15 *e,
              uint32_t n);
+void goertzel_feed(const fm_q15 *x, uint32_t n);
+uint64_t goertzel_power(void);
+void nco_run(fm_q15 *s, fm_q15 *c, uint32_t n);
 
 #ifdef __cplusplus
 }

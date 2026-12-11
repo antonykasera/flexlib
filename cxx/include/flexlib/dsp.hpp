@@ -14,5 +14,6 @@
 #include "flexlib/dsp/fir.hpp"
 #include "flexlib/dsp/lms.hpp"
 #include "flexlib/dsp/resample.hpp"
+#include "flexlib/dsp/tone.hpp"
 
 #endif // FLEXLIB_DSP_HPP
