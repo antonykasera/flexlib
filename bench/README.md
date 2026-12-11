@@ -30,8 +30,8 @@ make bench BENCH_SET=math            # one image: utils | math | struct | dsp ..
 
 `make bench-run` flashes over ST-Link, reads the report from the board's USB
 CDC port (`BENCH_PORT`, default `/dev/ttyACM0`) and writes
-`docs/results/f103.md`. Run `make golden` after changing a case or a kernel; CI
-fails if `core/golden.c` is stale.
+`docs/results/f103.md`. Run `make golden` after changing a case or a kernel.
+CI fails while `core/golden.c` is out of date.
 
 `make bench-run BENCH_REPORT=rtt` reads the report over SWD instead, with no USB
 code in the image. The firmware writes into a SEGGER RTT buffer in RAM and
@@ -57,8 +57,9 @@ OpenOCD then reads the RTT buffer through `port/h562/openocd.cfg`.
 
 ## Method
 
-- One call per input, timed with the DWT cycle counter over 256 fixed inputs;
-  min, median and max are reported. Counter read cost is subtracted.
+- One call per input, timed with the DWT cycle counter over 256 fixed inputs.
+  The tables report the minimum, median and maximum, less the cost of reading
+  the counter.
 - Warm cases run once untimed before measurement. Cold samples start with a
   flushed flash cache, and cold numbers vary by about one line (113 cycles).
 - The board is an F103 clone (CPUID 0x412FC230) whose flash behaves like a
@@ -76,9 +77,9 @@ OpenOCD then reads the RTT buffer through `port/h562/openocd.cfg`.
   (scalar functions and structures), six for flexdsp (block functions, filters
   and tones, transforms, correlation and adaptive filters, sample-rate
   conversion, float blocks) and two for flexnn (layers, and whole models as
-  `fnn_tflite.py` converts them). The
-  converted models live in `models/`; `make nn-models` writes them again after
-  a change to the converter, and `make nn-check` fails while they are stale.
+  `fnn_tflite.py` converts them). The converted models are in `models/`.
+  `make nn-models` writes them again after a change to the converter, and
+  `make nn-check` fails while they are out of date.
   The largest needs about 105 KB of flash (`st-info --probe` shows yours).
 
 ## Adding a case

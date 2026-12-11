@@ -1,8 +1,9 @@
 # flexlib docs
 
 - [results/f103.md](results/f103.md): the bench cases on the STM32F103, with
-  baselines. Written by `make bench-run`; method in
-  [bench/README.md](https://github.com/antonykasera/flexlib/blob/master/bench/README.md).
+  baselines. `make bench-run` writes it, and
+  [bench/README.md](https://github.com/antonykasera/flexlib/blob/master/bench/README.md)
+  describes the method.
 - [accuracy.md](accuracy.md): flexmath's and flexdsp's errors next to
   CMSIS-DSP's. Written by `make accuracy`.
 - [testing.md](testing.md): the build and test commands, and the references

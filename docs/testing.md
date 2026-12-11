@@ -37,15 +37,12 @@ failing runner prints it.
 
 ## Terms
 
-- **exhaustive**: all possible inputs are checked, for example the 2^32
-  values of a 32-bit argument.
-- **asm-audit**: the compiled code is checked for the instructions it should
-  use, and for calls it should not make (soft float, libgcc division).
-- **bench**: the function runs on the board and its time is measured in CPU
-  cycles. Warm means the code is already in the flash cache. Cold means the
-  cache is flushed first.
-- **golden check**: the board's outputs for the bench cases are hashed and
-  compared with the hashes the host computes.
+| Term | Meaning |
+| --- | --- |
+| exhaustive | All possible inputs are checked, for example the 2^32 values of a 32-bit argument. |
+| asm-audit | The compiled code is checked for the instructions it should use, and for calls it should not make (soft float, libgcc division). |
+| bench | The function runs on the board and its time is measured in CPU cycles. Warm means the code is already in the flash cache. Cold means the cache is flushed first. |
+| golden check | The board's outputs for the bench cases are hashed and compared with the hashes the host computes. |
 
 ## What the host tests compare against
 
