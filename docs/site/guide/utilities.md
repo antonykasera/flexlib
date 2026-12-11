@@ -1,8 +1,8 @@
 # Firmware utilities
 
-Suppose a board samples a sensor and sends the readings to a PC over a UART.
-Commands from the PC arrive by DMA while the main loop is busy. Each packet
-has to be found in the byte stream and checked before the board acts on it.
+A board that sends readings to a PC over a UART also has to listen. Commands
+arrive by DMA while the main loop is busy, and each one has to be fished out
+of the byte stream and checked before the board acts on it.
 
 A ring from `fu_ring.h` takes the bytes from the DMA. `fu_cobs.h` finds
 where each packet ends, and `fu_crc.h` checks its contents.
@@ -36,8 +36,8 @@ ring is empty again.
 
 The ring connects one producer and one consumer on the same core, and either
 side may be an interrupt handler. Its size must be a power of two. Call
-{c:func}`fu_ring_from_dma` often enough that the DMA cannot lap `pos`,
-because a lap goes unnoticed.
+{c:func}`fu_ring_from_dma` often enough that the DMA cannot lap `pos`. A lap
+goes unnoticed, and the bytes it overwrote are lost.
 
 ## Framing packets
 

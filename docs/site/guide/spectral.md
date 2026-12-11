@@ -1,14 +1,14 @@
 # Spectral analysis
 
-Suppose a vibration sensor samples a motor, and you want the frequency of
-the strongest component. A window and an FFT give the whole spectrum. When the
-question is whether one known frequency is present, a Goertzel detector
-costs less.
+A vibration sensor on a motor delivers samples, and the interesting part is
+which frequencies they hold. A window and an FFT give the whole spectrum.
+When the question is whether one known frequency is present, a Goertzel
+detector answers it for less.
 
 ## Windows
 
-A block cut out of a longer signal starts and ends abruptly, which spreads a
-tone's energy into neighbouring bins. A window tapers the block to zero at
+A block cut out of a longer signal has ragged edges, and the FFT hears them
+as energy in the neighbouring bins. A window tapers the block to zero at
 both ends. This example generates a periodic Hann window of 256 points and
 measures its gains:
 
@@ -85,8 +85,8 @@ It prints:
 quarter of full scale. The detector at 770 Hz sees 25.2 dB more power than
 the one at 852 Hz, the next row frequency up.
 
-A Goertzel detector computes one DFT term at a chosen frequency, one sample
-at a time. It keeps no buffer of past samples.
+A Goertzel detector computes one DFT term at a chosen frequency, a sample at
+a time, and keeps no buffer of past samples.
 
 ## See also
 

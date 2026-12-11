@@ -1,8 +1,8 @@
 # Neural networks
 
-Suppose you trained a small classifier in TensorFlow and exported it as a
-full-integer int8 `.tflite` file. To run it on a Cortex-M3, you need the
-weights as C arrays and code that calls each layer in turn.
+A small classifier, trained in TensorFlow and exported as a full-integer int8
+`.tflite` file, is still a long way from firmware. On a Cortex-M3 it has to
+become C, with the weights as arrays and code that calls each layer in turn.
 
 `fnn_tflite.py` writes that C for you. It needs Python and a few packages,
 but not TensorFlow. The generated code calls the flexnn layers, which you can
@@ -103,8 +103,7 @@ The arena must be 4-byte aligned, which the `uint32_t` array guarantees.
 ## Choosing a rounding mode
 
 Int8 inference rounds each layer's sums back to int8, and the common
-implementations do it in different ways. The results differ by 1 in some
-outputs. `FNN_ROUNDING` picks the rule for the whole build:
+implementations disagree on how. Their results differ by 1 in some outputs. `FNN_ROUNDING` picks the rule for the whole build:
 
 | `FNN_ROUNDING` | Rounding | Matches |
 | --- | --- | --- |

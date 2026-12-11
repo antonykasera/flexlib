@@ -1,12 +1,9 @@
 # State, buffers and aliasing
 
-Suppose a stereo signal needs the same lowpass on both channels. The
-coefficients are the same for both, while each channel has its own history of
-past samples.
-
-flexlib keeps that split explicit. Coefficients are passed in as `const`
-arrays, and each filter keeps its history in a state buffer that you declare.
-The library allocates no memory of its own.
+A stereo lowpass needs one set of coefficients and two memories, one per
+channel. flexlib keeps that split in plain sight. Coefficients come in as
+`const` arrays. Each filter keeps its history in a state buffer that you
+declare, and the library allocates no memory of its own.
 
 ## Two filters, one set of coefficients
 
@@ -23,24 +20,23 @@ It prints:
 :language: text
 ```
 
-Both `FD_FirQ15` objects point at the same array `h`. Each one gets its own
-state buffer, sized with `FD_FIR_STATE_LEN(TAPS, CHUNK)`.
+Both `FD_FirQ15` objects point at the same `h`, and each has its own state
+buffer, sized with `FD_FIR_STATE_LEN(TAPS, CHUNK)`.
 
-The first value, 600, is the left channel's third output. The history starts
-at zero, and at that point three of the five taps see 1000.
-
-By sample 39 the left channel has settled at 1000. The right channel
-alternates between 2000 and -2000. Five such samples average to 400 or -400,
-and sample 39 gives -400.
+The left channel's third output is 600 because the history starts at zero.
+Three of the five taps see 1000 by then, and the other two still see
+silence. By sample 39 the channel has settled at 1000. The right channel
+alternates between 2000 and -2000, and five such samples average to 400 or
+-400.
 
 ## Sizing state buffers
 
-A FIR state buffer holds the last `ntaps - 1` inputs, plus room for a chunk of
-new ones. Blocks longer than the chunk run in chunk-sized pieces. The example
-passes 40 samples through a chunk of 16.
+A FIR state buffer holds the last `ntaps - 1` inputs plus room for a chunk of
+new ones. Longer blocks run in chunk-sized pieces. The example pushes 40
+samples through a chunk of 16.
 
-A larger chunk copies the history less often, which saves cycles. The
-outputs stay the same.
+A larger chunk shuffles the history less often and saves cycles, with the
+same outputs.
 
 Other headers follow the same pattern, with a macro for each buffer size.
 `FD_LMS_STATE_LEN()` sizes an adaptive filter's state, and

@@ -1,9 +1,8 @@
 # Audio features
 
-Suppose a keyword spotter listens to a microphone at 16 kHz. Its neural
-network does not take raw samples. It takes a few numbers per 32 ms frame
-that describe the shape of the spectrum, the mel-frequency cepstral
-coefficients.
+A keyword spotter does not feed its network raw audio. Each 32 ms frame of a
+16 kHz microphone is boiled down to a few numbers that describe the shape of
+the spectrum, the mel-frequency cepstral coefficients.
 
 `fd_mfcc.h` computes them in integer arithmetic, with the FFT and window
 from flexdsp. The mel bands are designed in integer arithmetic too, which
@@ -32,16 +31,16 @@ The frame goes through a Hann window and a 512-point real FFT. The result is
 spaced evenly in mel between 20 Hz and 8 kHz. The sums are exact, in 64 bits,
 with a shared exponent `r`.
 
-The tone lands in band 13, the band centred on 986 Hz. Its neighbour, band
-14, is centred on 1092 Hz.
+The tone lands in band 13, centred on 986 Hz. Band 14, the next one up, is
+centred on 1092 Hz.
 
 {c:func}`fd_log_q16` takes the natural log of each band in Q16.16, within
 0.51 LSB. {c:func}`fd_dct2_q31` then keeps the first 10 outputs of an
 orthonormal DCT-II over the 40 logs, in the same Q16.16 format.
 
-The first coefficient, 20.00 here, follows the overall level of the frame.
-The others, such as 4.81 for `c[1]`, describe the shape of the spectrum
-across the bands.
+The first coefficient, 20.00 here, tracks the frame's overall level. The
+others, such as 4.81 for `c[1]`, sketch the shape of the spectrum across the
+bands.
 
 ## Setting up the tables
 

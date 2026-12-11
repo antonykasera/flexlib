@@ -50,8 +50,8 @@ The second number in the output comes from `fm_mul_q15(INT16_MIN, INT16_MIN)`,
 which is -1 times -1 in Q15. The true product, +1, lies one step above the
 largest Q15 value.
 
-{c:func}`fm_mul_q15` saturates and returns 32767. An integer multiply and
-shift on its own gives -32768 here, the wrong sign.
+{c:func}`fm_mul_q15` saturates and returns 32767. A plain multiply and shift
+gives -32768 here, a full-scale answer with the wrong sign.
 
 Add, subtract and multiply saturate in all three formats. To clamp a wider
 intermediate result, use {c:func}`fm_sat_q15` or {c:func}`fm_sat_q31`.

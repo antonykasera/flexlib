@@ -1,10 +1,9 @@
 # Correlation, adaptive filters and resampling
 
-Suppose two microphones pick up the same sound, and you want the delay
-between them. Correlation finds it. When a signal passes through an unknown
-system, an adaptive filter can learn that system from its input and output.
-When two parts of a design run at different sample rates, a resampler
-connects them.
+Two microphones hear the same sound a fraction of a millisecond apart, and
+correlation measures the gap. Two related jobs share this page. An adaptive
+filter learns an unknown system from its input and output, and a resampler
+joins parts of a design that run at different rates.
 
 ## Finding a delay
 
@@ -22,17 +21,15 @@ It prints:
 :language: text
 ```
 
-The copy mixes the burst delayed by 37 and by 38 samples, in the ratio 3 to
-1, which places it at 37.25. {c:func}`fd_corr_q15` computes the correlation
-at each lag as an exact sum, scaled by $2^-8$ and rounded once.
+The copy blends the burst delayed by 37 and by 38 samples, 3 parts to 1,
+which puts it at 37.25. {c:func}`fd_corr_q15` computes each lag as an exact
+sum, scaled by $2^-8$ and rounded once. The shift of 8 is $log2$ of 256, the
+length of the shorter input, and keeps the sums from saturating.
 
-The shift of 8 is $log2$ of 256, the length of the shorter input. With that
-shift the sums cannot saturate.
-
-{c:func}`fd_peak_q15` finds the largest lag. It then fits a parabola through
-that lag and its two neighbours. The vertex lands at 37.11. A parabola through three
-points of a correlation peak gives an estimate between the samples, and its
-error depends on the shape of the peak.
+{c:func}`fd_peak_q15` takes the largest lag and fits a parabola through it
+and its two neighbours. The vertex lands at 37.11, 0.14 samples short of the
+true delay. A parabola is a guess at the shape of the peak, and how close it
+gets depends on that shape.
 
 ## Learning an unknown system
 
@@ -50,17 +47,14 @@ It prints:
 :language: text
 ```
 
-The system's taps are 0.3, -0.2, 0.1 and 0.05 in q15. After 4000 samples,
-{c:func}`fd_lms_coefs_q15` returns the same four values, and the largest
-difference is 0 LSB.
+The system's taps are 0.3, -0.2, 0.1 and 0.05. After 4000 samples,
+{c:func}`fd_lms_coefs_q15` reads back the same four values, with a largest
+difference of 0 LSB.
 
-`FD_LMS_NORM` divides each update by the input power $x'x$, which makes the
-step size independent of the signal level. The step size here is 8192, which
-is 0.25 in q15.
-
-The filter keeps its weights in Q30, in 32 bits, for both the q15 and the
-q31 forms. The output it computes for each sample is the exact sum, rounded
-once.
+`FD_LMS_NORM` divides each update by the input power $x'x$. The step size,
+8192 or 0.25 in q15, then works the same for a whisper as for a shout. Both
+forms keep their weights in Q30, in 32 bits, and each output is an exact sum,
+rounded once.
 
 ## Changing the sample rate
 
@@ -78,13 +72,13 @@ It prints:
 ```
 
 {c:func}`fd_resample_design` builds a 48-tap lowpass, 16 taps for each of
-the 3 polyphase branches. Its cutoff sits at 0.9 of the lower Nyquist
-frequency, which is 14.4 kHz here. The filter has a gain of 3, which restores
-the level lost to the zeros that upsampling inserts.
+the 3 polyphase branches, with its cutoff at 0.9 of the lower Nyquist
+frequency, 14.4 kHz here. Its gain of 3 makes up for the zeros that
+upsampling inserts.
 
-{c:func}`fd_resample_q15` turns 64 inputs into 96 outputs, and the constant
-10000 comes out at 10000. The block length need not be a multiple of 2 or
-3, and the function returns the number of outputs it wrote.
+{c:func}`fd_resample_q15` turns 64 inputs into 96 outputs, and 10000 comes
+out as 10000. Blocks need not be a multiple of 2 or 3. The function returns
+how many outputs it wrote.
 
 ## See also
 

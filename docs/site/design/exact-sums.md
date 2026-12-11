@@ -1,8 +1,8 @@
 # Exact sums
 
-Suppose a 32-tap q15 FIR filter adds 32 products. Each product is a Q30
-integer of up to $2^30$, and their sum can need 36 bits. A library has to
-decide what happens to the bits that do not fit in 32.
+A 32-tap q15 FIR filter adds 32 products. Each is a Q30 integer of up to
+$2^30$, and their sum can need 36 bits. Something has to happen to the bits
+that do not fit in 32.
 
 flexlib keeps the whole sum in an integer accumulator wide enough for all its
 partial sums, and rounds once at the end. The result is then within 0.5 LSB

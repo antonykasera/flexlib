@@ -1,8 +1,8 @@
 # Math functions
 
-Suppose a board measures an AC current on a Cortex-M3. Its RMS value needs a
-square root, and the phase of a sample needs an arctangent. A loop that holds
-an output voltage needs a PI controller.
+Measuring an AC current on a Cortex-M3 sounds simple until the maths shows
+up. The RMS value needs a square root and the phase an arctangent. Holding an
+output voltage takes a PI controller.
 
 flexmath does all of these in integer arithmetic, in Q15, Q31 and Q16.16. It
 also has float versions of the common functions for code that works in
@@ -23,9 +23,9 @@ It prints:
 :language: text
 ```
 
-`rms_q15()` adds the squares in 64 bits and divides by n. One call to
-{c:func}`fm_isqrt64` then takes the root. The four samples at 0.5 and -0.5
-have a mean square of 0.25. Its root is 16384, which is 0.5 in Q15.
+`rms_q15()` adds the squares in 64 bits, divides by n and takes the root with
+one call to {c:func}`fm_isqrt64`. Four samples at 0.5 and -0.5 have a mean
+square of 0.25, and its root comes back as 16384, which is 0.5 in Q15.
 
 {c:func}`fm_rsqrt_q16` gives $1 / sqrt(4) = 0.5$ as 32768 in Q16.16. The
 square root of a negative input is 0.
@@ -48,14 +48,14 @@ It prints:
 1200 out of 4800 is 0.25, which is 8192 in Q15. 10 / 3 is 3.33333..., and
 {c:func}`fm_div_q16` returns the nearest Q16.16 value, 218453.
 
-A division by 0 saturates toward the sign of the dividend. -100 / 0 gives
--32768, the most negative Q15 value.
+Dividing by 0 does not trap. The result saturates toward the sign of the
+dividend, and -100 / 0 gives -32768, the most negative Q15 value.
 
 ## Angles
 
 flexmath measures angles in binary units. A full turn is $2^16$ in the Q15
 functions and $2^32$ in the Q31 ones. A phase held in an unsigned integer
-then wraps at a full turn by itself.
+then wraps at a full turn on its own, with no modulo.
 
 This example runs an oscillator at 1 kHz for a 48 kHz sample rate and
 records the largest error of the sine and cosine:
@@ -100,9 +100,9 @@ undefined.
 
 ## Float without an FPU
 
-The float functions of flexmath compute with integer instructions inside.
-They take and return `float`. Their results follow the C standard for
-infinities, NaN and subnormals.
+The float functions of flexmath take and return `float`, with integer
+instructions doing the work inside. Infinities, NaN and subnormals follow the
+C standard.
 
 ```{literalinclude} ../examples/fm_float.c
 :language: c

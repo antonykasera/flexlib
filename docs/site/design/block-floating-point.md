@@ -1,8 +1,8 @@
 # Block floating point
 
-Suppose a 256-point q15 FFT receives white noise 40 dB below full scale. The
-values grow as they pass through the stages. An FFT that scales each stage
-down by a fixed amount drops the low bits of such a quiet signal.
+White noise 40 dB below full scale is a quiet input for a 256-point q15 FFT.
+The values grow as they pass through the stages, and an FFT that scales each
+stage down by a fixed amount sheds the low bits the quiet signal lives in.
 
 The FFTs of [`fd_fft.h`](../api/dsp/fd_fft.md) use block floating point
 instead. The values in a block share one exponent, and each stage is scaled

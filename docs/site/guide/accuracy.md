@@ -1,11 +1,9 @@
 # Accuracy and rounding
 
-Suppose a filter needs $e^-1$ in Q16.16. The true value is 24109.347 steps of
-$2^-16$. A result of 24109 is the nearest value the format holds, and 24110
-is one step further off.
-
-The headers bound the distance between each result and the true value. The
-bounds come in two units, LSB and ULP, and the tests enforce them.
+$e^-1$ falls between two steps of Q16.16, at 24109.347. The nearest value the
+format holds is 24109, and 24110 is one step further off. The headers say how
+much each function may stray from the true value, in LSB or ULP, and the
+tests hold them to it.
 
 ## Errors in LSB
 
@@ -26,9 +24,8 @@ It prints:
 `err()` measures the distance in LSB, the step of the output format. For
 Q16.16 that step is $2^-16$.
 
-The first input is not quite 0.1. `FM_Q16_ONE / 10` truncates to 6553, which
-is 0.0999908..., and its level is -20.000795 dB. The program prints it as
--20.0008.
+The first input is not quite 0.1. `FM_Q16_ONE / 10` truncates to 6553, or
+0.0999908..., which is why its level prints as -20.0008 dB and not -20.
 
 The three results are 0.12, 0.35 and 0.10 LSB from their references. Their
 bounds in `fm_exp.h` are 0.501, 0.54 and 0.65 LSB, and the program returns 0
@@ -49,12 +46,12 @@ true value.
 
 ## Rounded once
 
-Many flexlib functions compute an exact intermediate result and round it a
-single time. A dot product built with {c:func}`fm_mac_q31` keeps all its
-products exact, and the final conversion rounds once.
+Many flexlib functions keep their intermediate results exact and round once,
+at the end. A dot product built with {c:func}`fm_mac_q31` keeps all its
+products exact, and the final conversion rounds.
 
 That leaves one rounding error of at most 0.5 LSB per output, however many
-terms the sum has. The FIR filters, biquads and correlations work the same
+terms pile into the sum. The FIR filters, biquads and correlations work the same
 way. [Exact sums](../design/exact-sums.md) describes how.
 
 ## Ties
