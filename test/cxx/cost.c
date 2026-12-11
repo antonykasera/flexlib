@@ -29,6 +29,10 @@ static struct {
   fm_q31 c[10];
   fm_q31 state[FD_BIQUAD_STATE_LEN(2U)];
 } bq;
+static struct {
+  FD_MovAvgQ31 m;
+  fm_q31 buf[8];
+} avg;
 
 bool ring_put(uint8_t b) { return fu_ring_put(&ring.r, b); }
 bool ring_get(uint8_t *b) { return fu_ring_get(&ring.r, b); }
@@ -58,3 +62,6 @@ fm_q31 bq_step(fm_q31 x) {
   return y;
 }
 void bq_reset(void) { fd_biquad_reset_q31(&bq.f); }
+void movavg_run(const fm_q31 *x, fm_q31 *y, uint32_t n) {
+  fd_movavg_q31(&avg.m, x, y, n);
+}

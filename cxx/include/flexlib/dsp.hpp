@@ -10,6 +10,7 @@
 #define FLEXLIB_DSP_HPP
 
 #include "flexlib/dsp/biquad.hpp"
+#include "flexlib/dsp/filt.hpp"
 #include "flexlib/dsp/fir.hpp"
 #include "flexlib/dsp/resample.hpp"
 
