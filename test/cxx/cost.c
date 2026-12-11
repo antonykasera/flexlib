@@ -24,6 +24,11 @@ static struct {
   FD_FirDecimQ15 d;
   fm_q15 state[FD_FIR_STATE_LEN(31U, 32U)];
 } decim;
+static struct {
+  FD_BiquadQ31 f;
+  fm_q31 c[10];
+  fm_q31 state[FD_BIQUAD_STATE_LEN(2U)];
+} bq;
 
 bool ring_put(uint8_t b) { return fu_ring_put(&ring.r, b); }
 bool ring_get(uint8_t *b) { return fu_ring_get(&ring.r, b); }
@@ -44,3 +49,12 @@ void fir_reset(void) { fd_fir_reset_q31(&fir.f); }
 uint32_t decim_run(const fm_q15 *x, fm_q15 *y, uint32_t n) {
   return fd_fir_decim_q15(&decim.d, x, y, n);
 }
+void bq_run(const fm_q31 *x, fm_q31 *y, uint32_t n) {
+  fd_biquad_q31(&bq.f, x, y, n);
+}
+fm_q31 bq_step(fm_q31 x) {
+  fm_q31 y;
+  fd_biquad_q31(&bq.f, &x, &y, 1U);
+  return y;
+}
+void bq_reset(void) { fd_biquad_reset_q31(&bq.f); }

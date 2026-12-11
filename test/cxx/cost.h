@@ -9,6 +9,7 @@
 #ifndef COST_H
 #define COST_H
 
+#include "fd_biquad.h"
 #include "fd_fir.h"
 #include "fu_ring.h"
 
@@ -29,6 +30,9 @@ void fir_run(const fm_q31 *x, fm_q31 *y, uint32_t n);
 fm_q31 fir_step(fm_q31 x);
 void fir_reset(void);
 uint32_t decim_run(const fm_q15 *x, fm_q15 *y, uint32_t n);
+void bq_run(const fm_q31 *x, fm_q31 *y, uint32_t n);
+fm_q31 bq_step(fm_q31 x);
+void bq_reset(void);
 
 #ifdef __cplusplus
 }

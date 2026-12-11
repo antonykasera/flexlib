@@ -13,6 +13,7 @@ static flexlib::utils::Ring<64> ring;
 static flexlib::utils::Queue<uint32_t, 16> queue;
 static flexlib::dsp::Fir<fm_q31, 32> fir;
 static flexlib::dsp::FirDecim<fm_q15, 31, 4> decim;
+static flexlib::dsp::Biquad<fm_q31, 2> bq;
 
 bool ring_put(uint8_t b) { return ring.put(b); }
 bool ring_get(uint8_t *b) { return ring.get(*b); }
@@ -27,3 +28,6 @@ void fir_reset(void) { fir.reset(); }
 uint32_t decim_run(const fm_q15 *x, fm_q15 *y, uint32_t n) {
   return decim.process(x, y, n);
 }
+void bq_run(const fm_q31 *x, fm_q31 *y, uint32_t n) { bq.process(x, y, n); }
+fm_q31 bq_step(fm_q31 x) { return bq.step(x); }
+void bq_reset(void) { bq.reset(); }

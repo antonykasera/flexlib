@@ -9,6 +9,7 @@
 #ifndef FLEXLIB_DSP_HPP
 #define FLEXLIB_DSP_HPP
 
+#include "flexlib/dsp/biquad.hpp"
 #include "flexlib/dsp/fir.hpp"
 
 #endif // FLEXLIB_DSP_HPP

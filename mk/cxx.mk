@@ -8,7 +8,8 @@ CXX_HPP  = $(wildcard cxx/include/flexlib/*.hpp cxx/include/flexlib/*/*.hpp)
 CXX_TEST = $(basename $(notdir $(wildcard test/cxx/wrap_*.cpp)))
 CXX_WRAP = $(CXX_WARN) -fno-exceptions -fno-rtti $(LIB_INC) -Icxx/include
 CXX_COST = ring_put ring_get ring_write ring_used queue_push queue_pop \
-           fir_init fir_run fir_step fir_reset decim_run
+           fir_init fir_run fir_step fir_reset decim_run bq_run bq_step \
+           bq_reset
 
 $(CXX_DIR)/headers.h: $(DOCS_HEADERS)
 	@mkdir -p $(dir $@)
