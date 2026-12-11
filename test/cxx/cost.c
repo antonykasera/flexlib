@@ -44,6 +44,8 @@ static struct {
   FU_CobsRx rx;
   uint8_t buf[64];
 } cobs;
+static FM_PidQ16 pid_q16;
+static FM_PidF32 pid_f32;
 
 bool ring_put(uint8_t b) { return fu_ring_put(&ring.r, b); }
 bool ring_get(uint8_t *b) { return fu_ring_get(&ring.r, b); }
@@ -88,3 +90,7 @@ void nco_run(fm_q15 *s, fm_q15 *c, uint32_t n) { fd_nco_q15(&nco, s, c, n); }
 bool cobs_feed(uint8_t b, size_t *len) {
   return fu_cobs_rx_byte(&cobs.rx, b, len);
 }
+fm_q16 pid_q16_step(fm_q16 sp, fm_q16 pv) {
+  return fm_pid_q16(&pid_q16, sp, pv);
+}
+float pid_f32_step(float sp, float pv) { return fm_pid_f32(&pid_f32, sp, pv); }

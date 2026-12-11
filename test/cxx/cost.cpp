@@ -19,6 +19,8 @@ static flexlib::dsp::Lms<fm_q15, 16> lms;
 static flexlib::dsp::Goertzel goertzel(0U, 0U);
 static flexlib::dsp::Nco nco(0U, 0U);
 static flexlib::utils::CobsRx<64> cobs;
+static flexlib::math::Pid<fm_q16> pid_q16;
+static flexlib::math::Pid<float> pid_f32;
 
 bool ring_put(uint8_t b) { return ring.put(b); }
 bool ring_get(uint8_t *b) { return ring.get(*b); }
@@ -47,3 +49,5 @@ void goertzel_feed(const fm_q15 *x, uint32_t n) { goertzel.feed(x, n); }
 uint64_t goertzel_power(void) { return goertzel.power(); }
 void nco_run(fm_q15 *s, fm_q15 *c, uint32_t n) { nco.generate(s, c, n); }
 bool cobs_feed(uint8_t b, size_t *len) { return cobs.feed(b, *len); }
+fm_q16 pid_q16_step(fm_q16 sp, fm_q16 pv) { return pid_q16.step(sp, pv); }
+float pid_f32_step(float sp, float pv) { return pid_f32.step(sp, pv); }

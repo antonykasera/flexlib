@@ -10,6 +10,7 @@
 #define FLEXLIB_HPP
 
 #include "flexlib/dsp.hpp"
+#include "flexlib/math.hpp"
 #include "flexlib/utils.hpp"
 
 #endif // FLEXLIB_HPP
