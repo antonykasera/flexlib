@@ -11,5 +11,6 @@
 
 #include "flexlib/dsp/biquad.hpp"
 #include "flexlib/dsp/fir.hpp"
+#include "flexlib/dsp/resample.hpp"
 
 #endif // FLEXLIB_DSP_HPP
