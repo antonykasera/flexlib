@@ -139,7 +139,7 @@ jobs:
       - name: Lint (-Wpedantic, headers standalone)
         run: make lint
 
-      - name: Headers from C++ (C++11 and C++20, compiled and linked)
+      - name: C headers and C++ classes under C++
         run: make cxx-check
 
       - name: asm-audit
