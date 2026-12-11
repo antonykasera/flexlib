@@ -1,5 +1,9 @@
 # flexnn changelog
 
+## Unreleased
+
+- `fnn_tflite.py --cxx` also writes `<name>.hpp`, with a C++17 class that holds the model's arena and, with `--stream`, one that holds the history. `--namespace` places them in a namespace.
+
 ## 0.9.0 (2026-12-09)
 
 - `fnn_conv_s8` with weights in rows runs layers such as 3 x 3 with 8 input channels two pixels at a time on cores with the DSP extension, with the same outputs. On a Cortex-M33 a 3 x 3 convolution from 8 to 16 channels takes 15% fewer cycles and 136 more bytes of stack.

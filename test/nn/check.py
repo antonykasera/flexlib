@@ -1189,6 +1189,34 @@ STREAMS = (("R2, IMU gesture", net_r2), ("Conv1D and MaxPool1D as Keras writes t
                                          net_stream_keras))
 
 
+def case_cxx(out_dir):
+    """The classes of --cxx against the generated C, run and step."""
+    out = Path(out_dir) / "cxx"
+    out.mkdir(parents=True, exist_ok=True)
+    path = out / "cxxr2.tflite"
+    path.write_bytes(net_r2(np.random.default_rng(190)))
+    fnn_tflite.convert(path, out, name="cxxr2", stream=True, cxx=True,
+                       namespace="app::models")
+    root = Path(__file__).resolve().parents[2]
+    inc = [f"-I{root / d}" for d in ("arch", "nn/include", "math/include", "utils/include")]
+    warn = ["-Wall", "-Wextra", "-Wshadow", "-Wconversion", "-Wsign-conversion", "-Werror"]
+    srcs = [out / "cxxr2.c"] + [p for d in ("nn", "math", "utils")
+                                for p in sorted((root / d / "src").glob("*.c"))]
+    objs = []
+    for s in srcs:
+        o = out / (s.stem + ".o")
+        subprocess.run(["cc", "-std=c11", "-O2", *warn, *inc, "-c", str(s), "-o", str(o)],
+                       check=True)
+        objs.append(str(o))
+    exe = out / "cxx_model"
+    subprocess.run(["c++", "-std=c++17", "-O2", "-Wpedantic", *warn, *inc, f"-I{out}",
+                    str(Path(__file__).with_name("cxx_model.cpp")), *objs, "-lm",
+                    "-o", str(exe)], check=True)
+    n, bad = map(int, subprocess.run([str(exe)], capture_output=True, text=True,
+                                     check=True).stdout.split())
+    return n, bad
+
+
 def case_stream_errors(out_dir):
     """Models the converter must refuse to stream, and the words of each refusal."""
     rng = np.random.default_rng(6)
@@ -1619,6 +1647,10 @@ def main():
     print(f"{'streamed: random 1-D models, one mode each':58} {12:8}  {wrong:8} wrong"
           f"  (hops {', '.join(map(str, sorted(hops)))})")
     failed |= wrong != 0
+    n, bad = case_cxx(models)
+    print(f"{'R2 through the --cxx classes, run and step, against the C':58} {n:8}  "
+          f"{bad:8} differ")
+    failed |= bad != 0
     n, wrong_words = case_stream_errors(models)
     print(f"{'models the converter must refuse to stream':58} {n:8}  "
           f"{len(wrong_words):8} streamed or wrongly worded")
