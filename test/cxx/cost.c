@@ -40,6 +40,10 @@ static struct {
 } lms;
 static FD_Goertzel goertzel;
 static FD_Nco nco;
+static struct {
+  FU_CobsRx rx;
+  uint8_t buf[64];
+} cobs;
 
 bool ring_put(uint8_t b) { return fu_ring_put(&ring.r, b); }
 bool ring_get(uint8_t *b) { return fu_ring_get(&ring.r, b); }
@@ -81,3 +85,6 @@ void goertzel_feed(const fm_q15 *x, uint32_t n) {
 }
 uint64_t goertzel_power(void) { return fd_goertzel_power(&goertzel); }
 void nco_run(fm_q15 *s, fm_q15 *c, uint32_t n) { fd_nco_q15(&nco, s, c, n); }
+bool cobs_feed(uint8_t b, size_t *len) {
+  return fu_cobs_rx_byte(&cobs.rx, b, len);
+}

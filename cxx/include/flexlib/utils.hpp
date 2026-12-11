@@ -9,6 +9,7 @@
 #ifndef FLEXLIB_UTILS_HPP
 #define FLEXLIB_UTILS_HPP
 
+#include "flexlib/utils/cobs.hpp"
 #include "flexlib/utils/ring.hpp"
 
 #endif // FLEXLIB_UTILS_HPP

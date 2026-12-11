@@ -14,6 +14,7 @@
 #include "fd_fir.h"
 #include "fd_lms.h"
 #include "fd_tone.h"
+#include "fu_cobs.h"
 #include "fu_ring.h"
 
 #ifdef __cplusplus
@@ -42,6 +43,7 @@ void lms_run(const fm_q15 *x, const fm_q15 *d, fm_q15 *y, fm_q15 *e,
 void goertzel_feed(const fm_q15 *x, uint32_t n);
 uint64_t goertzel_power(void);
 void nco_run(fm_q15 *s, fm_q15 *c, uint32_t n);
+bool cobs_feed(uint8_t b, size_t *len);
 
 #ifdef __cplusplus
 }
