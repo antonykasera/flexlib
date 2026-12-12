@@ -1,6 +1,6 @@
 # flexnn changelog
 
-## Unreleased
+## 0.10.0 (2026-12-12)
 
 - `fnn_tflite.py --cxx` also writes `<name>.hpp`, with a C++17 class that holds the model's arena and, with `--stream`, one that holds the history. `--namespace` places them in a namespace.
 

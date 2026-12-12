@@ -1,6 +1,6 @@
 # flexdsp changelog
 
-## Unreleased
+## 0.10.1 (2026-12-12)
 
 - On a Cortex-M33, `fd_fir_q31` with 32 taps takes 7% fewer cycles, with the same results. On a Cortex-M3, `fd_autocorr_q31` and `fd_conv_q31` with both inputs at full scale take 4% more.
 

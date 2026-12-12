@@ -4,11 +4,15 @@ Repository releases. Per library: [utils/CHANGELOG.md](utils/CHANGELOG.md),
 [math/CHANGELOG.md](math/CHANGELOG.md), [dsp/CHANGELOG.md](dsp/CHANGELOG.md),
 [nn/CHANGELOG.md](nn/CHANGELOG.md).
 
-## Unreleased
+## v0.18.0 (2026-12-12)
+
+flexdsp 0.10.1 and flexnn 0.10.0.
 
 - flexlib is a CMSIS-Pack, described by `AntonyKasera.flexlib.pdsc`, with each library as a component under `Utility:flexlib`.
 - C++ classes in `cxx/include/flexlib/` hold the state and buffers of the stateful flexdsp, flexmath and flexutils types and call their C functions. They need C++17.
 - The PlatformIO package, the Zephyr module (`CONFIG_FLEXLIB_CXX`) and the CMSIS-Pack (component `cxx`) include the C++ classes.
+- On a Cortex-M33, flexdsp's `fd_fir_q31` with 32 taps takes 7% fewer cycles, with the same results ([dsp/CHANGELOG.md](dsp/CHANGELOG.md)).
+- flexnn's `fnn_tflite.py --cxx` also writes C++ classes for a converted model ([nn/CHANGELOG.md](nn/CHANGELOG.md)).
 
 ## v0.17.0 (2026-12-09)
 

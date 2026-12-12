@@ -2,7 +2,7 @@
 #
 #     FLEXLIB_LIBS := utils math dsp nn  # optional: the default set
 #     FLEXLIB_LIBS += cxx                # optional: the C++ classes
-#     FLEXLIB_REQUIRE := 0.17.0           # optional: stop if lib/flexlib is older
+#     FLEXLIB_REQUIRE := 0.18.0           # optional: stop if lib/flexlib is older
 #     include lib/flexlib/flexlib.mk
 #
 #     CFLAGS += $(FLEXLIB_CFLAGS)
