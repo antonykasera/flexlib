@@ -31,7 +31,7 @@ guide, the API reference and the measured cycles and errors.
 | Component | Version |
 | --- | --- |
 | C compiler | C11 (GCC 10 or later on Arm), tested with arm-none-eabi-gcc 10, 13, 14 and 16, host gcc and clang |
-| C++ compiler (optional) | C++11 or later to include the headers, tested with arm-none-eabi-g++ 13 and 16, host g++ |
+| C++ compiler (optional) | C++11 or later to include the headers, C++17 for the classes in `cxx/include`. Tested with arm-none-eabi-g++ 10, 13, 14 and 16, host g++ and clang++ |
 | CMake (optional) | 3.16 or later |
 | Python (flexnn converter) | 3.10 or later |
 | [flex](https://github.com/antonykasera/STM32F1-HAL) (optional) | 1.1.2 or later |
@@ -159,6 +159,22 @@ components:
 In csolution, build options go under `define:`. A library project needs
 `build-scope: include` on the components, or their sources stay out of the
 build.
+
+### C++
+
+The classes in `cxx/include/flexlib/` hold the state and buffers of the C
+types, for C++17 or later. `FLEXLIB_LIBS += cxx` adds them to a Make build,
+and `flexlib::cxx` to a CMake one. A call compiles to the C call it wraps, and
+`c()` returns the C struct for the C functions.
+
+```cpp
+#include "flexlib/dsp.hpp"
+
+static flexlib::dsp::Biquad<fm_q31, 2> lp;
+
+bool lowpass_init() { return lp.butter(FD_LOWPASS, 0.01f) == FD_OK; }
+fm_q31 lowpass(fm_q31 x) { return lp.step(x); }
+```
 
 ### Example
 

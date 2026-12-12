@@ -8,6 +8,7 @@ Repository releases. Per library: [utils/CHANGELOG.md](utils/CHANGELOG.md),
 
 - flexlib is a CMSIS-Pack, described by `AntonyKasera.flexlib.pdsc`, with each library as a component under `Utility:flexlib`.
 - C++ classes in `cxx/include/flexlib/` hold the state and buffers of the stateful flexdsp, flexmath and flexutils types and call their C functions. They need C++17.
+- The PlatformIO package, the Zephyr module (`CONFIG_FLEXLIB_CXX`) and the CMSIS-Pack (component `cxx`) include the C++ classes.
 
 ## v0.17.0 (2026-12-09)
 
