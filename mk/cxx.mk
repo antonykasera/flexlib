@@ -12,9 +12,9 @@ CXX_COST = ring_put ring_get ring_write ring_used queue_push queue_pop \
            bq_reset movavg_run lms_run goertzel_feed goertzel_power nco_run \
            cobs_feed pid_q16_step pid_f32_step rfft_forward
 
-$(CXX_DIR)/headers.h: $(DOCS_HEADERS)
+$(CXX_DIR)/headers.h: $(filter %.h,$(DOCS_HEADERS))
 	@mkdir -p $(dir $@)
-	@printf '#include "%s"\n' $(notdir $(DOCS_HEADERS)) > $@
+	@printf '#include "%s"\n' $(notdir $(filter %.h,$(DOCS_HEADERS))) > $@
 
 # gcc -aux-info lists the declared functions. The libraries' headers appear
 # with relative paths, the system headers with absolute ones.

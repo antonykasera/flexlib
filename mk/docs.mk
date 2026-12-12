@@ -2,7 +2,8 @@
 DOCS_HEADERS := $(wildcard arch/*.h utils/include/*.h) \
   $(filter-out math/include/fm_core.h math/include/fm_sum.h, \
     $(wildcard math/include/*.h)) \
-  $(wildcard dsp/include/*.h nn/include/*.h)
+  $(wildcard dsp/include/*.h nn/include/*.h) \
+  $(wildcard cxx/include/flexlib/*.hpp cxx/include/flexlib/*/*.hpp)
 
 docs-check:
 	@rm -rf build/doxygen
