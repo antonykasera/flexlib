@@ -31,6 +31,10 @@ LIBS = [
      "int8 neural-network layers with TFLite's arithmetic"),
 ]
 
+# The C++ classes are header-only and versioned with the repository.
+CXX = ("cxx", "cxx", "flexdsp",
+       "C++17 classes that hold the state and buffers of the C types")
+
 
 def version():
     text = (ROOT / "arch" / "fx_version.h").read_text()
@@ -92,7 +96,7 @@ def pdsc():
         w.append(f"    <keyword>{k}</keyword>")
     w += ["  </keywords>",
           "  <conditions>"]
-    for comp in sorted({needs for _, _, needs, _ in LIBS if needs}):
+    for comp in sorted({needs for _, _, needs, _ in LIBS + [CXX] if needs}):
         w += [f'    <condition id="{comp}">',
               f"      <description>Requires the {comp} component</description>",
               f'      <require Cclass="Utility" Cgroup="flexlib" Csub="{comp}"/>',
@@ -109,6 +113,16 @@ def pdsc():
             w.append(f'        <file category="{cat}" name="{name}"/>')
         w += ["      </files>",
               "    </component>"]
+    comp, d, needs, desc = CXX
+    w += [f'    <component Cclass="Utility" Cgroup="flexlib" Csub="{comp}" '
+          f'Cversion="{ver}" condition={quoteattr(needs)}>',
+          f"      <description>{escape(desc)}</description>",
+          "      <files>",
+          f'        <file category="include" name="{d}/include/"/>']
+    for p in sorted((ROOT / d / "include").rglob("*.hpp")):
+        w.append(f'        <file category="header" name="{p.relative_to(ROOT).as_posix()}"/>')
+    w += ["      </files>",
+          "    </component>"]
     w += ["  </components>",
           "</package>",
           ""]

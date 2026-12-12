@@ -39,6 +39,10 @@
     <keyword>Cortex-M</keyword>
   </keywords>
   <conditions>
+    <condition id="flexdsp">
+      <description>Requires the flexdsp component</description>
+      <require Cclass="Utility" Cgroup="flexlib" Csub="flexdsp"/>
+    </condition>
     <condition id="flexmath">
       <description>Requires the flexmath component</description>
       <require Cclass="Utility" Cgroup="flexlib" Csub="flexmath"/>
@@ -188,6 +192,28 @@
         <file category="sourceC" name="nn/src/fnn_shape.c"/>
         <file category="sourceC" name="nn/src/fnn_softmax.c"/>
         <file category="sourceC" name="nn/src/fnn_stream.c"/>
+      </files>
+    </component>
+    <component Cclass="Utility" Cgroup="flexlib" Csub="cxx" Cversion="0.17.0" condition="flexdsp">
+      <description>C++17 classes that hold the state and buffers of the C types</description>
+      <files>
+        <file category="include" name="cxx/include/"/>
+        <file category="header" name="cxx/include/flexlib/detail/block.hpp"/>
+        <file category="header" name="cxx/include/flexlib/dsp/biquad.hpp"/>
+        <file category="header" name="cxx/include/flexlib/dsp/fft.hpp"/>
+        <file category="header" name="cxx/include/flexlib/dsp/filt.hpp"/>
+        <file category="header" name="cxx/include/flexlib/dsp/fir.hpp"/>
+        <file category="header" name="cxx/include/flexlib/dsp/lms.hpp"/>
+        <file category="header" name="cxx/include/flexlib/dsp/mfcc.hpp"/>
+        <file category="header" name="cxx/include/flexlib/dsp/resample.hpp"/>
+        <file category="header" name="cxx/include/flexlib/dsp/tone.hpp"/>
+        <file category="header" name="cxx/include/flexlib/dsp.hpp"/>
+        <file category="header" name="cxx/include/flexlib/flexlib.hpp"/>
+        <file category="header" name="cxx/include/flexlib/math/pid.hpp"/>
+        <file category="header" name="cxx/include/flexlib/math.hpp"/>
+        <file category="header" name="cxx/include/flexlib/utils/cobs.hpp"/>
+        <file category="header" name="cxx/include/flexlib/utils/ring.hpp"/>
+        <file category="header" name="cxx/include/flexlib/utils.hpp"/>
       </files>
     </component>
   </components>

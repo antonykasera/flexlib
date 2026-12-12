@@ -87,7 +87,8 @@ jobs:
       - name: Toolchain, CMake and Ninja
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends gcc-arm-none-eabi libnewlib-arm-none-eabi
+          sudo apt-get install -y --no-install-recommends gcc-arm-none-eabi libnewlib-arm-none-eabi \
+            libstdc++-arm-none-eabi-newlib
           # apt's CMake and Ninja are older than cbuild needs
           pipx install cmake
           pipx install ninja

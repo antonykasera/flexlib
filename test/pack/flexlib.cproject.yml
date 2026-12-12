@@ -1,6 +1,7 @@
 project:
   output:
     type: lib
+  language-CPP: c++17
 
   # without build-scope: include, a library build leaves component sources out
   components:
@@ -12,8 +13,11 @@ project:
       build-scope: include
     - component: AntonyKasera::Utility:flexlib:flexnn
       build-scope: include
+    - component: AntonyKasera::Utility:flexlib:cxx
+      build-scope: include
 
   groups:
     - group: Test
       files:
         - file: use.c
+        - file: use_cxx.cpp

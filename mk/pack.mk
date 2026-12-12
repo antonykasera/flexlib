@@ -30,7 +30,7 @@ pack-check: pack $(CMSIS_TOOLBOX_DONE)
 	  $(PACK_ENV) cpackget init https://www.keil.com/pack/index.pidx
 	$(PACK_ENV) cbuild test/pack/flexlib.csolution.yml --packs --output $(CURDIR)/$(BUILD)/pack/out
 	@for a in $$(find $(BUILD)/pack/out -name 'libflexlib.a'); do \
-	  for s in fu_crc32 fm_sqrt_q15 fd_fir_q31 fnn_dense_s8; do \
+	  for s in fu_crc32 fm_sqrt_q15 fd_fir_q31 fnn_dense_s8 flexlib_pack_use_cxx; do \
 	    arm-none-eabi-nm --defined-only $$a | grep -qw $$s || \
 	      { echo "$$a has no $$s, which means a component's sources were not compiled"; exit 1; }; \
 	  done; echo "$$a holds a function from each library"; \
