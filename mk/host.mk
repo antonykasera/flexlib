@@ -86,7 +86,28 @@ EXH_FAST = $(call exh_bins,$(filter-out $(EXHAUSTIVE_SLOW),$(EXHAUSTIVE_ALL))) \
            $(EXH_BUILD)/round_gemmlowp/exhaustive_fnn_convert \
            $(EXH_BUILD)/fpu/exhaustive_float
 
-exhaustive: $(EXH_FAST)
+EXH_SHARD_1 = plain/exhaustive_float plain/exhaustive_fixed plain/exhaustive_sqrt \
+              plain/exhaustive_fd_vec
+EXH_SHARD_2 = fpu/exhaustive_float plain/exhaustive_fnn_quant plain/exhaustive_div \
+              plain/exhaustive_fd_window fft4096/exhaustive_fd_fft
+EXH_SHARD_3 = plain/exhaustive_atan plain/exhaustive_parse round_away/exhaustive_fnn_quant \
+              plain/exhaustive_fd_corr plain/exhaustive_fmt
+EXH_SHARD_4 = $(filter-out $(addprefix $(EXH_BUILD)/,$(EXH_SHARD_1) $(EXH_SHARD_2) \
+                $(EXH_SHARD_3)),$(EXH_FAST))
+ifeq ($(EXH_SHARD),)
+EXH_RUN = $(EXH_FAST)
+else ifeq ($(EXH_SHARD),4)
+EXH_RUN = $(EXH_SHARD_4)
+else ifneq ($(filter 1 2 3,$(EXH_SHARD)),)
+EXH_RUN = $(addprefix $(EXH_BUILD)/,$(EXH_SHARD_$(EXH_SHARD)))
+ifneq ($(filter-out $(EXH_FAST),$(EXH_RUN)),)
+$(error EXH_SHARD_$(EXH_SHARD) names $(filter-out $(EXH_FAST),$(EXH_RUN)), which is not an exhaustive check. Correct the name in mk/host.mk)
+endif
+else
+$(error EXH_SHARD is $(EXH_SHARD). Use 1, 2, 3 or 4)
+endif
+
+exhaustive: $(EXH_RUN)
 	@set -e; for b in $^; do echo "--- $$b"; ./$$b; done
 
 exhaustive-slow: $(call exh_bins,$(EXHAUSTIVE_SLOW))

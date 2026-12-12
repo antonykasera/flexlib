@@ -17,6 +17,7 @@ failing runner prints it.
 | `make` | host tests, cross builds, lint, asm-audit, cxx-check, contract-check (`make help` lists the targets) |
 | `make host-test [HOST_CC=clang]` | host tests with ASan and UBSan |
 | `make exhaustive` | all 2^32 inputs of the 32-bit functions where feasible (~14 min) |
+| `make exhaustive EXH_SHARD=1` | one of the four parts the CI jobs split those checks into (1 to 4) |
 | `make exhaustive-slow` | the same for text formatting and the float block conversions (~15 min) |
 | `make accuracy` | errors of flexlib and CMSIS-DSP, written to `docs/accuracy.md` (~3 min) |
 | `make accuracy-fpu` | the same errors with the FPU paths, written to `docs/accuracy-fpu.md` (~3 min) |
