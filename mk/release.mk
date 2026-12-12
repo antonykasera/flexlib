@@ -35,7 +35,7 @@ consumer: dist
 	tar xzf $(DIST) -C $(CONSUMER)/lib
 	ln -s $(CURDIR)/third_party/flex $(CONSUMER)/lib/flex
 	cp third_party/flex/template/Makefile third_party/flex/template/linker.ld \
-		test/consumer/main.c $(CONSUMER)/
+		test/consumer/main.c test/consumer/cxx.cpp $(CONSUMER)/
 	$(MAKE) -C $(CONSUMER) FLEXLIB_LIBS="dsp nn" FLEXLIB_REQUIRE=$(FLEXLIB_VERSION) \
 		EXTRA_CFLAGS=-Werror
 	$(MAKE) -s -C $(CONSUMER) FLEXLIB_LIBS=dsp FLEXLIB_REQUIRE=99.0.0 2>&1 | \
@@ -45,6 +45,7 @@ consumer: dist
 	cp -r $(CONSUMER)/lib/flexlib $(CONSUMER)/crlf && sed -i 's/$$/\r/' $(CONSUMER)/crlf/arch/fx_version.h
 	test "$$(printf 'include $(CONSUMER)/crlf/flexutils.mk\nall: ; @echo $$(FLEXLIB_VERSION)\n' | \
 		$(MAKE) -s --no-print-directory -f -)" = "$(FLEXLIB_VERSION)"
-	$(MAKE) -C $(CONSUMER) -f $(CURDIR)/test/consumer/host.mk HOST_CC=$(HOST_CC)
+	$(MAKE) -C $(CONSUMER) -f $(CURDIR)/test/consumer/host.mk HOST_CC=$(HOST_CC) \
+		HOST_CXX=$(HOST_CXX)
 
 .PHONY: deps dist consumer

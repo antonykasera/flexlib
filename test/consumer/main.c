@@ -28,6 +28,11 @@ static fm_q15 spec[8] __attribute__((aligned(4)));
 volatile int32_t bin1; /* Re X[1] of an impulse: its height */
 volatile fm_q15 conv1, lms_y, rs_y;
 volatile int8_t nn_y;
+volatile int32_t lp_y;
+
+#ifdef CONSUMER_CXX
+int32_t cxx_lowpass(void);
+#endif
 
 /* {1/2, -1/2} * {1/2}, one LMS sample from zero weights, and the first
  * output of an interpolation by 2 through {1/2, 1/2} */
@@ -85,6 +90,9 @@ int main(void) {
     transform();
     filters();
     requant();
+#ifdef CONSUMER_CXX
+    lp_y = cxx_lowpass();
+#endif
   }
 }
 #else
@@ -97,13 +105,22 @@ int main(void) {
   transform();
   filters();
   requant();
+#ifdef CONSUMER_CXX
+  lp_y = cxx_lowpass();
+#endif
   printf("flexlib %s: sin(0.5) %.7f, crc32 %08x, rms %d, fft %d, conv %d, "
-         "lms %d, resample %d, requant %d\n",
+         "lms %d, resample %d, requant %d",
          FLEXLIB_VERSION, (double)y, (unsigned)crc, rms, (int)bin1, conv1,
          lms_y, rs_y, nn_y);
+  int lp_ok = 1;
+#ifdef CONSUMER_CXX
+  printf(", lowpass %.4f", (double)lp_y / 2147483648.0);
+  lp_ok = lp_y > (1 << 30) - (1 << 20) && lp_y < (1 << 30) + (1 << 20);
+#endif
+  printf("\n");
   return y == 0x1.eaee88p-2f && crc == 0xCBF43926U && rms == 16384 &&
                  bin1 == 16384 && conv1 == -8192 && lms_y == 0 &&
-                 rs_y == 8192 && nn_y == 2
+                 rs_y == 8192 && nn_y == 2 && lp_ok
              ? 0
              : 1;
 }

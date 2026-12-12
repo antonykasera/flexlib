@@ -13,6 +13,11 @@ cmake-check: dist
 		$(CMAKE_CHECK)/host/flexlib/CMakeFiles/flexlib_utils.dir/flags.make
 	cmake --build $(CMAKE_CHECK)/host
 	$(CMAKE_CHECK)/host/app
+	cmake -S test/cmake-cxx -B $(CMAKE_CHECK)/cxx $(CMAKE_LIB) \
+		-DCMAKE_C_COMPILER=$(HOST_CC) -DCMAKE_CXX_COMPILER=$(HOST_CXX) \
+		-DCMAKE_C_FLAGS="$(CMAKE_WARN) -O2" -DCMAKE_CXX_FLAGS="$(CMAKE_WARN) -O2" > /dev/null
+	cmake --build $(CMAKE_CHECK)/cxx
+	$(CMAKE_CHECK)/cxx/app
 	cmake -S test/cmake -B $(CMAKE_CHECK)/m3 $(CMAKE_LIB) \
 		-DCMAKE_SYSTEM_NAME=Generic -DCMAKE_C_COMPILER=$(ARM_CC) \
 		-DCMAKE_TRY_COMPILE_TARGET_TYPE=STATIC_LIBRARY \
@@ -25,6 +30,6 @@ cmake-check: dist
 	cmake -S test/cmake -B $(CMAKE_CHECK)/bad $(CMAKE_LIB) \
 		-DFLEXLIB_REQUIRE=v1.0 2>&1 | tr -s ' \n' ' ' | \
 		grep -q "FLEXLIB_REQUIRE v1.0 is not a version"
-	@echo "cmake-check: host and Cortex-M3 builds ok"
+	@echo "cmake-check: host C, host C++ and Cortex-M3 builds ok"
 
 .PHONY: cmake-check
