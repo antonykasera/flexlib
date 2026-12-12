@@ -29,7 +29,7 @@ signal or converting a TFLite model.
 | Component | Version |
 |---|---|
 | C compiler | C11 (GCC 10 or later on Arm). Tested with arm-none-eabi-gcc 10, 13, 14 and 16, host gcc and clang |
-| C++ compiler (optional) | C++11 or later to include the headers. Tested with arm-none-eabi-g++ 13 and 16, host g++ |
+| C++ compiler (optional) | C++11 or later to include the headers, C++17 for the classes in `cxx/include`. Tested with arm-none-eabi-g++ 10, 13, 14 and 16, host g++ and clang++ |
 | CMake (optional) | 3.16 or later |
 | Python (flexnn converter) | 3.10 or later |
 | [flex](https://github.com/antonykasera/STM32F1-HAL) (optional) | 1.1.2 or later |

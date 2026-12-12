@@ -159,6 +159,21 @@ Set [build options](configuration.md) as defines in the project, under
 `build-scope: include` on the components, or their sources stay out of the
 library.
 
+## C++ classes
+
+The C++ classes are headers in `cxx/include`, for C++17 or later. Each build
+system adds them with one setting:
+
+| Build | Setting |
+|---|---|
+| Make | `FLEXLIB_LIBS += cxx`, and `$(FLEXLIB_CFLAGS)` in the C++ flags as well |
+| CMake | link `flexlib::cxx`, which brings flexdsp, flexmath and flexutils and asks for C++17 |
+| PlatformIO | none needed with GCC 14. GCC 10 compiles C++ as C++14 and needs `-std=gnu++17` in its C++ flags |
+| Zephyr | `CONFIG_CPP=y` and `CONFIG_STD_CPP17=y`. `CONFIG_FLEXLIB_CXX` then defaults to on |
+| CMSIS-Pack | the `AntonyKasera::Utility:flexlib:cxx` component, with C++17 set in the project |
+
+[Using flexlib from C++](../guide/cxx.md) shows them in use.
+
 ## Unused functions
 
 `FLEXLIB_SRCS` lists all source files of the libraries you name. To keep the

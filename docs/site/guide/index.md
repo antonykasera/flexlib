@@ -12,6 +12,7 @@
 | [Audio features](audio-features.md) | MFCC frames for a keyword spotter |
 | [Neural networks](neural-networks.md) | converting a TFLite model to C and running it |
 | [Firmware utilities](utilities.md) | rings, packet framing, CRCs, text, buttons, random numbers and byte order |
+| [Using flexlib from C++](cxx.md) | classes that hold their state and buffers, with the C API underneath |
 
 ```{toctree}
 :hidden:
@@ -26,4 +27,5 @@ correlation
 audio-features
 neural-networks
 utilities
+cxx
 ```

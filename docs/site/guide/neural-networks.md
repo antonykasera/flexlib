@@ -100,6 +100,24 @@ back into probabilities.
 
 The arena must be 4-byte aligned, which the `uint32_t` array guarantees.
 
+## C++ classes
+
+With `--cxx`, the converter also writes `mlp.hpp`. Its class, `Mlp`, holds
+the arena, and the model's lengths, scales and zero points are constants of
+the class:
+
+```cpp
+static Mlp model;
+std::array<int8_t, Mlp::in_len> in;
+std::array<int8_t, Mlp::out_len> out;
+model.run(in, out);
+```
+
+With `--stream` as well, `MlpStream` holds the history, and its `step()`
+returns true when a column completes a window. `--namespace app::models`
+puts both classes in a namespace. [Using flexlib from C++](cxx.md) covers the
+rest of the C++ classes.
+
 ## Choosing a rounding mode
 
 Int8 inference rounds each layer's sums back to int8, and the common
