@@ -15,6 +15,10 @@ if(CONFIG_FLEXLIB)
     endif()
   endforeach()
 
+  if(CONFIG_FLEXLIB_CXX)
+    zephyr_include_directories(${FLEXLIB_DIR}/cxx/include)
+  endif()
+
   zephyr_compile_definitions_ifndef(CONFIG_FLEXLIB_ASSERT FX_DISABLE_ASSERT)
   zephyr_compile_definitions_ifdef(CONFIG_FLEXLIB_CRC_SMALL FU_CRC_SMALL)
   zephyr_compile_definitions_ifdef(CONFIG_FLEXLIB_MATH_LUT_IN_RAM FM_LUT_IN_RAM)

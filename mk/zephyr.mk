@@ -17,7 +17,7 @@ ZEPHYR_BOARDS   = qemu_cortex_m3:lm3s6965evb:cortex-m3 \
                   mps2/an521/cpu0:mps2-an521:cortex-m33 \
                   mps3/corstone300/an547:mps3-an547:cortex-m55
 ZEPHYR_EXPECT   = flexlib $(FLEXLIB_VERSION): sin(0.5) 0.4794255, crc32 cbf43926, rms 16384, \
-fft 16384, conv -8192, lms 0, resample 8192, requant 2
+fft 16384, conv -8192, lms 0, resample 8192, requant 2, lowpass 0.5000
 
 $(ZEPHYR_WS_DONE):
 	uv venv -q --allow-existing $(ZEPHYR_VENV)

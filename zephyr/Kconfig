@@ -74,4 +74,15 @@ config FLEXLIB_ROUND_TFLITE
 
 endchoice
 
+config FLEXLIB_CXX
+	bool "C++ classes"
+	default y
+	depends on CPP && STD_CPP_VERSION >= 201703
+	depends on FLEXLIB_DSP
+	select REQUIRES_FULL_LIBCPP
+	help
+	  The header-only C++ classes in cxx/include, for C++17 or later.
+	  They include <array> and <type_traits>, which need a full C++
+	  standard library.
+
 endif
