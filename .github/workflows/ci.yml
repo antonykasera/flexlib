@@ -22,10 +22,6 @@ jobs:
       - name: Host tests (ASan + UBSan)
         run: make host-test HOST_CC=${{ matrix.cc }}
 
-      - name: Exhaustive checks (all 32-bit inputs)
-        if: matrix.cc == 'gcc'
-        run: make exhaustive
-
   nn-check:
     runs-on: ubuntu-24.04
     steps:

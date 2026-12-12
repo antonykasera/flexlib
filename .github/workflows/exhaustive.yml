@@ -1,0 +1,56 @@
+name: Exhaustive
+
+# A tag push runs all four shards, because GitHub does not apply path filters to
+# tag pushes. The weekly run catches a change of compiler on the runner.
+on:
+  push:
+    paths:
+      - 'arch/**'
+      - 'utils/include/**'
+      - 'utils/src/**'
+      - 'math/include/**'
+      - 'math/src/**'
+      - 'dsp/include/**'
+      - 'dsp/src/**'
+      - 'nn/include/**'
+      - 'nn/src/**'
+      - 'test/exhaustive/**'
+      - 'flex*.mk'
+      - 'Makefile'
+      - 'mk/host.mk'
+      - '.github/workflows/exhaustive.yml'
+  pull_request:
+    paths:
+      - 'arch/**'
+      - 'utils/include/**'
+      - 'utils/src/**'
+      - 'math/include/**'
+      - 'math/src/**'
+      - 'dsp/include/**'
+      - 'dsp/src/**'
+      - 'nn/include/**'
+      - 'nn/src/**'
+      - 'test/exhaustive/**'
+      - 'flex*.mk'
+      - 'Makefile'
+      - 'mk/host.mk'
+      - '.github/workflows/exhaustive.yml'
+  schedule:
+    - cron: '0 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exhaustive:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Exhaustive checks (all 32-bit inputs), shard ${{ matrix.shard }} of 4
+        run: make exhaustive EXH_SHARD=${{ matrix.shard }}
