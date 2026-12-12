@@ -15,7 +15,7 @@
   "export": {
     "include": [
       "arch", "utils/include", "utils/src", "math/include", "math/src",
-      "dsp/include", "dsp/src", "nn/include", "nn/src", "nn/tools",
+      "dsp/include", "dsp/src", "nn/include", "nn/src", "nn/tools", "cxx/include",
       "README.md", "CHANGELOG.md", "LICENSE", "NOTICE", "library.json",
       "docs/README.md", "docs/accuracy.md", "docs/accuracy-fpu.md", "docs/testing.md",
       "docs/results",
@@ -37,7 +37,8 @@
       "-I utils/include",
       "-I math/include",
       "-I dsp/include",
-      "-I nn/include"
+      "-I nn/include",
+      "-I cxx/include"
     ]
   }
 }
