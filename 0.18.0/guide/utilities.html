@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Firmware utilities | flexlib</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=fd345fa6" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../_static/documentation_options.js?v=f0c74d41"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=529101c1"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'guide/utilities';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://antonykasera.github.io/flexlib/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.18.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Using flexlib from C++" href="cxx.html" />
+    <link rel="prev" title="Neural networks" href="neural-networks.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.18.0" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">flexlib</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../quickref/index.html">
+    Quick reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../perf/index.html">
+    Performance and accuracy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../design/index.html">
+    Design notes
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/antonykasera/flexlib" title="Repository" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">Repository</span></a>
+        </li>
+</ul></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../quickref/index.html">
+    Quick reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../perf/index.html">
+    Performance and accuracy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../design/index.html">
+    Design notes
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/antonykasera/flexlib" title="Repository" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">Repository</span></a>
+        </li>
+</ul></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="fixed-point.html">Fixed-point numbers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="accuracy.html">Accuracy and rounding</a></li>
+<li class="toctree-l1"><a class="reference internal" href="state.html">State, buffers and aliasing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="math-functions.html">Math functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="filtering.html">Filtering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="spectral.html">Spectral analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="correlation.html">Correlation, adaptive filters and resampling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio-features.html">Audio features</a></li>
+<li class="toctree-l1"><a class="reference internal" href="neural-networks.html">Neural networks</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Firmware utilities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cxx.html">Using flexlib from C++</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none"></div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="firmware-utilities">
+<h1>Firmware utilities<a class="headerlink" href="#firmware-utilities" title="Link to this heading">#</a></h1>
+<p>A board that sends readings to a PC over a UART also has to listen. Commands
+arrive by DMA while the main loop is busy, and each one has to be fished out
+of the byte stream and checked before the board acts on it.</p>
+<p>A ring from <code class="docutils literal notranslate"><span class="pre">fu_ring.h</span></code> takes the bytes from the DMA. <code class="docutils literal notranslate"><span class="pre">fu_cobs.h</span></code> finds
+where each packet ends, and <code class="docutils literal notranslate"><span class="pre">fu_crc.h</span></code> checks its contents.</p>
+<section id="receiving-bytes">
+<h2>Receiving bytes<a class="headerlink" href="#receiving-bytes" title="Link to this heading">#</a></h2>
+<p>A circular DMA writes incoming bytes into its own buffer and keeps going. The
+main loop reads them later, at its own pace.</p>
+<p>A ring buffer from <code class="docutils literal notranslate"><span class="pre">fu_ring.h</span></code> connects the two. One side moves new bytes into
+the ring, and the other reads them out. This example sets up the DMA's state
+by hand, with 5 bytes written into a 16-byte buffer:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"fu_ring.h"</span>
+
+<span class="k">static</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">mem</span><span class="p">[</span><span class="mi">64</span><span class="p">];</span>
+<span class="k">static</span><span class="w"> </span><span class="n">FU_Ring</span><span class="w"> </span><span class="n">rx</span><span class="p">;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">fu_ring_init</span><span class="p">(</span><span class="o">&amp;</span><span class="n">rx</span><span class="p">,</span><span class="w"> </span><span class="n">mem</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="w"> </span><span class="n">mem</span><span class="p">);</span>
+
+<span class="w">  </span><span class="cm">/* the DMA wrote 5 bytes; its counter reads 11 */</span>
+<span class="w">  </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">dma</span><span class="p">[</span><span class="mi">16</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"hello"</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">size_t</span><span class="w"> </span><span class="n">pos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0U</span><span class="p">;</span>
+<span class="w">  </span><span class="n">fu_ring_from_dma</span><span class="p">(</span><span class="o">&amp;</span><span class="n">rx</span><span class="p">,</span><span class="w"> </span><span class="n">dma</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="w"> </span><span class="n">dma</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">pos</span><span class="p">,</span><span class="w"> </span><span class="mi">11U</span><span class="p">);</span>
+
+<span class="w">  </span><span class="cm">/* main loop */</span>
+<span class="w">  </span><span class="kt">char</span><span class="w"> </span><span class="n">line</span><span class="p">[</span><span class="mi">16</span><span class="p">];</span>
+<span class="w">  </span><span class="kt">size_t</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fu_ring_read</span><span class="p">(</span><span class="o">&amp;</span><span class="n">rx</span><span class="p">,</span><span class="w"> </span><span class="n">line</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="w"> </span><span class="n">line</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1U</span><span class="p">);</span>
+<span class="w">  </span><span class="n">line</span><span class="p">[</span><span class="n">n</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sc">'\0'</span><span class="p">;</span>
+
+<span class="w">  </span><span class="n">printf</span><span class="p">(</span><span class="s">"%s %u %u</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">line</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">unsigned</span><span class="p">)</span><span class="n">pos</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">unsigned</span><span class="p">)</span><span class="n">fu_ring_used</span><span class="p">(</span><span class="o">&amp;</span><span class="n">rx</span><span class="p">));</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">5U</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>It prints:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>hello 5 0
+</pre></div>
+</div>
+<p>The count register of an STM32 DMA channel counts down. It reads 11 here,
+which means 16 - 11 = 5 bytes have arrived. <a class="reference internal" href="../api/utils/fu_ring.html#c.fu_ring_from_dma" title="fu_ring_from_dma"><code class="xref c c-func fl-fn docutils literal notranslate"><span class="pre">fu_ring_from_dma()</span></code></a> copies
+them into the ring and moves <code class="docutils literal notranslate"><span class="pre">pos</span></code> to 5, where the next call starts.</p>
+<p>The main loop then takes <code class="docutils literal notranslate"><span class="pre">hello</span></code> out with <a class="reference internal" href="../api/utils/fu_ring.html#c.fu_ring_read" title="fu_ring_read"><code class="xref c c-func fl-fn docutils literal notranslate"><span class="pre">fu_ring_read()</span></code></a>, and the
+ring is empty again.</p>
+<p>The ring connects one producer and one consumer on the same core, and either
+side may be an interrupt handler. Its size must be a power of two. Call
+<a class="reference internal" href="../api/utils/fu_ring.html#c.fu_ring_from_dma" title="fu_ring_from_dma"><code class="xref c c-func fl-fn docutils literal notranslate"><span class="pre">fu_ring_from_dma()</span></code></a> often enough that the DMA cannot lap <code class="docutils literal notranslate"><span class="pre">pos</span></code>. A lap
+goes unnoticed, and the bytes it overwrote are lost.</p>
+</section>
+<section id="framing-packets">
+<h2>Framing packets<a class="headerlink" href="#framing-packets" title="Link to this heading">#</a></h2>
+<p>A UART carries bytes with no packet boundaries. COBS encoding removes the
+zero bytes from a packet, which leaves the value 0 free to mark where a packet
+ends.</p>
+<p>The example encodes three bytes, then decodes them one byte at a time, in the
+order a receiver would see them:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"fu_cobs.h"</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">msg</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mh">0x11</span><span class="p">,</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="mh">0x22</span><span class="p">};</span>
+<span class="w">  </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">wire</span><span class="p">[</span><span class="n">FU_COBS_MAX</span><span class="p">(</span><span class="k">sizeof</span><span class="w"> </span><span class="n">msg</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1U</span><span class="p">];</span>
+<span class="w">  </span><span class="kt">size_t</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fu_cobs_encode</span><span class="p">(</span><span class="n">wire</span><span class="p">,</span><span class="w"> </span><span class="n">msg</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="w"> </span><span class="n">msg</span><span class="p">);</span>
+<span class="w">  </span><span class="n">wire</span><span class="p">[</span><span class="n">n</span><span class="o">++</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x00</span><span class="p">;</span><span class="w"> </span><span class="cm">/* end of frame */</span>
+
+<span class="w">  </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">buf</span><span class="p">[</span><span class="mi">32</span><span class="p">];</span>
+<span class="w">  </span><span class="n">FU_CobsRx</span><span class="w"> </span><span class="n">rx</span><span class="p">;</span>
+<span class="w">  </span><span class="n">fu_cobs_rx_init</span><span class="p">(</span><span class="o">&amp;</span><span class="n">rx</span><span class="p">,</span><span class="w"> </span><span class="n">buf</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="w"> </span><span class="n">buf</span><span class="p">);</span>
+<span class="w">  </span><span class="kt">size_t</span><span class="w"> </span><span class="n">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0U</span><span class="p">;</span>
+<span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">size_t</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0U</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* byte by byte */</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">fu_cobs_rx_byte</span><span class="p">(</span><span class="o">&amp;</span><span class="n">rx</span><span class="p">,</span><span class="w"> </span><span class="n">wire</span><span class="p">[</span><span class="n">i</span><span class="p">],</span><span class="w"> </span><span class="o">&amp;</span><span class="n">len</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="n">printf</span><span class="p">(</span><span class="s">"%u bytes: %02X %02X %02X</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">unsigned</span><span class="p">)</span><span class="n">len</span><span class="p">,</span><span class="w"> </span><span class="n">buf</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="n">buf</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
+<span class="w">             </span><span class="n">buf</span><span class="p">[</span><span class="mi">2</span><span class="p">]);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">len</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">3U</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">buf</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mh">0x00U</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>It prints:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>3 bytes: 11 00 22
+</pre></div>
+</div>
+<p><a class="reference internal" href="../api/utils/fu_cobs.html#c.fu_cobs_encode" title="fu_cobs_encode"><code class="xref c c-func fl-fn docutils literal notranslate"><span class="pre">fu_cobs_encode()</span></code></a> turns <code class="docutils literal notranslate"><span class="pre">11</span> <span class="pre">00</span> <span class="pre">22</span></code> into <code class="docutils literal notranslate"><span class="pre">02</span> <span class="pre">11</span> <span class="pre">02</span> <span class="pre">22</span></code>. Each code byte
+gives the distance to the next zero of the original packet. The example then
+appends a 0 to close the frame.</p>
+<p>The receiver calls <a class="reference internal" href="../api/utils/fu_cobs.html#c.fu_cobs_rx_byte" title="fu_cobs_rx_byte"><code class="xref c c-func fl-fn docutils literal notranslate"><span class="pre">fu_cobs_rx_byte()</span></code></a> once per byte. At the 0 it
+returns true, with the packet in <code class="docutils literal notranslate"><span class="pre">buf</span></code> and its length in <code class="docutils literal notranslate"><span class="pre">len</span></code>.</p>
+<p>The encoding grows a packet by one byte per 254 bytes of data, plus one.
+<code class="fl-macro docutils literal notranslate"><span class="pre">FU_COBS_MAX(n)</span></code> gives the largest encoded size of n bytes.</p>
+</section>
+<section id="checking-packets">
+<h2>Checking packets<a class="headerlink" href="#checking-packets" title="Link to this heading">#</a></h2>
+<p>A CRC catches bytes that changed on the way. <code class="docutils literal notranslate"><span class="pre">fu_crc.h</span></code> has CRC-8 in the SMBus
+and Maxim variants, CRC-16 in the CCITT and Modbus variants, and the CRC-32
+of zlib.</p>
+<p>The example seals a Modbus RTU request and checks it. It then computes a
+CRC-32 over a message that arrives in two parts:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"fu_crc.h"</span>
+
+<span class="cm">/* Modbus RTU sends the CRC low byte first. */</span>
+<span class="k">static</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="nf">modbus_seal</span><span class="p">(</span><span class="kt">uint8_t</span><span class="w"> </span><span class="o">*</span><span class="n">f</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">crc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fu_crc16_modbus</span><span class="p">(</span><span class="n">FU_CRC16_MODBUS_INIT</span><span class="p">,</span><span class="w"> </span><span class="n">f</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">);</span>
+<span class="w">  </span><span class="n">f</span><span class="p">[</span><span class="n">n</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">uint8_t</span><span class="p">)</span><span class="n">crc</span><span class="p">;</span>
+<span class="w">  </span><span class="n">f</span><span class="p">[</span><span class="n">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1U</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">uint8_t</span><span class="p">)(</span><span class="n">crc</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="mi">8</span><span class="p">);</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">2U</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">f</span><span class="p">[</span><span class="mi">8</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mh">0x01</span><span class="p">,</span><span class="w"> </span><span class="mh">0x03</span><span class="p">,</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="mh">0x0A</span><span class="p">};</span>
+<span class="w">  </span><span class="kt">size_t</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">modbus_seal</span><span class="p">(</span><span class="n">f</span><span class="p">,</span><span class="w"> </span><span class="mi">6U</span><span class="p">);</span>
+<span class="w">  </span><span class="cm">/* frame plus CRC gives 0 */</span>
+<span class="w">  </span><span class="kt">int</span><span class="w"> </span><span class="n">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fu_crc16_modbus</span><span class="p">(</span><span class="n">FU_CRC16_MODBUS_INIT</span><span class="p">,</span><span class="w"> </span><span class="n">f</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0U</span><span class="p">;</span>
+
+<span class="w">  </span><span class="cm">/* CRC-32 in two parts */</span>
+<span class="w">  </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fu_crc32</span><span class="p">(</span><span class="n">FU_CRC32_INIT</span><span class="p">,</span><span class="w"> </span><span class="s">"12345"</span><span class="p">,</span><span class="w"> </span><span class="mi">5U</span><span class="p">);</span>
+<span class="w">  </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fu_crc32</span><span class="p">(</span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="s">"6789"</span><span class="p">,</span><span class="w"> </span><span class="mi">4U</span><span class="p">);</span>
+
+<span class="w">  </span><span class="n">printf</span><span class="p">(</span><span class="s">"%02X %02X %d %08lX</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">f</span><span class="p">[</span><span class="mi">6</span><span class="p">],</span><span class="w"> </span><span class="n">f</span><span class="p">[</span><span class="mi">7</span><span class="p">],</span><span class="w"> </span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="p">)</span><span class="n">c</span><span class="p">);</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">ok</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mh">0xCBF43926U</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>It prints:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>C5 CD 1 CBF43926
+</pre></div>
+</div>
+<p>The Modbus CRC of <code class="docutils literal notranslate"><span class="pre">01</span> <span class="pre">03</span> <span class="pre">00</span> <span class="pre">00</span> <span class="pre">00</span> <span class="pre">0A</span></code> is 0xCDC5. Modbus sends it low byte
+first, as <code class="docutils literal notranslate"><span class="pre">C5</span> <span class="pre">CD</span></code>. A receiver runs the same CRC over the frame with its CRC
+attached, and an intact frame gives 0.</p>
+<p>The first argument of each function is the running CRC. Start with the
+matching <code class="fl-macro docutils literal notranslate"><span class="pre">_INIT</span></code> value, then pass each result into the next call. The two
+parts <code class="fl-num docutils literal notranslate"><span class="pre">12345</span></code> and <code class="fl-num docutils literal notranslate"><span class="pre">6789</span></code> give <code class="fl-macro docutils literal notranslate"><span class="pre">CBF43926</span></code>, the published check value of CRC-32
+for <code class="fl-num docutils literal notranslate"><span class="pre">123456789</span></code>.</p>
+<p><code class="fl-macro docutils literal notranslate"><span class="pre">FU_CRC_SMALL</span></code> replaces the 256-entry tables with 16-entry ones. That saves
+flash and costs cycles per byte. <a class="reference internal" href="../getting-started/configuration.html"><span class="std std-doc">Configuration</span></a>
+lists the build options.</p>
+</section>
+<section id="text-in-and-out">
+<h2>Text in and out<a class="headerlink" href="#text-in-and-out" title="Link to this heading">#</a></h2>
+<p>Readings often leave the board as text. <a class="reference internal" href="../api/utils/fu_fmt.html#c.fu_snprintf" title="fu_snprintf"><code class="xref c c-func fl-fn docutils literal notranslate"><span class="pre">fu_snprintf()</span></code></a> handles the
+conversions firmware uses, plus <code class="docutils literal notranslate"><span class="pre">%q</span></code> for Q16.16 values, without the C
+library's <code class="docutils literal notranslate"><span class="pre">printf</span></code>. This line formats a temperature, an id and a count:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"fu_fmt.h"</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">temp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1546650</span><span class="p">;</span><span class="w"> </span><span class="cm">/* 23.6 in Q16.16 */</span>
+<span class="w">  </span><span class="kt">char</span><span class="w"> </span><span class="n">line</span><span class="p">[</span><span class="mi">48</span><span class="p">];</span>
+<span class="w">  </span><span class="kt">size_t</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fu_snprintf</span><span class="p">(</span><span class="n">line</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="w"> </span><span class="n">line</span><span class="p">,</span><span class="w"> </span><span class="s">"t=%.1q C id=%08X n=%u"</span><span class="p">,</span><span class="w"> </span><span class="n">temp</span><span class="p">,</span>
+<span class="w">                         </span><span class="mh">0xBEEFU</span><span class="p">,</span><span class="w"> </span><span class="mi">42U</span><span class="p">);</span>
+
+<span class="w">  </span><span class="kt">char</span><span class="w"> </span><span class="n">q</span><span class="p">[</span><span class="n">FU_FMT_Q16_SIZE</span><span class="p">];</span>
+<span class="w">  </span><span class="n">fu_fmt_q16</span><span class="p">(</span><span class="n">q</span><span class="p">,</span><span class="w"> </span><span class="n">temp</span><span class="p">,</span><span class="w"> </span><span class="mi">4U</span><span class="p">);</span><span class="w"> </span><span class="cm">/* "23.6000" */</span>
+
+<span class="w">  </span><span class="n">puts</span><span class="p">(</span><span class="n">line</span><span class="p">);</span>
+<span class="w">  </span><span class="n">puts</span><span class="p">(</span><span class="n">q</span><span class="p">);</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">25U</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>It prints:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>t=23.6 C id=0000BEEF n=42
+23.6000
+</pre></div>
+</div>
+<p>The temperature 1546650 in Q16.16 stands for 23.600006… <code class="docutils literal notranslate"><span class="pre">%.1q</span></code> prints it
+with one decimal. <a class="reference internal" href="../api/utils/fu_fmt.html#c.fu_fmt_q16" title="fu_fmt_q16"><code class="xref c c-func fl-fn docutils literal notranslate"><span class="pre">fu_fmt_q16()</span></code></a> writes the same value with four
+decimals into a buffer of <code class="fl-macro docutils literal notranslate"><span class="pre">FU_FMT_Q16_SIZE</span></code> bytes.</p>
+<p>A conversion that <a class="reference internal" href="../api/utils/fu_fmt.html#c.fu_snprintf" title="fu_snprintf"><code class="xref c c-func fl-fn docutils literal notranslate"><span class="pre">fu_snprintf()</span></code></a> does not support fails its argument
+check.</p>
+<p>Commands from the PC arrive as text as well. The functions in <code class="docutils literal notranslate"><span class="pre">fu_parse.h</span></code>
+read a number from a string of known length. They need no NUL and skip no
+spaces. This example parses a value followed by its unit, then a number too
+large for its type:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string.h&gt;</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"fu_parse.h"</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">cmd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"12.5V"</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">v</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">size_t</span><span class="w"> </span><span class="n">used</span><span class="p">;</span>
+<span class="w">  </span><span class="cm">/* "V" is left over */</span>
+<span class="w">  </span><span class="n">FU_ParseStatus</span><span class="w"> </span><span class="n">st</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fu_parse_q16</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span><span class="w"> </span><span class="n">strlen</span><span class="p">(</span><span class="n">cmd</span><span class="p">),</span><span class="w"> </span><span class="o">&amp;</span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">used</span><span class="p">);</span>
+
+<span class="w">  </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">big</span><span class="p">;</span>
+<span class="w">  </span><span class="cm">/* too large */</span>
+<span class="w">  </span><span class="n">FU_ParseStatus</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fu_parse_u32</span><span class="p">(</span><span class="s">"4294967296"</span><span class="p">,</span><span class="w"> </span><span class="mi">10U</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">big</span><span class="p">,</span><span class="w"> </span><span class="nb">NULL</span><span class="p">);</span>
+
+<span class="w">  </span><span class="n">printf</span><span class="p">(</span><span class="s">"%d %ld %u %d %lu</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">st</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">long</span><span class="p">)</span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">unsigned</span><span class="p">)</span><span class="n">used</span><span class="p">,</span><span class="w"> </span><span class="n">r</span><span class="p">,</span>
+<span class="w">         </span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="p">)</span><span class="n">big</span><span class="p">);</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">st</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">FU_PARSE_OK</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">819200</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">used</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">4U</span><span class="w"> </span><span class="o">&amp;&amp;</span>
+<span class="w">                 </span><span class="n">r</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">FU_PARSE_RANGE</span>
+<span class="w">             </span><span class="o">?</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">             </span><span class="o">:</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>It prints:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>0 819200 4 2 4294967295
+</pre></div>
+</div>
+<p>When <code class="docutils literal notranslate"><span class="pre">used</span></code> is given, the number may be a prefix of the text. <code class="docutils literal notranslate"><span class="pre">12.5V</span></code> gives
+12.5 in Q16.16, which is 819200, and <code class="docutils literal notranslate"><span class="pre">used</span></code> reports the 4 characters it took.
+The <code class="fl-macro docutils literal notranslate"><span class="pre">V</span></code> is left for the caller.</p>
+<p>When <code class="docutils literal notranslate"><span class="pre">used</span></code> is <code class="fl-kw docutils literal notranslate"><span class="pre">NULL</span></code>, the whole string must be the number. <code class="fl-num docutils literal notranslate"><span class="pre">4294967296</span></code> is
+one more than a <code class="fl-type docutils literal notranslate"><span class="pre">uint32_t</span></code> holds. The status is <code class="fl-macro docutils literal notranslate"><span class="pre">FU_PARSE_RANGE</span></code>, printed as
+2, and the result saturates to 4294967295.</p>
+</section>
+<section id="buttons-and-switches">
+<h2>Buttons and switches<a class="headerlink" href="#buttons-and-switches" title="Link to this heading">#</a></h2>
+<p>A mechanical switch bounces for a few milliseconds when it moves.
+<a class="reference internal" href="../api/utils/fu_debounce.html#c.fu_debounce32" title="fu_debounce32"><code class="xref c c-func fl-fn docutils literal notranslate"><span class="pre">fu_debounce32()</span></code></a> debounces 32 inputs at once, one per bit, from one
+sample per tick. A bit changes state after 4 samples in a row disagree with
+it. In this example, key 0 bounces once before it settles:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"fu_debounce.h"</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">FU_Debounce32</span><span class="w"> </span><span class="n">keys</span><span class="p">;</span>
+<span class="w">  </span><span class="n">fu_debounce32_init</span><span class="p">(</span><span class="o">&amp;</span><span class="n">keys</span><span class="p">,</span><span class="w"> </span><span class="mi">0U</span><span class="p">);</span>
+
+<span class="w">  </span><span class="cm">/* key 0 bounces, then stays down */</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">raw</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">1U</span><span class="p">,</span><span class="w"> </span><span class="mi">0U</span><span class="p">,</span><span class="w"> </span><span class="mi">1U</span><span class="p">,</span><span class="w"> </span><span class="mi">1U</span><span class="p">,</span><span class="w"> </span><span class="mi">1U</span><span class="p">,</span><span class="w"> </span><span class="mi">1U</span><span class="p">,</span><span class="w"> </span><span class="mi">1U</span><span class="p">};</span>
+<span class="w">  </span><span class="kt">unsigned</span><span class="w"> </span><span class="n">at</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0U</span><span class="p">;</span>
+<span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0U</span><span class="p">;</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="k">sizeof</span><span class="w"> </span><span class="n">raw</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="k">sizeof</span><span class="w"> </span><span class="n">raw</span><span class="p">[</span><span class="mi">0</span><span class="p">];</span><span class="w"> </span><span class="n">t</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">changed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fu_debounce32</span><span class="p">(</span><span class="o">&amp;</span><span class="n">keys</span><span class="p">,</span><span class="w"> </span><span class="n">raw</span><span class="p">[</span><span class="n">t</span><span class="p">]);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">((</span><span class="n">changed</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">keys</span><span class="p">.</span><span class="n">state</span><span class="p">)</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0U</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="n">at</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">t</span><span class="p">;</span><span class="w"> </span><span class="cm">/* pressed */</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="n">printf</span><span class="p">(</span><span class="s">"pressed at tick %u</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">at</span><span class="p">);</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">at</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">5U</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>It prints:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>pressed at tick 5
+</pre></div>
+</div>
+<p>Key 0 bounces at tick 1. The four steady samples from tick 2 to tick 5 then
+change its state, and the press shows up at tick 5.</p>
+<p><a class="reference internal" href="../api/utils/fu_debounce.html#c.fu_debounce32" title="fu_debounce32"><code class="xref c c-func fl-fn docutils literal notranslate"><span class="pre">fu_debounce32()</span></code></a> returns the bits that changed in that call. Masked
+with <code class="docutils literal notranslate"><span class="pre">keys.state</span></code>, they give the keys that went down. A single input with its
+own sample count uses <a class="reference internal" href="../api/utils/fu_debounce.html#c.fu_debounce" title="fu_debounce"><code class="xref c c-func fl-fn docutils literal notranslate"><span class="pre">fu_debounce()</span></code></a> instead.</p>
+</section>
+<section id="random-numbers">
+<h2>Random numbers<a class="headerlink" href="#random-numbers" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">fu_rand.h</span></code> has two small generators, xorshift32 and xoshiro128**. Neither
+is suitable for cryptography. This example rolls a die from one stream and
+starts a second stream that does not overlap the first:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"fu_rand.h"</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">FU_Xoshiro128</span><span class="w"> </span><span class="n">a</span><span class="p">;</span>
+<span class="w">  </span><span class="n">fu_xoshiro128_seed</span><span class="p">(</span><span class="o">&amp;</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="mi">42U</span><span class="p">);</span>
+<span class="w">  </span><span class="n">FU_Xoshiro128</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="p">;</span>
+<span class="w">  </span><span class="n">fu_xoshiro128_jump</span><span class="p">(</span><span class="o">&amp;</span><span class="n">b</span><span class="p">);</span><span class="w"> </span><span class="cm">/* second stream */</span>
+
+<span class="w">  </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">die</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fu_xoshiro128_below</span><span class="p">(</span><span class="o">&amp;</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="mi">6U</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1U</span><span class="p">;</span><span class="w"> </span><span class="cm">/* 1 to 6 */</span>
+<span class="w">  </span><span class="n">printf</span><span class="p">(</span><span class="s">"%lu %08lX</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="p">)</span><span class="n">die</span><span class="p">,</span>
+<span class="w">         </span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="p">)</span><span class="n">fu_xoshiro128ss</span><span class="p">(</span><span class="o">&amp;</span><span class="n">b</span><span class="p">));</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">die</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">1U</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">die</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">6U</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>It prints:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>3 9204100A
+</pre></div>
+</div>
+<p><a class="reference internal" href="../api/utils/fu_rand.html#c.fu_xoshiro128_seed" title="fu_xoshiro128_seed"><code class="xref c c-func fl-fn docutils literal notranslate"><span class="pre">fu_xoshiro128_seed()</span></code></a> expands the seed 42 through splitmix64, which
+makes all seeds usable, 0 included.</p>
+<p><code class="docutils literal notranslate"><span class="pre">b</span></code> starts as a copy of <code class="docutils literal notranslate"><span class="pre">a</span></code>, and <a class="reference internal" href="../api/utils/fu_rand.html#c.fu_xoshiro128_jump" title="fu_xoshiro128_jump"><code class="xref c c-func fl-fn docutils literal notranslate"><span class="pre">fu_xoshiro128_jump()</span></code></a> moves it 2<sup>64</sup>
+steps ahead. Streams made this way do not overlap.</p>
+<p><a class="reference internal" href="../api/utils/fu_rand.html#c.fu_xoshiro128_below" title="fu_xoshiro128_below"><code class="xref c c-func fl-fn docutils literal notranslate"><span class="pre">fu_xoshiro128_below()</span></code></a> draws from 0 to 5 without the bias of a plain
+modulo. Adding 1 gives the die roll, 3 here.</p>
+</section>
+<section id="bits-and-byte-order">
+<h2>Bits and byte order<a class="headerlink" href="#bits-and-byte-order" title="Link to this heading">#</a></h2>
+<p>Packets from other devices often carry big-endian fields of odd widths.
+<code class="docutils literal notranslate"><span class="pre">fu_bits.h</span></code> loads and stores 16- and 32-bit values in either byte order,
+through pointers with no alignment requirement. It also sign-extends narrow
+fields. This example decodes a 4-byte frame and encodes a 32-bit value:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"fu_bits.h"</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="cm">/* big-endian id and 12-bit reading */</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">frame</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mh">0x12</span><span class="p">,</span><span class="w"> </span><span class="mh">0x34</span><span class="p">,</span><span class="w"> </span><span class="mh">0x0F</span><span class="p">,</span><span class="w"> </span><span class="mh">0x9C</span><span class="p">};</span>
+<span class="w">  </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fu_load_be16</span><span class="p">(</span><span class="n">frame</span><span class="p">);</span>
+<span class="w">  </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fu_sext</span><span class="p">(</span><span class="n">fu_load_be16</span><span class="p">(</span><span class="n">frame</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="mi">12U</span><span class="p">);</span><span class="w"> </span><span class="cm">/* 0xF9C is -100 */</span>
+
+<span class="w">  </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">out</span><span class="p">[</span><span class="mi">4</span><span class="p">];</span>
+<span class="w">  </span><span class="n">fu_store_le32</span><span class="p">(</span><span class="n">out</span><span class="p">,</span><span class="w"> </span><span class="mh">0xDEADBEEFU</span><span class="p">);</span>
+
+<span class="w">  </span><span class="n">printf</span><span class="p">(</span><span class="s">"%04X %ld %02X %lu</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">long</span><span class="p">)</span><span class="n">t</span><span class="p">,</span><span class="w"> </span><span class="n">out</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+<span class="w">         </span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="p">)</span><span class="n">fu_popcount</span><span class="p">(</span><span class="mh">0xF0F0U</span><span class="p">));</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mh">0x1234U</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">-100</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">out</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mh">0xEFU</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>It prints:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>1234 -100 EF 8
+</pre></div>
+</div>
+<p><a class="reference internal" href="../api/utils/fu_bits.html#c.fu_load_be16" title="fu_load_be16"><code class="xref c c-func fl-fn docutils literal notranslate"><span class="pre">fu_load_be16()</span></code></a> reads the id as 0x1234. The reading sits in the low 12
+bits of the next two bytes, 0xF9C, and <a class="reference internal" href="../api/utils/fu_bits.html#c.fu_sext" title="fu_sext"><code class="xref c c-func fl-fn docutils literal notranslate"><span class="pre">fu_sext()</span></code></a> extends its sign to
+give -100.</p>
+<p><a class="reference internal" href="../api/utils/fu_bits.html#c.fu_store_le32" title="fu_store_le32"><code class="xref c c-func fl-fn docutils literal notranslate"><span class="pre">fu_store_le32()</span></code></a> writes 0xDEADBEEF low byte first, which puts <code class="fl-macro docutils literal notranslate"><span class="pre">EF</span></code> in
+<code class="docutils literal notranslate"><span class="pre">out[0]</span></code>. <a class="reference internal" href="../api/utils/fu_bits.html#c.fu_popcount" title="fu_popcount"><code class="xref c c-func fl-fn docutils literal notranslate"><span class="pre">fu_popcount()</span></code></a> counts 8 set bits in 0xF0F0.</p>
+</section>
+<section id="see-also">
+<h2>See also<a class="headerlink" href="#see-also" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Page</p></th>
+<th class="head"><p>Contents</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/utils/fu_ring.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">fu_ring.h</span></code></span></a></p></td>
+<td><p>rings and queues</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/utils/fu_cobs.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">fu_cobs.h</span></code></span></a></p></td>
+<td><p>COBS framing</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/utils/fu_crc.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">fu_crc.h</span></code></span></a></p></td>
+<td><p>CRCs</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/utils/fu_fmt.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">fu_fmt.h</span></code></span></a></p></td>
+<td><p>number formatting</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/utils/fu_parse.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">fu_parse.h</span></code></span></a></p></td>
+<td><p>number parsing</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/utils/fu_debounce.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">fu_debounce.h</span></code></span></a></p></td>
+<td><p>debouncing</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../api/utils/fu_rand.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">fu_rand.h</span></code></span></a></p></td>
+<td><p>random numbers</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/utils/fu_bits.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">fu_bits.h</span></code></span></a></p></td>
+<td><p>bit operations and byte order</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../perf/utils.html"><span class="std std-doc">flexutils performance</span></a></p></td>
+<td><p>cycle counts</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#receiving-bytes">Receiving bytes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#framing-packets">Framing packets</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#checking-packets">Checking packets</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#text-in-and-out">Text in and out</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#buttons-and-switches">Buttons and switches</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#random-numbers">Random numbers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#bits-and-byte-order">Bits and byte order</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#see-also">See also</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item"><p class="fl-footer">flexlib 0.18.0 (8734e3b)
+  &middot; Apache-2.0
+  &middot; <a href="https://github.com/antonykasera/flexlib/blob/master/CHANGELOG.md">Changelog</a></p></div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>
