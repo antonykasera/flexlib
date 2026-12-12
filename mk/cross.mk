@@ -22,8 +22,6 @@ $(eval $(call CROSS_RULE,m33,$(M33_FLAGS)))
 
 cross: $(CROSS_OBJS) $(NOASSERT_OBJS) $(MORE_OBJS)
 
-# GNU C modes default to -ffp-contract=fast, which fuses a product into the
-# add after it. The library's code must come out the same either way.
 CONTRACT_OBJS = $(foreach c,m7 m33,$(patsubst %.c,$(BUILD)/cross/$(c)-fast/%.o,$(LIB_SRCS)))
 $(eval $(call CROSS_RULE,m7-fast,$(M7_FLAGS) -ffp-contract=fast))
 $(eval $(call CROSS_RULE,m33-fast,$(M33_FLAGS) -ffp-contract=fast))
@@ -37,14 +35,12 @@ contract-check: $(CONTRACT_OBJS) $(subst -fast/,/,$(CONTRACT_OBJS))
 	done
 	@echo "contract-check: $(words $(CONTRACT_OBJS)) objects unchanged by -ffp-contract=fast"
 
-# disassembly checks: M3 objects (audit.txt), M4 DSP-extension paths (audit_m4.txt)
 asm-audit: $(M3_OBJS) $(M4_OBJS)
 	$(PYTHON) tools/asm_audit.py --objdump $(ARM_OBJDUMP) --spec test/asm/audit.txt \
 		$(M3_OBJS)
 	$(PYTHON) tools/asm_audit.py --objdump $(ARM_OBJDUMP) --spec test/asm/audit_m4.txt \
 		$(M4_OBJS)
 
-# flash/RAM per library object (M3, -O2)
 size: $(M3_OBJS)
 	@objs="$(filter-out $(BUILD)/cross/m3/test/%,$^)"; \
 	if [ -n "$$objs" ]; then $(ARM_SIZE) -t $$objs; else echo "no library objects yet"; fi

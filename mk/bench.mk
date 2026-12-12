@@ -59,11 +59,9 @@ golden: $(foreach g,$(GOLDEN_BUILDS),$(GOLDEN_BUILD)/$(g)/golden_gen)
 BENCH_SETS     = utils math struct dsp dsp2 dsp3 dsp4 dsp5 dsp6 nn nn2
 BENCH_SET     ?=
 BENCH_OPT     ?= -O2
-# bench/port/<target>/port.mk: CPU, report, OpenOCD target
 BENCH_TARGET  ?= f103
 BENCH_PORTDIR  = bench/port/$(BENCH_TARGET)
 include $(BENCH_PORTDIR)/port.mk
-# usb: CDC on BENCH_PORT; rtt: SEGGER RTT over SWD (OpenOCD)
 BENCH_BUILD    = $(BUILD)/bench$(filter-out -f103,-$(BENCH_TARGET))$(BENCH_OPT)-$(BENCH_SET)$(filter-out -usb,-$(BENCH_REPORT))
 BENCH_PORT    ?= /dev/ttyACM0
 ARM_NM        ?= arm-none-eabi-nm
@@ -82,12 +80,10 @@ BENCH_SRCS    += $(if $(filter math,$(BENCH_SET)),bench/cases/cases_cmsis.c)
 BENCH_DEFS    += -DBENCH_HAVE_CMSIS_DSP
 CMSIS_DSP_INC  = -isystem $(CMSIS_DSP_DIR)/Include -isystem $(CMSIS_DSP_DIR)/PrivateInclude
 CMSIS_DSP_SRCS = $(addprefix $(CMSIS_DSP_DIR)/Source/,$(CMSIS_SRCS_$(BENCH_SET)))
-# CMSIS-DSP's own build unrolls its loops, and the dsp images' baselines keep that
 CMSIS_DSP_DEFS = $(if $(filter dsp dsp2 dsp3 dsp4 dsp5 dsp6,$(BENCH_SET)),-DARM_MATH_LOOPUNROLL)
 endif
 endif
 
-# CMSIS-NN as it ships, with no options and its gemmlowp rounding
 ifneq ($(filter nn nn2,$(BENCH_SET)),)
 ifneq ($(wildcard $(CMSIS_NN_DIR)/Include/arm_nnfunctions.h),)
 BENCH_DEFS    += -DBENCH_HAVE_CMSIS_NN
@@ -222,20 +218,17 @@ BENCH_BASE_CFLAGS = $(BENCH_CPU) $(STD) $(BENCH_OPT) -g3 \
                     -ffunction-sections -fdata-sections $(BENCH_DEFS) \
                     $(LIB_INC) $(BENCH_INC) -I$(BENCH_PORTDIR) $(BENCH_PORT_INC) \
                     $(CMSIS_DSP_INC) $(CMSIS_NN_INC)
-# _printf_float: newlib-nano's %f, for the fu_fmt_f32 baseline
 BENCH_LDFLAGS = $(BENCH_CPU) -T$(BENCH_PORTDIR)/linker.ld -Wl,--gc-sections \
                 -Wl,--no-warn-rwx-segments --specs=nano.specs --specs=nosys.specs \
                 $(if $(filter utils,$(BENCH_SET)),-u _printf_float) \
                 -Wl,-Map=$(BENCH_BUILD)/bench.map
 
-# strict warnings for flexlib and the bench, not for the board's sources
 BENCH_OBJS = $(patsubst %.c,$(BENCH_BUILD)/%.o,$(BENCH_SRCS))
 EXT_OBJS   = $(patsubst %.c,$(BENCH_BUILD)/ext/%.o,$(notdir $(BENCH_EXT_SRCS)))
 CMSIS_OBJS = $(patsubst %.c,$(BENCH_BUILD)/cmsis-dsp/%.o,$(notdir $(CMSIS_DSP_SRCS))) \
              $(patsubst %.c,$(BENCH_BUILD)/cmsis-nn/%.o,$(notdir $(CMSIS_NN_SRCS)))
 vpath %.c $(sort $(dir $(BENCH_EXT_SRCS) $(CMSIS_DSP_SRCS) $(CMSIS_NN_SRCS)))
 
-# rebuild when the flags change
 ifeq ($(BENCH_MISSING),)
 BENCH_STAMP = $(BENCH_BUILD)/cflags
 ifneq ($(file <$(BENCH_STAMP)),$(BENCH_BASE_CFLAGS))
@@ -301,14 +294,12 @@ bench-run: $(BENCH_BUILD)/bench.elf $(if $(BENCH_FLASH),$(BENCH_BUILD)/bench.bin
 		--nm $(ARM_NM) --title "$(BENCH_TITLE)" --out $(BENCH_RESULTS) $(BENCH_APPEND) \
 		$(if $(BENCH_FLASH),--attach)
 else
-# --reset: without it the old program's peripherals keep running
 bench-run: $(BENCH_BUILD)/bench.bin
 	st-flash --reset write $< 0x8000000
 	$(PYTHON) tools/bench_run.py --port $(BENCH_PORT) --title "$(BENCH_TITLE)" \
 		--out $(BENCH_RESULTS) $(BENCH_APPEND)
 endif
 
-# what each case times: the instructions between its two CYCCNT reads
 bench-windows: $(BENCH_BUILD)/bench.elf
 	$(PYTHON) tools/bench_windows.py --objdump $(ARM_OBJDUMP) \
 		$(filter $(BENCH_BUILD)/bench/%,$(BENCH_OBJS))

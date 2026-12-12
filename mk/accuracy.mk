@@ -109,7 +109,6 @@ accuracy:
 		-o $(ACC_BUILD)/accuracy
 	./$(ACC_BUILD)/accuracy > $(ACC_OUT)
 
-# accuracy-fpu runs these checks on the FPU paths, emulated on the host
 accuracy-fpu:
 	$(MAKE) --no-print-directory accuracy ACC_DEFS=-DFX_EMULATE_FPU \
 		ACC_BUILD=$(BUILD)/accuracy-fpu ACC_OUT=docs/accuracy-fpu.md

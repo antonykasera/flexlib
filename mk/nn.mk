@@ -1,6 +1,5 @@
 NN_VENV ?= $(BUILD)/nn-venv
 NN_PY   := $(NN_VENV)/bin/python
-# bin/python links to uv's interpreter. The stamp is a file of its own.
 NN_DONE := $(NN_VENV)/.installed
 NN_SRCS  = test/nn/shim.c $(filter nn/% math/% utils/%,$(LIB_SRCS))
 NN_LIBS  = $(foreach m,0 1 2 3,$(BUILD)/nn-check/libfnn$(m).so)
@@ -21,7 +20,6 @@ nn-check: $(NN_DONE) $(NN_LIBS)
 nn-models: $(NN_DONE)
 	$(NN_PY) test/nn/bench_models.py bench/models
 
-# nn-oldest runs the converter's --check on the oldest Python the README states.
 NN_OLD    ?= 3.10
 NN_OLD_ENV = $(BUILD)/nn-py$(NN_OLD)
 
@@ -33,7 +31,6 @@ nn-oldest:
 
 .PHONY: nn-check nn-models nn-oldest
 
-# nn-cmsis runs flexnn in FNN_ROUND_GEMMLOWP against CMSIS-NN built for the host.
 NN_CMSIS_DIR  ?= third_party/cmsis-nn
 NN_CMSIS_SRCS  = $(filter-out %_f16.c %_f32.c,$(wildcard $(NN_CMSIS_DIR)/Source/*/*.c))
 NN_CMSIS_OBJS  = $(patsubst $(NN_CMSIS_DIR)/Source/%.c,$(BUILD)/nn-cmsis/%.o,$(NN_CMSIS_SRCS))

@@ -1,4 +1,3 @@
-# fm_core.h and fm_sum.h are flexmath internals that flexdsp shares
 DOCS_HEADERS := $(wildcard arch/*.h utils/include/*.h) \
   $(filter-out math/include/fm_core.h math/include/fm_sum.h, \
     $(wildcard math/include/*.h)) \

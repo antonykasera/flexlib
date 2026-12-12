@@ -56,7 +56,6 @@ host-test: $(foreach r,$(HOST_RUNNERS),$(addprefix host-test-$(r)-,$(call host_s
 
 -include $(wildcard $(HOST_BUILD)/*/*/*/*.d)
 
-# exhaustive-slow runs the *_slow.c checks (~13 min), kept out of CI
 EXH_BUILD        = $(BUILD)/exhaustive
 EXH_CFLAGS       = $(STD) $(WARN) $(WERROR) -O2 -fopenmp $(LIB_INC) $(LIB_PRIV)
 EXHAUSTIVE_ALL   = $(wildcard test/exhaustive/*.c)

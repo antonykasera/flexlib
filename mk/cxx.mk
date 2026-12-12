@@ -16,8 +16,6 @@ $(CXX_DIR)/headers.h: $(filter %.h,$(DOCS_HEADERS))
 	@mkdir -p $(dir $@)
 	@printf '#include "%s"\n' $(notdir $(filter %.h,$(DOCS_HEADERS))) > $@
 
-# gcc -aux-info lists the declared functions. The libraries' headers appear
-# with relative paths, the system headers with absolute ones.
 $(CXX_DIR)/fns.inc: $(CXX_DIR)/headers.h
 	$(ARM_CC) $(M3_FLAGS) $(STD) $(LIB_INC) -fsyntax-only -aux-info $@.aux -x c $<
 	@awk '/^\/\* [^\/]/ && / extern / { s = $$0; sub(/^.* extern /, "", s); \
