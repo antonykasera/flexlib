@@ -173,6 +173,7 @@ void test_fx_ssat(void);
 void test_fx_usat(void);
 void test_fx_multiplies(void);
 void test_fx_packed(void);
+void test_fx_version(void);
 
 /* --- fu_bits (test_fu_bits.c) --- */
 void test_fu_counts_edges(void);
@@ -470,6 +471,7 @@ int main(int argc, char **argv) {
   TEST_RUN(test_fx_usat);
   TEST_RUN(test_fx_multiplies);
   TEST_RUN(test_fx_packed);
+  TEST_RUN(test_fx_version);
 
   TEST_RUN(test_fu_counts_edges);
   TEST_RUN(test_fu_counts_random);

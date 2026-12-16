@@ -7,6 +7,7 @@ Repository releases. Per library: [utils/CHANGELOG.md](utils/CHANGELOG.md),
 ## Unreleased
 
 - arch: `fx_arch.h` no longer defines `FX_ALIGN_LINE`, `FX_COLD`, `FX_OPAQUE`, `FX_PRAGMA`, `FX_UNROLL`, `FX_RESTRICT`, `FX_DSP_PATH` and `FX_FPU_PATH`, which served the libraries' own sources. A project that used one of them must define it itself.
+- arch: `fx_version.h` no longer defines `FX_STR` and `FX_STR_`. `FLEXLIB_VERSION` is the same string as before.
 
 ## v0.18.0 (2026-12-12)
 

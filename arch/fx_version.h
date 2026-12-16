@@ -21,13 +21,7 @@
   (FLEXLIB_VERSION_MAJOR * 10000 + FLEXLIB_VERSION_MINOR * 100 +               \
    FLEXLIB_VERSION_PATCH)
 
-/** @cond */
-#define FX_STR_(x) #x
-#define FX_STR(x) FX_STR_(x)
-/** @endcond */
 /** The version as a string, "MAJOR.MINOR.PATCH". */
-#define FLEXLIB_VERSION                                                        \
-  FX_STR(FLEXLIB_VERSION_MAJOR)                                                \
-  "." FX_STR(FLEXLIB_VERSION_MINOR) "." FX_STR(FLEXLIB_VERSION_PATCH)
+#define FLEXLIB_VERSION "0.18.0"
 
 #endif /* FX_VERSION_H */

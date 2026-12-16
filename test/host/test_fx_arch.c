@@ -1,13 +1,16 @@
 /**
  * @file test_fx_arch.c
- * @brief Host tests for the plain-C paths of fx_arch.h
+ * @brief Host tests for the plain-C paths of fx_arch.h and for fx_version.h
  *
  * Copyright (c) 2026 Antony Kasera
  * SPDX-License-Identifier: Apache-2.0
  */
 
 #include "fx_arch.h"
+#include "fx_version.h"
 #include "test_stats.h"
+#include <stdio.h>
+#include <string.h>
 
 static uint32_t ref_rbit(uint32_t x) {
   uint32_t r = 0U;
@@ -194,4 +197,11 @@ void test_fx_packed(void) {
     int32_t b = (int32_t)test_rng_u32(&s);
     check_pairs(a, b, (int32_t)test_rng_u32(&s));
   }
+}
+
+void test_fx_version(void) {
+  char s[32];
+  snprintf(s, sizeof s, "%d.%d.%d", FLEXLIB_VERSION_MAJOR,
+           FLEXLIB_VERSION_MINOR, FLEXLIB_VERSION_PATCH);
+  ASSERT_TRUE(strcmp(s, FLEXLIB_VERSION) == 0);
 }

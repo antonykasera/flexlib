@@ -836,8 +836,6 @@ macro FX_LIKELY(x)
 macro FX_SSAT(x,n)
 macro FX_SSAT16(x,n)
 macro FX_STATIC_ASSERT(cond,msg)
-macro FX_STR(x)
-macro FX_STR_(x)
 macro FX_UNLIKELY(x)
 macro FX_USAT(x,n)
 make $FD_SRCS
