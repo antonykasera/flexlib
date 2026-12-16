@@ -39,6 +39,7 @@ include mk/accuracy.mk
 include mk/cross.mk
 include mk/lint.mk
 include mk/docs.mk
+include mk/api.mk
 include mk/cxx.mk
 include mk/bench.mk
 include mk/tables.mk
@@ -60,6 +61,8 @@ help:
 	@echo "make cxx-check       the headers as C++11 and C++20, and a C++ link"
 	@echo "make contract-check  the M7 / M33 code unchanged by -ffp-contract=fast"
 	@echo "make docs-check      Doxygen over the documented headers, warnings as errors"
+	@echo "make api             write api/flexlib.api, the public API baseline"
+	@echo "make api-check       compare the API with api/flexlib.api and the last release"
 	@echo "make size            flash / RAM per library object (M3, -O2)"
 	@echo "make golden          bench hashes on the host -> bench/core/golden.c"
 	@echo "make bench           the bench images (BENCH_SET=utils|math|struct|dsp|dsp2|...|dsp6|nn)"

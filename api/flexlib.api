@@ -1,0 +1,992 @@
+class flexlib::dsp::Biquad<typename T, uint32_t Sections>
+class flexlib::dsp::Biquad<typename T, uint32_t Sections> : public flexlib::detail::Block<Biquad<T, Sections>, T>
+class flexlib::dsp::Biquad<typename T, uint32_t Sections> :: Biquad & operator=(const Biquad &)=delete
+class flexlib::dsp::Biquad<typename T, uint32_t Sections> :: Biquad()noexcept=default
+class flexlib::dsp::Biquad<typename T, uint32_t Sections> :: Biquad(const Biquad &)=delete
+class flexlib::dsp::Biquad<typename T, uint32_t Sections> :: Biquad(const T( & c)[coeffs], uint32_t bshift)noexcept
+class flexlib::dsp::Biquad<typename T, uint32_t Sections> :: Biquad(const float( & c)[coeffs])noexcept
+class flexlib::dsp::Biquad<typename T, uint32_t Sections> :: C & c()noexcept
+class flexlib::dsp::Biquad<typename T, uint32_t Sections> :: FD_Status butter(FD_Band band, float f0)noexcept
+class flexlib::dsp::Biquad<typename T, uint32_t Sections> :: FD_Status design(const FD_BiquadDesign( & s)[Sections])noexcept
+class flexlib::dsp::Biquad<typename T, uint32_t Sections> :: T step(const T & x)noexcept
+class flexlib::dsp::Biquad<typename T, uint32_t Sections> :: const C & c()const noexcept
+class flexlib::dsp::Biquad<typename T, uint32_t Sections> :: typename detail::BiquadOps<T>::type C
+class flexlib::dsp::Biquad<typename T, uint32_t Sections> :: uint32_t coeffs
+class flexlib::dsp::Biquad<typename T, uint32_t Sections> :: void process(const T * x, T * y, uint32_t n)noexcept
+class flexlib::dsp::Biquad<typename T, uint32_t Sections> :: void reset()noexcept
+class flexlib::dsp::Biquad<typename T, uint32_t Sections> :: void set(const T( & c)[coeffs], uint32_t bshift)noexcept
+class flexlib::dsp::Biquad<typename T, uint32_t Sections> :: void set(const float( & c)[coeffs])noexcept
+class flexlib::dsp::CfftF32<uint32_t N>
+class flexlib::dsp::CfftF32<uint32_t N> :: void forward(fd_cf32 * x)noexcept
+class flexlib::dsp::CfftF32<uint32_t N> :: void forward(std::array<fd_cf32, N> & x)noexcept
+class flexlib::dsp::CfftF32<uint32_t N> :: void inverse(fd_cf32 * x)noexcept
+class flexlib::dsp::CfftF32<uint32_t N> :: void inverse(std::array<fd_cf32, N> & x)noexcept
+class flexlib::dsp::Cic<typename T, uint32_t Order, uint32_t Ratio>
+class flexlib::dsp::Cic<typename T, uint32_t Order, uint32_t Ratio> : public flexlib::detail::Block<Cic<T, Order, Ratio>, T, fm_q31, 1U, Ratio>
+class flexlib::dsp::Cic<typename T, uint32_t Order, uint32_t Ratio> :: Cic()noexcept=default
+class flexlib::dsp::Cic<typename T, uint32_t Order, uint32_t Ratio> :: FD_Cic & c()noexcept
+class flexlib::dsp::Cic<typename T, uint32_t Order, uint32_t Ratio> :: FD_Status init(uint32_t in_bits)noexcept
+class flexlib::dsp::Cic<typename T, uint32_t Order, uint32_t Ratio> :: const FD_Cic & c()const noexcept
+class flexlib::dsp::Cic<typename T, uint32_t Order, uint32_t Ratio> :: int32_t gain()const noexcept
+class flexlib::dsp::Cic<typename T, uint32_t Order, uint32_t Ratio> :: uint32_t process(const T * x, fm_q31 * y, uint32_t n)noexcept
+class flexlib::dsp::Cic<typename T, uint32_t Order, uint32_t Ratio> :: void reset()noexcept
+class flexlib::dsp::DcBlock<typename T>
+class flexlib::dsp::DcBlock<typename T> : public flexlib::detail::Block<DcBlock<T>, T>
+class flexlib::dsp::DcBlock<typename T> :: C & c()noexcept
+class flexlib::dsp::DcBlock<typename T> :: DcBlock(T a)noexcept
+class flexlib::dsp::DcBlock<typename T> :: T step(T x)noexcept
+class flexlib::dsp::DcBlock<typename T> :: const C & c()const noexcept
+class flexlib::dsp::DcBlock<typename T> :: std::conditional_t<detail::is_q15<T>, FD_DcBlockQ15, FD_DcBlockQ31>C
+class flexlib::dsp::DcBlock<typename T> :: void process(const T * x, T * y, uint32_t n)noexcept
+class flexlib::dsp::Dct<uint32_t N, uint32_t K>
+class flexlib::dsp::Dct<uint32_t N, uint32_t K> :: Dct & operator=(const Dct &)=delete
+class flexlib::dsp::Dct<uint32_t N, uint32_t K> :: Dct()noexcept=default
+class flexlib::dsp::Dct<uint32_t N, uint32_t K> :: Dct(const Dct &)=delete
+class flexlib::dsp::Dct<uint32_t N, uint32_t K> :: FD_Status init()noexcept
+class flexlib::dsp::Dct<uint32_t N, uint32_t K> :: const FD_Dct & c()const noexcept
+class flexlib::dsp::Dct<uint32_t N, uint32_t K> :: void process(const fm_q31 * x, fm_q31 * y)const noexcept
+class flexlib::dsp::Dct<uint32_t N, uint32_t K> :: void process(const std::array<fm_q31, N> & x, std::array<fm_q31, K> & y)const noexcept
+class flexlib::dsp::Fir<typename T, uint32_t Taps, uint32_t Chunk=32>
+class flexlib::dsp::Fir<typename T, uint32_t Taps, uint32_t Chunk=32> : public flexlib::detail::Block<Fir<T, Taps, 32>, T>
+class flexlib::dsp::Fir<typename T, uint32_t Taps, uint32_t Chunk=32> :: C & c()noexcept
+class flexlib::dsp::Fir<typename T, uint32_t Taps, uint32_t Chunk=32> :: Fir & operator=(const Fir &)=delete
+class flexlib::dsp::Fir<typename T, uint32_t Taps, uint32_t Chunk=32> :: Fir()noexcept=default
+class flexlib::dsp::Fir<typename T, uint32_t Taps, uint32_t Chunk=32> :: Fir(Coefs h)noexcept
+class flexlib::dsp::Fir<typename T, uint32_t Taps, uint32_t Chunk=32> :: Fir(const Fir &)=delete
+class flexlib::dsp::Fir<typename T, uint32_t Taps, uint32_t Chunk=32> :: T step(T x)noexcept
+class flexlib::dsp::Fir<typename T, uint32_t Taps, uint32_t Chunk=32> :: const C & c()const noexcept
+class flexlib::dsp::Fir<typename T, uint32_t Taps, uint32_t Chunk=32> :: typename detail::FirOps<T>::type C
+class flexlib::dsp::Fir<typename T, uint32_t Taps, uint32_t Chunk=32> :: void init(Coefs h)noexcept
+class flexlib::dsp::Fir<typename T, uint32_t Taps, uint32_t Chunk=32> :: void process(const T * x, T * y, uint32_t n)noexcept
+class flexlib::dsp::Fir<typename T, uint32_t Taps, uint32_t Chunk=32> :: void reset()noexcept
+class flexlib::dsp::FirDecim<typename T, uint32_t Taps, uint32_t M, uint32_t Chunk=32>
+class flexlib::dsp::FirDecim<typename T, uint32_t Taps, uint32_t M, uint32_t Chunk=32> : public flexlib::detail::Block<FirDecim<T, Taps, M, 32>, T, T, 1U, M>
+class flexlib::dsp::FirDecim<typename T, uint32_t Taps, uint32_t M, uint32_t Chunk=32> :: C & c()noexcept
+class flexlib::dsp::FirDecim<typename T, uint32_t Taps, uint32_t M, uint32_t Chunk=32> :: FirDecim & operator=(const FirDecim &)=delete
+class flexlib::dsp::FirDecim<typename T, uint32_t Taps, uint32_t M, uint32_t Chunk=32> :: FirDecim()noexcept=default
+class flexlib::dsp::FirDecim<typename T, uint32_t Taps, uint32_t M, uint32_t Chunk=32> :: FirDecim(const FirDecim &)=delete
+class flexlib::dsp::FirDecim<typename T, uint32_t Taps, uint32_t M, uint32_t Chunk=32> :: FirDecim(detail::Kept<T, Taps>h)noexcept
+class flexlib::dsp::FirDecim<typename T, uint32_t Taps, uint32_t M, uint32_t Chunk=32> :: const C & c()const noexcept
+class flexlib::dsp::FirDecim<typename T, uint32_t Taps, uint32_t M, uint32_t Chunk=32> :: std::conditional_t<detail::is_q15<T>, FD_FirDecimQ15, FD_FirDecimQ31>C
+class flexlib::dsp::FirDecim<typename T, uint32_t Taps, uint32_t M, uint32_t Chunk=32> :: uint32_t process(const T * x, T * y, uint32_t n)noexcept
+class flexlib::dsp::FirDecim<typename T, uint32_t Taps, uint32_t M, uint32_t Chunk=32> :: void init(detail::Kept<T, Taps>h)noexcept
+class flexlib::dsp::FirInterp<typename T, uint32_t Taps, uint32_t L, uint32_t Chunk=32>
+class flexlib::dsp::FirInterp<typename T, uint32_t Taps, uint32_t L, uint32_t Chunk=32> : public flexlib::detail::Block<FirInterp<T, Taps, L, 32>, T, T, L, 1U>
+class flexlib::dsp::FirInterp<typename T, uint32_t Taps, uint32_t L, uint32_t Chunk=32> :: C & c()noexcept
+class flexlib::dsp::FirInterp<typename T, uint32_t Taps, uint32_t L, uint32_t Chunk=32> :: FirInterp & operator=(const FirInterp &)=delete
+class flexlib::dsp::FirInterp<typename T, uint32_t Taps, uint32_t L, uint32_t Chunk=32> :: FirInterp()noexcept=default
+class flexlib::dsp::FirInterp<typename T, uint32_t Taps, uint32_t L, uint32_t Chunk=32> :: FirInterp(const FirInterp &)=delete
+class flexlib::dsp::FirInterp<typename T, uint32_t Taps, uint32_t L, uint32_t Chunk=32> :: FirInterp(detail::Kept<T, Taps>h)noexcept
+class flexlib::dsp::FirInterp<typename T, uint32_t Taps, uint32_t L, uint32_t Chunk=32> :: const C & c()const noexcept
+class flexlib::dsp::FirInterp<typename T, uint32_t Taps, uint32_t L, uint32_t Chunk=32> :: std::conditional_t<detail::is_q15<T>, FD_FirInterpQ15, FD_FirInterpQ31>C
+class flexlib::dsp::FirInterp<typename T, uint32_t Taps, uint32_t L, uint32_t Chunk=32> :: void init(detail::Kept<T, Taps>h)noexcept
+class flexlib::dsp::FirInterp<typename T, uint32_t Taps, uint32_t L, uint32_t Chunk=32> :: void process(const T * x, T * y, uint32_t n)noexcept
+class flexlib::dsp::Goertzel
+class flexlib::dsp::Goertzel :: FD_Goertzel & c()noexcept
+class flexlib::dsp::Goertzel :: Goertzel(uint32_t freq, uint32_t shift)noexcept
+class flexlib::dsp::Goertzel :: const FD_Goertzel & c()const noexcept
+class flexlib::dsp::Goertzel :: uint64_t power()const noexcept
+class flexlib::dsp::Goertzel :: void dft(int64_t & re, int64_t & im)const noexcept
+class flexlib::dsp::Goertzel :: void feed(const T( & x)[N])noexcept
+class flexlib::dsp::Goertzel :: void feed(const fm_q15 * x, uint32_t n)noexcept
+class flexlib::dsp::Goertzel :: void feed(const fm_q31 * x, uint32_t n)noexcept
+class flexlib::dsp::Goertzel :: void feed(const std::array<T, N> & x)noexcept
+class flexlib::dsp::Goertzel :: void reset()noexcept
+class flexlib::dsp::HalfbandDecim<typename T, uint32_t K, uint32_t Chunk=32>
+class flexlib::dsp::HalfbandDecim<typename T, uint32_t K, uint32_t Chunk=32> : public flexlib::detail::Block<HalfbandDecim<T, K, 32>, T, T, 1U, 2U>
+class flexlib::dsp::HalfbandDecim<typename T, uint32_t K, uint32_t Chunk=32> :: C & c()noexcept
+class flexlib::dsp::HalfbandDecim<typename T, uint32_t K, uint32_t Chunk=32> :: HalfbandDecim & operator=(const HalfbandDecim &)=delete
+class flexlib::dsp::HalfbandDecim<typename T, uint32_t K, uint32_t Chunk=32> :: HalfbandDecim()noexcept=default
+class flexlib::dsp::HalfbandDecim<typename T, uint32_t K, uint32_t Chunk=32> :: HalfbandDecim(const HalfbandDecim &)=delete
+class flexlib::dsp::HalfbandDecim<typename T, uint32_t K, uint32_t Chunk=32> :: HalfbandDecim(detail::Kept<T, 2U * K>hb)noexcept
+class flexlib::dsp::HalfbandDecim<typename T, uint32_t K, uint32_t Chunk=32> :: const C & c()const noexcept
+class flexlib::dsp::HalfbandDecim<typename T, uint32_t K, uint32_t Chunk=32> :: std::conditional_t<detail::is_q15<T>, FD_HalfbandQ15, FD_HalfbandQ31>C
+class flexlib::dsp::HalfbandDecim<typename T, uint32_t K, uint32_t Chunk=32> :: uint32_t process(const T * x, T * y, uint32_t n)noexcept
+class flexlib::dsp::HalfbandDecim<typename T, uint32_t K, uint32_t Chunk=32> :: void init(detail::Kept<T, 2U * K>hb)noexcept
+class flexlib::dsp::HalfbandDecim<typename T, uint32_t K, uint32_t Chunk=32> :: void reset()noexcept
+class flexlib::dsp::HalfbandInterp<typename T, uint32_t K, uint32_t Chunk=32>
+class flexlib::dsp::HalfbandInterp<typename T, uint32_t K, uint32_t Chunk=32> : public flexlib::detail::Block<HalfbandInterp<T, K, 32>, T, T, 2U, 1U>
+class flexlib::dsp::HalfbandInterp<typename T, uint32_t K, uint32_t Chunk=32> :: C & c()noexcept
+class flexlib::dsp::HalfbandInterp<typename T, uint32_t K, uint32_t Chunk=32> :: HalfbandInterp & operator=(const HalfbandInterp &)=delete
+class flexlib::dsp::HalfbandInterp<typename T, uint32_t K, uint32_t Chunk=32> :: HalfbandInterp()noexcept=default
+class flexlib::dsp::HalfbandInterp<typename T, uint32_t K, uint32_t Chunk=32> :: HalfbandInterp(const HalfbandInterp &)=delete
+class flexlib::dsp::HalfbandInterp<typename T, uint32_t K, uint32_t Chunk=32> :: HalfbandInterp(detail::Kept<T, 2U * K>hb)noexcept
+class flexlib::dsp::HalfbandInterp<typename T, uint32_t K, uint32_t Chunk=32> :: const C & c()const noexcept
+class flexlib::dsp::HalfbandInterp<typename T, uint32_t K, uint32_t Chunk=32> :: std::conditional_t<detail::is_q15<T>, FD_HalfbandQ15, FD_HalfbandQ31>C
+class flexlib::dsp::HalfbandInterp<typename T, uint32_t K, uint32_t Chunk=32> :: void init(detail::Kept<T, 2U * K>hb)noexcept
+class flexlib::dsp::HalfbandInterp<typename T, uint32_t K, uint32_t Chunk=32> :: void process(const T * x, T * y, uint32_t n)noexcept
+class flexlib::dsp::HalfbandInterp<typename T, uint32_t K, uint32_t Chunk=32> :: void reset()noexcept
+class flexlib::dsp::Lms<typename T, uint32_t Taps, uint32_t Chunk=32>
+class flexlib::dsp::Lms<typename T, uint32_t Taps, uint32_t Chunk=32> :: C & c()noexcept
+class flexlib::dsp::Lms<typename T, uint32_t Taps, uint32_t Chunk=32> :: Lms & operator=(const Lms &)=delete
+class flexlib::dsp::Lms<typename T, uint32_t Taps, uint32_t Chunk=32> :: Lms()noexcept=default
+class flexlib::dsp::Lms<typename T, uint32_t Taps, uint32_t Chunk=32> :: Lms(T mu, FD_LmsMode mode)noexcept
+class flexlib::dsp::Lms<typename T, uint32_t Taps, uint32_t Chunk=32> :: Lms(const Lms &)=delete
+class flexlib::dsp::Lms<typename T, uint32_t Taps, uint32_t Chunk=32> :: const C & c()const noexcept
+class flexlib::dsp::Lms<typename T, uint32_t Taps, uint32_t Chunk=32> :: std::conditional_t<detail::is_q15<T>, FD_LmsQ15, FD_LmsQ31>C
+class flexlib::dsp::Lms<typename T, uint32_t Taps, uint32_t Chunk=32> :: void coefs(T( & h)[Taps])noexcept
+class flexlib::dsp::Lms<typename T, uint32_t Taps, uint32_t Chunk=32> :: void init(T mu, FD_LmsMode mode)noexcept
+class flexlib::dsp::Lms<typename T, uint32_t Taps, uint32_t Chunk=32> :: void process(const T * x, const T * d, T * y, T * e, uint32_t n)noexcept
+class flexlib::dsp::Lms<typename T, uint32_t Taps, uint32_t Chunk=32> :: void process(const T( & x)[N], const T( & d)[N], T( & y)[N], T( & e)[N])noexcept
+class flexlib::dsp::Lms<typename T, uint32_t Taps, uint32_t Chunk=32> :: void process(const std::array<T, N> & x, const std::array<T, N> & d, std::array<T, N> & y, std::array<T, N> & e)noexcept
+class flexlib::dsp::Lms<typename T, uint32_t Taps, uint32_t Chunk=32> :: void reset()noexcept
+class flexlib::dsp::Lms<typename T, uint32_t Taps, uint32_t Chunk=32> :: void set_mu(T mu)noexcept
+class flexlib::dsp::Mel<uint32_t N, uint32_t Bands>
+class flexlib::dsp::Mel<uint32_t N, uint32_t Bands> :: FD_Status init(uint32_t rate, uint32_t f_lo, uint32_t f_hi)noexcept
+class flexlib::dsp::Mel<uint32_t N, uint32_t Bands> :: Mel & operator=(const Mel &)=delete
+class flexlib::dsp::Mel<uint32_t N, uint32_t Bands> :: Mel()noexcept=default
+class flexlib::dsp::Mel<uint32_t N, uint32_t Bands> :: Mel(const Mel &)=delete
+class flexlib::dsp::Mel<uint32_t N, uint32_t Bands> :: const FD_Mel & c()const noexcept
+class flexlib::dsp::Mel<uint32_t N, uint32_t Bands> :: int32_t process(const fm_q15 * x, int32_t e, uint64_t * y)const noexcept
+class flexlib::dsp::MovAvg<typename T, uint32_t N>
+class flexlib::dsp::MovAvg<typename T, uint32_t N> : public flexlib::detail::Block<MovAvg<T, N>, T>
+class flexlib::dsp::MovAvg<typename T, uint32_t N> :: C & c()noexcept
+class flexlib::dsp::MovAvg<typename T, uint32_t N> :: MovAvg & operator=(const MovAvg &)=delete
+class flexlib::dsp::MovAvg<typename T, uint32_t N> :: MovAvg()noexcept
+class flexlib::dsp::MovAvg<typename T, uint32_t N> :: MovAvg(const MovAvg &)=delete
+class flexlib::dsp::MovAvg<typename T, uint32_t N> :: T step(T x)noexcept
+class flexlib::dsp::MovAvg<typename T, uint32_t N> :: const C & c()const noexcept
+class flexlib::dsp::MovAvg<typename T, uint32_t N> :: std::conditional_t<detail::is_q15<T>, FD_MovAvgQ15, FD_MovAvgQ31>C
+class flexlib::dsp::MovAvg<typename T, uint32_t N> :: void process(const T * x, T * y, uint32_t n)noexcept
+class flexlib::dsp::MovAvg<typename T, uint32_t N> :: void reset()noexcept
+class flexlib::dsp::Nco
+class flexlib::dsp::Nco :: FD_Nco & c()noexcept
+class flexlib::dsp::Nco :: Nco(uint32_t phase, uint32_t inc, int32_t dinc=0)noexcept
+class flexlib::dsp::Nco :: const FD_Nco & c()const noexcept
+class flexlib::dsp::Nco :: void cplx(T( & y)[N])noexcept
+class flexlib::dsp::Nco :: void cplx(fd_cq15 * y, uint32_t n)noexcept
+class flexlib::dsp::Nco :: void cplx(fd_cq31 * y, uint32_t n)noexcept
+class flexlib::dsp::Nco :: void cplx(std::array<T, N> & y)noexcept
+class flexlib::dsp::Nco :: void generate(T( & s)[N], T( & c)[N])noexcept
+class flexlib::dsp::Nco :: void generate(fm_q15 * s, fm_q15 * c, uint32_t n)noexcept
+class flexlib::dsp::Nco :: void generate(fm_q31 * s, fm_q31 * c, uint32_t n)noexcept
+class flexlib::dsp::Nco :: void generate(std::array<T, N> & s, std::array<T, N> & c)noexcept
+class flexlib::dsp::OnePole<typename T>
+class flexlib::dsp::OnePole<typename T> : public flexlib::detail::Block<OnePole<T>, T>
+class flexlib::dsp::OnePole<typename T> :: C & c()noexcept
+class flexlib::dsp::OnePole<typename T> :: OnePole(T a, T y0=0)noexcept
+class flexlib::dsp::OnePole<typename T> :: T coef(float fc)noexcept
+class flexlib::dsp::OnePole<typename T> :: T step(T x)noexcept
+class flexlib::dsp::OnePole<typename T> :: const C & c()const noexcept
+class flexlib::dsp::OnePole<typename T> :: std::conditional_t<detail::is_q15<T>, FD_OnePoleQ15, FD_OnePoleQ31>C
+class flexlib::dsp::OnePole<typename T> :: void process(const T * x, T * y, uint32_t n)noexcept
+class flexlib::dsp::Osc
+class flexlib::dsp::Osc :: FD_Osc & c()noexcept
+class flexlib::dsp::Osc :: Osc(uint32_t phase, uint32_t inc)noexcept
+class flexlib::dsp::Osc :: const FD_Osc & c()const noexcept
+class flexlib::dsp::Osc :: void generate(T( & s)[N], T( & c)[N])noexcept
+class flexlib::dsp::Osc :: void generate(fm_q15 * s, fm_q15 * c, uint32_t n)noexcept
+class flexlib::dsp::Osc :: void generate(fm_q31 * s, fm_q31 * c, uint32_t n)noexcept
+class flexlib::dsp::Osc :: void generate(std::array<T, N> & s, std::array<T, N> & c)noexcept
+class flexlib::dsp::Resample<typename T, uint32_t Taps, uint32_t L, uint32_t M, uint32_t Chunk=32>
+class flexlib::dsp::Resample<typename T, uint32_t Taps, uint32_t L, uint32_t M, uint32_t Chunk=32> : public flexlib::detail::Block<Resample<T, Taps, L, M, 32>, T, T, L, M>
+class flexlib::dsp::Resample<typename T, uint32_t Taps, uint32_t L, uint32_t M, uint32_t Chunk=32> :: C & c()noexcept
+class flexlib::dsp::Resample<typename T, uint32_t Taps, uint32_t L, uint32_t M, uint32_t Chunk=32> :: Resample & operator=(const Resample &)=delete
+class flexlib::dsp::Resample<typename T, uint32_t Taps, uint32_t L, uint32_t M, uint32_t Chunk=32> :: Resample()noexcept=default
+class flexlib::dsp::Resample<typename T, uint32_t Taps, uint32_t L, uint32_t M, uint32_t Chunk=32> :: Resample(const Resample &)=delete
+class flexlib::dsp::Resample<typename T, uint32_t Taps, uint32_t L, uint32_t M, uint32_t Chunk=32> :: Resample(detail::Kept<T, Taps>h)noexcept
+class flexlib::dsp::Resample<typename T, uint32_t Taps, uint32_t L, uint32_t M, uint32_t Chunk=32> :: const C & c()const noexcept
+class flexlib::dsp::Resample<typename T, uint32_t Taps, uint32_t L, uint32_t M, uint32_t Chunk=32> :: std::conditional_t<detail::is_q15<T>, FD_ResampleQ15, FD_ResampleQ31>C
+class flexlib::dsp::Resample<typename T, uint32_t Taps, uint32_t L, uint32_t M, uint32_t Chunk=32> :: uint32_t process(const T * x, T * y, uint32_t n)noexcept
+class flexlib::dsp::Resample<typename T, uint32_t Taps, uint32_t L, uint32_t M, uint32_t Chunk=32> :: void init(detail::Kept<T, Taps>h)noexcept
+class flexlib::dsp::Resample<typename T, uint32_t Taps, uint32_t L, uint32_t M, uint32_t Chunk=32> :: void reset()noexcept
+class flexlib::dsp::RfftF32<uint32_t N>
+class flexlib::dsp::RfftF32<uint32_t N> :: void forward(float * x)noexcept
+class flexlib::dsp::RfftF32<uint32_t N> :: void forward(std::array<float, N> & x)noexcept
+class flexlib::dsp::RfftF32<uint32_t N> :: void inverse(float * x)noexcept
+class flexlib::dsp::RfftF32<uint32_t N> :: void inverse(std::array<float, N> & x)noexcept
+class flexlib::math::Pid<typename T>
+class flexlib::math::Pid<typename T> :: C & c()noexcept
+class flexlib::math::Pid<typename T> :: Pid()noexcept=default
+class flexlib::math::Pid<typename T> :: Pid(T kp, T ki, T kd, T out_min, T out_max)noexcept
+class flexlib::math::Pid<typename T> :: T step(T sp, T pv)noexcept
+class flexlib::math::Pid<typename T> :: const C & c()const noexcept
+class flexlib::math::Pid<typename T> :: std::conditional_t<q16, FM_PidQ16, FM_PidF32>C
+class flexlib::math::Pid<typename T> :: void init(T kp, T ki, T kd, T out_min, T out_max)noexcept
+class flexlib::math::Pid<typename T> :: void reset(T pv)noexcept
+class flexlib::utils::CobsRx<std::size_t Size>
+class flexlib::utils::CobsRx<std::size_t Size> :: CobsRx & operator=(const CobsRx &)=delete
+class flexlib::utils::CobsRx<std::size_t Size> :: CobsRx()noexcept
+class flexlib::utils::CobsRx<std::size_t Size> :: CobsRx(const CobsRx &)=delete
+class flexlib::utils::CobsRx<std::size_t Size> :: FU_CobsRx & c()noexcept
+class flexlib::utils::CobsRx<std::size_t Size> :: bool feed(uint8_t b, std::size_t & len)noexcept
+class flexlib::utils::CobsRx<std::size_t Size> :: const FU_CobsRx & c()const noexcept
+class flexlib::utils::CobsRx<std::size_t Size> :: const uint8_t * frame()const noexcept
+class flexlib::utils::CobsRx<std::size_t Size> :: uint32_t errors()const noexcept
+class flexlib::utils::Queue<typename T, std::size_t Count>
+class flexlib::utils::Queue<typename T, std::size_t Count> :: FU_Queue & c()noexcept
+class flexlib::utils::Queue<typename T, std::size_t Count> :: Queue & operator=(const Queue &)=delete
+class flexlib::utils::Queue<typename T, std::size_t Count> :: Queue()noexcept
+class flexlib::utils::Queue<typename T, std::size_t Count> :: Queue(const Queue &)=delete
+class flexlib::utils::Queue<typename T, std::size_t Count> :: bool pop(T & e)noexcept
+class flexlib::utils::Queue<typename T, std::size_t Count> :: bool push(const T & e)noexcept
+class flexlib::utils::Queue<typename T, std::size_t Count> :: const FU_Queue & c()const noexcept
+class flexlib::utils::Queue<typename T, std::size_t Count> :: std::size_t used()const noexcept
+class flexlib::utils::Ring<std::size_t Size>
+class flexlib::utils::Ring<std::size_t Size> :: FU_Ring & c()noexcept
+class flexlib::utils::Ring<std::size_t Size> :: Ring & operator=(const Ring &)=delete
+class flexlib::utils::Ring<std::size_t Size> :: Ring()noexcept
+class flexlib::utils::Ring<std::size_t Size> :: Ring(const Ring &)=delete
+class flexlib::utils::Ring<std::size_t Size> :: bool get(uint8_t & b)noexcept
+class flexlib::utils::Ring<std::size_t Size> :: bool put(uint8_t b)noexcept
+class flexlib::utils::Ring<std::size_t Size> :: const FU_Ring & c()const noexcept
+class flexlib::utils::Ring<std::size_t Size> :: const uint8_t * span(std::size_t & len)const noexcept
+class flexlib::utils::Ring<std::size_t Size> :: std::size_t free()const noexcept
+class flexlib::utils::Ring<std::size_t Size> :: std::size_t from_dma(const uint8_t( & dma_buf)[N], std::size_t & dma_pos, std::size_t remaining)noexcept
+class flexlib::utils::Ring<std::size_t Size> :: std::size_t from_dma(const void * dma_buf, std::size_t dma_size, std::size_t & dma_pos, std::size_t remaining)noexcept
+class flexlib::utils::Ring<std::size_t Size> :: std::size_t peek(void * dst, std::size_t n)const noexcept
+class flexlib::utils::Ring<std::size_t Size> :: std::size_t read(void * dst, std::size_t n)noexcept
+class flexlib::utils::Ring<std::size_t Size> :: std::size_t used()const noexcept
+class flexlib::utils::Ring<std::size_t Size> :: std::size_t write(const void * src, std::size_t n)noexcept
+class flexlib::utils::Ring<std::size_t Size> :: void skip(std::size_t n)noexcept
+cmake flexlib::cxx
+cmake flexlib::dsp
+cmake flexlib::math
+cmake flexlib::nn
+cmake flexlib::utils
+converter function uint32_t {name}_step({NAME}_Stream * st, const int8_t * in, int8_t * out, uint8_t * arena)
+converter function void {name}_run(const int8_t * in, int8_t * out, uint8_t * arena)
+converter function void {name}_stream_init({NAME}_Stream * st)
+converter macro {NAME}_ARENA_SIZE
+converter macro {NAME}_IN_LEN
+converter macro {NAME}_IN_SCALE
+converter macro {NAME}_IN_ZERO_POINT
+converter macro {NAME}_OUT_LEN
+converter macro {NAME}_OUT_SCALE
+converter macro {NAME}_OUT_ZERO_POINT
+converter macro {NAME}_STEP_ARENA_SIZE
+converter macro {NAME}_STEP_HOP
+converter macro {NAME}_STEP_IN_LEN
+converter option --check
+converter option --cxx
+converter option --inputs
+converter option --mcpu
+converter option --name
+converter option --namespace
+converter option --rounding
+converter option --rows
+converter option --stream
+converter option --tflite-tables
+enum FD_Band {FD_LOWPASS, FD_HIGHPASS, FD_BANDPASS, FD_BANDSTOP}
+enum FD_BiquadType {FD_BQ_LOWPASS, FD_BQ_HIGHPASS, FD_BQ_BANDPASS, FD_BQ_NOTCH, FD_BQ_PEAK, FD_BQ_LOWSHELF, FD_BQ_HIGHSHELF, FD_BQ_ALLPASS}
+enum FD_LmsMode {FD_LMS_PLAIN, FD_LMS_NORM, FD_LMS_SIGN}
+enum FD_Status {FD_OK=0, FD_ERR_UNSTABLE=2, FD_ERR_RANGE=3}
+enum FD_Window {FD_WIN_RECT, FD_WIN_HANN, FD_WIN_HAMMING, FD_WIN_BLACKMAN, FD_WIN_BLACKMAN_HARRIS, FD_WIN_NUTTALL, FD_WIN_FLATTOP, FD_WIN_BARTLETT}
+enum FNN_Status {FNN_OK=0, FNN_ERR_SHAPE, FNN_ERR_RANGE, FNN_ERR_QUANT}
+enum FU_ParseStatus {FU_PARSE_OK, FU_PARSE_SYNTAX, FU_PARSE_RANGE}
+function fd_abs_f32(const float *, float *, uint32_t) -> void
+function fd_abs_q15(const fm_q15 *, fm_q15 *, uint32_t) -> void
+function fd_abs_q31(const fm_q31 *, fm_q31 *, uint32_t) -> void
+function fd_absmax_q15(const fm_q15 *, uint32_t, uint32_t *) -> fm_q15
+function fd_absmax_q31(const fm_q31 *, uint32_t, uint32_t *) -> fm_q31
+function fd_add_f32(const float *, const float *, float *, uint32_t) -> void
+function fd_add_q15(const fm_q15 *, const fm_q15 *, fm_q15 *, uint32_t) -> void
+function fd_add_q31(const fm_q31 *, const fm_q31 *, fm_q31 *, uint32_t) -> void
+function fd_autocorr_q15(const fm_q15 *, uint32_t, fm_q31 *, uint32_t) -> int32_t
+function fd_autocorr_q31(const fm_q31 *, uint32_t, fm_q31 *, uint32_t) -> int32_t
+function fd_biquad_butter(FD_BiquadDesign *, uint32_t, FD_Band, float) -> FD_Status
+function fd_biquad_design(FD_BiquadDesign *, FD_BiquadType, float, float, float) -> FD_Status
+function fd_biquad_f32(FD_BiquadF32 *, const float *, float *, uint32_t) -> void
+function fd_biquad_init_ef_q31(FD_BiquadQ31 *, const fm_q31 *, uint32_t, uint32_t, fm_q31 *) -> void
+function fd_biquad_init_f32(FD_BiquadF32 *, const float *, int32_t *, uint32_t, int32_t *) -> void
+function fd_biquad_init_q15(FD_BiquadQ15 *, const fm_q15 *, uint32_t, uint32_t, fm_q15 *) -> void
+function fd_biquad_init_q31(FD_BiquadQ31 *, const fm_q31 *, uint32_t, uint32_t, fm_q31 *) -> void
+function fd_biquad_q15(FD_BiquadQ15 *, const fm_q15 *, fm_q15 *, uint32_t) -> void
+function fd_biquad_q31(FD_BiquadQ31 *, const fm_q31 *, fm_q31 *, uint32_t) -> void
+function fd_biquad_quantize_q15(const FD_BiquadDesign *, uint32_t, fm_q15 *, uint32_t *) -> FD_Status
+function fd_biquad_quantize_q31(const FD_BiquadDesign *, uint32_t, fm_q31 *, uint32_t *) -> FD_Status
+function fd_biquad_reset_f32(FD_BiquadF32 *) -> void
+function fd_biquad_reset_q15(FD_BiquadQ15 *) -> void
+function fd_biquad_reset_q31(FD_BiquadQ31 *) -> void
+function fd_cdot_q15(const fd_cq15 *, const fd_cq15 *, uint32_t, int64_t *, int64_t *) -> void
+function fd_cdot_q31(const fd_cq31 *, const fd_cq31 *, uint32_t, int64_t *, int64_t *) -> void
+function fd_cfft_f32(fd_cf32 *, uint32_t, fd_cq31 *) -> void
+function fd_cfft_q15(fd_cq15 *, uint32_t) -> int32_t
+function fd_cfft_q31(fd_cq31 *, uint32_t) -> int32_t
+function fd_cic_comp_design(float *, uint32_t, uint32_t, uint32_t, float, FD_Window) -> FD_Status
+function fd_cic_decim_q15(FD_Cic *, const fm_q15 *, fm_q31 *, uint32_t) -> uint32_t
+function fd_cic_decim_q31(FD_Cic *, const fm_q31 *, fm_q31 *, uint32_t) -> uint32_t
+function fd_cic_gain(const FD_Cic *) -> int32_t
+function fd_cic_init(FD_Cic *, uint32_t, uint32_t, uint32_t) -> FD_Status
+function fd_cic_reset(FD_Cic *) -> void
+function fd_clip_f32(const float *, float, float, float *, uint32_t) -> void
+function fd_clip_q15(const fm_q15 *, fm_q15, fm_q15, fm_q15 *, uint32_t) -> void
+function fd_clip_q31(const fm_q31 *, fm_q31, fm_q31, fm_q31 *, uint32_t) -> void
+function fd_cmag2_q15(const fd_cq15 *, uint32_t *, uint32_t) -> void
+function fd_cmag2_q31(const fd_cq31 *, uint32_t *, uint32_t) -> void
+function fd_cmag_q15(const fd_cq15 *, uint16_t *, uint32_t) -> void
+function fd_cmag_q31(const fd_cq31 *, uint32_t *, uint32_t) -> void
+function fd_cmul_q15(const fd_cq15 *, const fd_cq15 *, fd_cq15 *, uint32_t) -> void
+function fd_cmul_q31(const fd_cq31 *, const fd_cq31 *, fd_cq31 *, uint32_t) -> void
+function fd_cmul_real_q15(const fd_cq15 *, const fm_q15 *, fd_cq15 *, uint32_t) -> void
+function fd_cmul_real_q31(const fd_cq31 *, const fm_q31 *, fd_cq31 *, uint32_t) -> void
+function fd_conj_q15(const fd_cq15 *, fd_cq15 *, uint32_t) -> void
+function fd_conj_q31(const fd_cq31 *, fd_cq31 *, uint32_t) -> void
+function fd_conv_f32(const float *, uint32_t, const float *, uint32_t, float *, fm_q31 *) -> void
+function fd_conv_part_f32(const float *, uint32_t, const float *, uint32_t, uint32_t, uint32_t, float *, fm_q31 *) -> void
+function fd_conv_part_q15(const fm_q15 *, uint32_t, const fm_q15 *, uint32_t, uint32_t, uint32_t, uint32_t, fm_q15 *) -> void
+function fd_conv_part_q31(const fm_q31 *, uint32_t, const fm_q31 *, uint32_t, uint32_t, uint32_t, uint32_t, fm_q31 *) -> void
+function fd_conv_q15(const fm_q15 *, uint32_t, const fm_q15 *, uint32_t, uint32_t, fm_q15 *) -> void
+function fd_conv_q31(const fm_q31 *, uint32_t, const fm_q31 *, uint32_t, uint32_t, fm_q31 *) -> void
+function fd_copy_f32(const float *, float *, uint32_t) -> void
+function fd_copy_q15(const fm_q15 *, fm_q15 *, uint32_t) -> void
+function fd_copy_q31(const fm_q31 *, fm_q31 *, uint32_t) -> void
+function fd_corr_f32(const float *, uint32_t, const float *, uint32_t, int32_t, uint32_t, float *, fm_q31 *) -> void
+function fd_corr_fft_q15(fm_q15 *, fm_q15 *, uint32_t) -> int32_t
+function fd_corr_q15(const fm_q15 *, uint32_t, const fm_q15 *, uint32_t, int32_t, uint32_t, uint32_t, fm_q15 *) -> void
+function fd_corr_q31(const fm_q31 *, uint32_t, const fm_q31 *, uint32_t, int32_t, uint32_t, uint32_t, fm_q31 *) -> void
+function fd_db_q15(const fm_q15 *, fm_q16 *, uint32_t) -> void
+function fd_db_q31(const fm_q31 *, fm_q16 *, uint32_t) -> void
+function fd_dcblock_init_q15(FD_DcBlockQ15 *, fm_q15) -> void
+function fd_dcblock_init_q31(FD_DcBlockQ31 *, fm_q31) -> void
+function fd_dcblock_q15(FD_DcBlockQ15 *, const fm_q15 *, fm_q15 *, uint32_t) -> void
+function fd_dcblock_q31(FD_DcBlockQ31 *, const fm_q31 *, fm_q31 *, uint32_t) -> void
+function fd_dct2_init(FD_Dct *, fm_q31 *, uint32_t, uint32_t) -> FD_Status
+function fd_dct2_q31(const FD_Dct *, const fm_q31 *, fm_q31 *) -> void
+function fd_deinterleave_q15(const fd_cq15 *, fm_q15 *, fm_q15 *, uint32_t) -> void
+function fd_deinterleave_q31(const fd_cq31 *, fm_q31 *, fm_q31 *, uint32_t) -> void
+function fd_dot_f32(const float *, const float *, uint32_t) -> float
+function fd_dot_q15(const fm_q15 *, const fm_q15 *, uint32_t) -> int64_t
+function fd_dot_q31(const fm_q31 *, const fm_q31 *, uint32_t) -> int64_t
+function fd_f32_to_q15(const float *, fm_q15 *, uint32_t) -> void
+function fd_f32_to_q31(const float *, fm_q31 *, uint32_t) -> void
+function fd_fft_db_q15(const fd_cq15 *, int32_t, fm_q16 *, uint32_t) -> void
+function fd_fft_db_q31(const fd_cq31 *, int32_t, fm_q16 *, uint32_t) -> void
+function fd_fft_rescale_q15(fd_cq15 *, uint32_t, int32_t, int32_t) -> void
+function fd_fft_rescale_q31(fd_cq31 *, uint32_t, int32_t, int32_t) -> void
+function fd_fill_f32(float, float *, uint32_t) -> void
+function fd_fill_q15(fm_q15, fm_q15 *, uint32_t) -> void
+function fd_fill_q31(fm_q31, fm_q31 *, uint32_t) -> void
+function fd_fir_decim_init_q15(FD_FirDecimQ15 *, const fm_q15 *, uint32_t, uint32_t, fm_q15 *, uint32_t) -> void
+function fd_fir_decim_init_q31(FD_FirDecimQ31 *, const fm_q31 *, uint32_t, uint32_t, fm_q31 *, uint32_t) -> void
+function fd_fir_decim_q15(FD_FirDecimQ15 *, const fm_q15 *, fm_q15 *, uint32_t) -> uint32_t
+function fd_fir_decim_q31(FD_FirDecimQ31 *, const fm_q31 *, fm_q31 *, uint32_t) -> uint32_t
+function fd_fir_design(float *, uint32_t, FD_Band, float, float, FD_Window) -> FD_Status
+function fd_fir_f32(FD_FirF32 *, const float *, float *, uint32_t) -> void
+function fd_fir_gain_q15(const fm_q15 *, uint32_t) -> fm_q16
+function fd_fir_gain_q31(const fm_q31 *, uint32_t) -> fm_q16
+function fd_fir_init_f32(FD_FirF32 *, const float *, fm_q31 *, uint32_t, float *, fm_q31 *, uint32_t) -> void
+function fd_fir_init_q15(FD_FirQ15 *, const fm_q15 *, uint32_t, fm_q15 *, uint32_t) -> void
+function fd_fir_init_q31(FD_FirQ31 *, const fm_q31 *, uint32_t, fm_q31 *, uint32_t) -> void
+function fd_fir_interp_init_q15(FD_FirInterpQ15 *, const fm_q15 *, uint32_t, uint32_t, fm_q15 *, uint32_t) -> void
+function fd_fir_interp_init_q31(FD_FirInterpQ31 *, const fm_q31 *, uint32_t, uint32_t, fm_q31 *, uint32_t) -> void
+function fd_fir_interp_q15(FD_FirInterpQ15 *, const fm_q15 *, fm_q15 *, uint32_t) -> void
+function fd_fir_interp_q31(FD_FirInterpQ31 *, const fm_q31 *, fm_q31 *, uint32_t) -> void
+function fd_fir_q15(FD_FirQ15 *, const fm_q15 *, fm_q15 *, uint32_t) -> void
+function fd_fir_q31(FD_FirQ31 *, const fm_q31 *, fm_q31 *, uint32_t) -> void
+function fd_fir_quantize_q15(const float *, fm_q15 *, uint32_t) -> FD_Status
+function fd_fir_quantize_q31(const float *, fm_q31 *, uint32_t) -> FD_Status
+function fd_fir_reset_f32(FD_FirF32 *) -> void
+function fd_fir_reset_q15(FD_FirQ15 *) -> void
+function fd_fir_reset_q31(FD_FirQ31 *) -> void
+function fd_fir_sample_f32(FD_FirF32 *, float) -> float
+function fd_fir_sample_q15(FD_FirQ15 *, fm_q15) -> fm_q15
+function fd_fir_sample_q31(FD_FirQ31 *, fm_q31) -> fm_q31
+function fd_goertzel_dft(const FD_Goertzel *, int64_t *, int64_t *) -> void
+function fd_goertzel_init(FD_Goertzel *, uint32_t, uint32_t) -> void
+function fd_goertzel_power(const FD_Goertzel *) -> uint64_t
+function fd_goertzel_q15(FD_Goertzel *, const fm_q15 *, uint32_t) -> void
+function fd_goertzel_q31(FD_Goertzel *, const fm_q31 *, uint32_t) -> void
+function fd_goertzel_reset(FD_Goertzel *) -> void
+function fd_halfband_decim_init_q15(FD_HalfbandQ15 *, const fm_q15 *, uint32_t, fm_q15 *, uint32_t) -> void
+function fd_halfband_decim_init_q31(FD_HalfbandQ31 *, const fm_q31 *, uint32_t, fm_q31 *, uint32_t) -> void
+function fd_halfband_decim_q15(FD_HalfbandQ15 *, const fm_q15 *, fm_q15 *, uint32_t) -> uint32_t
+function fd_halfband_decim_q31(FD_HalfbandQ31 *, const fm_q31 *, fm_q31 *, uint32_t) -> uint32_t
+function fd_halfband_design(float *, uint32_t, FD_Window) -> FD_Status
+function fd_halfband_interp_init_q15(FD_HalfbandQ15 *, const fm_q15 *, uint32_t, fm_q15 *, uint32_t) -> void
+function fd_halfband_interp_init_q31(FD_HalfbandQ31 *, const fm_q31 *, uint32_t, fm_q31 *, uint32_t) -> void
+function fd_halfband_interp_q15(FD_HalfbandQ15 *, const fm_q15 *, fm_q15 *, uint32_t) -> void
+function fd_halfband_interp_q31(FD_HalfbandQ31 *, const fm_q31 *, fm_q31 *, uint32_t) -> void
+function fd_halfband_reset_q15(FD_HalfbandQ15 *) -> void
+function fd_halfband_reset_q31(FD_HalfbandQ31 *) -> void
+function fd_headroom_q15(const fm_q15 *, uint32_t) -> uint32_t
+function fd_headroom_q31(const fm_q31 *, uint32_t) -> uint32_t
+function fd_icfft_f32(fd_cf32 *, uint32_t, fd_cq31 *) -> void
+function fd_icfft_q15(fd_cq15 *, uint32_t) -> int32_t
+function fd_icfft_q31(fd_cq31 *, uint32_t) -> int32_t
+function fd_interleave_q15(const fm_q15 *, const fm_q15 *, fd_cq15 *, uint32_t) -> void
+function fd_interleave_q31(const fm_q31 *, const fm_q31 *, fd_cq31 *, uint32_t) -> void
+function fd_irfft_f32(float *, uint32_t, fm_q31 *) -> void
+function fd_irfft_q15(fm_q15 *, uint32_t) -> int32_t
+function fd_irfft_q31(fm_q31 *, uint32_t) -> int32_t
+function fd_levinson_q31(const fm_q31 *, uint32_t, uint32_t, fm_q31 *, fm_q31 *, fm_q31 *) -> FD_Status
+function fd_lms_coefs_q15(FD_LmsQ15 *, fm_q15 *) -> void
+function fd_lms_coefs_q31(FD_LmsQ31 *, fm_q31 *) -> void
+function fd_lms_init_q15(FD_LmsQ15 *, int32_t *, uint32_t, fm_q15 *, uint32_t, fm_q15, FD_LmsMode) -> void
+function fd_lms_init_q31(FD_LmsQ31 *, int32_t *, uint32_t, fm_q31 *, uint32_t, fm_q31, FD_LmsMode) -> void
+function fd_lms_q15(FD_LmsQ15 *, const fm_q15 *, const fm_q15 *, fm_q15 *, fm_q15 *, uint32_t) -> void
+function fd_lms_q31(FD_LmsQ31 *, const fm_q31 *, const fm_q31 *, fm_q31 *, fm_q31 *, uint32_t) -> void
+function fd_lms_reset_q15(FD_LmsQ15 *) -> void
+function fd_lms_reset_q31(FD_LmsQ31 *) -> void
+function fd_lms_set_mu_q15(FD_LmsQ15 *, fm_q15) -> void
+function fd_lms_set_mu_q31(FD_LmsQ31 *, fm_q31) -> void
+function fd_log_q16(const uint64_t *, int32_t, fm_q16 *, uint32_t) -> void
+function fd_max_q15(const fm_q15 *, uint32_t, uint32_t *) -> fm_q15
+function fd_max_q31(const fm_q31 *, uint32_t, uint32_t *) -> fm_q31
+function fd_mean_f32(const float *, uint32_t) -> float
+function fd_mean_q15(const fm_q15 *, uint32_t) -> fm_q15
+function fd_mean_q31(const fm_q31 *, uint32_t) -> fm_q31
+function fd_median3(int32_t, int32_t, int32_t) -> int32_t
+function fd_median5(int32_t, int32_t, int32_t, int32_t, int32_t) -> int32_t
+function fd_mel_init(FD_Mel *, uint16_t *, uint16_t *, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t) -> FD_Status
+function fd_mel_q15(const FD_Mel *, const fm_q15 *, int32_t, uint64_t *) -> int32_t
+function fd_min_q15(const fm_q15 *, uint32_t, uint32_t *) -> fm_q15
+function fd_min_q31(const fm_q31 *, uint32_t, uint32_t *) -> fm_q31
+function fd_minmax_q15(const fm_q15 *, uint32_t, fm_q15 *, fm_q15 *) -> void
+function fd_minmax_q31(const fm_q31 *, uint32_t, fm_q31 *, fm_q31 *) -> void
+function fd_movavg_init_q15(FD_MovAvgQ15 *, fm_q15 *, uint32_t) -> void
+function fd_movavg_init_q31(FD_MovAvgQ31 *, fm_q31 *, uint32_t) -> void
+function fd_movavg_q15(FD_MovAvgQ15 *, const fm_q15 *, fm_q15 *, uint32_t) -> void
+function fd_movavg_q31(FD_MovAvgQ31 *, const fm_q31 *, fm_q31 *, uint32_t) -> void
+function fd_mul_f32(const float *, const float *, float *, uint32_t) -> void
+function fd_mul_q15(const fm_q15 *, const fm_q15 *, fm_q15 *, uint32_t) -> void
+function fd_mul_q31(const fm_q31 *, const fm_q31 *, fm_q31 *, uint32_t) -> void
+function fd_nco_cplx_q15(FD_Nco *, fd_cq15 *, uint32_t) -> void
+function fd_nco_cplx_q31(FD_Nco *, fd_cq31 *, uint32_t) -> void
+function fd_nco_init(FD_Nco *, uint32_t, uint32_t, int32_t) -> void
+function fd_nco_q15(FD_Nco *, fm_q15 *, fm_q15 *, uint32_t) -> void
+function fd_nco_q31(FD_Nco *, fm_q31 *, fm_q31 *, uint32_t) -> void
+function fd_negate_f32(const float *, float *, uint32_t) -> void
+function fd_negate_q15(const fm_q15 *, fm_q15 *, uint32_t) -> void
+function fd_negate_q31(const fm_q31 *, fm_q31 *, uint32_t) -> void
+function fd_noise_gauss_q15(FU_Xoshiro128 *, fm_q15, fm_q15 *, uint32_t) -> void
+function fd_noise_gauss_q31(FU_Xoshiro128 *, fm_q31, fm_q31 *, uint32_t) -> void
+function fd_noise_tpdf_q15(FU_Xoshiro128 *, uint32_t, fm_q15 *, uint32_t) -> void
+function fd_noise_uniform_q15(FU_Xoshiro128 *, fm_q15 *, uint32_t) -> void
+function fd_noise_uniform_q31(FU_Xoshiro128 *, fm_q31 *, uint32_t) -> void
+function fd_offset_f32(const float *, float, float *, uint32_t) -> void
+function fd_offset_q15(const fm_q15 *, fm_q15, fm_q15 *, uint32_t) -> void
+function fd_offset_q31(const fm_q31 *, fm_q31, fm_q31 *, uint32_t) -> void
+function fd_onepole_coef_q15(float) -> fm_q15
+function fd_onepole_coef_q31(float) -> fm_q31
+function fd_onepole_init_q15(FD_OnePoleQ15 *, fm_q15, fm_q15) -> void
+function fd_onepole_init_q31(FD_OnePoleQ31 *, fm_q31, fm_q31) -> void
+function fd_onepole_q15(FD_OnePoleQ15 *, const fm_q15 *, fm_q15 *, uint32_t) -> void
+function fd_onepole_q31(FD_OnePoleQ31 *, const fm_q31 *, fm_q31 *, uint32_t) -> void
+function fd_osc_init(FD_Osc *, uint32_t, uint32_t) -> void
+function fd_osc_q15(FD_Osc *, fm_q15 *, fm_q15 *, uint32_t) -> void
+function fd_osc_q31(FD_Osc *, fm_q31 *, fm_q31 *, uint32_t) -> void
+function fd_peak_q15(const fm_q15 *, uint32_t, fm_q15 *) -> fm_q16
+function fd_peak_q31(const fm_q31 *, uint32_t, fm_q31 *) -> fm_q16
+function fd_power_f32(const float *, uint32_t) -> float
+function fd_power_q15(const fm_q15 *, uint32_t) -> uint64_t
+function fd_power_q31(const fm_q31 *, uint32_t) -> uint64_t
+function fd_q15_to_f32(const fm_q15 *, float *, uint32_t) -> void
+function fd_q15_to_q31(const fm_q15 *, fm_q31 *, uint32_t) -> void
+function fd_q15_to_q7(const fm_q15 *, int8_t *, uint32_t) -> void
+function fd_q31_to_f32(const fm_q31 *, float *, uint32_t) -> void
+function fd_q31_to_q15(const fm_q31 *, fm_q15 *, uint32_t) -> void
+function fd_q7_to_q15(const int8_t *, fm_q15 *, uint32_t) -> void
+function fd_resample_design(float *, uint32_t, uint32_t, uint32_t, float, FD_Window) -> FD_Status
+function fd_resample_init_q15(FD_ResampleQ15 *, const fm_q15 *, uint32_t, uint32_t, uint32_t, fm_q15 *, uint32_t) -> void
+function fd_resample_init_q31(FD_ResampleQ31 *, const fm_q31 *, uint32_t, uint32_t, uint32_t, fm_q31 *, uint32_t) -> void
+function fd_resample_q15(FD_ResampleQ15 *, const fm_q15 *, fm_q15 *, uint32_t) -> uint32_t
+function fd_resample_q31(FD_ResampleQ31 *, const fm_q31 *, fm_q31 *, uint32_t) -> uint32_t
+function fd_resample_reset_q15(FD_ResampleQ15 *) -> void
+function fd_resample_reset_q31(FD_ResampleQ31 *) -> void
+function fd_rfft_f32(float *, uint32_t, fm_q31 *) -> void
+function fd_rfft_q15(fm_q15 *, uint32_t) -> int32_t
+function fd_rfft_q31(fm_q31 *, uint32_t) -> int32_t
+function fd_rms_f32(const float *, uint32_t) -> float
+function fd_rms_q15(const fm_q15 *, uint32_t) -> fm_q15
+function fd_rms_q31(const fm_q31 *, uint32_t) -> fm_q31
+function fd_scale_f32(const float *, float, float *, uint32_t) -> void
+function fd_scale_q15(const fm_q15 *, fm_q15, int32_t, fm_q15 *, uint32_t) -> void
+function fd_scale_q31(const fm_q31 *, fm_q31, int32_t, fm_q31 *, uint32_t) -> void
+function fd_shift_q15(const fm_q15 *, int32_t, fm_q15 *, uint32_t) -> void
+function fd_shift_q31(const fm_q31 *, int32_t, fm_q31 *, uint32_t) -> void
+function fd_std_q15(const fm_q15 *, uint32_t) -> fm_q15
+function fd_std_q31(const fm_q31 *, uint32_t) -> fm_q31
+function fd_sub_f32(const float *, const float *, float *, uint32_t) -> void
+function fd_sub_q15(const fm_q15 *, const fm_q15 *, fm_q15 *, uint32_t) -> void
+function fd_sub_q31(const fm_q31 *, const fm_q31 *, fm_q31 *, uint32_t) -> void
+function fd_sum_f32(const float *, uint32_t) -> float
+function fd_sum_q15(const fm_q15 *, uint32_t) -> int64_t
+function fd_sum_q31(const fm_q31 *, uint32_t) -> int64_t
+function fd_var_q15(const fm_q15 *, uint32_t) -> fm_q15
+function fd_var_q31(const fm_q31 *, uint32_t) -> fm_q31
+function fd_window_gains_q15(const fm_q15 *, uint32_t, fm_q16 *, fm_q16 *) -> void
+function fd_window_gains_q31(const fm_q31 *, uint32_t, fm_q16 *, fm_q16 *) -> void
+function fd_window_gauss_q15(fm_q15 *, uint32_t, float, _Bool) -> void
+function fd_window_gauss_q31(fm_q31 *, uint32_t, float, _Bool) -> void
+function fd_window_kaiser_q15(fm_q15 *, uint32_t, float, _Bool) -> void
+function fd_window_kaiser_q31(fm_q31 *, uint32_t, float, _Bool) -> void
+function fd_window_q15(fm_q15 *, uint32_t, FD_Window, _Bool) -> void
+function fd_window_q31(fm_q31 *, uint32_t, FD_Window, _Bool) -> void
+function fd_window_tukey_q15(fm_q15 *, uint32_t, float, _Bool) -> void
+function fd_window_tukey_q31(fm_q31 *, uint32_t, float, _Bool) -> void
+function fm_acos_q15(fm_q15) -> uint16_t
+function fm_acos_q31(fm_q31) -> uint32_t
+function fm_acosf(float) -> float
+function fm_add_q15(fm_q15, fm_q15) -> fm_q15
+function fm_add_q16(fm_q16, fm_q16) -> fm_q16
+function fm_add_q31(fm_q31, fm_q31) -> fm_q31
+function fm_asin_q15(fm_q15) -> int16_t
+function fm_asin_q31(fm_q31) -> int32_t
+function fm_asinf(float) -> float
+function fm_atan2_q15(fm_q15, fm_q15) -> int16_t
+function fm_atan2_q31(fm_q31, fm_q31) -> int32_t
+function fm_atan2f(float, float) -> float
+function fm_cos_q15(uint16_t) -> fm_q15
+function fm_cos_q31(uint32_t) -> fm_q31
+function fm_cosf(float) -> float
+function fm_cross2_f32(const float *, const float *) -> float
+function fm_cross2_q31(const fm_q31 *, const fm_q31 *) -> fm_q31
+function fm_cross3_f32(float *, const float *, const float *) -> void
+function fm_cross3_q31(fm_q31 *, const fm_q31 *, const fm_q31 *) -> void
+function fm_db_q16(fm_q16) -> fm_q16
+function fm_div_q15(fm_q15, fm_q15) -> fm_q15
+function fm_div_q16(fm_q16, fm_q16) -> fm_q16
+function fm_div_q31(fm_q31, fm_q31) -> fm_q31
+function fm_dot2_f32(const float *, const float *) -> float
+function fm_dot2_q31(const fm_q31 *, const fm_q31 *) -> fm_q31
+function fm_dot3_f32(const float *, const float *) -> float
+function fm_dot3_q31(const fm_q31 *, const fm_q31 *) -> fm_q31
+function fm_dot4_f32(const float *, const float *) -> float
+function fm_dot4_q31(const fm_q31 *, const fm_q31 *) -> fm_q31
+function fm_exp2_q16(fm_q16) -> fm_q16
+function fm_exp2f(float) -> float
+function fm_exp_q16(fm_q16) -> fm_q16
+function fm_expf(float) -> float
+function fm_f32_to_q15(float) -> fm_q15
+function fm_f32_to_q16(float) -> fm_q16
+function fm_f32_to_q31(float) -> fm_q31
+function fm_isqrt32(uint32_t) -> uint32_t
+function fm_isqrt64(uint64_t) -> uint32_t
+function fm_ln_q16(fm_q16) -> fm_q16
+function fm_log10_q16(fm_q16) -> fm_q16
+function fm_log2_q16(fm_q16) -> fm_q16
+function fm_log2f(float) -> float
+function fm_logf(float) -> float
+function fm_mac_q31(int64_t, fm_q31, fm_q31) -> int64_t
+function fm_mat3_mul_f32(float *, const float *, const float *) -> void
+function fm_mat3_mul_q31(fm_q31 *, const fm_q31 *, const fm_q31 *) -> void
+function fm_mat3_vec_f32(float *, const float *, const float *) -> void
+function fm_mat3_vec_q31(fm_q31 *, const fm_q31 *, const fm_q31 *) -> void
+function fm_mat4_mul_f32(float *, const float *, const float *) -> void
+function fm_mat4_mul_q31(fm_q31 *, const fm_q31 *, const fm_q31 *) -> void
+function fm_mat4_vec_f32(float *, const float *, const float *) -> void
+function fm_mat4_vec_q31(fm_q31 *, const fm_q31 *, const fm_q31 *) -> void
+function fm_mul_q15(fm_q15, fm_q15) -> fm_q15
+function fm_mul_q16(fm_q16, fm_q16) -> fm_q16
+function fm_mul_q31(fm_q31, fm_q31) -> fm_q31
+function fm_pid_f32(FM_PidF32 *, float, float) -> float
+function fm_pid_init_f32(FM_PidF32 *, float, float, float, float, float) -> void
+function fm_pid_init_q16(FM_PidQ16 *, fm_q16, fm_q16, fm_q16, fm_q16, fm_q16) -> void
+function fm_pid_q16(FM_PidQ16 *, fm_q16, fm_q16) -> fm_q16
+function fm_pid_reset_f32(FM_PidF32 *, float) -> void
+function fm_pid_reset_q16(FM_PidQ16 *, fm_q16) -> void
+function fm_pow_q16(fm_q16, fm_q16) -> fm_q16
+function fm_q15_to_f32(fm_q15) -> float
+function fm_q16_to_f32(fm_q16) -> float
+function fm_q31_to_f32(fm_q31) -> float
+function fm_q62_to_q31(int64_t) -> fm_q31
+function fm_quat_integrate(FM_Quat *, const FM_Quat *, const float *, float) -> void
+function fm_quat_mul(FM_Quat *, const FM_Quat *, const FM_Quat *) -> void
+function fm_quat_normalize(FM_Quat *, const FM_Quat *) -> void
+function fm_quat_rotate(float *, const FM_Quat *, const float *) -> void
+function fm_recip_q16(fm_q16) -> fm_q16
+function fm_recipf(float) -> float
+function fm_rsqrt_q16(fm_q16) -> fm_q16
+function fm_rsqrtf(float) -> float
+function fm_sat_q15(int32_t) -> fm_q15
+function fm_sat_q31(int64_t) -> fm_q31
+function fm_sin_q15(uint16_t) -> fm_q15
+function fm_sin_q31(uint32_t) -> fm_q31
+function fm_sincos_q15(uint16_t, fm_q15 *, fm_q15 *) -> void
+function fm_sincos_q31(uint32_t, fm_q31 *, fm_q31 *) -> void
+function fm_sincosf(float, float *, float *) -> void
+function fm_sinf(float) -> float
+function fm_sqrt_q15(fm_q15) -> fm_q15
+function fm_sqrt_q16(fm_q16) -> fm_q16
+function fm_sqrt_q31(fm_q31) -> fm_q31
+function fm_sqrtf(float) -> float
+function fm_sub_q15(fm_q15, fm_q15) -> fm_q15
+function fm_sub_q16(fm_q16, fm_q16) -> fm_q16
+function fm_sub_q31(fm_q31, fm_q31) -> fm_q31
+function fnn_add_init(FNN_Add *, double, int32_t, double, int32_t, double, FNN_Out) -> FNN_Status
+function fnn_add_s8(const FNN_Add *, const int8_t *, const int8_t *, int8_t *, uint32_t) -> void
+function fnn_argmax_s8(const int8_t *, uint32_t) -> uint32_t
+function fnn_avgpool_s8(const FNN_Pool *, const int8_t *, int8_t *) -> void
+function fnn_clamp_s8(int32_t, int32_t, int32_t, int32_t) -> int8_t
+function fnn_concat_s8(const int8_t * const *, const uint32_t *, uint32_t, uint32_t, int8_t *) -> void
+function fnn_conv_check(const FNN_Conv *) -> FNN_Status
+function fnn_conv_pack_s2(const int8_t *, uint32_t, uint32_t, int8_t *) -> FNN_Status
+function fnn_conv_pack_s4(const int8_t *, uint32_t, uint32_t, int8_t *) -> FNN_Status
+function fnn_conv_s8(const FNN_Conv *, const int8_t *, int8_t *, int8_t *) -> void
+function fnn_convpool_check(const FNN_Conv *, const FNN_Pool *) -> FNN_Status
+function fnn_convpool_s8(const FNN_Conv *, const FNN_Pool *, const int8_t *, int8_t *, int8_t *) -> void
+function fnn_dense_pack_s8(const int8_t *, uint32_t, uint32_t, int8_t *) -> void
+function fnn_dense_s8(const FNN_Dense *, const int8_t *, int8_t *) -> void
+function fnn_dequantize_s8_f32(const int8_t *, float *, uint32_t, float, int32_t) -> void
+function fnn_dequantize_s8_q15(const int8_t *, int16_t *, uint32_t, int32_t, int32_t, int32_t) -> void
+function fnn_dwconv_check(const FNN_DwConv *) -> FNN_Status
+function fnn_dwconv_fold_bias_s8(const int8_t *, uint32_t, uint32_t, const int32_t *, int32_t, int32_t *) -> void
+function fnn_dwconv_s8(const FNN_DwConv *, const int8_t *, int8_t *) -> void
+function fnn_dwpw_check(const FNN_DwConv *, const FNN_Conv *) -> FNN_Status
+function fnn_dwpw_s8(const FNN_DwConv *, const FNN_Conv *, const int8_t *, int8_t *, int8_t *) -> void
+function fnn_fold_bias_s8(const int8_t *, uint32_t, uint32_t, const int32_t *, int32_t, int32_t *) -> void
+function fnn_lut_s8(const int8_t *, int8_t *, uint32_t, const int8_t *) -> void
+function fnn_lut_s8_build(double( *)(double), double, int32_t, double, int32_t, int8_t *) -> FNN_Status
+function fnn_maxpool_s8(const FNN_Pool *, const int8_t *, int8_t *) -> void
+function fnn_mean_check(const FNN_Mean *) -> FNN_Status
+function fnn_mean_quant(double, uint32_t, int32_t *, int8_t *) -> FNN_Status
+function fnn_mean_s8(const FNN_Mean *, const int8_t *, int8_t *) -> void
+function fnn_pool_check(const FNN_Pool *) -> FNN_Status
+function fnn_quant_from_scale(double, int32_t *, int8_t *) -> FNN_Status
+function fnn_quant_from_tflite(int32_t, int32_t, int32_t *, int8_t *) -> FNN_Status
+function fnn_quantize_f32_s8(const float *, int8_t *, uint32_t, int32_t, int32_t, int32_t) -> void
+function fnn_quantize_q15_s8(const int16_t *, int8_t *, uint32_t, int32_t, int32_t, int32_t) -> void
+function fnn_quantize_q31_s8(const int32_t *, int8_t *, uint32_t, int32_t, int32_t, int32_t) -> void
+function fnn_requant(int32_t, int32_t, int32_t) -> int32_t
+function fnn_requant_as(int32_t, int32_t, int32_t, int) -> int32_t
+function fnn_requant_s8(const int32_t *, int8_t *, uint32_t, const FNN_Quant *, const FNN_Out *) -> void
+function fnn_requant_wide_away(int32_t, int32_t, int32_t) -> int32_t
+function fnn_requant_wide_gemmlowp(int32_t, int32_t, int32_t) -> int32_t
+function fnn_requant_wide_up(int32_t, int32_t, int32_t) -> int32_t
+function fnn_softmax_s8(const int8_t *, int8_t *, uint32_t, const uint32_t *) -> void
+function fnn_softmax_s8_build(double, double, uint32_t *) -> FNN_Status
+function fnn_stream_conv1d_check(const FNN_Conv *, const FNN_Stream *) -> FNN_Status
+function fnn_stream_conv1d_s8(const FNN_Conv *, FNN_Stream *, const int8_t *, int8_t *) -> uint32_t
+function fnn_stream_init(FNN_Stream *, int8_t *, uint32_t, uint32_t, uint32_t, uint32_t) -> FNN_Status
+function fnn_stream_reset(FNN_Stream *) -> void
+function fu_bswap16(uint16_t) -> uint16_t
+function fu_bswap32(uint32_t) -> uint32_t
+function fu_clz(uint32_t) -> uint32_t
+function fu_clz64(uint64_t) -> uint32_t
+function fu_cobs_decode(void *, const void *, size_t, size_t *) -> _Bool
+function fu_cobs_encode(void *, const void *, size_t) -> size_t
+function fu_cobs_rx_byte(FU_CobsRx *, uint8_t, size_t *) -> _Bool
+function fu_cobs_rx_init(FU_CobsRx *, void *, size_t) -> void
+function fu_crc16_ccitt(uint16_t, const void *, size_t) -> uint16_t
+function fu_crc16_modbus(uint16_t, const void *, size_t) -> uint16_t
+function fu_crc32(uint32_t, const void *, size_t) -> uint32_t
+function fu_crc8_maxim(uint8_t, const void *, size_t) -> uint8_t
+function fu_crc8_smbus(uint8_t, const void *, size_t) -> uint8_t
+function fu_ctz(uint32_t) -> uint32_t
+function fu_ctz64(uint64_t) -> uint32_t
+function fu_debounce(FU_Debounce *, _Bool) -> _Bool
+function fu_debounce32(FU_Debounce32 *, uint32_t) -> uint32_t
+function fu_debounce32_init(FU_Debounce32 *, uint32_t) -> void
+function fu_debounce_init(FU_Debounce *, uint8_t, _Bool) -> void
+function fu_fmt_dec_digits(uint32_t) -> uint32_t
+function fu_fmt_f32(char *, float, uint32_t) -> size_t
+function fu_fmt_hex32(char *, uint32_t, uint32_t, _Bool) -> size_t
+function fu_fmt_i32(char *, int32_t) -> size_t
+function fu_fmt_q16(char *, int32_t, uint32_t) -> size_t
+function fu_fmt_u32(char *, uint32_t) -> size_t
+function fu_is_pow2(uint32_t) -> _Bool
+function fu_load_be16(const void *) -> uint16_t
+function fu_load_be32(const void *) -> uint32_t
+function fu_load_le16(const void *) -> uint16_t
+function fu_load_le32(const void *) -> uint32_t
+function fu_parse_hex32(const char *, size_t, uint32_t *, size_t *) -> FU_ParseStatus
+function fu_parse_i32(const char *, size_t, int32_t *, size_t *) -> FU_ParseStatus
+function fu_parse_q16(const char *, size_t, int32_t *, size_t *) -> FU_ParseStatus
+function fu_parse_u32(const char *, size_t, uint32_t *, size_t *) -> FU_ParseStatus
+function fu_popcount(uint32_t) -> uint32_t
+function fu_queue_init(FU_Queue *, void *, size_t, size_t) -> void
+function fu_queue_pop(FU_Queue *, void *) -> _Bool
+function fu_queue_push(FU_Queue *, const void *) -> _Bool
+function fu_queue_used(const FU_Queue *) -> size_t
+function fu_rbit(uint32_t) -> uint32_t
+function fu_ring_free(const FU_Ring *) -> size_t
+function fu_ring_from_dma(FU_Ring *, const void *, size_t, size_t *, size_t) -> size_t
+function fu_ring_get(FU_Ring *, uint8_t *) -> _Bool
+function fu_ring_init(FU_Ring *, void *, size_t) -> void
+function fu_ring_peek(const FU_Ring *, void *, size_t) -> size_t
+function fu_ring_put(FU_Ring *, uint8_t) -> _Bool
+function fu_ring_read(FU_Ring *, void *, size_t) -> size_t
+function fu_ring_skip(FU_Ring *, size_t) -> void
+function fu_ring_used(const FU_Ring *) -> size_t
+function fu_ring_write(FU_Ring *, const void *, size_t) -> size_t
+function fu_sext(uint32_t, uint32_t) -> int32_t
+function fu_snprintf(char *, size_t, const char *, ...) -> size_t
+function fu_store_be16(void *, uint16_t) -> void
+function fu_store_be32(void *, uint32_t) -> void
+function fu_store_le16(void *, uint16_t) -> void
+function fu_store_le32(void *, uint32_t) -> void
+function fu_vsnprintf(char *, size_t, const char *, va_list) -> size_t
+function fu_xorshift32(FU_Xorshift32 *) -> uint32_t
+function fu_xorshift32_below(FU_Xorshift32 *, uint32_t) -> uint32_t
+function fu_xorshift32_below_slow(FU_Xorshift32 *, uint32_t, uint64_t) -> uint32_t
+function fu_xorshift32_seed(FU_Xorshift32 *, uint32_t) -> void
+function fu_xoshiro128_below(FU_Xoshiro128 *, uint32_t) -> uint32_t
+function fu_xoshiro128_below_slow(FU_Xoshiro128 *, uint32_t, uint64_t) -> uint32_t
+function fu_xoshiro128_jump(FU_Xoshiro128 *) -> void
+function fu_xoshiro128_seed(FU_Xoshiro128 *, uint64_t) -> void
+function fu_xoshiro128ss(FU_Xoshiro128 *) -> uint32_t
+function fx_clz(uint32_t) -> uint32_t
+function fx_compiler_barrier() -> void
+function fx_ctz(uint32_t) -> uint32_t
+function fx_dmb() -> void
+function fx_dsb() -> void
+function fx_hi16(int32_t) -> int32_t
+function fx_isb() -> void
+function fx_lo16(int32_t) -> int32_t
+function fx_pack16(int32_t, int32_t) -> int32_t
+function fx_pkhbt(int32_t, int32_t) -> int32_t
+function fx_pkhtb(int32_t, int32_t) -> int32_t
+function fx_qadd16(int32_t, int32_t) -> int32_t
+function fx_qsub16(int32_t, int32_t) -> int32_t
+function fx_rbit(uint32_t) -> uint32_t
+function fx_rev(uint32_t) -> uint32_t
+function fx_rev16(uint32_t) -> uint32_t
+function fx_rotl32(uint32_t, uint32_t) -> uint32_t
+function fx_shadd16(int32_t, int32_t) -> int32_t
+function fx_smlabb(int32_t, int32_t, int32_t) -> int32_t
+function fx_smlad(int32_t, int32_t, int32_t) -> int32_t
+function fx_smladx(int32_t, int32_t, int32_t) -> int32_t
+function fx_smlal(int64_t, int32_t, int32_t) -> int64_t
+function fx_smlald(int64_t, int32_t, int32_t) -> int64_t
+function fx_smlaldx(int64_t, int32_t, int32_t) -> int64_t
+function fx_smlatt(int32_t, int32_t, int32_t) -> int32_t
+function fx_smlawb(int32_t, int32_t, int32_t) -> int32_t
+function fx_smlsld(int64_t, int32_t, int32_t) -> int64_t
+function fx_smmulr(int32_t, int32_t) -> int32_t
+function fx_smuad(int32_t, int32_t) -> int32_t
+function fx_smuadx(int32_t, int32_t) -> int32_t
+function fx_smull(int32_t, int32_t) -> int64_t
+function fx_smull_hi(int32_t, int32_t) -> int32_t
+function fx_smulwb(int32_t, int32_t) -> int32_t
+function fx_smusd(int32_t, int32_t) -> int32_t
+function fx_smusdx(int32_t, int32_t) -> int32_t
+function fx_ssat_c(int32_t, uint32_t) -> int32_t
+function fx_sxtb16(int32_t) -> int32_t
+function fx_sxtb16_ror8(int32_t) -> int32_t
+function fx_umlal(uint64_t, uint32_t, uint32_t) -> uint64_t
+function fx_umull(uint32_t, uint32_t) -> uint64_t
+function fx_umull_hi(uint32_t, uint32_t) -> uint32_t
+function fx_unfused(double) -> double
+function fx_unfusedf(float) -> float
+function fx_usat_c(int32_t, uint32_t) -> uint32_t
+kconfig CONFIG_FLEXLIB
+kconfig CONFIG_FLEXLIB_ASSERT
+kconfig CONFIG_FLEXLIB_CRC_SMALL
+kconfig CONFIG_FLEXLIB_CXX
+kconfig CONFIG_FLEXLIB_DSP
+kconfig CONFIG_FLEXLIB_FFT_LUT_IN_RAM
+kconfig CONFIG_FLEXLIB_FFT_MAX
+kconfig CONFIG_FLEXLIB_MATH
+kconfig CONFIG_FLEXLIB_MATH_LUT_IN_RAM
+kconfig CONFIG_FLEXLIB_NN
+kconfig CONFIG_FLEXLIB_ROUND_AWAY
+kconfig CONFIG_FLEXLIB_ROUND_GEMMLOWP
+kconfig CONFIG_FLEXLIB_ROUND_TFLITE
+kconfig CONFIG_FLEXLIB_ROUND_UP
+kconfig CONFIG_FLEXLIB_UTILS
+macro FD_BIQUAD_F32_STATE_LEN(nsec)
+macro FD_BIQUAD_STATE_LEN(nsec)
+macro FD_CIC_MAX_ORDER = 6U
+macro FD_FFT_MAX = 1024U
+macro FD_FIR_INTERP_STATE_LEN(ntaps,l,chunk)
+macro FD_FIR_STATE_LEN(ntaps,chunk)
+macro FD_HALFBAND_DECIM_STATE_LEN(k,chunk)
+macro FD_HALFBAND_INTERP_STATE_LEN(k,chunk)
+macro FD_LMS_STATE_LEN(ntaps,chunk)
+macro FD_RESAMPLE_OUT_MAX(n,l,m)
+macro FD_RESAMPLE_STATE_LEN(ntaps,l,chunk)
+macro FLEXLIB_VERSION
+macro FLEXLIB_VERSION_MAJOR
+macro FLEXLIB_VERSION_MINOR
+macro FLEXLIB_VERSION_NUM
+macro FLEXLIB_VERSION_PATCH
+macro FM_Q16_ONE = 65536
+macro FNN_CONVPOOL_SCRATCH(pkh,w,c_out,kh,kw,c_in)
+macro FNN_CONV_SCRATCH(kh,kw,c_in)
+macro FNN_CONV_SUB_SCRATCH(kh,kw,c_in)
+macro FNN_DWPW_SCRATCH(kh,w,c_in,c_dw)
+macro FNN_DWPW_SUB_SCRATCH(kh,w,c_in,c_dw)
+macro FNN_LAYOUT_VERSION = 2
+macro FNN_PACK_S2 = 3U
+macro FNN_PACK_S4 = 2U
+macro FNN_ROUNDING = FNN_ROUND_UP
+macro FNN_ROUND_AWAY = 1
+macro FNN_ROUND_GEMMLOWP = 2
+macro FNN_ROUND_TFLITE = 3
+macro FNN_ROUND_UP = 0
+macro FNN_RULE = FNN_ROUNDING
+macro FNN_RULE_FC = FNN_ROUNDING
+macro FNN_S2_BYTES(n,rows)
+macro FNN_S4_BYTES(n,rows)
+macro FU_BE16(x)
+macro FU_BE32(x)
+macro FU_COBS_MAX(n)
+macro FU_CRC16_CCITT_INIT = 0xFFFFU
+macro FU_CRC16_MODBUS_INIT = 0xFFFFU
+macro FU_CRC32_INIT = 0x00000000U
+macro FU_CRC8_MAXIM_INIT = 0x00U
+macro FU_CRC8_SMBUS_INIT = 0x00U
+macro FU_FMT_F32_SIZE = 51U
+macro FU_FMT_FRAC_MAX = 9U
+macro FU_FMT_HEX32_SIZE = 9U
+macro FU_FMT_I32_SIZE = 12U
+macro FU_FMT_Q16_SIZE = 17U
+macro FU_FMT_U32_SIZE = 11U
+macro FU_LE16(x)
+macro FU_LE32(x)
+macro FX_ALIGN(n)
+macro FX_ALIGN_LINE = __attribute__((aligned(32)))
+macro FX_ARM = 1
+macro FX_ASSERT(cond)
+macro FX_ASSERT_FAIL(file,line)
+macro FX_COLD = __attribute__((cold, noinline))
+macro FX_DSP_PATH = 0
+macro FX_FPU_PATH = 0
+macro FX_HAVE_DSP = 0
+macro FX_HAVE_FPU = 0
+macro FX_INLINE = static inline __attribute__((always_inline))
+macro FX_LIKELY(x)
+macro FX_OPAQUE(x)
+macro FX_PRAGMA(x)
+macro FX_RESTRICT = restrict
+macro FX_SSAT(x,n)
+macro FX_SSAT16(x,n)
+macro FX_STATIC_ASSERT(cond,msg)
+macro FX_STR(x)
+macro FX_STR_(x)
+macro FX_UNLIKELY(x)
+macro FX_UNROLL(n)
+macro FX_USAT(x,n)
+make $FD_SRCS
+make $FLEXLIB_CFLAGS
+make $FLEXLIB_LIBS
+make $FLEXLIB_REQUIRE_OK
+make $FLEXLIB_ROOT
+make $FLEXLIB_SRCS
+make $FLEXLIB_VERSION
+make $FM_SRCS
+make $FNN_SRCS
+make $FU_SRCS
+make FLEXLIB_LIBS cxx
+make FLEXLIB_LIBS dsp
+make FLEXLIB_LIBS math
+make FLEXLIB_LIBS nn
+make FLEXLIB_LIBS utils
+pack AntonyKasera::Utility:flexlib:cxx
+pack AntonyKasera::Utility:flexlib:flexdsp
+pack AntonyKasera::Utility:flexlib:flexmath
+pack AntonyKasera::Utility:flexlib:flexnn
+pack AntonyKasera::Utility:flexlib:flexutils
+platformio flexlib
+struct FD_BiquadDesign.b0: float
+struct FD_BiquadDesign.b1: float
+struct FD_BiquadDesign.b2: float
+struct FD_BiquadDesign.d1: float
+struct FD_BiquadDesign.d2: float
+struct FD_BiquadF32 opaque
+struct FD_BiquadQ15 opaque
+struct FD_BiquadQ31 opaque
+struct FD_Cic opaque
+struct FD_DcBlockQ15 opaque
+struct FD_DcBlockQ31 opaque
+struct FD_Dct opaque
+struct FD_FirDecimQ15 opaque
+struct FD_FirDecimQ31 opaque
+struct FD_FirF32 opaque
+struct FD_FirInterpQ15 opaque
+struct FD_FirInterpQ31 opaque
+struct FD_FirQ15 opaque
+struct FD_FirQ31 opaque
+struct FD_Goertzel opaque
+struct FD_HalfbandQ15 opaque
+struct FD_HalfbandQ31 opaque
+struct FD_LmsQ15 opaque
+struct FD_LmsQ31 opaque
+struct FD_Mel opaque
+struct FD_MovAvgQ15 opaque
+struct FD_MovAvgQ31 opaque
+struct FD_Nco.dinc: int32_t
+struct FD_Nco.inc: uint32_t
+struct FD_Nco.phase: uint32_t
+struct FD_OnePoleQ15 opaque
+struct FD_OnePoleQ31 opaque
+struct FD_Osc opaque
+struct FD_ResampleQ15 opaque
+struct FD_ResampleQ31 opaque
+struct FM_PidF32 opaque
+struct FM_PidQ16 opaque
+struct FM_Quat.w: float
+struct FM_Quat.x: float
+struct FM_Quat.y: float
+struct FM_Quat.z: float
+struct FNN_Add.m: int32_t[3]
+struct FNN_Add.o: FNN_Out
+struct FNN_Add.sh: int8_t[3]
+struct FNN_Add.z1: int32_t
+struct FNN_Add.z2: int32_t
+struct FNN_Conv.b: const int32_t *
+struct FNN_Conv.in: FNN_Shape
+struct FNN_Conv.kh: uint32_t
+struct FNN_Conv.kw: uint32_t
+struct FNN_Conv.o: FNN_Out
+struct FNN_Conv.out: FNN_Shape
+struct FNN_Conv.packed: uint32_t
+struct FNN_Conv.pl: uint32_t
+struct FNN_Conv.pt: uint32_t
+struct FNN_Conv.q: FNN_Quant
+struct FNN_Conv.sh: uint32_t
+struct FNN_Conv.sw: uint32_t
+struct FNN_Conv.w: const int8_t *
+struct FNN_Conv.zx: int32_t
+struct FNN_Dense.b: const int32_t *
+struct FNN_Dense.n_in: uint32_t
+struct FNN_Dense.n_out: uint32_t
+struct FNN_Dense.o: FNN_Out
+struct FNN_Dense.packed: uint32_t
+struct FNN_Dense.q: FNN_Quant
+struct FNN_Dense.w: const int8_t *
+struct FNN_DwConv.b: const int32_t *
+struct FNN_DwConv.in: FNN_Shape
+struct FNN_DwConv.kh: uint32_t
+struct FNN_DwConv.kw: uint32_t
+struct FNN_DwConv.o: FNN_Out
+struct FNN_DwConv.out: FNN_Shape
+struct FNN_DwConv.pl: uint32_t
+struct FNN_DwConv.pt: uint32_t
+struct FNN_DwConv.q: FNN_Quant
+struct FNN_DwConv.sh: uint32_t
+struct FNN_DwConv.sw: uint32_t
+struct FNN_DwConv.w: const int8_t *
+struct FNN_DwConv.zx: int32_t
+struct FNN_Mean.in: FNN_Shape
+struct FNN_Mean.mult: int32_t
+struct FNN_Mean.o: FNN_Out
+struct FNN_Mean.rsh: int8_t
+struct FNN_Mean.zx: int32_t
+struct FNN_Out.hi: int32_t
+struct FNN_Out.lo: int32_t
+struct FNN_Out.zp: int32_t
+struct FNN_Pool.hi: int32_t
+struct FNN_Pool.in: FNN_Shape
+struct FNN_Pool.kh: uint32_t
+struct FNN_Pool.kw: uint32_t
+struct FNN_Pool.lo: int32_t
+struct FNN_Pool.out: FNN_Shape
+struct FNN_Pool.pl: uint32_t
+struct FNN_Pool.pt: uint32_t
+struct FNN_Pool.sh: uint32_t
+struct FNN_Pool.sw: uint32_t
+struct FNN_Quant.mult: const int32_t *
+struct FNN_Quant.n: uint32_t
+struct FNN_Quant.rsh: const int8_t *
+struct FNN_Shape.c: uint32_t
+struct FNN_Shape.h: uint32_t
+struct FNN_Shape.w: uint32_t
+struct FNN_Stream opaque
+struct FU_CobsRx.errors: uint32_t
+struct FU_Debounce.state: bool
+struct FU_Debounce32.state: uint32_t
+struct FU_Queue opaque
+struct FU_Ring opaque
+struct FU_Xorshift32 opaque
+struct FU_Xoshiro128 opaque
+struct fd_cf32.im: float
+struct fd_cf32.re: float
+struct fd_cq15.im: fm_q15
+struct fd_cq15.re: fm_q15
+struct fd_cq31.im: fm_q31
+struct fd_cq31.re: fm_q31
+typedef fm_q15 = int16_t
+typedef fm_q16 = int32_t
+typedef fm_q31 = int32_t

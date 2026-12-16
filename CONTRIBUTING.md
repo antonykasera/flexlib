@@ -21,6 +21,7 @@ newlib, Python 3 and Doxygen. Then, from the repository root:
 make                        # host tests, Cortex-M3/M4/M7 builds, lint, asm-audit
 make host-test HOST_CC=clang
 make docs-check             # public headers documented
+make api-check              # public API matches api/flexlib.api
 ```
 
 CI runs the same steps with GCC 13 and clang. [docs/testing.md](docs/testing.md)
@@ -57,6 +58,12 @@ Keep commits to one concern, and make sure they build and pass individually. Com
 A change that users will notice gets a line under `## Unreleased` in the
 library's `CHANGELOG.md` (`utils/`, `math/`, `dsp/` or `nn/`). Comment and
 documentation fixes do not need one.
+
+When a change touches the public API, for example with a new function, macro,
+type or build-system name, update `api/flexlib.api` too. Run `make api` and commit
+the file with the change. CI fails while the file and the tree differ. For a
+library at 1.0 or later, it also fails when an entry from the last release is
+removed or changed.
 
 ## License
 
