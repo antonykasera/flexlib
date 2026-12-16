@@ -31,6 +31,9 @@ LIBS = [
      "int8 neural-network layers with TFLite's arithmetic"),
 ]
 
+# The internal/ headers go in the component their prefix belongs to (fx_ in flexutils).
+PREFIX = {"utils": "fx", "math": "fm", "dsp": "fd", "nn": "fnn"}
+
 # The C++ classes are header-only and versioned with the repository.
 CXX = ("cxx", "cxx", "flexdsp",
        "C++17 classes that hold the state and buffers of the C types")
@@ -62,6 +65,7 @@ def files(d, with_arch):
         out.append(("include", "arch/"))
     out.append(("include", f"{d}/include/"))
     heads = (sorted((ROOT / "arch").glob("*.h")) if with_arch else []) + \
+        sorted((ROOT / "internal").glob(f"{PREFIX[d]}_*.h")) + \
         sorted((ROOT / d / "include").glob("*.h")) + sorted((ROOT / d / "src").glob("*.h"))
     out += [("header", p.relative_to(ROOT).as_posix()) for p in heads]
     out += [("sourceC", p.relative_to(ROOT).as_posix())

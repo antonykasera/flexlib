@@ -3,7 +3,7 @@ DIST       = $(BUILD)/dist/$(DIST_NAME).tar.gz
 DIST_FILES = LICENSE NOTICE README.md CHANGELOG.md flexlib.mk flexutils.mk flexmath.mk \
              flexdsp.mk flexnn.mk flexcxx.mk CMakeLists.txt library.json AntonyKasera.flexlib.pdsc \
              zephyr/module.yml zephyr/CMakeLists.txt zephyr/Kconfig \
-             $(wildcard arch/*.h utils/*.md utils/include/*.h utils/src/*.[ch] \
+             $(wildcard arch/*.h internal/*.h utils/*.md utils/include/*.h utils/src/*.[ch] \
                         math/*.md math/include/*.h math/src/*.[ch] \
                         dsp/*.md dsp/include/*.h dsp/src/*.[ch] \
                         nn/*.md nn/include/*.h nn/src/*.[ch] \

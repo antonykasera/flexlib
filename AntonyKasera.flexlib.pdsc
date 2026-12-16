@@ -86,8 +86,9 @@
       <files>
         <file category="doc" name="math/README.md"/>
         <file category="include" name="math/include/"/>
+        <file category="header" name="internal/fm_core.h"/>
+        <file category="header" name="internal/fm_sum.h"/>
         <file category="header" name="math/include/fm_atan.h"/>
-        <file category="header" name="math/include/fm_core.h"/>
         <file category="header" name="math/include/fm_div.h"/>
         <file category="header" name="math/include/fm_exp.h"/>
         <file category="header" name="math/include/fm_fixed.h"/>
@@ -96,7 +97,6 @@
         <file category="header" name="math/include/fm_pid.h"/>
         <file category="header" name="math/include/fm_quat.h"/>
         <file category="header" name="math/include/fm_sqrt.h"/>
-        <file category="header" name="math/include/fm_sum.h"/>
         <file category="header" name="math/include/fm_trig.h"/>
         <file category="header" name="math/src/fm_internal.h"/>
         <file category="header" name="math/src/fm_tables.h"/>

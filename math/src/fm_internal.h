@@ -9,7 +9,7 @@
 #ifndef FM_INTERNAL_H
 #define FM_INTERNAL_H
 
-#include "fm_sum.h"
+#include "../../internal/fm_sum.h"
 #include "fm_tables.h"
 #include "fu_bits.h"
 #include "fx_arch.h"

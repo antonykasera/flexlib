@@ -7,9 +7,9 @@
  */
 
 #include "fd_mfcc.h"
+#include "../../internal/fm_core.h"
 #include "fd_fft.h"
 #include "fd_wide.h"
-#include "fm_core.h"
 #include "fm_sqrt.h"
 #include "fm_trig.h"
 #include "fx_arch.h"

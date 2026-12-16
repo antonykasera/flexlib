@@ -1,5 +1,5 @@
 LINT_FLAGS   = $(STD) $(WARN) -Wpedantic -Werror -fsyntax-only
-LINT_HEADERS = $(wildcard arch/*.h utils/include/*.h math/include/*.h \
+LINT_HEADERS = $(wildcard arch/*.h internal/*.h utils/include/*.h math/include/*.h \
                           dsp/include/*.h nn/include/*.h utils/src/*.h \
                           math/src/*.h dsp/src/*.h nn/src/*.h) bench/core/bench.h
 

@@ -14,7 +14,7 @@
   "platforms": "*",
   "export": {
     "include": [
-      "arch", "utils/include", "utils/src", "math/include", "math/src",
+      "arch", "internal", "utils/include", "utils/src", "math/include", "math/src",
       "dsp/include", "dsp/src", "nn/include", "nn/src", "nn/tools", "cxx/include",
       "README.md", "CHANGELOG.md", "LICENSE", "NOTICE", "library.json",
       "docs/README.md", "docs/accuracy.md", "docs/accuracy-fpu.md", "docs/testing.md",

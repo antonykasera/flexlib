@@ -7,7 +7,7 @@
  */
 
 #include "fm_exp.h"
-#include "fm_core.h"
+#include "../../internal/fm_core.h"
 #include "fm_internal.h"
 
 /* log2(1 + u) = u (A1 - u (A2 - u (A3 - u A4))), A_i = 1 / (i ln 2) */

@@ -7,10 +7,10 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+#include "../../internal/fm_sum.h"
 #include "fd_bfp.h"
 #include "fd_vec.h"
 #include "fm_float.h"
-#include "fm_sum.h"
 #include <string.h>
 
 #if FX_FPU_PATH

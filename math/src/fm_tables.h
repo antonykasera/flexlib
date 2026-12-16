@@ -9,7 +9,7 @@
 #ifndef FM_TABLES_H
 #define FM_TABLES_H
 
-#include "fm_core.h"
+#include "../../internal/fm_core.h"
 #include "fx_arch.h"
 #include <stdint.h>
 

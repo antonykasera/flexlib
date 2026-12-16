@@ -6,6 +6,7 @@ on:
   push:
     paths:
       - 'arch/**'
+      - 'internal/**'
       - 'utils/include/**'
       - 'utils/src/**'
       - 'math/include/**'
@@ -22,6 +23,7 @@ on:
   pull_request:
     paths:
       - 'arch/**'
+      - 'internal/**'
       - 'utils/include/**'
       - 'utils/src/**'
       - 'math/include/**'

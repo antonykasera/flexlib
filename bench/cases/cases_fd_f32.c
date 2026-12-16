@@ -6,6 +6,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+#include "../../internal/fm_sum.h"
 #include "bench.h"
 #include "fd_bfp.h"
 #include "fd_biquad.h"
@@ -13,7 +14,6 @@
 #include "fd_fft.h"
 #include "fd_fir.h"
 #include "fd_vec.h"
-#include "fm_sum.h"
 #include "fx_arch.h"
 #ifdef BENCH_HAVE_CMSIS_DSP
 #include "arm_const_structs.h"

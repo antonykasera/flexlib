@@ -9,8 +9,8 @@
 #ifndef FD_FFT_CORE_H
 #define FD_FFT_CORE_H
 
+#include "../../internal/fm_core.h"
 #include "fd_fft.h"
-#include "fm_core.h"
 #include "fx_arch.h"
 #include <stdbool.h>
 #include <stdint.h>

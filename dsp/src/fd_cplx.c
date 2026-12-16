@@ -6,10 +6,10 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+#include "../../internal/fm_sum.h"
 #include "fd_vec.h"
 #include "fd_wide.h"
 #include "fm_sqrt.h"
-#include "fm_sum.h"
 #include <string.h>
 
 /* round(u / 2^31) of a sum that fits int64, saturated */

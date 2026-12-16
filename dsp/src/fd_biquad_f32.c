@@ -7,9 +7,9 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+#include "../../internal/fm_sum.h"
 #include "fd_bfp.h"
 #include "fd_biquad.h"
-#include "fm_sum.h"
 #include <math.h>
 #include <stdbool.h>
 #include <string.h>
