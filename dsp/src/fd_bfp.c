@@ -7,6 +7,7 @@
  */
 
 #include "fd_bfp.h"
+#include "../../internal/fx_build.h"
 #include "fx_arch.h"
 #include <string.h>
 

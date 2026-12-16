@@ -8,6 +8,7 @@
  */
 
 #include "../../internal/fm_sum.h"
+#include "../../internal/fx_build.h"
 #include "fd_bfp.h"
 #include "fd_vec.h"
 #include "fm_float.h"

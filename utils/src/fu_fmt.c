@@ -7,6 +7,7 @@
  */
 
 #include "fu_fmt.h"
+#include "../../internal/fx_build.h"
 #include "fu_bits.h"
 #include <string.h>
 

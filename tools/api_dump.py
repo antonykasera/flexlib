@@ -25,8 +25,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 INCLUDES = ["arch", "utils/include", "math/include", "dsp/include", "nn/include"]
 PREFIXES = ("FX_", "FU_", "FM_", "FD_", "FNN_", "FLEXLIB_")
-# GCC's version decides whether FX_OLD_GCC is defined. It is not part of the API.
-COMPILER_MACROS = {"FX_OLD_GCC"}
 
 
 def squash(s):
@@ -77,7 +75,7 @@ def macros(cc, headers):
         if line in builtin:
             continue
         m = re.match(r"#define (\w+)(\([^)]*\))?(?: (.*))?$", line)
-        if not m or not m.group(1).startswith(PREFIXES) or m.group(1) in COMPILER_MACROS:
+        if not m or not m.group(1).startswith(PREFIXES):
             continue
         name, args, value = m.group(1), m.group(2) or "", (m.group(3) or "").strip()
         if name.endswith("_H") and not value:

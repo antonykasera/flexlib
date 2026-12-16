@@ -7,6 +7,7 @@
  */
 
 #include "../../internal/fm_sum.h"
+#include "../../internal/fx_build.h"
 #include "bench.h"
 #include "fd_bfp.h"
 #include "fd_biquad.h"

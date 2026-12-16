@@ -6,6 +6,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+#include "../../internal/fx_build.h"
 #include "fx_arch.h"
 
 int32_t probe_pkhbt(int32_t a, int32_t b);

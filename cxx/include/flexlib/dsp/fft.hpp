@@ -46,7 +46,7 @@ public:
   void inverse(std::array<fd_cf32, N> &x) noexcept { inverse(x.data()); }
 
 private:
-  detail::FftWork<fd_cq31, FX_FPU_PATH ? 0U : N> work_;
+  detail::FftWork<fd_cq31, FX_HAVE_FPU ? 0U : N> work_;
 };
 
 /** N-point real float FFT over `fd_rfft_f32` and `fd_irfft_f32`, in place in
@@ -66,7 +66,7 @@ public:
   void inverse(std::array<float, N> &x) noexcept { inverse(x.data()); }
 
 private:
-  detail::FftWork<fm_q31, FX_FPU_PATH ? 0U : N> work_;
+  detail::FftWork<fm_q31, FX_HAVE_FPU ? 0U : N> work_;
 };
 
 } // namespace flexlib::dsp

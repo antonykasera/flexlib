@@ -6,6 +6,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+#include "../../internal/fx_build.h"
 #include "fd_biquad.h"
 #include "fd_fft.h"
 #include "fd_vec.h"

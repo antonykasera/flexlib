@@ -7,6 +7,7 @@
  */
 
 #include "fu_ring.h"
+#include "../../internal/fx_build.h"
 #include "fu_bits.h"
 
 /* word copies (nano memcpy is bytewise); FX_OPAQUE blocks memcpy calls */

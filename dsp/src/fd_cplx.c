@@ -7,6 +7,7 @@
  */
 
 #include "../../internal/fm_sum.h"
+#include "../../internal/fx_build.h"
 #include "fd_vec.h"
 #include "fd_wide.h"
 #include "fm_sqrt.h"

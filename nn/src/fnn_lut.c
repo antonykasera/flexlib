@@ -7,6 +7,7 @@
  */
 
 #include "fnn_lut.h"
+#include "../../internal/fx_build.h"
 #include "fx_arch.h"
 #include <math.h>
 

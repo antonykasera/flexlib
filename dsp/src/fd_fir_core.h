@@ -10,6 +10,7 @@
 #ifndef FD_FIR_CORE_H
 #define FD_FIR_CORE_H
 
+#include "../../internal/fx_build.h"
 #include "fd_bfp.h"
 #include "fd_fir.h"
 #include "fd_wide.h"

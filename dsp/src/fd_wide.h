@@ -9,6 +9,7 @@
 #ifndef FD_WIDE_H
 #define FD_WIDE_H
 
+#include "../../internal/fx_build.h"
 #include "fx_arch.h"
 #include <stdbool.h>
 #include <stdint.h>

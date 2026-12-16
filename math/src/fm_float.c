@@ -8,6 +8,7 @@
  */
 
 #include "fm_float.h"
+#include "../../internal/fx_build.h"
 #include "fm_internal.h"
 #include "fu_bits.h"
 #include <string.h>

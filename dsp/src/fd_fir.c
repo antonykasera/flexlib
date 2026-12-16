@@ -7,6 +7,7 @@
  */
 
 #include "fd_fir.h"
+#include "../../internal/fx_build.h"
 #include "fd_fir_core.h"
 #include "fm_float.h"
 

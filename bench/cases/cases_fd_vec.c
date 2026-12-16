@@ -6,6 +6,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+#include "../../internal/fx_build.h"
 #include "bench.h"
 #include "fd_vec.h"
 #ifdef BENCH_HAVE_CMSIS_DSP

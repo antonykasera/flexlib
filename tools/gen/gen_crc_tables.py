@@ -18,6 +18,7 @@ HEADER = """/**
  */
 
 #include "fu_crc_tab.h"
+#include "../../internal/fx_build.h"
 """
 
 

@@ -7,6 +7,7 @@
  */
 
 #include "fd_resample.h"
+#include "../../internal/fx_build.h"
 #include "fd_fir_core.h"
 
 /* by residue once every residue has this many outputs in a chunk */

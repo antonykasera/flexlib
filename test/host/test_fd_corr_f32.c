@@ -6,6 +6,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+#include "../../internal/fx_build.h"
 #include "fd_corr.h"
 #include "test_assert.h"
 #include "test_stats.h"

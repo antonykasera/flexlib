@@ -7,6 +7,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+#include "../../internal/fx_build.h"
 #include "bench.h"
 #include "fnn_conv.h"
 #include "fnn_convert.h"

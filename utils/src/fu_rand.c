@@ -7,6 +7,7 @@
  */
 
 #include "fu_rand.h"
+#include "../../internal/fx_build.h"
 
 static uint64_t splitmix64(uint64_t *x) {
   uint64_t z = (*x += 0x9E3779B97F4A7C15ULL);

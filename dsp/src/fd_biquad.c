@@ -7,6 +7,7 @@
  */
 
 #include "fd_biquad.h"
+#include "../../internal/fx_build.h"
 #include "fd_wide.h"
 #include "fm_float.h"
 #include <string.h>

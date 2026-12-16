@@ -11,6 +11,7 @@
 #ifndef FNN_COPY_H
 #define FNN_COPY_H
 
+#include "../../internal/fx_build.h"
 #include "fx_arch.h"
 #include <stdint.h>
 #include <string.h>

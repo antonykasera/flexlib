@@ -7,6 +7,7 @@
  */
 
 #include "fd_vec.h"
+#include "../../internal/fx_build.h"
 #include "fm_exp.h"
 #include <string.h>
 

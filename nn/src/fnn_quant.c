@@ -7,6 +7,7 @@
  */
 
 #include "fnn_quant.h"
+#include "../../internal/fx_build.h"
 #include <math.h>
 
 static int32_t sat32(int64_t v) {

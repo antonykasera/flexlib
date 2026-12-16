@@ -9,6 +9,7 @@
  */
 
 #include "fu_crc_tab.h"
+#include "../../internal/fx_build.h"
 
 const uint8_t fu_crc8_smbus_tab[256] FX_ALIGN_LINE = {
     0x00U, 0x07U, 0x0EU, 0x09U, 0x1CU, 0x1BU, 0x12U, 0x15U, 0x38U, 0x3FU,

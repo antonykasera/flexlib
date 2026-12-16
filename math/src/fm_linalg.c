@@ -7,6 +7,7 @@
  */
 
 #include "fm_linalg.h"
+#include "../../internal/fx_build.h"
 #include "fm_internal.h"
 #include <string.h>
 

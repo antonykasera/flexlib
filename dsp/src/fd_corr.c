@@ -7,6 +7,7 @@
  */
 
 #include "fd_corr.h"
+#include "../../internal/fx_build.h"
 #include "fd_fft.h"
 #include "fd_fir_core.h"
 #include "fd_vec.h"

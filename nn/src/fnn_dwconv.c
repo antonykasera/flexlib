@@ -7,6 +7,7 @@
  */
 
 #include "fnn_dwconv.h"
+#include "../../internal/fx_build.h"
 #include "fnn_quant.h"
 #include "fx_arch.h"
 #include <stddef.h>

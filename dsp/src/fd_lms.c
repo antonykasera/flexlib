@@ -7,6 +7,7 @@
  */
 
 #include "fd_lms.h"
+#include "../../internal/fx_build.h"
 #include "fd_fir_core.h"
 #include "fd_wide.h"
 

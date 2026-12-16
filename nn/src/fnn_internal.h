@@ -9,6 +9,7 @@
 #ifndef FNN_INTERNAL_H
 #define FNN_INTERNAL_H
 
+#include "../../internal/fx_build.h"
 #include "fnn_dense.h"
 #include "fnn_quant.h"
 #include "fx_arch.h"

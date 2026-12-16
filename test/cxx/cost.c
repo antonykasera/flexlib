@@ -7,6 +7,7 @@
  */
 
 #include "cost.h"
+#include "../../internal/fx_build.h"
 
 static struct {
   FU_Ring r;

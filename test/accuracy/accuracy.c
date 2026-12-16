@@ -6,6 +6,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+#include "../../internal/fx_build.h"
 #include "arm_const_structs.h"
 #include "arm_math.h"
 #include "fd_biquad.h"

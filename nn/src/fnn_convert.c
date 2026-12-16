@@ -7,6 +7,7 @@
  */
 
 #include "fnn_convert.h"
+#include "../../internal/fx_build.h"
 #include "fnn_quant.h"
 #include <string.h>
 

@@ -9,7 +9,7 @@ $(NN_DONE): test/nn/requirements.txt
 	VIRTUAL_ENV=$(NN_VENV) uv pip install -q -r $<
 	@touch $@
 
-$(BUILD)/nn-check/libfnn%.so: $(NN_SRCS) $(wildcard nn/include/*.h arch/*.h)
+$(BUILD)/nn-check/libfnn%.so: $(NN_SRCS) $(wildcard nn/include/*.h arch/*.h internal/*.h)
 	@mkdir -p $(dir $@)
 	$(HOST_CC) $(STD) $(WARN) $(WERROR) -O2 -fPIC -shared -DFNN_ROUNDING=$* \
 		$(LIB_INC) $(NN_SRCS) -lm -o $@

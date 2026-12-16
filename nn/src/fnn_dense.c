@@ -7,6 +7,7 @@
  */
 
 #include "fnn_dense.h"
+#include "../../internal/fx_build.h"
 #include "fnn_internal.h"
 #include "fnn_quant.h"
 #include "fx_arch.h"

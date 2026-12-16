@@ -7,6 +7,7 @@
  */
 
 #include "fnn_conv.h"
+#include "../../internal/fx_build.h"
 #include "fnn_copy.h"
 #include "fnn_dense.h"
 #include "fnn_internal.h"

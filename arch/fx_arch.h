@@ -38,15 +38,6 @@
 #define FX_HAVE_DSP 0
 #endif
 
-/** @cond */
-/* the packed-pair paths; FX_EMULATE_DSP runs them on the C versions */
-#if FX_HAVE_DSP || defined(FX_EMULATE_DSP)
-#define FX_DSP_PATH 1
-#else
-#define FX_DSP_PATH 0
-#endif
-/** @endcond */
-
 #if defined(__ARM_FP) && (__ARM_FP & 4)
 /** 1 with a single-precision FPU (M4F, M7, M33). */
 #define FX_HAVE_FPU 1
@@ -56,15 +47,6 @@
 #endif
 
 /** @} */
-
-/** @cond */
-/* the FPU paths; FX_EMULATE_FPU runs them on the host's float arithmetic */
-#if FX_HAVE_FPU || defined(FX_EMULATE_FPU)
-#define FX_FPU_PATH 1
-#else
-#define FX_FPU_PATH 0
-#endif
-/** @endcond */
 
 /** @cond */
 #if FX_ARM && defined(__GNUC__) && !defined(__clang__) && __GNUC__ < 10
@@ -87,34 +69,12 @@
 /** static inline with the always_inline attribute. */
 #define FX_INLINE static inline __attribute__((always_inline))
 
-/** 32-byte alignment, an M7 cache line: for tables of 64 bytes or more. */
-#define FX_ALIGN_LINE __attribute__((aligned(32)))
-
-/** A rare path, kept out of line. */
-#define FX_COLD __attribute__((cold, noinline))
-
-/** Hides x's value from the optimiser. */
-#define FX_OPAQUE(x) __asm__("" : "+r"(x))
-
 /** n-byte alignment. */
 #define FX_ALIGN(n) __attribute__((aligned(n)))
 /** x is usually true. */
 #define FX_LIKELY(x) __builtin_expect(!!(x), 1)
 /** x is usually false. */
 #define FX_UNLIKELY(x) __builtin_expect(!!(x), 0)
-
-/** A pragma from a macro. */
-#define FX_PRAGMA(x) _Pragma(#x)
-/** Unroll the next loop n times (GCC). */
-#define FX_UNROLL(n) FX_PRAGMA(GCC unroll n)
-
-#ifdef __cplusplus
-/** restrict, also in C++. */
-#define FX_RESTRICT __restrict
-#else
-/** restrict, also in C++. */
-#define FX_RESTRICT restrict
-#endif
 
 /** @} */
 
@@ -536,7 +496,7 @@ FX_INLINE int32_t fx_smlawb(int32_t acc, int32_t a, int32_t b) {
 
 /** @} */
 
-#if FX_FPU_PATH
+#if FX_HAVE_FPU || defined(FX_EMULATE_FPU)
 /**
  * @name Float
  * With an FPU, or on the host under `FX_EMULATE_FPU`.
@@ -589,5 +549,7 @@ FX_INLINE void fx_isb(void) { __atomic_thread_fence(__ATOMIC_SEQ_CST); }
 #endif
 
 /** @} */
+
+#undef FX_OLD_GCC
 
 #endif /* FX_ARCH_H */

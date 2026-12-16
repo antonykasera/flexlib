@@ -826,27 +826,19 @@ macro FU_FMT_U32_SIZE = 11U
 macro FU_LE16(x)
 macro FU_LE32(x)
 macro FX_ALIGN(n)
-macro FX_ALIGN_LINE = __attribute__((aligned(32)))
 macro FX_ARM = 1
 macro FX_ASSERT(cond)
 macro FX_ASSERT_FAIL(file,line)
-macro FX_COLD = __attribute__((cold, noinline))
-macro FX_DSP_PATH = 0
-macro FX_FPU_PATH = 0
 macro FX_HAVE_DSP = 0
 macro FX_HAVE_FPU = 0
 macro FX_INLINE = static inline __attribute__((always_inline))
 macro FX_LIKELY(x)
-macro FX_OPAQUE(x)
-macro FX_PRAGMA(x)
-macro FX_RESTRICT = restrict
 macro FX_SSAT(x,n)
 macro FX_SSAT16(x,n)
 macro FX_STATIC_ASSERT(cond,msg)
 macro FX_STR(x)
 macro FX_STR_(x)
 macro FX_UNLIKELY(x)
-macro FX_UNROLL(n)
 macro FX_USAT(x,n)
 make $FD_SRCS
 make $FLEXLIB_CFLAGS

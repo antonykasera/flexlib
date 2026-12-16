@@ -12,7 +12,7 @@
 #ifndef FD_FFT_TAB_H
 #define FD_FFT_TAB_H
 
-#include "fx_arch.h"
+#include "../../internal/fx_build.h"
 #include <stdint.h>
 
 /* FD_LUT_IN_RAM: the table goes to .data (4.1 KB RAM), no flash wait states */
