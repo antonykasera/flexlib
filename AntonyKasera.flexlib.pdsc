@@ -62,6 +62,7 @@
         <file category="include" name="utils/include/"/>
         <file category="header" name="arch/fx_arch.h"/>
         <file category="header" name="arch/fx_version.h"/>
+        <file category="header" name="internal/fx_build.h"/>
         <file category="header" name="utils/include/fu_bits.h"/>
         <file category="header" name="utils/include/fu_cobs.h"/>
         <file category="header" name="utils/include/fu_crc.h"/>
