@@ -1,6 +1,6 @@
 /**
  * @file pid.hpp
- * @brief PID controller, over fm_pid.h
+ * @brief PID controllers in Q16.16 and float, over fm_pid.h
  *
  * Copyright (c) 2026 Antony Kasera
  * SPDX-License-Identifier: Apache-2.0
@@ -9,58 +9,73 @@
 #ifndef FLEXLIB_MATH_PID_HPP
 #define FLEXLIB_MATH_PID_HPP
 
-#include "flexlib/detail/block.hpp"
 #include "fm_pid.h"
 
 namespace flexlib::math {
 
-/** PID controller over `fm_pid_*`, in fm_q16 (Q16.16) or float, with the
- * gains, limits and anti-windup of fm_pid.h. */
-template <typename T> class Pid {
-  static_assert(std::is_same_v<T, fm_q16> || std::is_same_v<T, float>,
-                "Pid takes fm_q16 or float");
-  static constexpr bool q16 = std::is_same_v<T, fm_q16>;
-
+/** PID controller over `fm_pid_*_q16`, in Q16.16, with the gains, limits and
+ * anti-windup of fm_pid.h. */
+class PidQ16 {
 public:
-  /** The C state, `FM_PidQ16` or `FM_PidF32`. */
-  using C = std::conditional_t<q16, FM_PidQ16, FM_PidF32>;
+  /** The C state. */
+  using C = FM_PidQ16;
 
   /** A controller that init() sets up. */
-  constexpr Pid() noexcept = default;
+  constexpr PidQ16() noexcept = default;
   /** A controller with per-step gains and output limits, $out_min <=
    * out_max$, and zero state. */
-  Pid(T kp, T ki, T kd, T out_min, T out_max) noexcept {
+  PidQ16(fm_q16 kp, fm_q16 ki, fm_q16 kd, fm_q16 out_min,
+         fm_q16 out_max) noexcept {
     init(kp, ki, kd, out_min, out_max);
   }
 
   /** Set the gains and limits, and zero the state. */
-  void init(T kp, T ki, T kd, T out_min, T out_max) noexcept {
-    if constexpr (q16) {
-      fm_pid_init_q16(&p_, kp, ki, kd, out_min, out_max);
-    } else {
-      fm_pid_init_f32(&p_, kp, ki, kd, out_min, out_max);
-    }
+  void init(fm_q16 kp, fm_q16 ki, fm_q16 kd, fm_q16 out_min,
+            fm_q16 out_max) noexcept {
+    fm_pid_init_q16(&p_, kp, ki, kd, out_min, out_max);
   }
   /** Clear the integrator and take pv as the last measurement. */
-  void reset(T pv) noexcept {
-    if constexpr (q16) {
-      fm_pid_reset_q16(&p_, pv);
-    } else {
-      fm_pid_reset_f32(&p_, pv);
-    }
-  }
+  void reset(fm_q16 pv) noexcept { fm_pid_reset_q16(&p_, pv); }
   /** One step towards setpoint sp from measurement pv; returns the output. */
-  T step(T sp, T pv) noexcept {
-    if constexpr (q16) {
-      return fm_pid_q16(&p_, sp, pv);
-    } else {
-      return fm_pid_f32(&p_, sp, pv);
-    }
+  fm_q16 step(fm_q16 sp, fm_q16 pv) noexcept { return fm_pid_q16(&p_, sp, pv); }
+
+  /** The C state, for the `fm_pid_*_q16` functions. */
+  C &c() noexcept { return p_; }
+  /** The C state, for the `fm_pid_*_q16` functions. */
+  const C &c() const noexcept { return p_; }
+
+private:
+  C p_{};
+};
+
+/** PID controller over `fm_pid_*_f32`, in float, with the gains, limits and
+ * anti-windup of fm_pid.h. */
+class PidF32 {
+public:
+  /** The C state. */
+  using C = FM_PidF32;
+
+  /** A controller that init() sets up. */
+  constexpr PidF32() noexcept = default;
+  /** A controller with per-step gains and output limits, $out_min <=
+   * out_max$, and zero state. */
+  PidF32(float kp, float ki, float kd, float out_min, float out_max) noexcept {
+    init(kp, ki, kd, out_min, out_max);
   }
 
-  /** The C state, for the `fm_pid_*` functions. */
+  /** Set the gains and limits, and zero the state. */
+  void init(float kp, float ki, float kd, float out_min,
+            float out_max) noexcept {
+    fm_pid_init_f32(&p_, kp, ki, kd, out_min, out_max);
+  }
+  /** Clear the integrator and take pv as the last measurement. */
+  void reset(float pv) noexcept { fm_pid_reset_f32(&p_, pv); }
+  /** One step towards setpoint sp from measurement pv; returns the output. */
+  float step(float sp, float pv) noexcept { return fm_pid_f32(&p_, sp, pv); }
+
+  /** The C state, for the `fm_pid_*_f32` functions. */
   C &c() noexcept { return p_; }
-  /** The C state, for the `fm_pid_*` functions. */
+  /** The C state, for the `fm_pid_*_f32` functions. */
   const C &c() const noexcept { return p_; }
 
 private:

@@ -9,14 +9,15 @@
 #include "flexlib/math/pid.hpp"
 #include "wrap.h"
 
-using flexlib::math::Pid;
+using flexlib::math::PidF32;
+using flexlib::math::PidQ16;
 
-static_assert(std::is_copy_constructible_v<Pid<fm_q16>>);
+static_assert(std::is_copy_constructible_v<PidQ16>);
 
 static void pid_q16() {
   FM_PidQ16 c;
   fm_pid_init_q16(&c, 1 << 15, 1 << 10, 1 << 14, -(10 << 16), 10 << 16);
-  Pid<fm_q16> w(1 << 15, 1 << 10, 1 << 14, -(10 << 16), 10 << 16);
+  PidQ16 w(1 << 15, 1 << 10, 1 << 14, -(10 << 16), 10 << 16);
   fm_q16 pv = 0;
   for (int i = 0; i < 500; i++) {
     const fm_q16 sp = i < 250 ? 5 << 16 : -(30 << 16);
@@ -32,7 +33,7 @@ static void pid_q16() {
 static void pid_f32() {
   FM_PidF32 c;
   fm_pid_init_f32(&c, 0.5f, 0.02f, 0.1f, -1.0f, 1.0f);
-  Pid<float> w;
+  PidF32 w;
   w.init(0.5f, 0.02f, 0.1f, -1.0f, 1.0f);
   float pv = 0.0f;
   for (int i = 0; i < 500; i++) {

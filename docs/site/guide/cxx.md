@@ -46,7 +46,7 @@ warns when the result is ignored.
 | Namespace | Classes |
 |---|---|
 | `flexlib::dsp` | `Fir`, `FirDecim`, `FirInterp`, `Biquad`, `Resample`, `HalfbandDecim`, `HalfbandInterp`, `Cic`, `DcBlock`, `OnePole`, `MovAvg`, `Lms`, `Goertzel`, `Nco`, `Osc`, `Mel`, `Dct`, `CfftF32`, `RfftF32` |
-| `flexlib::math` | `Pid` |
+| `flexlib::math` | `PidQ16`, `PidF32` |
 | `flexlib::utils` | `Ring`, `Queue`, `CobsRx` |
 
 Block members take a pointer and a count, a raw array, a `std::array` or,

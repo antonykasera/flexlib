@@ -19,8 +19,8 @@ static flexlib::dsp::Lms<fm_q15, 16> lms;
 static flexlib::dsp::Goertzel goertzel(0U, 0U);
 static flexlib::dsp::Nco nco(0U, 0U);
 static flexlib::utils::CobsRx<64> cobs;
-static flexlib::math::Pid<fm_q16> pid_q16;
-static flexlib::math::Pid<float> pid_f32;
+static flexlib::math::PidQ16 pid_q16;
+static flexlib::math::PidF32 pid_f32;
 static flexlib::dsp::RfftF32<256> rfft;
 
 bool ring_put(uint8_t b) { return ring.put(b); }
