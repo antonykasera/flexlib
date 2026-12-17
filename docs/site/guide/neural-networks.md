@@ -186,6 +186,9 @@ The first output appears at the third value, when the window first fills.
 Each line is the sum of the last three squares. The last one, 36 + 49 + 64 =
 149, clamps to 127.
 
+The descriptor names its fields. The ones left out, such as the bias and the
+padding, are zero.
+
 With `--stream`, the converter writes a step function for a whole 1-D model.
 For the gesture model R2, one call on 4 new samples takes
 {cy}`model R2 streamed, 4 new columns and the window they end` cycles on the

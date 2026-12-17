@@ -9,8 +9,15 @@ int main(void) {
   int32_t mult;
   int8_t rsh;
   fnn_quant_from_scale(1.0, &mult, &rsh);
-  const FNN_Conv l = {w, NULL, {1, 8, 1}, {1, 6, 1}, 1, 3, 1, 1, 0, 0, 0, 0,
-                      {&mult, &rsh, 1}, {0, -128, 127}};
+  const FNN_Conv l = {.w = w,
+                      .in = {1, 8, 1},
+                      .out = {1, 6, 1},
+                      .kh = 1,
+                      .kw = 3,
+                      .sh = 1,
+                      .sw = 1,
+                      .q = {&mult, &rsh, 1},
+                      .o = {0, -128, 127}};
   FNN_Stream s;
   if (fnn_stream_init(&s, hist, 6, 3, 1, 1) != FNN_OK ||
       fnn_stream_conv1d_check(&l, &s) != FNN_OK) {
