@@ -3,20 +3,52 @@
 The four libraries are versioned separately. A release of one gets a tag with
 its name, such as `flexdsp-vX.Y.Z`.
 
-A repository release bundles one version of each library. It carries a plain
+A repository release bundles a version of all four libraries. It carries a plain
 tag, `v@VERSION@` for this one, and it is the version to pin in a submodule
 or to download as an archive.
 
 ## Compatibility
 
-Before 1.0, a minor release can change an API. A patch release does not.
+From its 1.0.0 on, such as `flexutils-v1.0.0`, a library stays source
+compatible. A project that builds against one 1.x release builds against the
+later 1.x releases without edits. Before 1.0, a minor release can change an
+API and a patch release does not.
 
-Read the [changelog](https://github.com/antonykasera/flexlib/blob/master/CHANGELOG.md) before moving to a new
-minor version. Each library also has a changelog of its own, for
-[flexutils](https://github.com/antonykasera/flexlib/blob/master/utils/CHANGELOG.md),
-[flexmath](https://github.com/antonykasera/flexlib/blob/master/math/CHANGELOG.md),
-[flexdsp](https://github.com/antonykasera/flexlib/blob/master/dsp/CHANGELOG.md) and
-[flexnn](https://github.com/antonykasera/flexlib/blob/master/nn/CHANGELOG.md).
+| Covered | Not covered |
+|---|---|
+| function names, parameter lists and their meaning | struct sizes and private fields, which a rebuild picks up |
+| type names, documented struct fields, enum names and values | `internal/` and undocumented declarations |
+| public macros and build options | cycle counts |
+| header names and the C++ classes | the hashes the test suite compares outputs with |
+| CMake targets, Make variables, Zephyr `CONFIG_FLEXLIB_*` symbols, CMSIS-Pack component IDs and the PlatformIO package name | |
+| `fnn_tflite.py`'s options and the names it writes. C converted by a 1.x release builds with the later 1.x releases. | |
+
+The repository release stays at 0.x until all four libraries reach 1.0. Its
+release notes name the libraries that are past 1.0. On PlatformIO and other
+tools that read versions as semver, a caret on a 0.x version such as
+`^0.19.0` takes the 0.19 patch releases and stops before 0.20.0.
+
+[API conventions](../api/conventions.md) has the struct rules and the list of
+what is public.
+
+## Results
+
+The error bound in a function's header holds across 1.x releases. A minor
+release can change outputs within the bound, and its changelog says so. With `FNN_ROUND_TFLITE`,
+flexnn's outputs keep matching the TFLite interpreter, and with
+`FNN_ROUND_GEMMLOWP` they keep matching CMSIS-NN.
+
+## Deprecation
+
+A name that a 1.x release replaces stays, marked with `FX_DEPRECATED`. The
+compiler warns where it is used and names the replacement. The old name keeps
+working for at least two minor releases of its library and goes in the next
+major release.
+
+## Support
+
+Issues are read and pull requests reviewed at the maintainer's pace. Security
+fixes are made as time allows. There is no roadmap commitment.
 
 ## The version in code
 
@@ -32,6 +64,6 @@ _Static_assert(FLEXLIB_VERSION_NUM >= 1100, "flexlib 0.11.0 or later");
 
 ## Models converted by an older release
 
-C written by `fnn_tflite.py` records the data layout it was written for. When
-a release changes that layout, the old C refuses to build and asks for the
-model to be converted again.
+C written by `fnn_tflite.py` checks `FNN_LAYOUT_VERSION`. When a release
+raises it, the old C refuses to build and asks for the model to be converted
+again.

@@ -215,11 +215,28 @@ cc -std=c11 -Iarch -Iutils/include -Imath/include first.c \
 
 ## Versioning
 
-The libraries are versioned and tagged separately (`flexdsp-v0.6.0`). A
+The libraries are versioned and tagged separately (`flexdsp-v0.10.1`). A
 repository release (`v0.18.0`) bundles flexutils 0.1.4, flexmath 0.2.7, flexdsp
-0.10.1 and flexnn 0.10.0. Before 1.0, minor releases may change the API and
-patch releases do not. Changes are listed in [CHANGELOG.md](CHANGELOG.md) and
-the per-library changelogs.
+0.10.1 and flexnn 0.10.0. Changes are listed in [CHANGELOG.md](CHANGELOG.md)
+and the per-library changelogs.
+
+Before 1.0, minor releases may change the API and patch releases do not. From
+its 1.0.0, a library stays source compatible through its 1.x releases. This
+covers function, type, macro and header names, documented struct fields, the
+C++ classes, the build-system names, and the converter's options and generated
+names. [api/flexlib.api](api/flexlib.api) lists them, and CI checks it.
+
+The error bounds in the headers hold across 1.x releases. A minor release may
+change outputs within a bound, with a changelog entry. A replaced name is
+marked `FX_DEPRECATED` for at least two minor releases before a major release
+removes it.
+
+The repository stays at 0.x until all four libraries reach 1.0. A caret on a
+0.x version, such as `^0.19.0` in PlatformIO, takes patch releases of that
+minor.
+
+Issues are read and pull requests reviewed at the maintainer's pace. Security
+fixes are made as time allows. There is no roadmap commitment.
 
 ## Testing
 
