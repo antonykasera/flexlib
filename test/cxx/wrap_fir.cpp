@@ -126,6 +126,8 @@ static void fir_decim() {
   fd_fir_decim_init_q15(&d, h, 31U, 4U, st, FD_FIR_STATE_LEN(31U, 32U));
   fd_fir_decim_q15(&d, x, yc, 100U);
   CHECK(same(yc, yw));
+  w.reset();
+  CHECK(w.process(x, yw) == 25U && same(yc, yw));
 }
 
 static void fir_interp() {
@@ -144,6 +146,9 @@ static void fir_interp() {
   std::array<fm_q31, 150> ya;
   std::memcpy(xa.data(), x, sizeof x);
   FirInterp<fm_q31, 24, 3> w(h);
+  w.process(xa, ya);
+  CHECK(std::memcmp(yc, ya.data(), sizeof yc) == 0);
+  w.reset();
   w.process(xa, ya);
   CHECK(std::memcmp(yc, ya.data(), sizeof yc) == 0);
 }

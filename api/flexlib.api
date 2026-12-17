@@ -38,6 +38,7 @@ class flexlib::dsp::DcBlock<typename T> :: T step(T x)noexcept
 class flexlib::dsp::DcBlock<typename T> :: const C & c()const noexcept
 class flexlib::dsp::DcBlock<typename T> :: std::conditional_t<detail::is_q15<T>, FD_DcBlockQ15, FD_DcBlockQ31>C
 class flexlib::dsp::DcBlock<typename T> :: void process(const T * x, T * y, uint32_t n)noexcept
+class flexlib::dsp::DcBlock<typename T> :: void reset()noexcept
 class flexlib::dsp::Dct<uint32_t N, uint32_t K>
 class flexlib::dsp::Dct<uint32_t N, uint32_t K> :: Dct & operator=(const Dct &)=delete
 class flexlib::dsp::Dct<uint32_t N, uint32_t K> :: Dct()noexcept=default
@@ -70,6 +71,7 @@ class flexlib::dsp::FirDecim<typename T, uint32_t Taps, uint32_t M, uint32_t Chu
 class flexlib::dsp::FirDecim<typename T, uint32_t Taps, uint32_t M, uint32_t Chunk=32> :: std::conditional_t<detail::is_q15<T>, FD_FirDecimQ15, FD_FirDecimQ31>C
 class flexlib::dsp::FirDecim<typename T, uint32_t Taps, uint32_t M, uint32_t Chunk=32> :: uint32_t process(const T * x, T * y, uint32_t n)noexcept
 class flexlib::dsp::FirDecim<typename T, uint32_t Taps, uint32_t M, uint32_t Chunk=32> :: void init(detail::Kept<T, Taps>h)noexcept
+class flexlib::dsp::FirDecim<typename T, uint32_t Taps, uint32_t M, uint32_t Chunk=32> :: void reset()noexcept
 class flexlib::dsp::FirInterp<typename T, uint32_t Taps, uint32_t L, uint32_t Chunk=32>
 class flexlib::dsp::FirInterp<typename T, uint32_t Taps, uint32_t L, uint32_t Chunk=32> : public flexlib::detail::Block<FirInterp<T, Taps, L, 32>, T, T, L, 1U>
 class flexlib::dsp::FirInterp<typename T, uint32_t Taps, uint32_t L, uint32_t Chunk=32> :: C & c()noexcept
@@ -81,6 +83,7 @@ class flexlib::dsp::FirInterp<typename T, uint32_t Taps, uint32_t L, uint32_t Ch
 class flexlib::dsp::FirInterp<typename T, uint32_t Taps, uint32_t L, uint32_t Chunk=32> :: std::conditional_t<detail::is_q15<T>, FD_FirInterpQ15, FD_FirInterpQ31>C
 class flexlib::dsp::FirInterp<typename T, uint32_t Taps, uint32_t L, uint32_t Chunk=32> :: void init(detail::Kept<T, Taps>h)noexcept
 class flexlib::dsp::FirInterp<typename T, uint32_t Taps, uint32_t L, uint32_t Chunk=32> :: void process(const T * x, T * y, uint32_t n)noexcept
+class flexlib::dsp::FirInterp<typename T, uint32_t Taps, uint32_t L, uint32_t Chunk=32> :: void reset()noexcept
 class flexlib::dsp::Goertzel
 class flexlib::dsp::Goertzel :: FD_Goertzel & c()noexcept
 class flexlib::dsp::Goertzel :: Goertzel(uint32_t freq, uint32_t shift)noexcept
@@ -170,6 +173,7 @@ class flexlib::dsp::OnePole<typename T> :: T step(T x)noexcept
 class flexlib::dsp::OnePole<typename T> :: const C & c()const noexcept
 class flexlib::dsp::OnePole<typename T> :: std::conditional_t<detail::is_q15<T>, FD_OnePoleQ15, FD_OnePoleQ31>C
 class flexlib::dsp::OnePole<typename T> :: void process(const T * x, T * y, uint32_t n)noexcept
+class flexlib::dsp::OnePole<typename T> :: void reset(T y0=0)noexcept
 class flexlib::dsp::Osc
 class flexlib::dsp::Osc :: FD_Osc & c()noexcept
 class flexlib::dsp::Osc :: Osc(uint32_t phase, uint32_t inc)noexcept

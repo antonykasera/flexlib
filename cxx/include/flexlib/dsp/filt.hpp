@@ -45,6 +45,14 @@ public:
     process(&x, &x, 1U);
     return x;
   }
+  /** Clear the history. */
+  void reset() noexcept {
+    if constexpr (detail::is_q15<T>) {
+      fd_dcblock_reset_q15(&d_);
+    } else {
+      fd_dcblock_reset_q31(&d_);
+    }
+  }
 
   /** The C state, for the `fd_dcblock_*` functions. */
   C &c() noexcept { return d_; }
@@ -95,6 +103,14 @@ public:
     process(&x, &x, 1U);
     return x;
   }
+  /** Restart from output y0. */
+  void reset(T y0 = 0) noexcept {
+    if constexpr (detail::is_q15<T>) {
+      fd_onepole_reset_q15(&p_, y0);
+    } else {
+      fd_onepole_reset_q31(&p_, y0);
+    }
+  }
 
   /** The C state, for the `fd_onepole_*` functions. */
   C &c() noexcept { return p_; }
@@ -117,17 +133,23 @@ public:
   using C = std::conditional_t<detail::is_q15<T>, FD_MovAvgQ15, FD_MovAvgQ31>;
 
   /** An average over a window of zeros. */
-  MovAvg() noexcept { reset(); }
-
-  MovAvg(const MovAvg &) = delete;
-  MovAvg &operator=(const MovAvg &) = delete;
-
-  /** Fill the window with zeros, through `fd_movavg_init_*`. */
-  void reset() noexcept {
+  MovAvg() noexcept {
     if constexpr (detail::is_q15<T>) {
       fd_movavg_init_q15(&m_, buf_, N);
     } else {
       fd_movavg_init_q31(&m_, buf_, N);
+    }
+  }
+
+  MovAvg(const MovAvg &) = delete;
+  MovAvg &operator=(const MovAvg &) = delete;
+
+  /** Clear the history. */
+  void reset() noexcept {
+    if constexpr (detail::is_q15<T>) {
+      fd_movavg_reset_q15(&m_);
+    } else {
+      fd_movavg_reset_q31(&m_);
     }
   }
 

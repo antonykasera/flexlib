@@ -166,6 +166,14 @@ public:
       return fd_fir_decim_q31(&d_, x, y, n);
     }
   }
+  /** Clear the history. */
+  void reset() noexcept {
+    if constexpr (detail::is_q15<T>) {
+      fd_fir_decim_reset_q15(&d_);
+    } else {
+      fd_fir_decim_reset_q31(&d_);
+    }
+  }
 
   /** The C state, for the `fd_fir_decim_*` functions. */
   C &c() noexcept { return d_; }
@@ -216,6 +224,14 @@ public:
       fd_fir_interp_q15(&p_, x, y, n);
     } else {
       fd_fir_interp_q31(&p_, x, y, n);
+    }
+  }
+  /** Clear the history. */
+  void reset() noexcept {
+    if constexpr (detail::is_q15<T>) {
+      fd_fir_interp_reset_q15(&p_);
+    } else {
+      fd_fir_interp_reset_q31(&p_);
     }
   }
 

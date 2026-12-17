@@ -29,6 +29,9 @@ static void dcblock() {
     yw[i] = w.step(x[i]);
   }
   CHECK(same(yc, yw));
+  w.reset();
+  w.process(x, yw);
+  CHECK(same(yc, yw));
 }
 
 static void onepole() {
@@ -43,6 +46,9 @@ static void onepole() {
   OnePole<fm_q31> w(a, 1000);
   std::memcpy(yw, x, sizeof x);
   w.process(yw, yw, 100U);
+  CHECK(same(yc, yw));
+  w.reset(1000);
+  w.process(x, yw);
   CHECK(same(yc, yw));
 }
 
