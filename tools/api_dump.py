@@ -222,6 +222,14 @@ def plural(n):
     return f"{n} entr{'y' if n == 1 else 'ies'}"
 
 
+def internal_includes(headers):
+    """Returns the public headers that include a file from internal/."""
+    paths = [ROOT / h for h in headers] + sorted((ROOT / "cxx/include").rglob("*.hpp"))
+    return [(p.relative_to(ROOT).as_posix(), m.group(1)) for p in paths
+            for m in re.finditer(r'^\s*#\s*include\s+"([^"]*internal/[^"]*)"',
+                                 p.read_text(), re.M)]
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("headers", nargs="+", help="the public C headers")
@@ -232,6 +240,12 @@ def main(argv=None):
     mode.add_argument("--check", help="compare the API with this file")
     mode.add_argument("--compat", metavar="REF", help="compare the API with the baseline at this git ref")
     args = ap.parse_args(argv)
+    bad = internal_includes(args.headers)
+    for header, inc in bad:
+        print(f"{header} includes {inc}, a file outside the API.")
+    if bad:
+        print("Move the declarations it uses into a public header.")
+        return 1
     lines = dump(args)
     if args.out:
         Path(args.out).parent.mkdir(parents=True, exist_ok=True)
