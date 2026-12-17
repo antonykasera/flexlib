@@ -1081,9 +1081,7 @@ def case_net(name, make, runs, out_dir, seed, tflite_tables=False):
     return name, n, bad
 
 
-PACKED_LAYER = re.compile(r"FNN_Dense l\d+ = \{w\d+, b\d+, \d+u, \d+u, 1u,|"
-                          r"FNN_Conv l\d+ = \{w\d+, b\d+, (?:\{[^}]*\}, ){2}"
-                          r"(?:\d+u, ){6}1u,")
+PACKED_LAYER = re.compile(r"FNN_(?:Dense|Conv) l\d+ = \{[^;]*?\.packed = 1u")
 
 
 def case_rows(name, make, runs, out_dir, seed, stream=False):
@@ -1370,6 +1368,13 @@ def case_layout(out_dir):
         if want not in (Path(out_dir) / f"{cname}.c").read_text():
             missing.append(name)
     return 2, missing
+
+
+def case_named(out_dir):
+    """The descriptors in the C the converter wrote, each with its fields named."""
+    decls = re.findall(r"static const FNN_\w+ \w+ = \{\s*(.)",
+                       "".join(p.read_text() for p in Path(out_dir).rglob("*.c")))
+    return len(decls), sum(c != "." for c in decls)
 
 
 def case_table(lib, op, s_in, zx, s_out, zy, f, seed, **options):
@@ -1685,6 +1690,9 @@ def main():
     n, missing = case_layout(models)
     print(f"{'models without packed weights, layout checked':58} {n:8}  {len(missing):8} unchecked")
     failed |= bool(missing)
+    n, positional = case_named(Path(models).parent)
+    print(f"{'descriptors in the generated C':58} {n:8}  {positional:8} not named")
+    failed |= n == 0 or positional != 0
     print("\nmismatches per rounding mode: fully connected layers must match"
           "\nFNN_ROUND_AWAY, as must the models built from them; convolutions, means"
           "\nand adds FNN_ROUND_GEMMLOWP, the interpreter's rules; FNN_ROUND_TFLITE"

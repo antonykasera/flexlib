@@ -2,7 +2,7 @@
 #include "mlp.h"
 #include "fnn.h"
 
-_Static_assert(FNN_LAYOUT_VERSION == 2,
+_Static_assert(FNN_LAYOUT_VERSION == 3,
                "the model was converted for another version of flexnn. "
                "Convert it again.");
 
@@ -148,7 +148,9 @@ static const int32_t m4[32] = {
 static const int8_t r4[32] = {
     7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7,
     7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7};
-static const FNN_Dense l4 = {w4, b4, 64u, 32u, 1u, {m4, r4, 32u}, {-128, -128, 127}};
+static const FNN_Dense l4 = {
+    .w = w4, .b = b4, .n_in = 64u, .n_out = 32u, .packed = 1u,
+    .q = {m4, r4, 32u}, .o = {-128, -128, 127}};
 
 static _Alignas(4) const int8_t w5[512] = {
     23, -25, 83, 17, -48, 3, -69, 111, -41, 81, -47, 22, 63, -99, 37, -43,
@@ -191,7 +193,9 @@ static const int32_t m5[16] = {
     1587269260, 1556291412, 1536185253, 1554393832, 1575384124, 1569952145, 1585130117, 1585655637};
 static const int8_t r5[16] = {
     7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7};
-static const FNN_Dense l5 = {w5, b5, 32u, 16u, 1u, {m5, r5, 16u}, {-128, -128, 127}};
+static const FNN_Dense l5 = {
+    .w = w5, .b = b5, .n_in = 32u, .n_out = 16u, .packed = 1u,
+    .q = {m5, r5, 16u}, .o = {-128, -128, 127}};
 
 static _Alignas(4) const int8_t w6[64] = {
     1, -28, -127, -95, -55, 21, -3, 63, -34, -40, -78, 57, 32, -110, 71, 124,
@@ -204,7 +208,9 @@ static const int32_t m6[4] = {
     1550322205, 1472141743, 1560012993, 1408014188};
 static const int8_t r6[4] = {
     7, 7, 7, 7};
-static const FNN_Dense l6 = {w6, b6, 16u, 4u, 1u, {m6, r6, 4u}, {18, -128, 127}};
+static const FNN_Dense l6 = {
+    .w = w6, .b = b6, .n_in = 16u, .n_out = 4u, .packed = 1u, .q = {m6, r6, 4u},
+    .o = {18, -128, 127}};
 
 #if FNN_ROUNDING == FNN_ROUND_GEMMLOWP || FNN_ROUNDING == FNN_ROUND_TFLITE
 static const uint32_t e7[256] = {

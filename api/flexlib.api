@@ -797,7 +797,7 @@ macro FNN_CONV_SCRATCH(kh,kw,c_in)
 macro FNN_CONV_SUB_SCRATCH(kh,kw,c_in)
 macro FNN_DWPW_SCRATCH(kh,w,c_in,c_dw)
 macro FNN_DWPW_SUB_SCRATCH(kh,w,c_in,c_dw)
-macro FNN_LAYOUT_VERSION = 2
+macro FNN_LAYOUT_VERSION = 3
 macro FNN_PACK_S2 = 3U
 macro FNN_PACK_S4 = 2U
 macro FNN_ROUNDING = FNN_ROUND_UP

@@ -39,7 +39,8 @@ error that names the operator.
 Weights, biases and multipliers are emitted as `const` arrays. The arena holds
 the intermediate tensors, and tensors with disjoint lifetimes share memory.
 Weights and tables are emitted in the layout of the flexnn release, and the
-generated C checks `FNN_LAYOUT_VERSION` at compile time.
+generated C checks `FNN_LAYOUT_VERSION` at compile time. Layer descriptors are
+written with designated initializers.
 
 ## Example
 

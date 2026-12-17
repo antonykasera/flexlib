@@ -25,7 +25,7 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
-LAYOUT_VERSION = 2
+LAYOUT_VERSION = 3
 
 
 def _mod(name):
@@ -338,11 +338,33 @@ def lower_fully_connected(op, T, ctx):
     data = pack_rows(w.data) if packed else w.data.reshape(-1).tolist()
     decls = (_array("int8_t", f"w{n}", data, align=True) +
              _array("int32_t", f"b{n}", folded, per_line=8) + _quant(n, mult, rsh) +
-             f"static const FNN_Dense l{n} = {{w{n}, b{n}, {n_in}u, {n_out}u, {packed}u, "
-             f"{{m{n}, r{n}, {len(mult)}u}}, {{{zy}, {lo}, {hi}}}}};\n")
+             _desc("FNN_Dense", n, w=f"w{n}", b=f"b{n}", n_in=f"{n_in}u",
+                   n_out=f"{n_out}u", packed=f"{packed}u", q=f"{{m{n}, r{n}, {len(mult)}u}}",
+                   o=f"{{{zy}, {lo}, {hi}}}"))
     return Layer(op, "dense", [x.idx], [y.idx], decls,
                  f"fnn_dense_s8(&l{n}, {{x0}}, {{y}});",
                  w.data.size + 9 * n_out, n_in * n_out, packed=packed)
+
+
+def _desc(ctype, n, **fields):
+    """The declaration of layer n's descriptor, with each field named so that a
+    later release can add fields."""
+    items = [f".{k.rstrip('_')} = {v}" for k, v in fields.items()]
+    head = f"static const {ctype} l{n} = {{"
+    if len(head) + len(", ".join(items)) + 2 <= 80:
+        return head + ", ".join(items) + "};\n"
+    lines, cur = [], "   "
+    for it in items:
+        if len(cur) + len(it) + 2 > 80:
+            lines.append(cur + ",")
+            cur = "   "
+        cur += (" " if cur == "   " else ", ") + it
+    return head + "\n" + "\n".join(lines + [cur + "};"]) + "\n"
+
+
+def _geom(h, w, c, oh, ow, oc, kh, kw, sh, sw, pt, pl):
+    return {"in_": f"{{{h}u, {w}u, {c}u}}", "out": f"{{{oh}u, {ow}u, {oc}u}}", "kh": f"{kh}u",
+            "kw": f"{kw}u", "sh": f"{sh}u", "sw": f"{sw}u", "pt": f"{pt}u", "pl": f"{pl}u"}
 
 
 def _window(op, x_t, y_t, k_h, k_w, o, ctx):
@@ -396,10 +418,10 @@ def lower_conv(op, T, ctx):
             else pack_sub(rows, packed))
     decls = (_array("int8_t", f"w{n}", data, align=True) +
              _array("int32_t", f"b{n}", folded, per_line=8) + _quant(n, mult, rsh) +
-             f"static const FNN_Conv l{n} = {{w{n}, b{n}, {{{h}u, {iw}u, {c}u}}, "
-             f"{{{oh}u, {ow}u, {oc}u}}, {kh}u, {kw}u, {sh}u, {sw}u, {pt}u, {pl}u, "
-             f"{PACK_NAMES.get(packed, f'{packed}u')}, {zx}, {{m{n}, r{n}, {len(mult)}u}}, "
-             f"{{{zy}, {lo}, {hi}}}}};\n")
+             _desc("FNN_Conv", n, w=f"w{n}", b=f"b{n}", **_geom(h, iw, c, oh, ow, oc,
+                                                               kh, kw, sh, sw, pt, pl),
+                   packed=PACK_NAMES.get(packed, f"{packed}u"), zx=zx,
+                   q=f"{{m{n}, r{n}, {len(mult)}u}}", o=f"{{{zy}, {lo}, {hi}}}"))
     k = kh * kw * c
     return Layer(op, "conv", [xin.idx], [y.idx], decls,
                  f"fnn_conv_s8(&l{n}, {{x0}}, {{y}}, {{s}});", len(data) + 9 * oc,
@@ -428,9 +450,9 @@ def lower_depthwise(op, T, ctx):
     n = op.idx
     decls = (_array("int8_t", f"w{n}", w.data.reshape(-1).tolist()) +
              _array("int32_t", f"b{n}", folded, per_line=8) + _quant(n, mult, rsh) +
-             f"static const FNN_DwConv l{n} = {{w{n}, b{n}, {{{h}u, {iw}u, {c}u}}, "
-             f"{{{oh}u, {ow}u, {oc}u}}, {kh}u, {kw}u, {sh}u, {sw}u, {pt}u, {pl}u, "
-             f"{zx}, {{m{n}, r{n}, {len(mult)}u}}, {{{zy}, {lo}, {hi}}}}};\n")
+             _desc("FNN_DwConv", n, w=f"w{n}", b=f"b{n}", **_geom(h, iw, c, oh, ow, oc,
+                                                                 kh, kw, sh, sw, pt, pl),
+                   zx=zx, q=f"{{m{n}, r{n}, {len(mult)}u}}", o=f"{{{zy}, {lo}, {hi}}}"))
     return Layer(op, "depthwise", [xin.idx], [y.idx], decls,
                  f"fnn_dwconv_s8(&l{n}, {{x0}}, {{y}});", w.data.size + 9 * oc,
                  oh * ow * oc * kh * kw, geom=(h, iw, c, oh, ow, oc, kh, kw, sh, sw, pt, pl))
@@ -454,9 +476,8 @@ def _lower_pool(op, T, ctx, fn):
         raise _err(op, "the output must have the input's channels")
     lo, hi = act_range(o.FusedActivationFunction(), y.scale[0], y.zp[0])
     n = op.idx
-    decls = (f"static const FNN_Pool l{n} = {{{{{h}u, {w}u, {c}u}}, "
-             f"{{{oh}u, {ow}u, {c}u}}, {kh}u, {kw}u, {sh}u, {sw}u, {pt}u, {pl}u, "
-             f"{lo}, {hi}}};\n")
+    decls = _desc("FNN_Pool", n, **_geom(h, w, c, oh, ow, c, kh, kw, sh, sw, pt, pl),
+                  lo=lo, hi=hi)
     return Layer(op, "pool", [x.idx], [y.idx], decls,
                  f"{fn}(&l{n}, {{x0}}, {{y}});", 0, 0,
                  in_place=(0,) if pt == 0 and pl == 0 else (),
@@ -484,8 +505,8 @@ def lower_mean(op, T, ctx):
     mult, rsh = mean_quant(float(np.float32(x.scale[0])) / float(np.float32(y.scale[0])),
                            h * w)
     n = op.idx
-    decls = (f"static const FNN_Mean l{n} = {{{{{h}u, {w}u, {c}u}}, {x.zp[0]}, "
-             f"{mult}, {rsh}, {{{y.zp[0]}, -128, 127}}}};\n")
+    decls = _desc("FNN_Mean", n, in_=f"{{{h}u, {w}u, {c}u}}", zx=x.zp[0], mult=mult,
+                  rsh=rsh, o=f"{{{y.zp[0]}, -128, 127}}")
     return Layer(op, "mean", [x.idx], [y.idx], decls,
                  f"fnn_mean_s8(&l{n}, {{x0}}, {{y}});", 0, 0,
                  geom=(h, w, c, 1, 1, c, h, w, 1, 1, 0, 0))
@@ -506,9 +527,8 @@ def lower_add(op, T, ctx):
     n = op.idx
 
     def init(m, s):
-        return (f"static const FNN_Add l{n} = {{{a.zp[0]}, {b.zp[0]}, "
-                f"{{{m[0]}, {m[1]}, {m[2]}}}, {{{s[0]}, {s[1]}, {s[2]}}}, "
-                f"{{{y.zp[0]}, {lo}, {hi}}}}};\n")
+        return _desc("FNN_Add", n, z1=a.zp[0], z2=b.zp[0], m=f"{{{m[0]}, {m[1]}, {m[2]}}}",
+                     sh=f"{{{s[0]}, {s[1]}, {s[2]}}}", o=f"{{{y.zp[0]}, {lo}, {hi}}}")
     decls = ("#if FNN_ROUNDING == FNN_ROUND_GEMMLOWP || "
              "FNN_ROUNDING == FNN_ROUND_TFLITE\n" + init(gm, gs) + "#else\n" +
              init(um, us) + "#endif\n")
@@ -1184,11 +1204,12 @@ def _one_column(L):
     """L's descriptor for one output column from a window of its input."""
     h, w, c, oh, ow, oc, _, kw = L.geom[:8]
     n = L.op.idx
-    line = next(d for d in L.decls.splitlines() if f" l{n} = {{" in d)
-    shapes = f"{{{h}u, {w}u, {c}u}}, {{{oh}u, {ow}u, {oc}u}}"
-    assert line.count(shapes) == 1
-    return line.replace(f" l{n} = ", f" t{n} = ").replace(
-        shapes, f"{{1u, {kw}u, {c}u}}, {{1u, 1u, {oc}u}}") + "\n"
+    d = re.search(rf"static const \w+ l{n} = {{.*?}};\n", L.decls, re.S).group(0)
+    for old, new in ((f".in = {{{h}u, {w}u, {c}u}}", f".in = {{1u, {kw}u, {c}u}}"),
+                     (f".out = {{{oh}u, {ow}u, {oc}u}}", f".out = {{1u, 1u, {oc}u}}")):
+        assert d.count(old) == 1
+        d = d.replace(old, new)
+    return d.replace(f" l{n} = ", f" t{n} = ") + "\n"
 
 
 def emit_step(name, tensors, layers, head, tail, tp, outputs, written):

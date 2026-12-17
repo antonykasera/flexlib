@@ -47,4 +47,5 @@ the layer.
 
 The generated C also checks `FNN_LAYOUT_VERSION` when it compiles. A model
 converted for another release of flexnn stops building, with a message to
-convert it again.
+convert it again. Each layer's descriptor names its fields, so a later release
+can add a field without a new layout version.

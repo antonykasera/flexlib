@@ -2,7 +2,7 @@
 #include "r2_rows.h"
 #include "fnn.h"
 
-_Static_assert(FNN_LAYOUT_VERSION == 2,
+_Static_assert(FNN_LAYOUT_VERSION == 3,
                "the model was converted for another version of flexnn. "
                "Convert it again.");
 
@@ -30,9 +30,14 @@ static const int32_t m0[16] = {
     1997089948, 1832883742, 1121648356, 1609205488, 2017561062, 1592216530, 1955250239, 1265991878};
 static const int8_t r0[16] = {
     6, 5, 7, 6, 6, 6, 7, 6, 6, 6, 6, 6, 6, 6, 6, 5};
-static const FNN_Conv l0 = {w0, b0, {1u, 128u, 3u}, {1u, 124u, 16u}, 1u, 5u, 1u, 1u, 0u, 0u, 0u, 86, {m0, r0, 16u}, {-128, -128, 127}};
+static const FNN_Conv l0 = {
+    .w = w0, .b = b0, .in = {1u, 128u, 3u}, .out = {1u, 124u, 16u}, .kh = 1u,
+    .kw = 5u, .sh = 1u, .sw = 1u, .pt = 0u, .pl = 0u, .packed = 0u, .zx = 86,
+    .q = {m0, r0, 16u}, .o = {-128, -128, 127}};
 
-static const FNN_Pool l1 = {{1u, 124u, 16u}, {1u, 62u, 16u}, 1u, 2u, 1u, 2u, 0u, 0u, -128, 127};
+static const FNN_Pool l1 = {
+    .in = {1u, 124u, 16u}, .out = {1u, 62u, 16u}, .kh = 1u, .kw = 2u, .sh = 1u,
+    .sw = 2u, .pt = 0u, .pl = 0u, .lo = -128, .hi = 127};
 
 static _Alignas(4) const int8_t w2[2560] = {
     -64, 24, 21, -30, -11, -79, 40, 28, 34, 95, 84, 83, -127, 50, -12, 1,
@@ -208,9 +213,14 @@ static const int32_t m2[32] = {
 static const int8_t r2[32] = {
     6, 7, 7, 7, 8, 8, 8, 7, 8, 8, 7, 8, 7, 7, 7, 7,
     7, 7, 7, 7, 7, 6, 7, 7, 7, 8, 7, 7, 7, 8, 7, 8};
-static const FNN_Conv l2 = {w2, b2, {1u, 62u, 16u}, {1u, 58u, 32u}, 1u, 5u, 1u, 1u, 0u, 0u, 0u, -128, {m2, r2, 32u}, {-128, -128, 127}};
+static const FNN_Conv l2 = {
+    .w = w2, .b = b2, .in = {1u, 62u, 16u}, .out = {1u, 58u, 32u}, .kh = 1u,
+    .kw = 5u, .sh = 1u, .sw = 1u, .pt = 0u, .pl = 0u, .packed = 0u, .zx = -128,
+    .q = {m2, r2, 32u}, .o = {-128, -128, 127}};
 
-static const FNN_Pool l3 = {{1u, 58u, 32u}, {1u, 29u, 32u}, 1u, 2u, 1u, 2u, 0u, 0u, -128, 127};
+static const FNN_Pool l3 = {
+    .in = {1u, 58u, 32u}, .out = {1u, 29u, 32u}, .kh = 1u, .kw = 2u, .sh = 1u,
+    .sw = 2u, .pt = 0u, .pl = 0u, .lo = -128, .hi = 127};
 
 static _Alignas(4) const int8_t w4[3072] = {
     73, -125, -106, -44, -42, -116, -100, 79, -40, -97, 28, 110, -49, -50, -116, -33,
@@ -418,9 +428,14 @@ static const int32_t m4[32] = {
 static const int8_t r4[32] = {
     7, 8, 8, 7, 7, 8, 8, 7, 7, 7, 8, 7, 7, 7, 7, 7,
     8, 7, 8, 8, 7, 8, 7, 7, 8, 7, 7, 8, 7, 7, 7, 8};
-static const FNN_Conv l4 = {w4, b4, {1u, 29u, 32u}, {1u, 27u, 32u}, 1u, 3u, 1u, 1u, 0u, 0u, 0u, -128, {m4, r4, 32u}, {-128, -128, 127}};
+static const FNN_Conv l4 = {
+    .w = w4, .b = b4, .in = {1u, 29u, 32u}, .out = {1u, 27u, 32u}, .kh = 1u,
+    .kw = 3u, .sh = 1u, .sw = 1u, .pt = 0u, .pl = 0u, .packed = 0u, .zx = -128,
+    .q = {m4, r4, 32u}, .o = {-128, -128, 127}};
 
-static const FNN_Mean l5 = {{1u, 27u, 32u}, -128, 636291451, 2, {-1, -128, 127}};
+static const FNN_Mean l5 = {
+    .in = {1u, 27u, 32u}, .zx = -128, .mult = 636291451, .rsh = 2,
+    .o = {-1, -128, 127}};
 
 static _Alignas(4) const int8_t w6[256] = {
     -15, 51, 1, 74, 125, 104, 124, 97, -99, 117, 2, -80, 67, 95, -43, -25,
@@ -445,7 +460,9 @@ static const int32_t m6[1] = {
     1147842649};
 static const int8_t r6[1] = {
     6};
-static const FNN_Dense l6 = {w6, b6, 32u, 8u, 0u, {m6, r6, 1u}, {82, -128, 127}};
+static const FNN_Dense l6 = {
+    .w = w6, .b = b6, .n_in = 32u, .n_out = 8u, .packed = 0u, .q = {m6, r6, 1u},
+    .o = {82, -128, 127}};
 
 void r2_rows_run(const int8_t *in, int8_t *out, uint8_t *arena) {
   fnn_conv_s8(&l0, in, (int8_t *)(arena + 0), (int8_t *)(arena + 1984));
