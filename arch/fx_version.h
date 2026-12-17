@@ -12,7 +12,7 @@
 /** Major version. */
 #define FLEXLIB_VERSION_MAJOR 0
 /** Minor version. */
-#define FLEXLIB_VERSION_MINOR 18
+#define FLEXLIB_VERSION_MINOR 19
 /** Patch version. */
 #define FLEXLIB_VERSION_PATCH 0
 
@@ -22,6 +22,6 @@
    FLEXLIB_VERSION_PATCH)
 
 /** The version as a string, "MAJOR.MINOR.PATCH". */
-#define FLEXLIB_VERSION "0.18.0"
+#define FLEXLIB_VERSION "0.19.0"
 
 #endif /* FX_VERSION_H */

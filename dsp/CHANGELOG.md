@@ -1,6 +1,6 @@
 # flexdsp changelog
 
-## Unreleased
+## 0.11.0 (2026-12-17)
 
 - `fd_fir_decim_reset_*`, `fd_fir_interp_reset_*`, `fd_dcblock_reset_*` and `fd_movavg_reset_*` clear the history. `fd_onepole_reset_*` restarts from a given output.
 

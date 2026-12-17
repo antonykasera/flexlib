@@ -4,14 +4,19 @@ Repository releases. Per library: [utils/CHANGELOG.md](utils/CHANGELOG.md),
 [math/CHANGELOG.md](math/CHANGELOG.md), [dsp/CHANGELOG.md](dsp/CHANGELOG.md),
 [nn/CHANGELOG.md](nn/CHANGELOG.md).
 
-## Unreleased
+## v0.19.0 (2026-12-17)
+
+flexdsp 0.11.0 and flexnn 0.11.0.
 
 - arch: `fx_arch.h` no longer defines `FX_ALIGN_LINE`, `FX_COLD`, `FX_OPAQUE`, `FX_PRAGMA`, `FX_UNROLL`, `FX_RESTRICT`, `FX_DSP_PATH` and `FX_FPU_PATH`, which served the libraries' own sources. A project that used one of them must define it itself.
 - arch: `fx_version.h` no longer defines `FX_STR` and `FX_STR_`. `FLEXLIB_VERSION` is the same string as before.
+- arch: `FX_DEPRECATED(msg)` marks a declaration as deprecated. Code that uses the declaration gets a compiler warning that includes `msg`.
+- flexmath: `fm_core.h` and `fm_sum.h` moved from `math/include/` to `internal/`, which is not on the include path. They were not documented and are not part of the API.
+- flexdsp: the `fd_fir_decim`, `fd_fir_interp`, `fd_dcblock`, `fd_movavg` and `fd_onepole` filters have reset functions ([dsp/CHANGELOG.md](dsp/CHANGELOG.md)).
 - flexnn: generated C fills the layer descriptors by field name. Models must be converted again ([nn/CHANGELOG.md](nn/CHANGELOG.md)).
 - C++: `FirDecim`, `FirInterp`, `DcBlock` and `OnePole` have `reset()`.
 - C++: `flexlib::math::Pid<T>` is replaced by `PidQ16` and `PidF32`. `Pid<fm_q31>` compiled and meant Q16.16, because `fm_q31` and `fm_q16` are one type.
-- arch: `FX_DEPRECATED`, which marks a declaration deprecated and names its replacement.
+- [api/flexlib.api](api/flexlib.api) lists the public API, and CI checks it against the tree.
 
 ## v0.18.0 (2026-12-12)
 

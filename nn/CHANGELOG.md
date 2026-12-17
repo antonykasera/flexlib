@@ -1,8 +1,8 @@
 # flexnn changelog
 
-## Unreleased
+## 0.11.0 (2026-12-17)
 
-- `fnn_tflite.py` writes the layer descriptors with designated initializers, so a later release can add a descriptor field without breaking generated C. `FNN_LAYOUT_VERSION` is 3, and models converted by earlier releases must be converted again.
+- `fnn_tflite.py` writes the layer descriptors with designated initializers. A later release can then add a descriptor field without breaking generated C. `FNN_LAYOUT_VERSION` is 3. Models converted by earlier releases must be converted again.
 
 ## 0.10.0 (2026-12-12)
 
