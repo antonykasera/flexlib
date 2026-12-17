@@ -852,6 +852,7 @@ macro FX_ALIGN(n)
 macro FX_ARM = 1
 macro FX_ASSERT(cond)
 macro FX_ASSERT_FAIL(file,line)
+macro FX_DEPRECATED(msg)
 macro FX_HAVE_DSP = 0
 macro FX_HAVE_FPU = 0
 macro FX_INLINE = static inline __attribute__((always_inline))

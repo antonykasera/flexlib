@@ -21,5 +21,10 @@ lint:
 		printf '#include "%s"\ntypedef int lint_tu;\n' $$h | $(ARM_CC) $(M3_FLAGS) $(LINT_FLAGS) $(LIB_INC) \
 			-I. -x c - || exit 1; \
 	done
+	@for cc in $(ARM_CC) $(HOST_CC); do \
+		printf '#include "fx_arch.h"\nFX_DEPRECATED("use g") int f(void);\nint g(void) { return f(); }\n' | \
+			$$cc $(STD) $(LIB_INC) -fsyntax-only -x c - 2>&1 | grep -q 'use g' || \
+			{ echo "lint: $$cc compiled a call to an FX_DEPRECATED function without a warning"; exit 1; }; \
+	done
 
 .PHONY: lint

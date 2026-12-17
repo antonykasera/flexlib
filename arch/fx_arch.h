@@ -76,6 +76,9 @@
 /** x is usually false. */
 #define FX_UNLIKELY(x) __builtin_expect(!!(x), 0)
 
+/** Marks a declaration deprecated, with msg naming its replacement. */
+#define FX_DEPRECATED(msg) __attribute__((deprecated(msg)))
+
 /** @} */
 
 /** @cond */

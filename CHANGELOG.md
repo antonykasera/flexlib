@@ -11,6 +11,7 @@ Repository releases. Per library: [utils/CHANGELOG.md](utils/CHANGELOG.md),
 - flexnn: generated C fills the layer descriptors by field name. Models must be converted again ([nn/CHANGELOG.md](nn/CHANGELOG.md)).
 - C++: `FirDecim`, `FirInterp`, `DcBlock` and `OnePole` have `reset()`.
 - C++: `flexlib::math::Pid<T>` is replaced by `PidQ16` and `PidF32`. `Pid<fm_q31>` compiled and meant Q16.16, because `fm_q31` and `fm_q16` are one type.
+- arch: `FX_DEPRECATED`, which marks a declaration deprecated and names its replacement.
 
 ## v0.18.0 (2026-12-12)
 
