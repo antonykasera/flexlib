@@ -148,6 +148,10 @@ void fd_fir_decim_init_q15(FD_FirDecimQ15 *d, const fm_q15 *h, uint32_t ntaps,
 /** fd_fir_init_q31() for a decimator by $m >= 1$. */
 void fd_fir_decim_init_q31(FD_FirDecimQ31 *d, const fm_q31 *h, uint32_t ntaps,
                            uint32_t m, fm_q31 *state, uint32_t state_len);
+/** Clear the history. */
+void fd_fir_decim_reset_q15(FD_FirDecimQ15 *d);
+/** Clear the history. */
+void fd_fir_decim_reset_q31(FD_FirDecimQ31 *d);
 /** Decimate n samples; returns the outputs written, n / m when n is a
  * multiple of m. */
 uint32_t fd_fir_decim_q15(FD_FirDecimQ15 *d, const fm_q15 *x, fm_q15 *y,
@@ -201,6 +205,10 @@ void fd_fir_interp_init_q15(FD_FirInterpQ15 *p, const fm_q15 *h, uint32_t ntaps,
 /** q31 form of fd_fir_interp_init_q15(). */
 void fd_fir_interp_init_q31(FD_FirInterpQ31 *p, const fm_q31 *h, uint32_t ntaps,
                             uint32_t l, fm_q31 *state, uint32_t state_len);
+/** Clear the history. */
+void fd_fir_interp_reset_q15(FD_FirInterpQ15 *p);
+/** Clear the history. */
+void fd_fir_interp_reset_q31(FD_FirInterpQ31 *p);
 /** Interpolate n samples into n l outputs; y must not overlap x. */
 void fd_fir_interp_q15(FD_FirInterpQ15 *p, const fm_q15 *x, fm_q15 *y,
                        uint32_t n);

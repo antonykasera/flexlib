@@ -40,6 +40,10 @@ typedef struct {
 void fd_dcblock_init_q15(FD_DcBlockQ15 *d, fm_q15 a);
 /** Set up with pole $a$, from zero history. */
 void fd_dcblock_init_q31(FD_DcBlockQ31 *d, fm_q31 a);
+/** Clear the history. */
+void fd_dcblock_reset_q15(FD_DcBlockQ15 *d);
+/** Clear the history. */
+void fd_dcblock_reset_q31(FD_DcBlockQ31 *d);
 /** Filter n samples. */
 void fd_dcblock_q15(FD_DcBlockQ15 *d, const fm_q15 *x, fm_q15 *y, uint32_t n);
 /** Filter n samples. */
@@ -69,6 +73,10 @@ typedef struct {
 void fd_onepole_init_q15(FD_OnePoleQ15 *p, fm_q15 a, fm_q15 y0);
 /** Set up with coefficient $a >= 0$ and output y0. */
 void fd_onepole_init_q31(FD_OnePoleQ31 *p, fm_q31 a, fm_q31 y0);
+/** Restart from output y0. */
+void fd_onepole_reset_q15(FD_OnePoleQ15 *p, fm_q15 y0);
+/** Restart from output y0. */
+void fd_onepole_reset_q31(FD_OnePoleQ31 *p, fm_q31 y0);
 /** Filter n samples. */
 void fd_onepole_q15(FD_OnePoleQ15 *p, const fm_q15 *x, fm_q15 *y, uint32_t n);
 /** Filter n samples. */
@@ -108,6 +116,10 @@ typedef struct {
 void fd_movavg_init_q15(FD_MovAvgQ15 *m, fm_q15 *buf, uint32_t n);
 /** Set up over $n >= 1$ samples; buf holds n and must outlive m. */
 void fd_movavg_init_q31(FD_MovAvgQ31 *m, fm_q31 *buf, uint32_t n);
+/** Clear the history. */
+void fd_movavg_reset_q15(FD_MovAvgQ15 *m);
+/** Clear the history. */
+void fd_movavg_reset_q31(FD_MovAvgQ31 *m);
 /** Filter n samples. */
 void fd_movavg_q15(FD_MovAvgQ15 *m, const fm_q15 *x, fm_q15 *y, uint32_t n);
 /** Filter n samples. */

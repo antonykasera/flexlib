@@ -14,12 +14,20 @@
 
 void fd_dcblock_init_q15(FD_DcBlockQ15 *d, fm_q15 a) {
   d->a = a;
+  fd_dcblock_reset_q15(d);
+}
+
+void fd_dcblock_reset_q15(FD_DcBlockQ15 *d) {
   d->x1 = 0;
   d->y1 = 0;
 }
 
 void fd_dcblock_init_q31(FD_DcBlockQ31 *d, fm_q31 a) {
   d->a = a;
+  fd_dcblock_reset_q31(d);
+}
+
+void fd_dcblock_reset_q31(FD_DcBlockQ31 *d) {
   d->x1 = 0;
   d->y1 = 0;
 }
@@ -56,14 +64,18 @@ void fd_dcblock_q31(FD_DcBlockQ31 *d, const fm_q31 *x, fm_q31 *y, uint32_t n) {
 void fd_onepole_init_q15(FD_OnePoleQ15 *p, fm_q15 a, fm_q15 y0) {
   FX_ASSERT(a >= 0);
   p->a = a;
-  p->y = y0;
+  fd_onepole_reset_q15(p, y0);
 }
+
+void fd_onepole_reset_q15(FD_OnePoleQ15 *p, fm_q15 y0) { p->y = y0; }
 
 void fd_onepole_init_q31(FD_OnePoleQ31 *p, fm_q31 a, fm_q31 y0) {
   FX_ASSERT(a >= 0);
   p->a = a;
-  p->y = y0;
+  fd_onepole_reset_q31(p, y0);
 }
+
+void fd_onepole_reset_q31(FD_OnePoleQ31 *p, fm_q31 y0) { p->y = y0; }
 
 void fd_onepole_q15(FD_OnePoleQ15 *p, const fm_q15 *x, fm_q15 *y, uint32_t n) {
   const int32_t a = p->a;
@@ -113,11 +125,15 @@ void fd_movavg_init_q15(FD_MovAvgQ15 *m, fm_q15 *buf, uint32_t n) {
   FX_ASSERT(n >= 1U && n <= 65536U);
   m->buf = buf;
   m->n = n;
-  m->pos = 0U;
   m->shift = pow2_shift(n);
+  fd_movavg_reset_q15(m);
+}
+
+void fd_movavg_reset_q15(FD_MovAvgQ15 *m) {
+  m->pos = 0U;
   m->sum = 0;
-  for (uint32_t i = 0U; i < n; i++) {
-    buf[i] = 0;
+  for (uint32_t i = 0U; i < m->n; i++) {
+    m->buf[i] = 0;
   }
 }
 
@@ -125,11 +141,15 @@ void fd_movavg_init_q31(FD_MovAvgQ31 *m, fm_q31 *buf, uint32_t n) {
   FX_ASSERT(n >= 1U);
   m->buf = buf;
   m->n = n;
-  m->pos = 0U;
   m->shift = pow2_shift(n);
+  fd_movavg_reset_q31(m);
+}
+
+void fd_movavg_reset_q31(FD_MovAvgQ31 *m) {
+  m->pos = 0U;
   m->sum = 0;
-  for (uint32_t i = 0U; i < n; i++) {
-    buf[i] = 0;
+  for (uint32_t i = 0U; i < m->n; i++) {
+    m->buf[i] = 0;
   }
 }
 

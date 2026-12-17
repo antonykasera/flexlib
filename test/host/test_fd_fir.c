@@ -395,3 +395,54 @@ void test_fd_fir_design(void) {
   fm_q31 half = 16384; /* 0.5 LSB of Q16.16 rounds up */
   ASSERT_EQ(fd_fir_gain_q31(&half, 1U), 1);
 }
+
+void test_fd_fir_multirate_reset(void) {
+  static fm_q15 h[17], x[NX], y0[3U * NX], y1[3U * NX];
+  static fm_q15 s0[FD_FIR_INTERP_STATE_LEN(17U, 3U, 64U) + 64U];
+  static fm_q15 s1[FD_FIR_INTERP_STATE_LEN(17U, 3U, 64U) + 64U];
+  static fm_q31 H[17], X[NX], Y0[3U * NX], Y1[3U * NX];
+  static fm_q31 S0[FD_FIR_INTERP_STATE_LEN(17U, 3U, 64U) + 64U];
+  static fm_q31 S1[FD_FIR_INTERP_STATE_LEN(17U, 3U, 64U) + 64U];
+  coefs15(h, 17U, 40000U);
+  for (uint32_t k = 0U; k < 17U; k++) {
+    H[k] = (fm_q31)test_rng_u32(&rng) >> 5;
+  }
+  signal15(x, NX, 0);
+  signal31(X, NX, 0);
+  const uint32_t len = FD_FIR_STATE_LEN(17U, 64U);
+
+  FD_FirDecimQ15 d, dn;
+  FD_FirDecimQ31 D, Dn;
+  fd_fir_decim_init_q15(&d, h, 17U, 3U, s0, len);
+  fd_fir_decim_init_q31(&D, H, 17U, 3U, S0, len);
+  fd_fir_decim_q15(&d, x, y0, 37U);
+  fd_fir_decim_q31(&D, X, Y0, 37U);
+  fd_fir_decim_reset_q15(&d);
+  fd_fir_decim_reset_q31(&D);
+  fd_fir_decim_init_q15(&dn, h, 17U, 3U, s1, len);
+  fd_fir_decim_init_q31(&Dn, H, 17U, 3U, S1, len);
+  ASSERT_EQ(fd_fir_decim_q15(&d, x + 37U, y0, 200U),
+            fd_fir_decim_q15(&dn, x + 37U, y1, 200U));
+  ASSERT_EQ(fd_fir_decim_q31(&D, X + 37U, Y0, 200U),
+            fd_fir_decim_q31(&Dn, X + 37U, Y1, 200U));
+  ASSERT_TRUE(memcmp(y0, y1, 66U * sizeof y0[0]) == 0);
+  ASSERT_TRUE(memcmp(Y0, Y1, 66U * sizeof Y0[0]) == 0);
+
+  FD_FirInterpQ15 p, pn;
+  FD_FirInterpQ31 P, Pn;
+  const uint32_t ilen = FD_FIR_INTERP_STATE_LEN(17U, 3U, 64U);
+  fd_fir_interp_init_q15(&p, h, 17U, 3U, s0, ilen);
+  fd_fir_interp_init_q31(&P, H, 17U, 3U, S0, ilen);
+  fd_fir_interp_q15(&p, x, y0, 37U);
+  fd_fir_interp_q31(&P, X, Y0, 37U);
+  fd_fir_interp_reset_q15(&p);
+  fd_fir_interp_reset_q31(&P);
+  fd_fir_interp_init_q15(&pn, h, 17U, 3U, s1, ilen);
+  fd_fir_interp_init_q31(&Pn, H, 17U, 3U, S1, ilen);
+  fd_fir_interp_q15(&p, x + 37U, y0, 200U);
+  fd_fir_interp_q15(&pn, x + 37U, y1, 200U);
+  fd_fir_interp_q31(&P, X + 37U, Y0, 200U);
+  fd_fir_interp_q31(&Pn, X + 37U, Y1, 200U);
+  ASSERT_TRUE(memcmp(y0, y1, 600U * sizeof y0[0]) == 0);
+  ASSERT_TRUE(memcmp(Y0, Y1, 600U * sizeof Y0[0]) == 0);
+}

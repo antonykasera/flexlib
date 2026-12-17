@@ -670,3 +670,64 @@ void test_fd_biquad_edges(void) {
     ASSERT_NEAR(a15, a, 1.0 / 32768.0);
   }
 }
+
+void test_fd_filt_reset(void) {
+  static fm_q15 x[NX], y0[NX], y1[NX], b0[7], b1[7];
+  static fm_q31 X[NX], Y0[NX], Y1[NX], B0[7], B1[7];
+  for (uint32_t i = 0U; i < NX; i++) {
+    uint32_t u = test_rng_u32(&rng);
+    x[i] = (fm_q15)(u >> 16);
+    X[i] = (fm_q31)u;
+  }
+
+  FD_DcBlockQ15 d, dn;
+  FD_DcBlockQ31 D, Dn;
+  fd_dcblock_init_q15(&d, 32000);
+  fd_dcblock_init_q31(&D, 2100000000);
+  fd_dcblock_q15(&d, x, y0, 50U);
+  fd_dcblock_q31(&D, X, Y0, 50U);
+  fd_dcblock_reset_q15(&d);
+  fd_dcblock_reset_q31(&D);
+  fd_dcblock_init_q15(&dn, 32000);
+  fd_dcblock_init_q31(&Dn, 2100000000);
+  fd_dcblock_q15(&d, x + 50U, y0, 200U);
+  fd_dcblock_q15(&dn, x + 50U, y1, 200U);
+  fd_dcblock_q31(&D, X + 50U, Y0, 200U);
+  fd_dcblock_q31(&Dn, X + 50U, Y1, 200U);
+  ASSERT_TRUE(memcmp(y0, y1, 200U * sizeof y0[0]) == 0);
+  ASSERT_TRUE(memcmp(Y0, Y1, 200U * sizeof Y0[0]) == 0);
+
+  FD_OnePoleQ15 p, pn;
+  FD_OnePoleQ31 P, Pn;
+  fd_onepole_init_q15(&p, 3000, 0);
+  fd_onepole_init_q31(&P, 200000000, 0);
+  fd_onepole_q15(&p, x, y0, 50U);
+  fd_onepole_q31(&P, X, Y0, 50U);
+  fd_onepole_reset_q15(&p, -1234);
+  fd_onepole_reset_q31(&P, -123456789);
+  fd_onepole_init_q15(&pn, 3000, -1234);
+  fd_onepole_init_q31(&Pn, 200000000, -123456789);
+  fd_onepole_q15(&p, x + 50U, y0, 200U);
+  fd_onepole_q15(&pn, x + 50U, y1, 200U);
+  fd_onepole_q31(&P, X + 50U, Y0, 200U);
+  fd_onepole_q31(&Pn, X + 50U, Y1, 200U);
+  ASSERT_TRUE(memcmp(y0, y1, 200U * sizeof y0[0]) == 0);
+  ASSERT_TRUE(memcmp(Y0, Y1, 200U * sizeof Y0[0]) == 0);
+
+  FD_MovAvgQ15 m, mn;
+  FD_MovAvgQ31 M, Mn;
+  fd_movavg_init_q15(&m, b0, 7U);
+  fd_movavg_init_q31(&M, B0, 7U);
+  fd_movavg_q15(&m, x, y0, 10U);
+  fd_movavg_q31(&M, X, Y0, 10U);
+  fd_movavg_reset_q15(&m);
+  fd_movavg_reset_q31(&M);
+  fd_movavg_init_q15(&mn, b1, 7U);
+  fd_movavg_init_q31(&Mn, B1, 7U);
+  fd_movavg_q15(&m, x + 10U, y0, 200U);
+  fd_movavg_q15(&mn, x + 10U, y1, 200U);
+  fd_movavg_q31(&M, X + 10U, Y0, 200U);
+  fd_movavg_q31(&Mn, X + 10U, Y1, 200U);
+  ASSERT_TRUE(memcmp(y0, y1, 200U * sizeof y0[0]) == 0);
+  ASSERT_TRUE(memcmp(Y0, Y1, 200U * sizeof Y0[0]) == 0);
+}

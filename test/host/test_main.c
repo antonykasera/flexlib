@@ -61,6 +61,7 @@ void test_fd_fir_q31(void);
 void test_fd_fir_decim(void);
 void test_fd_fir_interp(void);
 void test_fd_fir_interp_gain2(void);
+void test_fd_fir_multirate_reset(void);
 void test_fd_fir_design(void);
 
 /* --- fd_biquad, fd_filt (test_fd_biquad.c) --- */
@@ -71,6 +72,7 @@ void test_fd_biquad_split(void);
 void test_fd_biquad_design(void);
 void test_fd_biquad_ef(void);
 void test_fd_filt(void);
+void test_fd_filt_reset(void);
 void test_fd_biquad_edges(void);
 
 /* --- fd_window (test_fd_window.c) --- */
@@ -384,6 +386,7 @@ int main(int argc, char **argv) {
   TEST_RUN(test_fd_fir_decim);
   TEST_RUN(test_fd_fir_interp);
   TEST_RUN(test_fd_fir_interp_gain2);
+  TEST_RUN(test_fd_fir_multirate_reset);
   TEST_RUN(test_fd_fir_design);
   TEST_RUN(test_fd_biquad_q31);
   TEST_RUN(test_fd_biquad_q15);
@@ -392,6 +395,7 @@ int main(int argc, char **argv) {
   TEST_RUN(test_fd_biquad_design);
   TEST_RUN(test_fd_biquad_ef);
   TEST_RUN(test_fd_filt);
+  TEST_RUN(test_fd_filt_reset);
   TEST_RUN(test_fd_biquad_edges);
   TEST_RUN(test_fd_window);
   TEST_RUN(test_fd_window_param);

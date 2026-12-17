@@ -1,5 +1,9 @@
 # flexdsp changelog
 
+## Unreleased
+
+- `fd_fir_decim_reset_*`, `fd_fir_interp_reset_*`, `fd_dcblock_reset_*` and `fd_movavg_reset_*` clear the history. `fd_onepole_reset_*` restarts from a given output.
+
 ## 0.10.1 (2026-12-12)
 
 - On a Cortex-M33, `fd_fir_q31` with 32 taps takes 7% fewer cycles, with the same results. On a Cortex-M3, `fd_autocorr_q31` and `fd_conv_q31` with both inputs at full scale take 4% more.

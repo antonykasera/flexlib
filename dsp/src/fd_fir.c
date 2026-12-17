@@ -180,11 +180,21 @@ void fd_fir_decim_init_q15(FD_FirDecimQ15 *d, const fm_q15 *h, uint32_t ntaps,
   d->phase = 0U;
 }
 
+void fd_fir_decim_reset_q15(FD_FirDecimQ15 *d) {
+  fd_fir_reset_q15(&d->fir);
+  d->phase = 0U;
+}
+
 void fd_fir_decim_init_q31(FD_FirDecimQ31 *d, const fm_q31 *h, uint32_t ntaps,
                            uint32_t m, fm_q31 *state, uint32_t state_len) {
   FX_ASSERT(m >= 1U);
   fd_fir_init_q31(&d->fir, h, ntaps, state, state_len);
   d->m = m;
+  d->phase = 0U;
+}
+
+void fd_fir_decim_reset_q31(FD_FirDecimQ31 *d) {
+  fd_fir_reset_q31(&d->fir);
   d->phase = 0U;
 }
 
@@ -273,6 +283,10 @@ void fd_fir_interp_init_q31(FD_FirInterpQ31 *p, const fm_q31 *h, uint32_t ntaps,
   p->l = l;
   p->ntaps = ntaps;
 }
+
+void fd_fir_interp_reset_q15(FD_FirInterpQ15 *p) { fd_fir_reset_q15(&p->fir); }
+
+void fd_fir_interp_reset_q31(FD_FirInterpQ31 *p) { fd_fir_reset_q31(&p->fir); }
 
 void fd_fir_interp_q15(FD_FirInterpQ15 *p, const fm_q15 *x, fm_q15 *y,
                        uint32_t n) {
