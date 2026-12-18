@@ -65,6 +65,10 @@ the file with the change. CI fails while the file and the tree differ. For a
 library at 1.0 or later, it also fails when an entry from the last release is
 removed or changed.
 
+When a change adds, moves or removes a source or header file, run `make pdsc`
+and commit `AntonyKasera.flexlib.pdsc` with it. `make check` fails while the
+file and the tree differ.
+
 ## License
 
 flexlib is licensed under Apache-2.0, and contributions are accepted under

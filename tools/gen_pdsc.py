@@ -162,6 +162,8 @@ def main():
     if a.check or a.pack:
         if not PDSC.exists() or PDSC.read_text() != text:
             sys.exit(f"gen_pdsc: {PDSC.name} is out of date. Run make pdsc.")
+        if a.check:
+            print(f"{PDSC.name} matches the tree.")
     else:
         PDSC.write_text(text)
     if a.pack:

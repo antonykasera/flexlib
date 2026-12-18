@@ -1,8 +1,9 @@
 # Testing
 
 `make` runs the host tests, the Cortex-M0+ / M3 / M4 / M7 / M33 builds, the lint pass,
-the disassembly checks, the C++ check and the `-ffp-contract` check. CI runs
-them with GCC 13, and the host tests again with clang.
+the disassembly checks, the C++ check, the `-ffp-contract` check and the
+CMSIS-Pack description check. CI runs them with GCC 13, and the host tests
+again with clang.
 
 Make runs on all cores unless `-j` is given, and keeps the objects of previous
 builds. After a change, the files that depend on it are recompiled. The host
@@ -14,7 +15,7 @@ failing runner prints it.
 
 | command | what it does |
 | --- | --- |
-| `make` | host tests, cross builds, lint, asm-audit, cxx-check, contract-check (`make help` lists the targets) |
+| `make` | host tests, cross builds, lint, asm-audit, cxx-check, contract-check, pdsc-check (`make help` lists the targets) |
 | `make host-test [HOST_CC=clang]` | host tests with ASan and UBSan |
 | `make exhaustive` | all 2^32 inputs of the 32-bit functions where feasible (~14 min) |
 | `make exhaustive EXH_SHARD=1` | one of the four parts the CI jobs split those checks into (1 to 4) |
@@ -30,6 +31,7 @@ failing runner prints it.
 | `make cxx-check` | the headers compiled as C++11 and C++20, and a C++ program linked against the C libraries |
 | `make api` | writes `api/flexlib.api`, which lists the public functions, macros, types, C++ classes, build-system names and converter names |
 | `make api-check` | compares the tree with `api/flexlib.api`, and with the last release's file for libraries at 1.0 or later |
+| `make pdsc-check` | compares `AntonyKasera.flexlib.pdsc` with what `make pdsc` would write from the tree |
 | `make contract-check` | the M7 and M33 code built again with `-ffp-contract=fast`, which must not change it |
 | `make nn-check` | flexnn and its converter against the TFLite interpreter's reference kernels, on models written without TensorFlow and on the ones in `test/nn/models/` (needs uv) |
 | `python3 test/nn/gen_models.py` | rewrites `test/nn/models/` with TensorFlow's own converter (needs TensorFlow) |

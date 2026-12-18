@@ -32,7 +32,7 @@ M33_FLAGS = -mcpu=cortex-m33 -mthumb -mfloat-abi=hard -mfpu=fpv5-sp-d16
 
 all: check
 
-check: host-test cross lint asm-audit cxx-check contract-check
+check: host-test cross lint asm-audit cxx-check contract-check pdsc-check
 
 include mk/host.mk
 include mk/accuracy.mk
@@ -51,7 +51,7 @@ include mk/zephyr.mk
 include mk/pack.mk
 
 help:
-	@echo "make [check]         host-test, cross, lint, asm-audit, cxx-check, contract-check"
+	@echo "make [check]         host-test, cross, lint, asm-audit, cxx-check, contract-check, pdsc-check"
 	@echo "make host-test       host tests, ASan + UBSan (HOST_CC=clang for the other compiler)"
 	@echo "make exhaustive      all 32-bit inputs (exhaustive-slow: the text checks, ~13 min)"
 	@echo "make accuracy        flexmath, flexdsp and CMSIS-DSP errors -> docs/accuracy.md"
@@ -80,6 +80,7 @@ help:
 	@echo "make pio-check       the PlatformIO package, built for the host, M3 and M33 (needs uv)"
 	@echo "make zephyr-check    the Zephyr module on QEMU, M3, M33 and M55 (needs uv, qemu-system-arm)"
 	@echo "make pdsc            rewrite AntonyKasera.flexlib.pdsc after adding or removing source files"
+	@echo "make pdsc-check      compare AntonyKasera.flexlib.pdsc with the tree"
 	@echo "make pack            the CMSIS-Pack in build/dist"
 	@echo "make pack-check      packchk and a cbuild of the pack for M3 and M33 (fetches CMSIS-Toolbox)"
 	@echo "make clean"

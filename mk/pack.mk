@@ -11,6 +11,9 @@ PACK_ENV  = CMSIS_PACK_ROOT=$(CURDIR)/$(BUILD)/pack/root \
 pdsc:
 	python3 tools/gen_pdsc.py
 
+pdsc-check:
+	python3 tools/gen_pdsc.py --check
+
 pack:
 	python3 tools/gen_pdsc.py --pack $(BUILD)/dist
 
@@ -36,4 +39,4 @@ pack-check: pack $(CMSIS_TOOLBOX_DONE)
 	  done; echo "$$a holds a function from each library"; \
 	done
 
-.PHONY: pdsc pack pack-check
+.PHONY: pdsc pdsc-check pack pack-check
