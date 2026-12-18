@@ -226,6 +226,11 @@ covers function, type, macro and header names, documented struct fields, the
 C++ classes, the build-system names, and the converter's options and generated
 names. [api/flexlib.api](api/flexlib.api) lists them, and CI checks it.
 
+A library's 1.0.0 follows release candidates (`1.0.0-rc.1`), which have the
+API that 1.0.0 will have. A change to a candidate's code or API makes a new
+candidate. A candidate becomes 1.0.0 after two weeks with no change to its code
+or API and no open bug report against it.
+
 The error bounds in the headers hold across 1.x releases. A minor release may
 change outputs within a bound, with a changelog entry. A replaced name is
 marked `FX_DEPRECATED` for at least two minor releases before a major release

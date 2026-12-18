@@ -31,6 +31,18 @@ tools that read versions as semver, a caret on a 0.x version such as
 [API conventions](../api/conventions.md) has the struct rules and the list of
 what is public.
 
+## Release candidates
+
+A library reaches 1.0.0 through release candidates, versioned `1.0.0-rc.1`,
+`1.0.0-rc.2` and so on, with tags such as `flexutils-v1.0.0-rc.1`. A candidate
+ships in a repository release with the other libraries.
+
+A candidate has the API that 1.0.0 will have. From the first candidate on, CI
+fails on a change that removes or alters one of the library's names. Other
+changes to its code or API make a new candidate. A candidate becomes 1.0.0
+after two weeks with no change to its code or API and no open bug report
+against it.
+
 ## Results
 
 The error bound in a function's header holds across 1.x releases. A minor

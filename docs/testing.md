@@ -30,7 +30,7 @@ failing runner prints it.
 | `make cmake-check` | a CMake project builds against the archive, on the host and for the Cortex-M3 |
 | `make cxx-check` | the headers compiled as C++11 and C++20, and a C++ program linked against the C libraries |
 | `make api` | writes `api/flexlib.api`, which lists the public functions, macros, types, C++ classes, build-system names and converter names |
-| `make api-check` | compares the tree with `api/flexlib.api`, and with the last release's file for libraries at 1.0 or later |
+| `make api-check` | compares the tree with `api/flexlib.api`, and with the last release's file for libraries at a 1.0.0 release candidate or later |
 | `make pdsc-check` | compares `AntonyKasera.flexlib.pdsc` with what `make pdsc` would write from the tree |
 | `make contract-check` | the M7 and M33 code built again with `-ffp-contract=fast`, which must not change it |
 | `make nn-check` | flexnn and its converter against the TFLite interpreter's reference kernels, on models written without TensorFlow and on the ones in `test/nn/models/` (needs uv) |

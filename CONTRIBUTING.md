@@ -62,8 +62,8 @@ documentation fixes do not need one.
 When a change touches the public API, for example with a new function, macro,
 type or build-system name, update `api/flexlib.api` too. Run `make api` and commit
 the file with the change. CI fails while the file and the tree differ. For a
-library at 1.0 or later, it also fails when an entry from the last release is
-removed or changed.
+library at a 1.0.0 release candidate or later, it also fails when an entry from
+the last release is removed or changed.
 
 When a change adds, moves or removes a source or header file, run `make pdsc`
 and commit `AntonyKasera.flexlib.pdsc` with it. `make check` fails while the
