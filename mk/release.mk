@@ -1,6 +1,6 @@
 DIST_NAME  = flexlib-$(FLEXLIB_VERSION)
 DIST       = $(BUILD)/dist/$(DIST_NAME).tar.gz
-DIST_FILES = LICENSE NOTICE README.md CHANGELOG.md flexlib.mk flexutils.mk flexmath.mk \
+DIST_FILES = LICENSE NOTICE README.md CHANGELOG.md api/flexlib.api flexlib.mk flexutils.mk flexmath.mk \
              flexdsp.mk flexnn.mk flexcxx.mk CMakeLists.txt library.json AntonyKasera.flexlib.pdsc \
              zephyr/module.yml zephyr/CMakeLists.txt zephyr/Kconfig \
              $(wildcard arch/*.h internal/*.h utils/*.md utils/include/*.h utils/src/*.[ch] \

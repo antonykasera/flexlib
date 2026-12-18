@@ -135,10 +135,10 @@ def pdsc():
 
 def pack(text, out):
     """Write the .pack to out, with the pdsc at its root, the files it lists, the
-    licence and the README."""
+    licence, the README and the API list."""
     names = re.findall(r'<file category="[A-Za-z]+" name="([^"]+)"/>', text)
     names = [n for n in names if not n.endswith("/")]
-    names += ["LICENSE", "NOTICE", "README.md"]
+    names += ["LICENSE", "NOTICE", "README.md", "api/flexlib.api"]
     missing = [n for n in names if not (ROOT / n).is_file()]
     if missing:
         sys.exit(f"gen_pdsc: files listed in the pdsc are missing: {' '.join(missing)}")

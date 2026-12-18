@@ -16,7 +16,7 @@
     "include": [
       "arch", "internal", "utils/include", "utils/src", "math/include", "math/src",
       "dsp/include", "dsp/src", "nn/include", "nn/src", "nn/tools", "cxx/include",
-      "README.md", "CHANGELOG.md", "LICENSE", "NOTICE", "library.json",
+      "README.md", "CHANGELOG.md", "LICENSE", "NOTICE", "library.json", "api",
       "docs/README.md", "docs/accuracy.md", "docs/accuracy-fpu.md", "docs/testing.md",
       "docs/results",
       "utils/README.md", "math/README.md", "dsp/README.md", "nn/README.md",

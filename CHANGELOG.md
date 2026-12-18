@@ -4,6 +4,10 @@ Repository releases. Per library: [utils/CHANGELOG.md](utils/CHANGELOG.md),
 [math/CHANGELOG.md](math/CHANGELOG.md), [dsp/CHANGELOG.md](dsp/CHANGELOG.md),
 [nn/CHANGELOG.md](nn/CHANGELOG.md).
 
+## Unreleased
+
+- The release archive, the PlatformIO package and the CMSIS-Pack include `api/flexlib.api`, which the README links to.
+
 ## v0.19.0 (2026-12-17)
 
 flexdsp 0.11.0 and flexnn 0.11.0.
