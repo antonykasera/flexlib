@@ -153,6 +153,9 @@ jobs:
       - name: API baseline and compatibility with the last release
         run: make api-check
 
+      - name: CMSIS-Pack description is up to date
+        run: make pdsc-check
+
       - name: Golden hashes are up to date
         run: |
           make golden
