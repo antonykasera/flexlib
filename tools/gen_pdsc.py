@@ -47,7 +47,8 @@ def version():
 
 
 def lib_version(d):
-    m = re.search(r"^## (\d+\.\d+\.\d+) ", (ROOT / d / "CHANGELOG.md").read_text(), re.M)
+    text = (ROOT / d / "CHANGELOG.md").read_text()
+    m = re.search(r"^## (\d+\.\d+\.\d+(?:-[0-9A-Za-z.]+)?) ", text, re.M)
     return m.group(1)
 
 
