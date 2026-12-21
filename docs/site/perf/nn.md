@@ -115,7 +115,7 @@ CMSIS-NN layers, model
 
 ## Accuracy
 
-flexnn has no error table, because its outputs are checked for equality with
-reference implementations. In `FNN_ROUND_TFLITE` they match the TFLite
-interpreter's reference kernels, and in `FNN_ROUND_GEMMLOWP` they match
+flexnn has no error table. Its outputs are compared with reference
+implementations and must be identical. In `FNN_ROUND_TFLITE` they match the
+TFLite interpreter's reference kernels, and in `FNN_ROUND_GEMMLOWP` they match
 CMSIS-NN. [Testing](../design/testing.md) describes both comparisons.

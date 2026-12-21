@@ -45,8 +45,8 @@ FX_USAT
 
 ## Float operations
 
-These rows time a float multiply and a float divide in a call, which the FPU
-executes. They give a scale for the float rows on the other pages.
+These rows time a float multiply and a float divide on the FPU, each in its
+own call. They give a scale for the float rows on the other pages.
 
 :::{bench-rows}
 float multiply
