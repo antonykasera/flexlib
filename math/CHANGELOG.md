@@ -1,5 +1,10 @@
 # flexmath changelog
 
+## 1.0.0-rc.1 (2026-12-22)
+
+- 1.0.0 keeps the flexmath API listed in `api/flexlib.api` ([README](../README.md#versioning)). It has 89 functions, the fixed-point types and the C++ `PidQ16` and `PidF32` classes.
+- `fm_core.h` and `fm_sum.h` are not part of the API. flexlib 0.19.0 moved them to `internal/`.
+
 ## 0.2.7 (2026-12-08)
 
 - The headers declare C linkage when compiled as C++.

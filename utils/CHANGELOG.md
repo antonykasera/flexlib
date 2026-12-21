@@ -1,5 +1,10 @@
 # flexutils changelog
 
+## 1.0.0-rc.1 (2026-12-22)
+
+- 1.0.0 keeps the flexutils API listed in `api/flexlib.api` ([README](../README.md#versioning)). It has 110 functions and the C++ `Ring`, `Queue` and `CobsRx` classes, with their types and macros.
+- The API includes `fx_arch.h` and `fx_version.h`, which the four libraries share.
+
 ## 0.1.4 (2026-12-08)
 
 - The headers declare C linkage when compiled as C++.

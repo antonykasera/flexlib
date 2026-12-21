@@ -4,9 +4,12 @@ Repository releases. Per library: [utils/CHANGELOG.md](utils/CHANGELOG.md),
 [math/CHANGELOG.md](math/CHANGELOG.md), [dsp/CHANGELOG.md](dsp/CHANGELOG.md),
 [nn/CHANGELOG.md](nn/CHANGELOG.md).
 
-## Unreleased
+## v0.20.0 (2026-12-22)
 
-- The release archive, the PlatformIO package and the CMSIS-Pack include `api/flexlib.api`, which the README links to.
+flexutils 1.0.0-rc.1 and flexmath 1.0.0-rc.1.
+
+- CI fails on a change that removes or alters a flexutils or flexmath name in `api/flexlib.api`. 1.0.0 keeps those names ([README](README.md#versioning)).
+- `api/flexlib.api` ships in the release archive, the PlatformIO package and the CMSIS-Pack.
 
 ## v0.19.0 (2026-12-17)
 

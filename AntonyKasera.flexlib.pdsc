@@ -3,10 +3,11 @@
   <vendor>AntonyKasera</vendor>
   <name>flexlib</name>
   <description>Fixed-point and float math, signal processing and int8 neural-network inference for Cortex-M, in C11</description>
-  <url>https://github.com/antonykasera/flexlib/releases/download/v0.19.0/</url>
+  <url>https://github.com/antonykasera/flexlib/releases/download/v0.20.0/</url>
   <license>LICENSE</license>
   <repository type="git">https://github.com/antonykasera/flexlib.git</repository>
   <releases>
+    <release version="0.20.0" date="2026-12-22">flexutils 1.0.0-rc.1 and flexmath 1.0.0-rc.1.</release>
     <release version="0.19.0" date="2026-12-17">flexdsp 0.11.0 and flexnn 0.11.0.</release>
     <release version="0.18.0" date="2026-12-12">flexdsp 0.10.1 and flexnn 0.10.0.</release>
     <release version="0.17.0" date="2026-12-09">flexdsp 0.10.0 and flexnn 0.9.0.</release>
@@ -55,7 +56,7 @@
     </condition>
   </conditions>
   <components>
-    <component Cclass="Utility" Cgroup="flexlib" Csub="flexutils" Cversion="0.1.4">
+    <component Cclass="Utility" Cgroup="flexlib" Csub="flexutils" Cversion="1.0.0-rc.1">
       <description>Bit operations, ring buffers, formatting and parsing, CRCs, COBS, random numbers</description>
       <files>
         <file category="doc" name="utils/README.md"/>
@@ -83,7 +84,7 @@
         <file category="sourceC" name="utils/src/fu_ring.c"/>
       </files>
     </component>
-    <component Cclass="Utility" Cgroup="flexlib" Csub="flexmath" Cversion="0.2.7" condition="flexutils">
+    <component Cclass="Utility" Cgroup="flexlib" Csub="flexmath" Cversion="1.0.0-rc.1" condition="flexutils">
       <description>Q15, Q31 and Q16.16 arithmetic, float functions, vectors, matrices, quaternions, PID</description>
       <files>
         <file category="doc" name="math/README.md"/>
@@ -197,7 +198,7 @@
         <file category="sourceC" name="nn/src/fnn_stream.c"/>
       </files>
     </component>
-    <component Cclass="Utility" Cgroup="flexlib" Csub="cxx" Cversion="0.19.0" condition="flexdsp">
+    <component Cclass="Utility" Cgroup="flexlib" Csub="cxx" Cversion="0.20.0" condition="flexdsp">
       <description>C++17 classes that hold the state and buffers of the C types</description>
       <files>
         <file category="include" name="cxx/include/"/>
