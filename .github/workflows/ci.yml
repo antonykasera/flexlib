@@ -14,7 +14,7 @@ jobs:
       matrix:
         cc: [gcc, clang]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Compiler version
         run: ${{ matrix.cc }} --version | head -n 1
@@ -25,7 +25,7 @@ jobs:
   nn-check:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: uv
         run: pipx install uv
@@ -50,7 +50,7 @@ jobs:
   zephyr:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: uv
         run: pipx install uv
@@ -61,7 +61,7 @@ jobs:
           sudo apt-get install -y --no-install-recommends qemu-system-arm ninja-build
 
       - name: Zephyr workspace
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: build/zephyr/ws
           key: zephyr-${{ hashFiles('mk/zephyr.mk') }}
@@ -78,7 +78,7 @@ jobs:
   cmsis-pack:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Toolchain, CMake and Ninja
         run: |
@@ -95,13 +95,13 @@ jobs:
   platformio:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: uv
         run: pipx install uv
 
       - name: PlatformIO toolchains
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: build/pio-core
           key: pio-${{ hashFiles('test/pio/platformio.ini') }}
@@ -112,7 +112,7 @@ jobs:
   arm:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -179,7 +179,7 @@ jobs:
       - name: Release archive, built by a CMake project (host and Cortex-M3)
         run: make cmake-check
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: flexlib-dist
           path: build/dist/
