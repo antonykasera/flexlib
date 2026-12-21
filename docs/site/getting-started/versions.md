@@ -33,15 +33,15 @@ what is public.
 
 ## Release candidates
 
-A library reaches 1.0.0 through release candidates, versioned `1.0.0-rc.1`,
-`1.0.0-rc.2` and so on, with tags such as `flexutils-v1.0.0-rc.1`. A candidate
-ships in a repository release with the other libraries.
+A library reaches 1.0.0 through release candidates, tagged
+`flexutils-v1.0.0-rc.1`, `flexutils-v1.0.0-rc.2` and so on. A candidate ships
+in a repository release alongside the other libraries.
 
-A candidate has the API that 1.0.0 will have. From the first candidate on, CI
-fails on a change that removes or alters one of the library's names. Other
-changes to its code or API make a new candidate. A candidate becomes 1.0.0
-after two weeks with no change to its code or API and no open bug report
-against it.
+The candidate's API is the 1.0.0 API. CI compares changes with
+`api/flexlib.api` and fails when a function, type or macro of the library
+disappears or changes. A bug fix or a new function still gets in, as the next
+candidate. When a candidate has gone two weeks with no code change and no open
+bug report, it is tagged 1.0.0 as it stands.
 
 ## Results
 
