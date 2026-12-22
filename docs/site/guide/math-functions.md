@@ -188,6 +188,17 @@ The output is clamped to the range 0 to 1, the PWM duty.
 The voltage settles at 1.6500 V, and its peak is the same value. While the
 output sits at a limit, the integrator stops, which keeps it from winding up.
 
+### Small integral gains
+
+A fast loop makes `ki` small. With Ki = 1 at 10 kHz, `ki` is 0.0001, or 6.55
+steps of Q16.16. It rounds to 7, and the integrator runs 6.8% too fast.
+
+Multiply the gains and both output limits by 1024 to keep those digits.
+`ki` then rounds from 6710.9 to 6711. Shift the output right by 10 bits to get
+back to the original scale. The scaled limits still have to fit in Q16.16,
+which leaves room for outputs up to 31. {c:func}`fm_pid_f32` takes the small
+gain unscaled and uses more cycles.
+
 ## See also
 
 | Page | Contents |

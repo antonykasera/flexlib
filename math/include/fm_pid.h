@@ -38,7 +38,8 @@ typedef struct {
   float prev;
 } FM_PidF32;
 
-/** Set up with zero state; $out_min <= out_max$. */
+/** Set up with zero state; $out_min <= out_max$. Gains have a resolution of
+ * 2^-16, which is coarse for a small $Ki dt$. */
 void fm_pid_init_q16(FM_PidQ16 *p, fm_q16 kp, fm_q16 ki, fm_q16 kd,
                      fm_q16 out_min, fm_q16 out_max);
 /** Clear the integrator and take pv as the last measurement. */

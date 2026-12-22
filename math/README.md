@@ -101,7 +101,9 @@ Matrices are row-major. `FM_Quat` is `{w, x, y, z}`. `fm_quat_integrate`
 applies the exact rotation for the angular rate and renormalises. The PID
 clamps its output, holds the integrator while clamped, and takes the
 derivative on the measurement. Gains are per step, with ki = Ki dt and
-kd = Kd / dt.
+kd = Kd / dt. At high step rates the 2^-16 resolution of `fm_pid_q16` is
+coarse for ki. Scaling the gains and the output limits by the same power of
+two reduces the rounding error.
 
 Cycles are medians on an STM32F103 at 72 MHz (`-O2`, warm cache). Full results
 are in [docs/results/f103.md](../docs/results/f103.md), and the error
