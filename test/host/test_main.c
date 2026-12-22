@@ -163,6 +163,7 @@ void test_fd_corr_f32_short_exp(void);
 void test_fd_f32_sums(void);
 void test_fd_f32_sums_edges(void);
 void test_fd_f32_fft(void);
+void test_fd_f32_fft_nonfinite(void);
 void test_fd_f32_rfft(void);
 void test_fd_f32_biquad(void);
 void test_fd_f32_biquad_edges(void);
@@ -464,6 +465,7 @@ int main(int argc, char **argv) {
   TEST_RUN(test_fd_f32_sums);
   TEST_RUN(test_fd_f32_sums_edges);
   TEST_RUN(test_fd_f32_fft);
+  TEST_RUN(test_fd_f32_fft_nonfinite);
   TEST_RUN(test_fd_f32_rfft);
   TEST_RUN(test_fd_f32_biquad);
   TEST_RUN(test_fd_f32_biquad_edges);

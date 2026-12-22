@@ -174,6 +174,44 @@ void test_fd_f32_fft(void) {
   ASSERT_TRUE(isinf(sx[0]) && sx[2] == 0.0f);
 }
 
+static void fft_run(unsigned kind, uint32_t n) {
+  static fm_q31 wr[NMAX];
+  if (kind == 0U) {
+    fd_cfft_f32((fd_cf32 *)(void *)sx, n, w);
+  } else if (kind == 1U) {
+    fd_icfft_f32((fd_cf32 *)(void *)sx, n, w);
+  } else if (kind == 2U) {
+    fd_rfft_f32(sx, 2U * n, wr);
+  } else {
+    fd_irfft_f32(sx, 2U * n, wr);
+  }
+}
+
+void test_fd_f32_fft_nonfinite(void) {
+  uint64_t r = 0xBADU;
+  static const float bad[3] = {NAN, INFINITY, -INFINITY};
+  static const uint32_t sizes[] = {2U, 4U, 8U, 64U};
+  for (unsigned s = 0U; s < 4U; s++) {
+    const uint32_t m = 2U * sizes[s];
+    const uint32_t at[8] = {0U,     1U,          2U,     3U,
+                            m / 2U, m / 2U + 1U, m - 2U, m - 1U};
+    for (unsigned kind = 0U; kind < 4U; kind++) {
+      for (unsigned p = 0U; p < 8U; p++) {
+        for (unsigned v = 0U; v < 3U; v++) {
+          for (uint32_t i = 0U; i < m; i++) {
+            sx[i] = unif(&r, 0);
+          }
+          sx[at[p]] = bad[v];
+          fft_run(kind, sizes[s]);
+          for (uint32_t i = 0U; i < m; i++) {
+            ASSERT_TRUE(isnan(sx[i]));
+          }
+        }
+      }
+    }
+  }
+}
+
 void test_fd_f32_rfft(void) {
   uint64_t r = 0x4FF7U;
   static fm_q31 wr[NMAX];
