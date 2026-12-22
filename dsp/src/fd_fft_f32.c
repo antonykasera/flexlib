@@ -66,8 +66,7 @@ static void flip(float *x, uint32_t n) {
 /* c stays 0 for a finite v, and becomes NaN once v is inf or NaN */
 FX_INLINE float chk(float c, float v) { return fx_fmaf(v, 0.0f, c); }
 
-/* the first stage scales by g when sc; with ck it returns 0 when all inputs
- * are finite, NaN otherwise */
+/* the first stage scales by g when sc */
 FX_INLINE float t2(float *x, uint32_t n, float g, bool sc, bool ck) {
   float c0 = 0.0f, c1 = 0.0f, c2 = 0.0f, c3 = 0.0f;
   for (uint32_t k = n >> 1; k != 0U; k--) {
@@ -89,7 +88,7 @@ FX_INLINE float t2(float *x, uint32_t n, float g, bool sc, bool ck) {
 
 #define OUT(v) (sc ? (v) * g : (v))
 
-/* the j = 0 butterflies of stage q, with the check of t2() */
+/* the j = 0 butterflies of stage q */
 FX_INLINE float t4(float *x, uint32_t n, uint32_t q, float g, bool sc,
                    bool ck) {
   const uint32_t qs = 2U * q;
