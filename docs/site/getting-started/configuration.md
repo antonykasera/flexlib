@@ -10,7 +10,7 @@ CMake.
 | `FX_DISABLE_ASSERT` | not defined | Compiles the argument checks out |
 | `FU_CRC_SMALL` | not defined | 16-entry CRC tables instead of 256-entry ones |
 | `FM_LUT_IN_RAM` | not defined | Places the flexmath tables (2.8 KB) in `.data` |
-| `FD_FFT_MAX` | `1024` | Largest FFT length. 2048 and 4096 add a 4 KB table |
+| `FD_FFT_MAX` | `1024` | Largest FFT length in samples. 2048 and 4096 add a 4 KB table |
 | `FD_LUT_IN_RAM` | not defined | Places that 4 KB table in `.data` |
 | `FNN_ROUNDING` | `FNN_ROUND_UP` | How flexnn rounds a layer's sums to int8 |
 

@@ -419,7 +419,7 @@ log-mel bands are within 0.031 and the coefficients within 0.012.
 
 | Macro | Effect |
 | --- | --- |
-| `FD_FFT_MAX` | Largest FFT length, 1024 by default. 2048 and 4096 add a 4 KB table. |
+| `FD_FFT_MAX` | Largest FFT length in samples, 1024 by default. 2048 and 4096 add a 4 KB table. |
 
 ## Usage
 
