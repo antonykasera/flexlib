@@ -73,7 +73,8 @@ size_t fu_fmt_q16(char *buf, int32_t v, uint32_t frac_digits);
 size_t fu_fmt_f32(char *buf, float x, uint32_t frac_digits);
 
 /**
- * A small snprintf; an unknown conversion asserts.
+ * A small snprintf without `%f`; fu_fmt_f32() formats floats. An unknown
+ * conversion asserts.
  *
  * ```text
  * conversions  %d %i %u %x %X %c %s %%, and %q for Q16.16

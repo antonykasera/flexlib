@@ -49,9 +49,10 @@ Cycles are medians on an STM32F103 at 72 MHz (`-O2`, warm cache). Full results
 are in [docs/results/f103.md](../docs/results/f103.md).
 
 `fu_snprintf` supports `%d %i %u %x %X %c %s %%`, `%q` for Q16.16, a width,
-and the `-` and `0` flags. The `fu_parse` functions take a pointer and a
-length, do not require NUL termination, and return a status instead of
-setting `errno`.
+and the `-` and `0` flags. Other conversions, including `%f`, fail an
+assertion. `fu_fmt_f32` formats floats. The `fu_parse` functions take a
+pointer and a length, do not require NUL termination, and return a status
+instead of setting `errno`.
 
 ## Accuracy
 

@@ -123,8 +123,10 @@ The temperature 1546650 in Q16.16 stands for 23.600006... `%.1q` prints it
 with one decimal. {c:func}`fu_fmt_q16` writes the same value with four
 decimals into a buffer of `FU_FMT_Q16_SIZE` bytes.
 
-A conversion that {c:func}`fu_snprintf` does not support fails its argument
-check.
+{c:func}`fu_snprintf` has no `%f`. Your compiler accepts it without a warning,
+and the argument check stops the program when the line runs. Write the float
+to a buffer with {c:func}`fu_fmt_f32` and print it with `%s`. The other
+conversions it does not support fail the same check.
 
 Commands from the PC arrive as text as well. The functions in `fu_parse.h`
 read a number from a string of known length. They need no NUL and skip no
