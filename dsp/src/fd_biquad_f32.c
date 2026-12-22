@@ -44,10 +44,11 @@ void fd_biquad_reset_f32(FD_BiquadF32 *f) {
 
 /* All n samples through one section. Its output history is the next
  * section's input history, which that section writes back. */
-static void stage(const Flt *q, Flt *h, const float *x, float *y, uint32_t n,
-                  bool last) {
+FX_INLINE float stage(const Flt *q, Flt *h, const float *x, float *y,
+                      uint32_t n, bool last) {
   const float b0 = q[0], b1 = q[1], b2 = q[2], a1 = q[3], a2 = q[4];
   float x1 = h[0], x2 = h[1], y1 = h[2], y2 = h[3];
+  float c = 0.0f;
   for (uint32_t i = 0U; i < n; i++) {
     float v = x[i];
     float s = b0 * v;
@@ -60,6 +61,9 @@ static void stage(const Flt *q, Flt *h, const float *x, float *y, uint32_t n,
     y2 = y1;
     y1 = s;
     y[i] = s;
+    if (last) {
+      c = fx_fmaf(s, 0.0f, c); /* stays 0 while the outputs are finite */
+    }
   }
   h[0] = x1;
   h[1] = x2;
@@ -67,6 +71,7 @@ static void stage(const Flt *q, Flt *h, const float *x, float *y, uint32_t n,
     h[2] = y1;
     h[3] = y2;
   }
+  return c;
 }
 
 /* A NaN or inf in the output history keeps all later outputs non-finite until
@@ -84,14 +89,12 @@ static FX_COLD void spoil(float *y, uint32_t n) {
 void fd_biquad_f32(FD_BiquadF32 *f, const float *x, float *y, uint32_t n) {
   const Flt *c = (const Flt *)(const void *)f->cu;
   Flt *h = (Flt *)(void *)f->state;
-  for (uint32_t k = 0U; k < f->nsec; k++) {
-    stage(c + 5U * k, h + 2U * k, k == 0U ? x : y, y, n, k + 1U == f->nsec);
+  const uint32_t l = f->nsec - 1U;
+  for (uint32_t k = 0U; k < l; k++) {
+    (void)stage(c + 5U * k, h + 2U * k, k == 0U ? x : y, y, n, false);
   }
-  float chk = 0.0f;
-  for (uint32_t i = 0U; i < n; i++) {
-    chk += y[i] - y[i];
-  }
-  if (FX_UNLIKELY(chk != chk)) {
+  if (FX_UNLIKELY(stage(c + 5U * l, h + 2U * l, l == 0U ? x : y, y, n, true) !=
+                  0.0f)) {
     spoil(y, n);
   }
 }

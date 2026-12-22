@@ -3,6 +3,7 @@
 ## Unreleased
 
 - On a Cortex-M33, `fd_cfft_f32`, `fd_icfft_f32`, `fd_rfft_f32` and `fd_irfft_f32` take 2 to 3% fewer cycles, with the same results.
+- On a Cortex-M33, `fd_biquad_f32` with 4 sections takes 10% fewer cycles, with the same results.
 
 ## 0.11.0 (2026-12-17)
 
