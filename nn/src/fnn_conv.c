@@ -340,6 +340,101 @@ static NOINLINE void conv_copies(const FNN_Conv *l, const int8_t *x, int8_t *y,
     FNN_DENSE_CONV(&d, copied(l, x, oy, ox, scratch), y);
   }
 }
+
+/* These limits keep conv_small's stack frame near 600 bytes. */
+FX_INLINE int small(const FNN_Conv *l) {
+  uint32_t n = l->kh * l->kw * l->in.c, n4 = (n + 3U) & ~3U, m = l->out.c;
+  return (n & 3U) != 0U && m <= 16U && (m & 3U) == 0U && m * n4 <= 128U;
+}
+
+FX_INLINE int32_t word4(const int8_t *p) {
+  int32_t v;
+  memcpy(&v, p, 4U);
+  return v;
+}
+
+/* The model keeps bias and scale in flash, which reads slower than RAM. */
+typedef struct {
+  int32_t b, mult, rsh;
+} Out;
+
+static NOINLINE void conv_small(const FNN_Conv *l, const int8_t *x, int8_t *y) {
+  const uint32_t c = l->in.c, run = l->kw * c, n = l->kh * run;
+  const uint32_t g = (n + 3U) / 4U, m = l->out.c;
+  const int32_t zp = l->o.zp, lo = l->o.lo, hi = l->o.hi;
+  int32_t w[64], xs[16];
+  Out q[16];
+  int8_t p[32] FX_ALIGN(4) = {0};
+  for (uint32_t o = 0U; o < m; o++) {
+    uint32_t k = l->q.n == 1U ? 0U : o;
+    q[o] = (Out){l->b != NULL ? l->b[o] : 0, l->q.mult[k], l->q.rsh[k]};
+  }
+  /* w holds the even halves of four channels, then their odd halves. */
+  for (uint32_t o = 0U; o < m; o += 4U) {
+    for (uint32_t k = 0U; k < g; k++) {
+      for (uint32_t j = 0U; j < 4U; j++) {
+        int8_t b[4] FX_ALIGN(4) = {0};
+        for (uint32_t t = 0U; t < 4U && 4U * k + t < n; t++) {
+          b[t] = l->w[(o + j) * n + 4U * k + t];
+        }
+        int32_t v = word4(b);
+        w[(o * g + 4U * k) * 2U + j] = fx_sxtb16(v);
+        w[(o * g + 4U * k) * 2U + 4U + j] = fx_sxtb16_ror8(v);
+      }
+    }
+  }
+  for (uint32_t oy = 0U; oy < l->out.h; oy++) {
+    int32_t iy = (int32_t)(oy * l->sh) - (int32_t)l->pt;
+    for (uint32_t ox = 0U; ox < l->out.w; ox++) {
+      int32_t ix = (int32_t)(ox * l->sw) - (int32_t)l->pl;
+      if (iy >= 0 && iy + (int32_t)l->kh <= (int32_t)l->in.h && ix >= 0 &&
+          ix + (int32_t)l->kw <= (int32_t)l->in.w) {
+        const int8_t *r = x + ((uint32_t)iy * l->in.w + (uint32_t)ix) * c;
+        int8_t *d = p;
+        for (uint32_t ky = 0U; ky < l->kh; ky++, r += l->in.w * c) {
+          for (uint32_t t = 0U; t < run; t++) {
+            *d++ = r[t];
+          }
+        }
+      } else {
+        patch(l, x, iy, ix, p);
+      }
+      for (uint32_t k = 0U; k < g; k++) {
+        int32_t v = word4(p + 4U * k);
+        xs[2U * k] = fx_sxtb16(v);
+        xs[2U * k + 1U] = fx_sxtb16_ror8(v);
+      }
+      const int32_t *wo = w;
+      for (uint32_t o = 0U; o < m; o += 4U) {
+        int32_t a0 = q[o].b, a1 = q[o + 1U].b, a2 = q[o + 2U].b,
+                a3 = q[o + 3U].b;
+        for (uint32_t k = 0U; k < g; k++, wo += 8) {
+          int32_t xe = xs[2U * k], xo = xs[2U * k + 1U];
+          a0 = fx_smlad(a0, xe, wo[0]);
+          a1 = fx_smlad(a1, xe, wo[1]);
+          a2 = fx_smlad(a2, xe, wo[2]);
+          a3 = fx_smlad(a3, xe, wo[3]);
+          a0 = fx_smlad(a0, xo, wo[4]);
+          a1 = fx_smlad(a1, xo, wo[5]);
+          a2 = fx_smlad(a2, xo, wo[6]);
+          a3 = fx_smlad(a3, xo, wo[7]);
+        }
+        y[o] = fnn_clamp_s8(fnn_requant_as(a0, q[o].mult, q[o].rsh, FNN_RULE),
+                            zp, lo, hi);
+        y[o + 1U] = fnn_clamp_s8(
+            fnn_requant_as(a1, q[o + 1U].mult, q[o + 1U].rsh, FNN_RULE), zp, lo,
+            hi);
+        y[o + 2U] = fnn_clamp_s8(
+            fnn_requant_as(a2, q[o + 2U].mult, q[o + 2U].rsh, FNN_RULE), zp, lo,
+            hi);
+        y[o + 3U] = fnn_clamp_s8(
+            fnn_requant_as(a3, q[o + 3U].mult, q[o + 3U].rsh, FNN_RULE), zp, lo,
+            hi);
+      }
+      y += m;
+    }
+  }
+}
 #endif
 
 void fnn_conv_s8(const FNN_Conv *l, const int8_t *x, int8_t *y,
@@ -351,6 +446,8 @@ void fnn_conv_s8(const FNN_Conv *l, const int8_t *x, int8_t *y,
     conv_rows(l, x, y, scratch);
   } else if (l->packed == 0U && pairs(l)) {
     conv_copies(l, x, y, scratch);
+  } else if (l->packed == 0U && small(l)) {
+    conv_small(l, x, y);
 #endif
   } else {
     conv_s8(l, x, y, scratch);

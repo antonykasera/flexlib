@@ -96,9 +96,10 @@ fd_autocorr_q15   smlald !call=memcpy
 xc_conv         no-calls  vfma.f32
 xc_corr         no-calls  vfma.f32
 
-# Weights in rows take fnn_dense's SMLAD loops
+# Weights in rows run on SMLAD loops
 dense_r4        no-calls  smlad sxtb16
 dense_r2x2      smlad sxtb16 !call=memcpy
+conv_small      smlad sxtb16
 
 # Depthwise 3 x 3 sums run on SMLABB and SMLATT
 row3_full       smlabb smlatt sxtb16 !call=memcpy
