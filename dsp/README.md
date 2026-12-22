@@ -177,7 +177,7 @@ cycles, 23% fewer than without the extension, and 8770 cycles at sum |h| >= 2,
 
 On cores with an FPU, `fd_fir_f32` uses it, with one rounding per tap and the
 bound in `fd_fir.h`. On an STM32H562 at 250 MHz (`-O2`, instruction cache
-warm), 32 taps over 64 samples take 8728 cycles, 25% fewer than without the
+warm), 32 taps over 64 samples take 7671 cycles, 34% fewer than without the
 FPU.
 
 ## Biquads (`fd_biquad.h`)
