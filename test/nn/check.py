@@ -1311,7 +1311,7 @@ def case_convert_errors(out_dir):
     rng = np.random.default_rng(5)
     n = Net([1, 4, 4, 8], rng)
     a = n.cur
-    b = n.t([1, 1, 1, 8], 0.05, 0)
+    b = n.t([1, 1, 1, 8], 0.05, 0, data=[1] * 8)
     y = n.t([1, 4, 4, 8], 0.07, 0)
     n.m.op("ADD", [a, b], [y])
     cases.append(("broadcast add", n.m.build(inputs=[a], outputs=[y]), "broadcasting"))
@@ -1339,6 +1339,15 @@ def case_convert_errors(out_dir):
     n.softmax()
     cases.append(("a library header's name", n.build(), "taken by a flexlib header",
                   "fnn_softmax"))
+    cases.append(("text file", b"not a model", "is not a TFLite model"))
+    n = Net([1, 4], rng)
+    n.m.op("ADD", [n.cur, 99], [n.t([1, 4], 0.05, 0)])
+    cases.append(("tensor index", n.build(), "damaged at op 0 (ADD)"))
+    m = tfl.Model()
+    x = m.tensor("x", [1, 4], tfl.INT8, scale=float("nan"), zp=0)
+    y = m.tensor("y", [1, 4], tfl.INT8, scale=0.1, zp=0)
+    m.op("TANH", [x], [y])
+    cases.append(("scale of NaN", m.build(inputs=[x], outputs=[y]), "damaged at tensor 0"))
     m = tfl.Model()
     x = m.tensor("x", [1, 4], tfl.INT8, scale=0.1, zp=0)
     y = m.tensor("y", [1, 8], tfl.INT8, scale=0.1, zp=0)
@@ -1362,6 +1371,14 @@ def case_convert_errors(out_dir):
     y = m.tensor("y", [1, 4], tfl.INT8, scale=0.1, zp=0)
     m.op("ADD", [x, c], [y])
     cases.append(("constant input", m.build(inputs=[x], outputs=[y]), "'c' is a constant"))
+    cases.append(("constant output", m.build(inputs=[x], outputs=[c]), "'c' is a constant"))
+    m = tfl.Model()
+    x = m.tensor("x", [1, 4], tfl.INT8, scale=0.1, zp=0)
+    y = m.tensor("y", [1, 4], tfl.INT8, scale=0.1, zp=0)
+    z = m.tensor("z", [1, 4], tfl.INT8, scale=0.1, zp=0)
+    m.op("TANH", [x], [y])
+    cases.append(("unwritten output", m.build(inputs=[x], outputs=[z]),
+                  "damaged at the list of inputs and outputs"))
     wrong = []
     for name, blob, words, *model in cases:
         path = Path(out_dir) / "refused.tflite"
@@ -1373,6 +1390,34 @@ def case_convert_errors(out_dir):
             if words not in str(e):
                 wrong.append(f"{name}: {e}")
     return len(cases), wrong
+
+
+def case_damaged(out_dir, n=1000):
+    """Damaged copies of the Keras models. Each must convert or raise ConvertError."""
+    rng = np.random.default_rng(12)
+    path, wrong = Path(out_dir) / "damaged.tflite", []
+    for src in ("cnn_keras", "mlp_keras"):
+        good = (Path(__file__).parent / "models" / f"{src}.tflite").read_bytes()
+        for i in range(n):
+            blob = bytearray(good)
+            at = int(rng.integers(len(blob) - 4))
+            if i % 4 == 0:
+                del blob[at:]
+            elif i % 4 == 1:
+                for k in rng.integers(len(blob), size=16):
+                    blob[k] = rng.integers(256)
+            else:
+                at &= ~3
+                blob[at:at + 4] = (b"\0\0\0\0", b"\xff\xff\xff\xff",
+                                   b"\0\0\0\x80", b"\xff\xff\xff\x7f")[i // 4 % 4]
+            path.write_bytes(blob)
+            try:
+                fnn_tflite.convert(path, out_dir, name="damaged")
+            except fnn_tflite.ConvertError:
+                pass
+            except Exception as e:
+                wrong.append(f"{src}, copy {i}: {type(e).__name__}: {e}")
+    return 2 * n, wrong
 
 
 def case_layout(out_dir):
@@ -1725,6 +1770,11 @@ def main():
     n, wrong = case_convert_errors(models)
     print(f"{'models the converter must refuse':58} {n:8}  {len(wrong):8} converted or wrongly worded")
     for w in wrong:
+        print("  " + w)
+    failed |= bool(wrong)
+    n, wrong = case_damaged(models)
+    print(f"{'damaged models':58} {n:8}  {len(wrong):8} raised another exception")
+    for w in wrong[:10]:
         print("  " + w)
     failed |= bool(wrong)
     wrong = case_mcpu()

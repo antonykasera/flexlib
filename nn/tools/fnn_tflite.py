@@ -17,6 +17,7 @@ import argparse
 import importlib
 import math
 import re
+import struct
 import subprocess
 import sys
 import tempfile
@@ -70,14 +71,34 @@ _NP = {"INT8": np.int8, "INT16": np.int16, "INT32": np.int32,
        "FLOAT32": np.float32, "UINT8": np.uint8, "INT64": np.int64}
 
 
+# raised by the flatbuffers accessors for a wrong offset or length
+_UNREADABLE = (struct.error, ValueError, TypeError, IndexError, AttributeError,
+               OverflowError, MemoryError)
+_AGAIN = "Export or download the model again."
+
+
 def load(path):
     """Reads a .tflite file into its tensors, operators, inputs and outputs."""
     _names()
     raw = Path(path).read_bytes()
-    model = _mod("Model").Model.GetRootAs(raw, 0)
-    if model.SubgraphsLength() != 1:
-        raise ConvertError(f"{path}: {model.SubgraphsLength()} subgraphs; "
-                           "flexnn takes models with one")
+    if raw[4:8] != b"TFL3":
+        raise ConvertError(f"{path} is not a TFLite model. Pass a .tflite file.")
+    try:
+        model = _mod("Model").Model.GetRootAs(raw, 0)
+        n = model.SubgraphsLength()
+        if n == 1:
+            tensors, ops, inputs, outputs = _read(model)
+    except _UNREADABLE as e:
+        raise ConvertError(f"{path} is damaged. {_AGAIN}") from e
+    if n != 1:
+        raise ConvertError(f"{path} has {n} subgraphs. flexnn takes models with one.")
+    bad = _damage(tensors, ops, inputs, outputs)
+    if bad is not None:
+        raise ConvertError(f"{path} is damaged at {bad}. {_AGAIN}")
+    return tensors, ops, inputs, outputs
+
+
+def _read(model):
     g = model.Subgraphs(0)
     tensors = []
     for i in range(g.TensorsLength()):
@@ -106,13 +127,56 @@ def load(path):
             [int(v) for v in g.OutputsAsNumpy()])
 
 
+# operands the operator cannot do without
+_OPERANDS = {"FULLY_CONNECTED": 2, "CONV_2D": 2, "DEPTHWISE_CONV_2D": 2, "MEAN": 2,
+             "ADD": 2, "PAD": 2, "PADV2": 3, "STRIDED_SLICE": 4}
+PADS = ("PAD", "PADV2")
+_BIASED = ("FULLY_CONNECTED", "CONV_2D", "DEPTHWISE_CONV_2D")
+
+
+def _damage(tensors, ops, inputs, outputs):
+    """Returns the first tensor or operator with an impossible value, or None."""
+    n = len(tensors)
+    for t in tensors:
+        ok = all(d >= 0 for d in t.shape) and all(0.0 <= s < math.inf for s in t.scale)
+        if t.dtype == "INT8":
+            ok = ok and all(d > 0 for d in t.shape) and all(-128 <= z <= 127 for z in t.zp)
+            ok = ok and (t.data is not None or all(s > 0.0 for s in t.scale))
+        if not ok:
+            return f"tensor {t.idx}"
+    if not all(0 <= t < n for t in inputs + outputs):
+        return "the list of inputs and outputs"
+    ready = {t.idx for t in tensors if t.data is not None or t.dtype != "INT8"}
+    ready.update(inputs)
+    for op in ops:
+        where = f"op {op.idx} ({op.name})"
+        if not all(-1 <= t < n for t in op.inputs) or not all(0 <= t < n for t in op.outputs):
+            return where
+        if op.name in (*LOWER, *FOLD, *PADS):
+            needed = [t for i, t in enumerate(op.inputs)
+                      if t >= 0 or i < 2 or op.name not in _BIASED]
+            if (len(needed) < _OPERANDS.get(op.name, 1) or len(op.outputs) != 1 or
+                    not ready.issuperset(needed) or
+                    (tensors[op.outputs[0]].dtype == "INT8" and op.outputs[0] in ready)):
+                return where
+        ready.update(op.outputs)
+    return None if ready.issuperset(outputs) else "the list of inputs and outputs"
+
+
 def _options(op, cls):
     m = getattr(_mod(cls), cls)()
     if op.options is None:
         raise ConvertError(f"op {op.idx} ({op.name}): its options are missing")
-    m.Init(op.options.Bytes, op.options.Pos)
+    try:
+        m.Init(op.options.Bytes, op.options.Pos)
+        v = [getattr(m, k)() for k in vars(type(m))
+             if k[0].isupper() and k != "Init" and "Root" not in k and "Identifier" not in k]
+        ok = all(math.isfinite(x) for x in v)
+    except _UNREADABLE:
+        ok = False
+    if not ok:
+        raise ConvertError(f"op {op.idx} ({op.name}): its options are damaged. {_AGAIN}")
     return m
-
 
 
 def quantize_multiplier(scale):
@@ -832,7 +896,10 @@ def fold(tensors, ops, outputs):
         if op.name in FOLD and ints and (op.name == "SHAPE" or all(i in v for i in needs)):
             if any(o in outputs for o in op.outputs):
                 raise _err(op, "a model output that only holds a shape")
-            v[op.outputs[0]] = FOLD[op.name](op, tensors, v)
+            try:
+                v[op.outputs[0]] = FOLD[op.name](op, tensors, v)
+            except (ValueError, IndexError, TypeError) as e:
+                raise _err(op, f"its operands do not fit together. {_AGAIN}") from e
         else:
             rest.append(op)
     return rest, v
@@ -847,7 +914,7 @@ def fold_pads(tensors, ops, outputs, v):
             users.setdefault(i, []).append(op)
     pads, rest = {}, []
     for op in ops:
-        if op.name not in ("PAD", "PADV2"):
+        if op.name not in PADS:
             rest.append(op)
             continue
         x, y = tensors[op.inputs[0]], tensors[op.outputs[0]]
@@ -1434,6 +1501,15 @@ def convert(path, out_dir, name=None, tflite_tables=False, stream=False, rows=Fa
         if t.dtype != "INT8":
             raise ConvertError(f"the model's {what} '{t.name}' is {t.dtype}; "
                                "convert with int8 inputs and outputs")
+        if not t.scale or not t.zp:
+            raise ConvertError(f"the model's {what} '{t.name}' is not quantised")
+        if t.data is not None:
+            raise ConvertError(f"the model's {what} '{t.name}' is a constant")
+    for t in tensors:
+        # verify() numbers the bytes of a tensor in 24 bits
+        if t.dtype == "INT8" and t.data is None and math.prod(t.shape) > 1 << 24:
+            raise ConvertError(f"tensor {t.idx} '{t.name}' takes {math.prod(t.shape)} bytes. "
+                               "The limit is 16777216.")
     rest, v = fold(tensors, ops, outputs)
     rest, pads = fold_pads(tensors, rest, outputs, v)
     ctx = {"T": tensors, "v": v, "pad": pads, "tflite_tables": tflite_tables,
