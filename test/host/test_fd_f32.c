@@ -342,6 +342,12 @@ void test_fd_f32_biquad_edges(void) {
   fd_biquad_init_f32(&f, g, cu, 1U, st);
   fd_biquad_f32(&f, x + 2, y, 1U);
   ASSERT_TRUE(isnan(y[0])); /* the output overflowed */
+  const float g2[10] = {1.0f, 0.0f, 0.0f, 0.0f, 0.0f,
+                        2.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+  int32_t cu2[20], st2[FD_BIQUAD_F32_STATE_LEN(2)];
+  fd_biquad_init_f32(&f, g2, cu2, 2U, st2);
+  fd_biquad_f32(&f, x + 2, y, 1U);
+  ASSERT_TRUE(isnan(y[0])); /* the second section overflowed */
 }
 
 void test_fd_f32_elementwise(void) {
