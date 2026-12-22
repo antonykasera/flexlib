@@ -27,12 +27,12 @@ FX_INLINE uint32_t atan_poly(uint32_t mn, uint32_t mx) {
   int32_t x = (int32_t)((((mn << 16) + (mx >> 1)) / mx) << 14); /* Q30 */
   int32_t x2 = fx_smull_hi(x, x) << 2;
   int32_t t = -12583312;
-  t = 56529625 + (fx_smull_hi(t, x2) << 2);
-  t = -125011946 + (fx_smull_hi(t, x2) << 2);
-  t = 207812380 + (fx_smull_hi(t, x2) << 2);
-  t = -357151039 + (fx_smull_hi(t, x2) << 2);
-  t = 1073717363 + (fx_smull_hi(t, x2) << 2);
-  uint32_t p = (uint32_t)(fx_smull_hi(t, x) << 2); /* radians, Q30 */
+  t = 56529625 + q30_mul(t, x2);
+  t = -125011946 + q30_mul(t, x2);
+  t = 207812380 + q30_mul(t, x2);
+  t = -357151039 + q30_mul(t, x2);
+  t = 1073717363 + q30_mul(t, x2);
+  uint32_t p = (uint32_t)q30_mul(t, x); /* radians, Q30 */
   return (fx_umull_hi(p, 2734261102U) + 0x8000U) >> 16;
 }
 

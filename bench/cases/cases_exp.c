@@ -41,14 +41,14 @@ BENCH_CALL static int32_t log2_poly(int32_t x) {
   uint32_t lz = fx_clz((uint32_t)x);
   int32_t t = (int32_t)(((uint32_t)x << lz) >> 1) - (1 << 30);
   int32_t p = -9759136;
-  p = 54905164 + (fx_smull_hi(p, t) << 2);
-  p = -145950395 + (fx_smull_hi(p, t) << 2);
-  p = 258138505 + (fx_smull_hi(p, t) << 2);
-  p = -372103675 + (fx_smull_hi(p, t) << 2);
-  p = 513747045 + (fx_smull_hi(p, t) << 2);
-  p = -774309808 + (fx_smull_hi(p, t) << 2);
-  p = 1549074032 + (fx_smull_hi(p, t) << 2);
-  p = 45 + (fx_smull_hi(p, t) << 2);
+  p = 54905164 + q30_mul(p, t);
+  p = -145950395 + q30_mul(p, t);
+  p = 258138505 + q30_mul(p, t);
+  p = -372103675 + q30_mul(p, t);
+  p = 513747045 + q30_mul(p, t);
+  p = -774309808 + q30_mul(p, t);
+  p = 1549074032 + q30_mul(p, t);
+  p = 45 + q30_mul(p, t);
   return (15 - (int32_t)lz) * 65536 + ((p + (1 << 13)) >> 14);
 }
 

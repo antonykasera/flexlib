@@ -18,7 +18,7 @@ static FM_PidF32 pf;
 static void prep_q16(unsigned i) {
   fm_pid_init_q16(&pq, 98304, 3277, 26214, -100 * FM_Q16_ONE,
                   100 * FM_Q16_ONE);
-  pq.i = (int64_t)(int32_t)bench_in[i] << 6; /* +-2^37: up to +-2 */
+  pq.i = (int64_t)(int32_t)bench_in[i] * 64; /* +-2^37: up to +-2 */
   pq.prev = (fm_q16)bench_in[(i + 2U) % BENCH_N] >> 9;
 }
 

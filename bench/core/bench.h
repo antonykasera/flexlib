@@ -9,6 +9,7 @@
 #ifndef BENCH_H
 #define BENCH_H
 
+#include "fx_arch.h"
 #include <stdbool.h>
 #include <stdint.h>
 #include <string.h>
@@ -29,6 +30,11 @@
 #define BENCH_CALL __attribute__((noinline)) BENCH_MEASURED_TEXT
 #endif
 #define BENCH_COUNT(a) ((unsigned)(sizeof(a) / sizeof((a)[0])))
+
+/* a * b in Q30, in unsigned since << of a negative value is undefined */
+static inline int32_t q30_mul(int32_t a, int32_t b) {
+  return (int32_t)((uint32_t)fx_smull_hi(a, b) << 2);
+}
 
 /* every case derives its arguments from these */
 extern volatile uint32_t bench_in[BENCH_N];

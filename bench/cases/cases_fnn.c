@@ -677,10 +677,9 @@ BENCH_CALL static void k_pairs(const int8_t *x, const int8_t *w, uint32_t n,
   const int32_t *q = (const int32_t *)(const void *)w;
   uint32_t a0 = sum[0], a1 = sum[1], a2 = sum[2], a3 = sum[3];
   for (uint32_t i = 0U; i + 1U < n; i += 2U) {
-    int32_t x0 = x[i], x1 = x[i + 1U];
-    uint32_t p0 = (uint32_t)(x0 * q[2U * i]) + (uint32_t)(x1 * q[2U * i + 2U]);
-    uint32_t p1 =
-        (uint32_t)(x0 * q[2U * i + 1U]) + (uint32_t)(x1 * q[2U * i + 3U]);
+    uint32_t x0 = (uint32_t)x[i], x1 = (uint32_t)x[i + 1U];
+    uint32_t p0 = x0 * (uint32_t)q[2U * i] + x1 * (uint32_t)q[2U * i + 2U];
+    uint32_t p1 = x0 * (uint32_t)q[2U * i + 1U] + x1 * (uint32_t)q[2U * i + 3U];
     int32_t l0 = (int16_t)p0, l1 = (int16_t)p1;
     a0 += (uint32_t)l0;
     a1 += (uint32_t)((int32_t)(p0 - (uint32_t)l0) >> 16);

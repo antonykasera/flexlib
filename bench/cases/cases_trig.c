@@ -22,10 +22,10 @@ BENCH_CALL static fm_q15 sin15_poly(uint16_t a) {
   int32_t x = p << 16; /* Q30 */
   int32_t x2 = fx_smull_hi(x, x) << 2;
   int32_t t = -4652626;
-  t = 85291978 + (fx_smull_hi(t, x2) << 2);
-  t = -693522166 + (fx_smull_hi(t, x2) << 2);
-  t = 1686624005 + (fx_smull_hi(t, x2) << 2);
-  int32_t m = ((fx_smull_hi(t, x) << 2) + 0x4000) >> 15;
+  t = 85291978 + q30_mul(t, x2);
+  t = -693522166 + q30_mul(t, x2);
+  t = 1686624005 + q30_mul(t, x2);
+  int32_t m = (q30_mul(t, x) + 0x4000) >> 15;
   return (fm_q15)FX_SSAT((a & 0x8000U) != 0U ? -m : m, 16);
 }
 

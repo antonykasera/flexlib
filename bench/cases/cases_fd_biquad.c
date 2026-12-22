@@ -178,7 +178,8 @@ BLOCK(b_ma31, fd_movavg_q31(&ma31, X31, out.q31, BLK), BLK * 4U)
 
 static inline int32_t in_s32(uint32_t u) { return (int32_t)u; }
 BENCH_UNARY(b_med5, int32_t, in_s32, int32_t,
-            fd_median5(x, x >> 3, x ^ 0x5555, ~x, x * 3))
+            fd_median5(x, x >> 3, x ^ 0x5555, ~x,
+                       (int32_t)((uint32_t)x * 3U)))
 
 #ifdef BENCH_HAVE_CMSIS_DSP
 static arm_biquad_casd_df1_inst_q15 cb15;
