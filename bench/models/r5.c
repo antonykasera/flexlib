@@ -710,6 +710,7 @@ static const uint32_t e6[256] = {
 #endif
 
 void r5_run(const int8_t *in, int8_t *out, uint8_t *arena) {
+  fnn_check_rounding();
   fnn_convpool_s8(&l0, &l1, in, (int8_t *)(arena + 0), (int8_t *)(arena + 1568));
   fnn_convpool_s8(&l2, &l3, (const int8_t *)(arena + 0), (int8_t *)(arena + 1568), (int8_t *)(arena + 2352));
   fnn_dense_s8(&l5, (const int8_t *)(arena + 1568), (int8_t *)(arena + 0));

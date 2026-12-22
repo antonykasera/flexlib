@@ -466,6 +466,7 @@ static const FNN_Dense l6 = {
     .o = {82, -128, 127}};
 
 void r2_run(const int8_t *in, int8_t *out, uint8_t *arena) {
+  fnn_check_rounding();
   fnn_conv_s8(&l0, in, (int8_t *)(arena + 0), (int8_t *)(arena + 1984));
   fnn_maxpool_s8(&l1, (const int8_t *)(arena + 0), (int8_t *)(arena + 0));
   fnn_conv_s8(&l2, (const int8_t *)(arena + 0), (int8_t *)(arena + 992), (int8_t *)(arena + 2848));
@@ -497,6 +498,7 @@ void r2_stream_init(R2_Stream *st) {
 uint32_t r2_step(R2_Stream *st, const int8_t *in, int8_t *out,
                  uint8_t *arena) {
   const int8_t *w;
+  fnn_check_rounding();
   if (fnn_stream_conv1d_s8(&l0, &st->s[0], in, (int8_t *)(arena + 0)) == 0u) {
     return 0u;
   }

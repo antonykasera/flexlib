@@ -305,6 +305,7 @@ static const uint32_t e7[256] = {
 #endif
 
 void mlp_run(const int8_t *in, int8_t *out, uint8_t *arena) {
+  fnn_check_rounding();
   fnn_dense_s8(&l4, in, (int8_t *)(arena + 0));
   fnn_dense_s8(&l5, (const int8_t *)(arena + 0), (int8_t *)(arena + 32));
   fnn_dense_s8(&l6, (const int8_t *)(arena + 32), (int8_t *)(arena + 0));

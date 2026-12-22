@@ -1748,6 +1748,7 @@ static const uint32_t e11[256] = {
 #endif
 
 void r3_run(const int8_t *in, int8_t *out, uint8_t *arena) {
+  fnn_check_rounding();
   fnn_conv_s8(&l0, in, (int8_t *)(arena + 0), (int8_t *)(arena + 8000));
   fnn_dwpw_s8(&l1, &l2, (const int8_t *)(arena + 0), (int8_t *)(arena + 0), (int8_t *)(arena + 8000));
   fnn_dwpw_s8(&l3, &l4, (const int8_t *)(arena + 0), (int8_t *)(arena + 0), (int8_t *)(arena + 8000));

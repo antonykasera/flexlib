@@ -1276,6 +1276,7 @@ def emit_step(name, tensors, layers, head, tail, tp, outputs, written):
          f"uint32_t {name}_step({up}_Stream *st, const int8_t *in, int8_t *out,\n"
          f"{' ' * (len(name) + 15)}uint8_t *arena) {{\n"
          + ("  const int8_t *w;\n" if any(" w = " in b for b in body) else "")
+         + "  fnn_check_rounding();\n"
          + "".join(body) + "  return 1u;\n}\n")
     return hdr, c, (at, arena, hop)
 
@@ -1322,6 +1323,7 @@ def emit(name, src, tensors, layers, p, inputs, outputs, step=None):
     c.append(f"void {name}_run(const int8_t *in, int8_t *out, uint8_t *arena) {{\n")
     if not any("arena" in r for r in run):
         c.append("  (void)arena;\n")
+    c.append("  fnn_check_rounding();\n")
     c.extend(run)
     c.append("}\n")
     if step:

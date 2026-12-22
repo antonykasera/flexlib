@@ -465,6 +465,7 @@ static const FNN_Dense l6 = {
     .o = {82, -128, 127}};
 
 void r2_rows_run(const int8_t *in, int8_t *out, uint8_t *arena) {
+  fnn_check_rounding();
   fnn_conv_s8(&l0, in, (int8_t *)(arena + 0), (int8_t *)(arena + 1984));
   fnn_maxpool_s8(&l1, (const int8_t *)(arena + 0), (int8_t *)(arena + 0));
   fnn_conv_s8(&l2, (const int8_t *)(arena + 0), (int8_t *)(arena + 992), (int8_t *)(arena + 2848));

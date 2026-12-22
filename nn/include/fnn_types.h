@@ -40,6 +40,34 @@
 /** The rounding mode this build uses. */
 #define FNN_ROUNDING FNN_ROUND_UP
 #endif
+
+/** @cond */
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+#if FNN_ROUNDING == FNN_ROUND_TFLITE
+#define FNN_ROUNDING_SYMBOL fnn_built_with_round_tflite
+#elif FNN_ROUNDING == FNN_ROUND_GEMMLOWP
+#define FNN_ROUNDING_SYMBOL fnn_built_with_round_gemmlowp
+#elif FNN_ROUNDING == FNN_ROUND_AWAY
+#define FNN_ROUNDING_SYMBOL fnn_built_with_round_away
+#else
+#define FNN_ROUNDING_SYMBOL fnn_built_with_round_up
+#endif
+extern const uint8_t FNN_ROUNDING_SYMBOL;
+
+#ifdef __cplusplus
+}
+#endif
+/** @endcond */
+
+/** Fail the link when this file and the library were built with different
+ * `FNN_ROUNDING` modes. Converted models call it. */
+static inline void fnn_check_rounding(void) {
+  /* Without volatile, the compiler drops the reference. */
+  (void)*(const volatile uint8_t *)&FNN_ROUNDING_SYMBOL;
+}
 /** @} */
 
 /** @name Status codes

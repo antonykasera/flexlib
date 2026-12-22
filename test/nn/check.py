@@ -3,6 +3,7 @@ flexnn, and checks that they agree in the rounding mode TFLite uses for each."""
 
 import ctypes
 import math
+import os
 import re
 import subprocess
 import sys
@@ -1370,6 +1371,27 @@ def case_layout(out_dir):
     return 2, missing
 
 
+def case_rounding_link(libdir, out_dir):
+    """Links a model and the library in all pairs of modes. Unequal modes must fail."""
+    path = Path(out_dir) / "link.tflite"
+    path.write_bytes(net_r2(np.random.default_rng(2)))
+    fnn_tflite.convert(path, out_dir, name="link", stream=True)
+    root = Path(__file__).resolve().parents[2]
+    inc = [f"-I{root / d}" for d in ("arch", "nn/include", "math/include", "utils/include")]
+    wrong = []
+    for a, model in enumerate(MODES):
+        for b, library in enumerate(MODES):
+            r = subprocess.run(["cc", "-std=c11", "-O2", "-fPIC", "-shared", f"-DFNN_ROUNDING={a}",
+                                *inc, str(Path(out_dir) / "link.c"), "-Wl,--no-undefined",
+                                str(Path(libdir) / f"libfnn{b}.so"),
+                                "-o", str(Path(out_dir) / "liblink.so")],
+                               capture_output=True, text=True, env={**os.environ, "LC_ALL": "C"})
+            named = f"fnn_built_with_{model[4:].lower()}" in r.stderr
+            if (r.returncode == 0) != (a == b) or named != (a != b):
+                wrong.append(f"model {model}, library {library}: {r.stderr.strip() or 'linked'}")
+    return len(MODES) ** 2, wrong
+
+
 def case_named(out_dir):
     """The descriptors in the C the converter wrote, each with its fields named."""
     decls = re.findall(r"static const FNN_\w+ \w+ = \{\s*(.)",
@@ -1690,6 +1712,12 @@ def main():
     n, missing = case_layout(models)
     print(f"{'models without packed weights, layout checked':58} {n:8}  {len(missing):8} unchecked")
     failed |= bool(missing)
+    n, wrong = case_rounding_link(Path(models).parent, models)
+    print(f"{'model and library linked, all pairs of rounding modes':58} {n:8}  "
+          f"{len(wrong):8} wrong")
+    for w in wrong:
+        print("  " + w)
+    failed |= bool(wrong)
     n, positional = case_named(Path(models).parent)
     print(f"{'descriptors in the generated C':58} {n:8}  {positional:8} not named")
     failed |= n == 0 or positional != 0

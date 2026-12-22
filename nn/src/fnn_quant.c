@@ -10,6 +10,8 @@
 #include "../../internal/fx_build.h"
 #include <math.h>
 
+const uint8_t FNN_ROUNDING_SYMBOL = 0U;
+
 static int32_t sat32(int64_t v) {
   return v < INT32_MIN ? INT32_MIN : (v > INT32_MAX ? INT32_MAX : (int32_t)v);
 }

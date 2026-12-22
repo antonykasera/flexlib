@@ -633,6 +633,7 @@ function fnn_add_init(FNN_Add *, double, int32_t, double, int32_t, double, FNN_O
 function fnn_add_s8(const FNN_Add *, const int8_t *, const int8_t *, int8_t *, uint32_t) -> void
 function fnn_argmax_s8(const int8_t *, uint32_t) -> uint32_t
 function fnn_avgpool_s8(const FNN_Pool *, const int8_t *, int8_t *) -> void
+function fnn_check_rounding() -> void
 function fnn_clamp_s8(int32_t, int32_t, int32_t, int32_t) -> int8_t
 function fnn_concat_s8(const int8_t * const *, const uint32_t *, uint32_t, uint32_t, int8_t *) -> void
 function fnn_conv_check(const FNN_Conv *) -> FNN_Status
@@ -826,6 +827,7 @@ macro FNN_LAYOUT_VERSION = 3
 macro FNN_PACK_S2 = 3U
 macro FNN_PACK_S4 = 2U
 macro FNN_ROUNDING = FNN_ROUND_UP
+macro FNN_ROUNDING_SYMBOL = fnn_built_with_round_up
 macro FNN_ROUND_AWAY = 1
 macro FNN_ROUND_GEMMLOWP = 2
 macro FNN_ROUND_TFLITE = 3
