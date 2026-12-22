@@ -100,7 +100,7 @@ static void lowpass(uint32_t t) {
 void test_fd_fir_f32_bound(void) {
   uint64_t r = 0xF1F32U;
   static const uint32_t taps[] = {1U, 2U, 5U, 32U, 63U};
-  static const uint32_t chunks[] = {1U, 3U, 64U, 128U};
+  static const uint32_t chunks[] = {1U, 3U, 13U, 64U, 128U};
   for (unsigned kind = 0U; kind < 7U; kind++) {
     for (unsigned ti = 0U; ti < 5U; ti++) {
       uint32_t t = taps[ti];
@@ -124,7 +124,7 @@ void test_fd_fir_f32_bound(void) {
         }
         x[i] = unif(&r, k);
       }
-      for (unsigned ci = 0U; ci < 4U; ci++) {
+      for (unsigned ci = 0U; ci < 5U; ci++) {
         check(t, NMAX, chunks[ci]);
       }
     }
