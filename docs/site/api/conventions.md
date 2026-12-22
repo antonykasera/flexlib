@@ -27,6 +27,12 @@ carries the format.
 | flexutils | destination, then source | `fu_cobs_encode(dst, src, n)` | bytes, in `size_t` |
 | flexmath, flexdsp, flexnn | state or descriptor, input, output, count | `fd_fir_q15(f, x, y, n)` | samples, in `uint32_t` |
 
+Set-up functions in flexdsp take the state, then the coefficients, their count
+and the settings, and last the history buffer and its length
+(`fd_resample_init_q15(r, h, ntaps, l, m, state, state_len)`). Design and
+window functions take the output array first, then its length and the settings
+(`fd_fir_design(h, ntaps, band, f1, f2, win)`).
+
 The header says where an output may be the input ("y may be x"). Elsewhere
 input and output must not overlap. [State, buffers and
 aliasing](../guide/state.md) shows both cases.
