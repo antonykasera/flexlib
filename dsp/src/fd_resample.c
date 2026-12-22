@@ -460,64 +460,76 @@ static uint64_t hb_sum31(const fm_q31 *hb, uint32_t n) {
 }
 
 /* the window: 4k - 1 samples (interpolator 2k), coefficients hb */
-static void hb_init15(FD_HalfbandQ15 *f, const fm_q15 *hb, uint32_t k,
-                      uint32_t win, fm_q15 *state, uint32_t state_len) {
+static void hb_init15(FD_FirQ15 *f, const fm_q15 *hb, uint32_t k, uint32_t win,
+                      fm_q15 *state, uint32_t state_len) {
   FX_ASSERT(k >= 1U && state_len >= win);
-  f->fir.h = hb;
-  f->fir.state = state;
-  f->fir.ntaps = win;
-  f->fir.len = state_len;
-  f->fir.wide = hb_sum15(hb, 2U * k) >= 49152U ? 1U : 0U;
-  f->k = k;
-  fd_halfband_reset_q15(f);
+  f->h = hb;
+  f->state = state;
+  f->ntaps = win;
+  f->len = state_len;
+  f->wide = hb_sum15(hb, 2U * k) >= 49152U ? 1U : 0U;
 }
 
-static void hb_init31(FD_HalfbandQ31 *f, const fm_q31 *hb, uint32_t k,
-                      uint32_t win, fm_q31 *state, uint32_t state_len) {
+static void hb_init31(FD_FirQ31 *f, const fm_q31 *hb, uint32_t k, uint32_t win,
+                      fm_q31 *state, uint32_t state_len) {
   FX_ASSERT(k >= 1U && state_len >= win);
-  f->fir.h = hb;
-  f->fir.state = state;
-  f->fir.ntaps = win;
-  f->fir.len = state_len;
-  f->fir.wide = hb_sum31(hb, 2U * k) >= (3ULL << 30) ? 1U : 0U;
-  f->k = k;
-  fd_halfband_reset_q31(f);
+  f->h = hb;
+  f->state = state;
+  f->ntaps = win;
+  f->len = state_len;
+  f->wide = hb_sum31(hb, 2U * k) >= (3ULL << 30) ? 1U : 0U;
 }
 
-void fd_halfband_decim_init_q15(FD_HalfbandQ15 *d, const fm_q15 *hb, uint32_t k,
-                                fm_q15 *state, uint32_t state_len) {
-  hb_init15(d, hb, k, 4U * k - 1U, state, state_len);
+void fd_halfband_decim_init_q15(FD_HalfbandDecimQ15 *d, const fm_q15 *hb,
+                                uint32_t k, fm_q15 *state, uint32_t state_len) {
+  hb_init15(&d->fir, hb, k, 4U * k - 1U, state, state_len);
+  d->k = k;
+  fd_halfband_decim_reset_q15(d);
 }
 
-void fd_halfband_decim_init_q31(FD_HalfbandQ31 *d, const fm_q31 *hb, uint32_t k,
-                                fm_q31 *state, uint32_t state_len) {
-  hb_init31(d, hb, k, 4U * k - 1U, state, state_len);
+void fd_halfband_decim_init_q31(FD_HalfbandDecimQ31 *d, const fm_q31 *hb,
+                                uint32_t k, fm_q31 *state, uint32_t state_len) {
+  hb_init31(&d->fir, hb, k, 4U * k - 1U, state, state_len);
+  d->k = k;
+  fd_halfband_decim_reset_q31(d);
 }
 
-void fd_halfband_interp_init_q15(FD_HalfbandQ15 *p, const fm_q15 *hb,
+void fd_halfband_interp_init_q15(FD_HalfbandInterpQ15 *p, const fm_q15 *hb,
                                  uint32_t k, fm_q15 *state,
                                  uint32_t state_len) {
-  hb_init15(p, hb, k, 2U * k, state, state_len);
+  hb_init15(&p->fir, hb, k, 2U * k, state, state_len);
+  p->k = k;
+  fd_halfband_interp_reset_q15(p);
 }
 
-void fd_halfband_interp_init_q31(FD_HalfbandQ31 *p, const fm_q31 *hb,
+void fd_halfband_interp_init_q31(FD_HalfbandInterpQ31 *p, const fm_q31 *hb,
                                  uint32_t k, fm_q31 *state,
                                  uint32_t state_len) {
-  hb_init31(p, hb, k, 2U * k, state, state_len);
+  hb_init31(&p->fir, hb, k, 2U * k, state, state_len);
+  p->k = k;
+  fd_halfband_interp_reset_q31(p);
 }
 
-void fd_halfband_reset_q15(FD_HalfbandQ15 *f) {
-  fd_fir_reset_q15(&f->fir);
-  f->phase = 0U;
+void fd_halfband_decim_reset_q15(FD_HalfbandDecimQ15 *d) {
+  fd_fir_reset_q15(&d->fir);
+  d->phase = 0U;
 }
 
-void fd_halfband_reset_q31(FD_HalfbandQ31 *f) {
-  fd_fir_reset_q31(&f->fir);
-  f->phase = 0U;
+void fd_halfband_decim_reset_q31(FD_HalfbandDecimQ31 *d) {
+  fd_fir_reset_q31(&d->fir);
+  d->phase = 0U;
 }
 
-uint32_t fd_halfband_decim_q15(FD_HalfbandQ15 *d, const fm_q15 *x, fm_q15 *y,
-                               uint32_t n) {
+void fd_halfband_interp_reset_q15(FD_HalfbandInterpQ15 *p) {
+  fd_fir_reset_q15(&p->fir);
+}
+
+void fd_halfband_interp_reset_q31(FD_HalfbandInterpQ31 *p) {
+  fd_fir_reset_q31(&p->fir);
+}
+
+uint32_t fd_halfband_decim_q15(FD_HalfbandDecimQ15 *d, const fm_q15 *x,
+                               fm_q15 *y, uint32_t n) {
   FD_FirQ15 *f = &d->fir;
   const uint32_t k = d->k;
   uint32_t out = 0U;
@@ -542,8 +554,8 @@ uint32_t fd_halfband_decim_q15(FD_HalfbandQ15 *d, const fm_q15 *x, fm_q15 *y,
   return out;
 }
 
-uint32_t fd_halfband_decim_q31(FD_HalfbandQ31 *d, const fm_q31 *x, fm_q31 *y,
-                               uint32_t n) {
+uint32_t fd_halfband_decim_q31(FD_HalfbandDecimQ31 *d, const fm_q31 *x,
+                               fm_q31 *y, uint32_t n) {
   FD_FirQ31 *f = &d->fir;
   const uint32_t k = d->k;
   uint32_t out = 0U;
@@ -568,7 +580,7 @@ uint32_t fd_halfband_decim_q31(FD_HalfbandQ31 *d, const fm_q31 *x, fm_q31 *y,
   return out;
 }
 
-void fd_halfband_interp_q15(FD_HalfbandQ15 *p, const fm_q15 *x, fm_q15 *y,
+void fd_halfband_interp_q15(FD_HalfbandInterpQ15 *p, const fm_q15 *x, fm_q15 *y,
                             uint32_t n) {
   FD_FirQ15 *f = &p->fir;
   const uint32_t k = p->k;
@@ -597,7 +609,7 @@ void fd_halfband_interp_q15(FD_HalfbandQ15 *p, const fm_q15 *x, fm_q15 *y,
   }
 }
 
-void fd_halfband_interp_q31(FD_HalfbandQ31 *p, const fm_q31 *x, fm_q31 *y,
+void fd_halfband_interp_q31(FD_HalfbandInterpQ31 *p, const fm_q31 *x, fm_q31 *y,
                             uint32_t n) {
   FD_FirQ31 *f = &p->fir;
   const uint32_t k = p->k;

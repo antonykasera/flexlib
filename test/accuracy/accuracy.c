@@ -1246,7 +1246,8 @@ static void fd_resample_rows(void) {
   (void)fd_fir_quantize_q15(hbf, hb, 16U);
   static q15_t hs[FD_HALFBAND_DECIM_STATE_LEN(8U, N)],
       his[FD_HALFBAND_INTERP_STATE_LEN(8U, N)];
-  FD_HalfbandQ15 hd, hp;
+  FD_HalfbandDecimQ15 hd;
+  FD_HalfbandInterpQ15 hp;
   fd_halfband_decim_init_q15(&hd, hb, 8U, hs,
                              FD_HALFBAND_DECIM_STATE_LEN(8U, N));
   fd_halfband_interp_init_q15(&hp, hb, 8U, his,

@@ -222,8 +222,8 @@ void test_fd_resample_halfband_decim(void) {
       fd_fir_decim_init_q31(&D, full31, nt, 2U, st31, nt - 1U + NX);
       uint32_t want = fd_fir_decim_q15(&d, x15, z15, NX);
       ASSERT_EQ(fd_fir_decim_q31(&D, x31, z31, NX), want);
-      FD_HalfbandQ15 h;
-      FD_HalfbandQ31 H;
+      FD_HalfbandDecimQ15 h;
+      FD_HalfbandDecimQ31 H;
       uint32_t chunk = 1U + (k * 5U + (uint32_t)v) % 23U;
       fd_halfband_decim_init_q15(&h, hb15, k, rs15,
                                  FD_HALFBAND_DECIM_STATE_LEN(k, chunk));
@@ -255,8 +255,8 @@ void test_fd_resample_halfband_interp(void) {
     for (int v = 0; v < 4; v++) {
       hb_taps(k, v == 3);
       input(v & 1);
-      FD_HalfbandQ15 h;
-      FD_HalfbandQ31 H;
+      FD_HalfbandInterpQ15 h;
+      FD_HalfbandInterpQ31 H;
       uint32_t chunk = 1U + (k * 3U + (uint32_t)v) % 19U;
       fd_halfband_interp_init_q15(&h, hb15, k, rs15,
                                   FD_HALFBAND_INTERP_STATE_LEN(k, chunk));

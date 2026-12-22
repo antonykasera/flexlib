@@ -31,8 +31,10 @@ static FD_ResampleQ31 rs31;
 
 static fm_q15 hb15[2U * HK], full15[4U * HK - 1U], full2_15[4U * HK - 1U];
 static fm_q31 hb31[2U * HK];
-static FD_HalfbandQ15 hbf15;
-static FD_HalfbandQ31 hbf31;
+static FD_HalfbandDecimQ15 hbd15;
+static FD_HalfbandDecimQ31 hbd31;
+static FD_HalfbandInterpQ15 hbi15;
+static FD_HalfbandInterpQ31 hbi31;
 static FD_FirDecimQ15 dec15;
 static FD_FirInterpQ15 int15;
 
@@ -130,23 +132,23 @@ static void prep31(const fm_q31 *h, uint32_t ntaps, uint32_t l, uint32_t m) {
 static void prep_hb(void) {
   memset(st15, 0, sizeof st15);
   memset(st31, 0, sizeof st31);
-  fd_halfband_decim_init_q15(&hbf15, hb15, HK, st15,
+  fd_halfband_decim_init_q15(&hbd15, hb15, HK, st15,
                              FD_HALFBAND_DECIM_STATE_LEN(HK, BLK));
-  hbf15.fir.w = hbf15.fir.len;
-  fd_halfband_decim_init_q31(&hbf31, hb31, HK, st31,
+  hbd15.fir.w = hbd15.fir.len;
+  fd_halfband_decim_init_q31(&hbd31, hb31, HK, st31,
                              FD_HALFBAND_DECIM_STATE_LEN(HK, BLK));
-  hbf31.fir.w = hbf31.fir.len;
+  hbd31.fir.w = hbd31.fir.len;
 }
 
 static void prep_hbi(void) {
   memset(st15, 0, sizeof st15);
   memset(st31, 0, sizeof st31);
-  fd_halfband_interp_init_q15(&hbf15, hb15, HK, st15,
+  fd_halfband_interp_init_q15(&hbi15, hb15, HK, st15,
                               FD_HALFBAND_INTERP_STATE_LEN(HK, BLK));
-  hbf15.fir.w = hbf15.fir.len;
-  fd_halfband_interp_init_q31(&hbf31, hb31, HK, st31,
+  hbi15.fir.w = hbi15.fir.len;
+  fd_halfband_interp_init_q31(&hbi31, hb31, HK, st31,
                               FD_HALFBAND_INTERP_STATE_LEN(HK, BLK));
-  hbf31.fir.w = hbf31.fir.len;
+  hbi31.fir.w = hbi31.fir.len;
 }
 
 static void prep_fir(void) {
@@ -232,12 +234,12 @@ BLOCK(b_rs31, fd_resample_q31(&rs31, X31, out.q31, BLK), 96U * 4U,
 BLOCK(b_rs15_big, fd_resample_q15(&rs15, X15, out.q15, BLK), 70U * 2U,
       prep15(hbig, TBIG, 160U, 147U))
 
-BLOCK(b_hbd15, fd_halfband_decim_q15(&hbf15, X15, out.q15, BLK), BLK, prep_hb())
-BLOCK(b_hbd31, fd_halfband_decim_q31(&hbf31, X31, out.q31, BLK), BLK * 2U,
+BLOCK(b_hbd15, fd_halfband_decim_q15(&hbd15, X15, out.q15, BLK), BLK, prep_hb())
+BLOCK(b_hbd31, fd_halfband_decim_q31(&hbd31, X31, out.q31, BLK), BLK * 2U,
       prep_hb())
-BLOCK(b_hbi15, (fd_halfband_interp_q15(&hbf15, X15, out.q15, BLK), 0U),
+BLOCK(b_hbi15, (fd_halfband_interp_q15(&hbi15, X15, out.q15, BLK), 0U),
       BLK * 4U, prep_hbi())
-BLOCK(b_hbi31, (fd_halfband_interp_q31(&hbf31, X31, out.q31, BLK), 0U),
+BLOCK(b_hbi31, (fd_halfband_interp_q31(&hbi31, X31, out.q31, BLK), 0U),
       BLK * 8U, prep_hbi())
 BLOCK(b_fird15, fd_fir_decim_q15(&dec15, X15, out.q15, BLK), BLK, prep_fir())
 BLOCK(b_firi15, (fd_fir_interp_q15(&int15, X15, out.q15, BLK), 0U), BLK * 4U,

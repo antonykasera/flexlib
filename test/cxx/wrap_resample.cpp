@@ -51,21 +51,21 @@ static void halfband() {
 
   fm_q31 x[100], yc[50], yw[50];
   fill(x, 1);
-  FD_HalfbandQ31 d;
+  FD_HalfbandDecimQ31 d;
   fm_q31 st[FD_HALFBAND_DECIM_STATE_LEN(4U, 32U)];
   fd_halfband_decim_init_q31(&d, hb31, 4U, st,
                              FD_HALFBAND_DECIM_STATE_LEN(4U, 32U));
   const uint32_t nc = fd_halfband_decim_q31(&d, x, yc, 100U);
   HalfbandDecim<fm_q31, 4> w(hb31);
   CHECK(w.process(x, yw) == nc && same(yc, yw));
-  fd_halfband_reset_q31(&d);
+  fd_halfband_decim_reset_q31(&d);
   w.reset();
   CHECK(fd_halfband_decim_q31(&d, x, yc, 9U) == w.process(x, yw, 9U));
   CHECK(std::memcmp(yc, yw, 4U * sizeof yc[0]) == 0);
 
   fm_q15 u[50], zc[100], zw[100];
   fill(u, 1);
-  FD_HalfbandQ15 p;
+  FD_HalfbandInterpQ15 p;
   fm_q15 sp[FD_HALFBAND_INTERP_STATE_LEN(4U, 32U)];
   fd_halfband_interp_init_q15(&p, hb15, 4U, sp,
                               FD_HALFBAND_INTERP_STATE_LEN(4U, 32U));

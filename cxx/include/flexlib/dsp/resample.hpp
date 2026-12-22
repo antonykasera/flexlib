@@ -89,9 +89,9 @@ class HalfbandDecim
                 "HalfbandDecim needs K and a chunk of at least one");
 
 public:
-  /** The C state, `FD_HalfbandQ15` or `FD_HalfbandQ31`. */
-  using C =
-      std::conditional_t<detail::is_q15<T>, FD_HalfbandQ15, FD_HalfbandQ31>;
+  /** The C state, `FD_HalfbandDecimQ15` or `FD_HalfbandDecimQ31`. */
+  using C = std::conditional_t<detail::is_q15<T>, FD_HalfbandDecimQ15,
+                               FD_HalfbandDecimQ31>;
 
   /** A decimator with no coefficients yet; init() sets them. */
   constexpr HalfbandDecim() noexcept = default;
@@ -122,9 +122,9 @@ public:
   /** Clear the history. */
   void reset() noexcept {
     if constexpr (detail::is_q15<T>) {
-      fd_halfband_reset_q15(&d_);
+      fd_halfband_decim_reset_q15(&d_);
     } else {
-      fd_halfband_reset_q31(&d_);
+      fd_halfband_decim_reset_q31(&d_);
     }
   }
 
@@ -149,9 +149,9 @@ class HalfbandInterp
                 "HalfbandInterp needs K and a chunk of at least one");
 
 public:
-  /** The C state, `FD_HalfbandQ15` or `FD_HalfbandQ31`. */
-  using C =
-      std::conditional_t<detail::is_q15<T>, FD_HalfbandQ15, FD_HalfbandQ31>;
+  /** The C state, `FD_HalfbandInterpQ15` or `FD_HalfbandInterpQ31`. */
+  using C = std::conditional_t<detail::is_q15<T>, FD_HalfbandInterpQ15,
+                               FD_HalfbandInterpQ31>;
 
   /** An interpolator with no coefficients yet; init() sets them. */
   constexpr HalfbandInterp() noexcept = default;
@@ -182,9 +182,9 @@ public:
   /** Clear the history. */
   void reset() noexcept {
     if constexpr (detail::is_q15<T>) {
-      fd_halfband_reset_q15(&p_);
+      fd_halfband_interp_reset_q15(&p_);
     } else {
-      fd_halfband_reset_q31(&p_);
+      fd_halfband_interp_reset_q31(&p_);
     }
   }
 

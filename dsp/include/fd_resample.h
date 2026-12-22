@@ -101,21 +101,35 @@ FD_Status fd_resample_design(float *h, uint32_t ntaps, uint32_t l, uint32_t m,
 /** Interpolator state length. */
 #define FD_HALFBAND_INTERP_STATE_LEN(k, chunk) (2U * (k) - 1U + (chunk))
 
-/** Half-band state; opaque. */
+/** Half-band decimator state; opaque. */
 typedef struct {
   /** @privatesection */
   FD_FirQ15 fir;
   uint32_t k;
   uint32_t phase;
-} FD_HalfbandQ15;
+} FD_HalfbandDecimQ15;
 
-/** Half-band state; opaque. */
+/** Half-band decimator state; opaque. */
 typedef struct {
   /** @privatesection */
   FD_FirQ31 fir;
   uint32_t k;
   uint32_t phase;
-} FD_HalfbandQ31;
+} FD_HalfbandDecimQ31;
+
+/** Half-band interpolator state; opaque. */
+typedef struct {
+  /** @privatesection */
+  FD_FirQ15 fir;
+  uint32_t k;
+} FD_HalfbandInterpQ15;
+
+/** Half-band interpolator state; opaque. */
+typedef struct {
+  /** @privatesection */
+  FD_FirQ31 fir;
+  uint32_t k;
+} FD_HalfbandInterpQ31;
 
 /**
  * Set up a half-band decimator with zero history.
@@ -126,37 +140,42 @@ typedef struct {
  * @param state     history buffer; must outlive d
  * @param state_len at least `FD_HALFBAND_DECIM_STATE_LEN(k, 1)`
  */
-void fd_halfband_decim_init_q15(FD_HalfbandQ15 *d, const fm_q15 *hb, uint32_t k,
-                                fm_q15 *state, uint32_t state_len);
+void fd_halfband_decim_init_q15(FD_HalfbandDecimQ15 *d, const fm_q15 *hb,
+                                uint32_t k, fm_q15 *state, uint32_t state_len);
 /** q31 form of fd_halfband_decim_init_q15(). */
-void fd_halfband_decim_init_q31(FD_HalfbandQ31 *d, const fm_q31 *hb, uint32_t k,
-                                fm_q31 *state, uint32_t state_len);
+void fd_halfband_decim_init_q31(FD_HalfbandDecimQ31 *d, const fm_q31 *hb,
+                                uint32_t k, fm_q31 *state, uint32_t state_len);
+/** Clear the history. */
+void fd_halfband_decim_reset_q15(FD_HalfbandDecimQ15 *d);
+/** Clear the history. */
+void fd_halfband_decim_reset_q31(FD_HalfbandDecimQ31 *d);
+/** Decimate n samples: the full filter's 2nd, 4th, ... outputs. Returns the
+ * outputs written, n / 2 for even n. */
+uint32_t fd_halfband_decim_q15(FD_HalfbandDecimQ15 *d, const fm_q15 *x,
+                               fm_q15 *y, uint32_t n);
+/** Decimate n samples: the full filter's 2nd, 4th, ... outputs. Returns the
+ * outputs written, n / 2 for even n. */
+uint32_t fd_halfband_decim_q31(FD_HalfbandDecimQ31 *d, const fm_q31 *x,
+                               fm_q31 *y, uint32_t n);
+
 /** fd_halfband_decim_init_q15() for an interpolator; state_len >=
  * `FD_HALFBAND_INTERP_STATE_LEN(k, 1)`. */
-void fd_halfband_interp_init_q15(FD_HalfbandQ15 *p, const fm_q15 *hb,
+void fd_halfband_interp_init_q15(FD_HalfbandInterpQ15 *p, const fm_q15 *hb,
                                  uint32_t k, fm_q15 *state, uint32_t state_len);
 /** q31 form of fd_halfband_interp_init_q15(). */
-void fd_halfband_interp_init_q31(FD_HalfbandQ31 *p, const fm_q31 *hb,
+void fd_halfband_interp_init_q31(FD_HalfbandInterpQ31 *p, const fm_q31 *hb,
                                  uint32_t k, fm_q31 *state, uint32_t state_len);
 /** Clear the history. */
-void fd_halfband_reset_q15(FD_HalfbandQ15 *f);
+void fd_halfband_interp_reset_q15(FD_HalfbandInterpQ15 *p);
 /** Clear the history. */
-void fd_halfband_reset_q31(FD_HalfbandQ31 *f);
-/** Decimate n samples: the full filter's 2nd, 4th, ... outputs. Returns the
- * outputs written, n / 2 for even n. */
-uint32_t fd_halfband_decim_q15(FD_HalfbandQ15 *d, const fm_q15 *x, fm_q15 *y,
-                               uint32_t n);
-/** Decimate n samples: the full filter's 2nd, 4th, ... outputs. Returns the
- * outputs written, n / 2 for even n. */
-uint32_t fd_halfband_decim_q31(FD_HalfbandQ31 *d, const fm_q31 *x, fm_q31 *y,
-                               uint32_t n);
+void fd_halfband_interp_reset_q31(FD_HalfbandInterpQ31 *p);
 /** Interpolate n samples into 2n: $y[2i] = 2 sum hb[j] x[i - j]$,
  * $y[2i + 1] = x[i - k + 1]$. y must not overlap x. */
-void fd_halfband_interp_q15(FD_HalfbandQ15 *p, const fm_q15 *x, fm_q15 *y,
+void fd_halfband_interp_q15(FD_HalfbandInterpQ15 *p, const fm_q15 *x, fm_q15 *y,
                             uint32_t n);
 /** Interpolate n samples into 2n: $y[2i] = 2 sum hb[j] x[i - j]$,
  * $y[2i + 1] = x[i - k + 1]$. y must not overlap x. */
-void fd_halfband_interp_q31(FD_HalfbandQ31 *p, const fm_q31 *x, fm_q31 *y,
+void fd_halfband_interp_q31(FD_HalfbandInterpQ31 *p, const fm_q31 *x, fm_q31 *y,
                             uint32_t n);
 
 /** 2k taps summing to 1/2: gain 1 at DC, 0 at Nyquist; float, not timed. */

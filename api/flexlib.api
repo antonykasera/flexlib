@@ -103,7 +103,7 @@ class flexlib::dsp::HalfbandDecim<typename T, uint32_t K, uint32_t Chunk=32> :: 
 class flexlib::dsp::HalfbandDecim<typename T, uint32_t K, uint32_t Chunk=32> :: HalfbandDecim(const HalfbandDecim &)=delete
 class flexlib::dsp::HalfbandDecim<typename T, uint32_t K, uint32_t Chunk=32> :: HalfbandDecim(detail::Kept<T, 2U * K>hb)noexcept
 class flexlib::dsp::HalfbandDecim<typename T, uint32_t K, uint32_t Chunk=32> :: const C & c()const noexcept
-class flexlib::dsp::HalfbandDecim<typename T, uint32_t K, uint32_t Chunk=32> :: std::conditional_t<detail::is_q15<T>, FD_HalfbandQ15, FD_HalfbandQ31>C
+class flexlib::dsp::HalfbandDecim<typename T, uint32_t K, uint32_t Chunk=32> :: std::conditional_t<detail::is_q15<T>, FD_HalfbandDecimQ15, FD_HalfbandDecimQ31>C
 class flexlib::dsp::HalfbandDecim<typename T, uint32_t K, uint32_t Chunk=32> :: uint32_t process(const T * x, T * y, uint32_t n)noexcept
 class flexlib::dsp::HalfbandDecim<typename T, uint32_t K, uint32_t Chunk=32> :: void init(detail::Kept<T, 2U * K>hb)noexcept
 class flexlib::dsp::HalfbandDecim<typename T, uint32_t K, uint32_t Chunk=32> :: void reset()noexcept
@@ -115,7 +115,7 @@ class flexlib::dsp::HalfbandInterp<typename T, uint32_t K, uint32_t Chunk=32> ::
 class flexlib::dsp::HalfbandInterp<typename T, uint32_t K, uint32_t Chunk=32> :: HalfbandInterp(const HalfbandInterp &)=delete
 class flexlib::dsp::HalfbandInterp<typename T, uint32_t K, uint32_t Chunk=32> :: HalfbandInterp(detail::Kept<T, 2U * K>hb)noexcept
 class flexlib::dsp::HalfbandInterp<typename T, uint32_t K, uint32_t Chunk=32> :: const C & c()const noexcept
-class flexlib::dsp::HalfbandInterp<typename T, uint32_t K, uint32_t Chunk=32> :: std::conditional_t<detail::is_q15<T>, FD_HalfbandQ15, FD_HalfbandQ31>C
+class flexlib::dsp::HalfbandInterp<typename T, uint32_t K, uint32_t Chunk=32> :: std::conditional_t<detail::is_q15<T>, FD_HalfbandInterpQ15, FD_HalfbandInterpQ31>C
 class flexlib::dsp::HalfbandInterp<typename T, uint32_t K, uint32_t Chunk=32> :: void init(detail::Kept<T, 2U * K>hb)noexcept
 class flexlib::dsp::HalfbandInterp<typename T, uint32_t K, uint32_t Chunk=32> :: void process(const T * x, T * y, uint32_t n)noexcept
 class flexlib::dsp::HalfbandInterp<typename T, uint32_t K, uint32_t Chunk=32> :: void reset()noexcept
@@ -407,17 +407,19 @@ function fd_goertzel_power(const FD_Goertzel *) -> uint64_t
 function fd_goertzel_q15(FD_Goertzel *, const fm_q15 *, uint32_t) -> void
 function fd_goertzel_q31(FD_Goertzel *, const fm_q31 *, uint32_t) -> void
 function fd_goertzel_reset(FD_Goertzel *) -> void
-function fd_halfband_decim_init_q15(FD_HalfbandQ15 *, const fm_q15 *, uint32_t, fm_q15 *, uint32_t) -> void
-function fd_halfband_decim_init_q31(FD_HalfbandQ31 *, const fm_q31 *, uint32_t, fm_q31 *, uint32_t) -> void
-function fd_halfband_decim_q15(FD_HalfbandQ15 *, const fm_q15 *, fm_q15 *, uint32_t) -> uint32_t
-function fd_halfband_decim_q31(FD_HalfbandQ31 *, const fm_q31 *, fm_q31 *, uint32_t) -> uint32_t
+function fd_halfband_decim_init_q15(FD_HalfbandDecimQ15 *, const fm_q15 *, uint32_t, fm_q15 *, uint32_t) -> void
+function fd_halfband_decim_init_q31(FD_HalfbandDecimQ31 *, const fm_q31 *, uint32_t, fm_q31 *, uint32_t) -> void
+function fd_halfband_decim_q15(FD_HalfbandDecimQ15 *, const fm_q15 *, fm_q15 *, uint32_t) -> uint32_t
+function fd_halfband_decim_q31(FD_HalfbandDecimQ31 *, const fm_q31 *, fm_q31 *, uint32_t) -> uint32_t
+function fd_halfband_decim_reset_q15(FD_HalfbandDecimQ15 *) -> void
+function fd_halfband_decim_reset_q31(FD_HalfbandDecimQ31 *) -> void
 function fd_halfband_design(float *, uint32_t, FD_Window) -> FD_Status
-function fd_halfband_interp_init_q15(FD_HalfbandQ15 *, const fm_q15 *, uint32_t, fm_q15 *, uint32_t) -> void
-function fd_halfband_interp_init_q31(FD_HalfbandQ31 *, const fm_q31 *, uint32_t, fm_q31 *, uint32_t) -> void
-function fd_halfband_interp_q15(FD_HalfbandQ15 *, const fm_q15 *, fm_q15 *, uint32_t) -> void
-function fd_halfband_interp_q31(FD_HalfbandQ31 *, const fm_q31 *, fm_q31 *, uint32_t) -> void
-function fd_halfband_reset_q15(FD_HalfbandQ15 *) -> void
-function fd_halfband_reset_q31(FD_HalfbandQ31 *) -> void
+function fd_halfband_interp_init_q15(FD_HalfbandInterpQ15 *, const fm_q15 *, uint32_t, fm_q15 *, uint32_t) -> void
+function fd_halfband_interp_init_q31(FD_HalfbandInterpQ31 *, const fm_q31 *, uint32_t, fm_q31 *, uint32_t) -> void
+function fd_halfband_interp_q15(FD_HalfbandInterpQ15 *, const fm_q15 *, fm_q15 *, uint32_t) -> void
+function fd_halfband_interp_q31(FD_HalfbandInterpQ31 *, const fm_q31 *, fm_q31 *, uint32_t) -> void
+function fd_halfband_interp_reset_q15(FD_HalfbandInterpQ15 *) -> void
+function fd_halfband_interp_reset_q31(FD_HalfbandInterpQ31 *) -> void
 function fd_headroom_q15(const fm_q15 *, uint32_t) -> uint32_t
 function fd_headroom_q31(const fm_q31 *, uint32_t) -> uint32_t
 function fd_icfft_f32(fd_cf32 *, uint32_t, fd_cq31 *) -> void
@@ -903,8 +905,10 @@ struct FD_FirInterpQ31 opaque
 struct FD_FirQ15 opaque
 struct FD_FirQ31 opaque
 struct FD_Goertzel opaque
-struct FD_HalfbandQ15 opaque
-struct FD_HalfbandQ31 opaque
+struct FD_HalfbandDecimQ15 opaque
+struct FD_HalfbandDecimQ31 opaque
+struct FD_HalfbandInterpQ15 opaque
+struct FD_HalfbandInterpQ31 opaque
 struct FD_LmsQ15 opaque
 struct FD_LmsQ31 opaque
 struct FD_Mel opaque
