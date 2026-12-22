@@ -147,6 +147,10 @@ The mode applies to the whole build. In `FNN_ROUND_GEMMLOWP` and
 `FNN_ROUND_TFLITE`, softmax uses TFLite's fixed-point arithmetic. Results that
 would overflow int32 in TFLite's arithmetic saturate.
 
+The library and converted models must be compiled in the same mode. A mismatch
+is a link error that names the model's mode, such as an undefined reference to
+`fnn_built_with_round_tflite`.
+
 ## Usage
 
 flexnn is part of the default `FLEXLIB_LIBS`, and CMake projects link

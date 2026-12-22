@@ -62,6 +62,9 @@ default, `FNN_ROUND_UP`, rounds once with ties up.
 [neural networks guide](../guide/neural-networks.md) covers the modes in
 detail.
 
+Give the library and your application the same mode. Otherwise a converted
+model does not link.
+
 ## DSP extension and FPU
 
 flexlib reads the target from the compiler's flags. There is no macro to

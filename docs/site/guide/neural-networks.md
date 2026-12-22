@@ -138,6 +138,16 @@ example above was built in `FNN_ROUND_TFLITE`.
 A layer's outputs differ by at most 1 between modes. The differences add up
 through a model, and a softmax at the end can make them larger.
 
+Your application and the library have to agree on the mode. If they differ, a
+converted model refuses to link:
+
+```text
+undefined reference to `fnn_built_with_round_tflite'
+```
+
+The name ends with the mode your model was compiled in. Set `FNN_ROUNDING`
+where it reaches both, such as `FLEXLIB_DEFINES` in CMake.
+
 ## What the converter accepts
 
 The converter handles fully connected, convolution and depthwise layers, max
