@@ -4,6 +4,7 @@
 
 - Models converted by `fnn_tflite.py` no longer link with a library built in another `FNN_ROUNDING` mode, a mismatch that could give wrong outputs. Existing models must be converted again to get the check.
 - `fnn_conv_s8` with weights in rows uses SMLAD in small layers such as 3 x 3 from 1 to 8 channels, on cores with the DSP extension. Outputs are identical, and model R5 takes 18% fewer cycles on a Cortex-M33.
+- `fnn_tflite.py` refuses models whose layer shapes disagree, which could give generated C that read out of bounds.
 
 ## 0.11.0 (2026-12-17)
 

@@ -281,7 +281,9 @@ def _channel_quant(op, x, w, y, n_out):
     """A float32 product of the scales rounds some multipliers differently."""
     if any(z != 0 for z in w.zp):
         raise _err(op, "weights must have zero points of 0")
-    s_w = w.scale if len(w.scale) == n_out else w.scale[:1]
+    if len(w.scale) not in (1, n_out):
+        raise _err(op, f"the weights have {len(w.scale)} scales for {n_out} outputs")
+    s_w = w.scale
     q = [quantize_multiplier(x.scale[0] * s / y.scale[0]) for s in s_w]
     return [m for m, _ in q], [r for _, r in q]
 
@@ -291,7 +293,9 @@ def _bias(op, T, n_out):
         return np.zeros(n_out, np.int64)
     b = T[op.inputs[2]]
     if b.dtype != "INT32" or b.data is None:
-        raise _err(op, f"the bias is {b.dtype}, not a constant int32 tensor")
+        raise _err(op, "the bias must be a constant int32 tensor")
+    if b.data.size != n_out:
+        raise _err(op, f"the bias has {b.data.size} values for {n_out} outputs")
     return b.data.reshape(-1).astype(np.int64)
 
 
@@ -311,7 +315,7 @@ def _pad(size_in, size_out, k, s, padding):
 
 def _fits(size_in, size_out, k, s, p):
     """What fnn_conv_check() and the other checks ask of one dimension."""
-    return (0 < size_in and 0 < size_out and 0 < k and 0 < s and p < k and
+    return (0 < size_in and 0 < size_out and 0 < k and 0 < s and 0 <= p < k and
             (size_out - 1) * s < size_in + p)
 
 
@@ -328,6 +332,8 @@ def lower_fully_connected(op, T, ctx):
     if x.size() != n_in:
         raise _err(op, f"{x.size()} inputs for weights of {n_in}; batches are "
                        "not supported")
+    if y.size() != n_out:
+        raise _err(op, f"the output has {y.size()} values for weights of {n_out}")
     bias = _bias(op, T, n_out)
     zx, zy = x.zp[0], y.zp[0]
     wsum = w.data.astype(np.int64).sum(axis=1)
@@ -546,7 +552,13 @@ def lower_concatenation(op, T, ctx):
     for t in xs:
         _int8(op, t, "input")
         _same_quant(op, y, t)
-    axis = o.Axis() % len(y.shape)
+    axis, dims = o.Axis(), len(y.shape)
+    axis += dims if axis < 0 else 0
+    if not 0 <= axis < dims or any(
+            len(t.shape) != dims or t.shape[:axis] != y.shape[:axis] or
+            t.shape[axis + 1:] != y.shape[axis + 1:] for t in xs) or (
+            sum(t.shape[axis] for t in xs) != y.shape[axis]):
+        raise _err(op, "the input shapes do not add up to the output's")
     outer = int(np.prod(y.shape[:axis]))
     lens = [int(np.prod(t.shape[axis:])) for t in xs]
     n = op.idx
@@ -574,6 +586,8 @@ def lower_unary(op, T, ctx):
     x, y = T[op.inputs[0]], T[op.outputs[0]]
     _int8(op, x, "input")
     _int8(op, y, "output")
+    if x.size() != y.size():
+        raise _err(op, "input and output differ in size")
     alpha = None
     if op.name == "LEAKY_RELU":
         alpha = float(np.float32(_options(op, "LeakyReluOptions").Alpha()))
@@ -601,6 +615,8 @@ def lower_softmax(op, T, ctx):
     n_in = x.shape[-1] if x.shape else 1
     if x.size() != n_in:
         raise _err(op, "softmax over more than one row is not supported")
+    if y.size() != n_in:
+        raise _err(op, "input and output differ in size")
     k = float(beta) * x.scale[0]
     if not (k > 0.0) or not math.isfinite(k):
         raise _err(op, "beta times the input scale must be positive")
@@ -874,7 +890,12 @@ def lower(tensors, ops, ctx):
         if op.name not in LOWER:
             raise ConvertError(f"op {op.idx} ({op.name}) is not supported; flexnn "
                                f"converts {', '.join(sorted(LOWER | {'PAD': 0}))}")
-        layers.append(LOWER[op.name](op, tensors, ctx))
+        L = LOWER[op.name](op, tensors, ctx)
+        for t in L.reads:
+            if tensors[t].data is not None:
+                raise _err(op, f"its input '{tensors[t].name}' is a constant. "
+                               "Constant inputs are not supported.")
+        layers.append(L)
     return layers
 
 
