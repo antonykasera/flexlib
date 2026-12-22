@@ -36,15 +36,20 @@ GOLDEN_DEFS_dsp     = -DFX_EMULATE_DSP
 GOLDEN_DEFS_fpu     = -DFX_EMULATE_FPU
 GOLDEN_DEFS_fpu_dsp = -DFX_EMULATE_FPU -DFX_EMULATE_DSP
 
-define GOLDEN_GEN
-$(GOLDEN_BUILD)/$(1)/%.o: %.c
-	@mkdir -p $$(@D)
-	$$(HOST_CC) $$(GOLDEN_CFLAGS) $$(GOLDEN_DEFS_$(1)) -MMD -MP -c $$< -o $$@
+GOLDEN_SAN_BUILD    = $(BUILD)/golden-san-$(HOST_CC)
 
-$(GOLDEN_BUILD)/$(1)/golden_gen: $(patsubst %.c,$(GOLDEN_BUILD)/$(1)/%.o,$(GOLDEN_SRCS))
-	$$(HOST_CC) $$^ -lm -o $$@
+# $(1) build directory, $(2) variant, $(3) extra flags
+define GOLDEN_GEN
+$(1)/$(2)/%.o: %.c
+	@mkdir -p $$(@D)
+	$$(HOST_CC) $$(GOLDEN_CFLAGS) $(3) $$(GOLDEN_DEFS_$(2)) -MMD -MP -c $$< -o $$@
+
+$(1)/$(2)/golden_gen: $(patsubst %.c,$(1)/$(2)/%.o,$(GOLDEN_SRCS))
+	$$(HOST_CC) $(3) $$^ -lm -o $$@
+
 endef
-$(foreach g,$(GOLDEN_BUILDS),$(eval $(call GOLDEN_GEN,$(g))))
+$(foreach g,$(GOLDEN_BUILDS),$(eval $(call GOLDEN_GEN,$(GOLDEN_BUILD),$(g))) \
+  $(eval $(call GOLDEN_GEN,$(GOLDEN_SAN_BUILD),$(g),$(SANITIZE))))
 
 golden: $(foreach g,$(GOLDEN_BUILDS),$(GOLDEN_BUILD)/$(g)/golden_gen)
 	$(GOLDEN_BUILD)/plain/golden_gen > $(GOLDEN_BUILD)/golden.c
@@ -54,7 +59,19 @@ golden: $(foreach g,$(GOLDEN_BUILDS),$(GOLDEN_BUILD)/$(g)/golden_gen)
 	mv $(GOLDEN_BUILD)/golden_fpu.c bench/core/golden_fpu.c
 	$(GOLDEN_BUILD)/fpu_dsp/golden_gen | cmp - bench/core/golden_fpu.c
 
--include $(wildcard $(GOLDEN_BUILD)/*/*/*/*.d)
+define GOLDEN_SAN
+golden-san-$(1): $(GOLDEN_SAN_BUILD)/$(1)/golden_gen
+	$$< > $$<.c
+	cmp $$<.c bench/core/$(if $(findstring fpu,$(1)),golden_fpu.c,golden.c)
+
+.PHONY: golden-san-$(1)
+endef
+$(foreach g,$(GOLDEN_BUILDS),$(eval $(call GOLDEN_SAN,$(g))))
+
+golden-san: $(addprefix golden-san-,$(GOLDEN_BUILDS))
+	@echo "--- Bench cases passed ($(HOST_CC)) ---"
+
+-include $(wildcard $(GOLDEN_BUILD)/*/*/*/*.d) $(wildcard $(GOLDEN_SAN_BUILD)/*/*/*/*.d)
 
 BENCH_SETS     = utils math struct dsp dsp2 dsp3 dsp4 dsp5 dsp6 nn nn2
 BENCH_SET     ?=
@@ -307,4 +324,4 @@ endif
 
 -include $(BENCH_OBJS:.o=.d) $(EXT_OBJS:.o=.d) $(CMSIS_OBJS:.o=.d)
 
-.PHONY: golden bench bench-run bench-windows $(addprefix bench-image-,$(BENCH_SETS))
+.PHONY: golden golden-san bench bench-run bench-windows $(addprefix bench-image-,$(BENCH_SETS))

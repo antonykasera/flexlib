@@ -23,6 +23,7 @@ failing runner prints it.
 | `make accuracy` | errors of flexlib and CMSIS-DSP, written to `docs/accuracy.md` (~3 min) |
 | `make accuracy-fpu` | the same errors with the FPU paths, written to `docs/accuracy-fpu.md` (~3 min) |
 | `make golden` | the bench cases run on the host, written to `bench/core/golden*.c` |
+| `make golden-san [HOST_CC=clang]` | the bench cases run on the host with ASan and UBSan, compared with `bench/core/golden*.c` |
 | `make bench` | the bench firmware (`BENCH_SET=` one image, `BENCH_TARGET=f405` or `h562`) |
 | `make bench-run` | flashes and runs the bench images, writes `docs/results/f103.md` |
 | `make deps` | fetches the submodules the bench needs |

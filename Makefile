@@ -65,6 +65,7 @@ help:
 	@echo "make api-check       compare the API with api/flexlib.api and the last release"
 	@echo "make size            flash / RAM per library object (M3, -O2)"
 	@echo "make golden          bench hashes on the host -> bench/core/golden.c"
+	@echo "make golden-san      the bench cases on the host, ASan + UBSan"
 	@echo "make bench           the bench images (BENCH_SET=utils|math|struct|dsp|dsp2|...|dsp6|nn)"
 	@echo "make bench-run       flash and read each image -> docs/results/f103.md"
 	@echo "make bench-windows   the instructions each bench case times"
