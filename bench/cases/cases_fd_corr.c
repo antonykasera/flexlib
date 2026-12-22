@@ -96,10 +96,18 @@ static inline uint32_t in_off(uint32_t u) {
   return u % 64U;
 }
 
+static inline uint32_t in_off31(uint32_t u) {
+  setup();
+  return u % 32U;
+}
+
 #define OUT(bytes) h = bench_hash(h, &out, (bytes))
 #define BLOCK(name, call, bytes)                                               \
   BENCH_UNARY_DEF(name, uint32_t, in_off, uint32_t, ((call), 0U), OUT(bytes),  \
                   (void)0)
+#define BLOCK31(name, call, bytes)                                             \
+  BENCH_UNARY_DEF(name, uint32_t, in_off31, uint32_t, ((call), 0U),            \
+                  OUT(bytes), (void)0)
 
 /* the interior of a convolution: the FIR kernel over the input, no state */
 BENCH_CALL static void conv15_inner(const fm_q15 *a, fm_q15 *y) {
@@ -162,8 +170,8 @@ BENCH_CALL static void conv15w_mul(const fm_q15 *a, fm_q15 *y) {
 }
 
 BLOCK(b_conv15_inner, conv15_inner(a15 + x, out.q15), (NA - 31U) * 2U)
-BLOCK(b_conv31_inner, conv31_inner(a31 + x, out.q31), 97U * 4U)
-BLOCK(b_conv31_inner_f, conv31_inner_f(a31 + x, out.q31), 97U * 4U)
+BLOCK31(b_conv31_inner, conv31_inner(a31 + x, out.q31), 97U * 4U)
+BLOCK31(b_conv31_inner_f, conv31_inner_f(a31 + x, out.q31), 97U * 4U)
 BLOCK(b_conv15w_inner, conv15w_inner(a15 + x, out.q15), 224U * 2U)
 BLOCK(b_conv15w_three, conv15w_three(a15 + x, out.q15), 222U * 2U)
 BLOCK(b_conv15w_mul, conv15w_mul(a15 + x, out.q15), 224U * 2U)
@@ -178,10 +186,10 @@ BLOCK(b_corr15_32, fd_corr_q15(a15 + x, NA, c15 + x, NA, 0, 32U, 0U, out.q15),
       64U)
 BLOCK(b_corr12_32, fd_corr_q15(a12 + x, NA, c12 + x, NA, 0, 32U, 0U, out.q15),
       64U)
-BLOCK(b_conv31_128, fd_conv_q31(a31 + x, 128U, b31, 32U, 0U, out.q31), 636U)
+BLOCK31(b_conv31_128, fd_conv_q31(a31 + x, 128U, b31, 32U, 0U, out.q31), 636U)
 BLOCK(b_ac15, fd_autocorr_q15(a15 + x, NA, ac, 16U), 64U)
 BLOCK(b_ac12, fd_autocorr_q15(a12 + x, NA, ac, 16U), 64U)
-BLOCK(b_ac31, fd_autocorr_q31(a31 + x, 128U, ac, 16U), 64U)
+BLOCK31(b_ac31, fd_autocorr_q31(a31 + x, 128U, ac, 16U), 64U)
 BENCH_UNARY_DEF(b_peak15, uint32_t, in_off, fm_q16,
                 fd_peak_q15(c15 + x, 128U, NULL), (void)0, (void)0)
 BENCH_UNARY_DEF(b_lev31, uint32_t, in_off, uint32_t,
