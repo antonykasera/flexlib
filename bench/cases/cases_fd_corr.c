@@ -25,7 +25,6 @@
 static fm_q15 a15[POOL], c15[POOL], b15[NB], d15[POOL], a12[POOL], c12[POOL];
 static fm_q31 a31[POOL / 2U], b31[NB], b31f[NB];
 static fm_q31 r31[ORD + 1U], lev_a[ORD], lev_k[ORD];
-static fm_q31 ac[16];
 static int32_t lw[LT];
 static fm_q15 ls15[FD_LMS_STATE_LEN(LT, LB)];
 static FD_LmsQ15 lms15;
@@ -187,9 +186,9 @@ BLOCK(b_corr15_32, fd_corr_q15(a15 + x, NA, c15 + x, NA, 0, 32U, 0U, out.q15),
 BLOCK(b_corr12_32, fd_corr_q15(a12 + x, NA, c12 + x, NA, 0, 32U, 0U, out.q15),
       64U)
 BLOCK31(b_conv31_128, fd_conv_q31(a31 + x, 128U, b31, 32U, 0U, out.q31), 636U)
-BLOCK(b_ac15, fd_autocorr_q15(a15 + x, NA, ac, 16U), 64U)
-BLOCK(b_ac12, fd_autocorr_q15(a12 + x, NA, ac, 16U), 64U)
-BLOCK31(b_ac31, fd_autocorr_q31(a31 + x, 128U, ac, 16U), 64U)
+BLOCK(b_ac15, fd_autocorr_q15(a15 + x, NA, out.q31, 16U), 64U)
+BLOCK(b_ac12, fd_autocorr_q15(a12 + x, NA, out.q31, 16U), 64U)
+BLOCK31(b_ac31, fd_autocorr_q31(a31 + x, 128U, out.q31, 16U), 64U)
 BENCH_UNARY_DEF(b_peak15, uint32_t, in_off, fm_q16,
                 fd_peak_q15(c15 + x, 128U, NULL), (void)0, (void)0)
 BENCH_UNARY_DEF(b_lev31, uint32_t, in_off, uint32_t,
