@@ -48,11 +48,76 @@ void fd_fir_init_f32(FD_FirF32 *f, const float *h, fm_q31 *hq, uint32_t ntaps,
   fd_fir_reset_f32(f);
 }
 
-/* Output j is the sum over k of h[k] s[j + k], in the order of k, four
- * outputs and four taps a pass. */
+#define FMA8(c, u0, u1, u2, u3, u4, u5, u6, u7)                                \
+  do {                                                                         \
+    a0 = fx_fmaf(c, u0, a0);                                                   \
+    a1 = fx_fmaf(c, u1, a1);                                                   \
+    a2 = fx_fmaf(c, u2, a2);                                                   \
+    a3 = fx_fmaf(c, u3, a3);                                                   \
+    a4 = fx_fmaf(c, u4, a4);                                                   \
+    a5 = fx_fmaf(c, u5, a5);                                                   \
+    a6 = fx_fmaf(c, u6, a6);                                                   \
+    a7 = fx_fmaf(c, u7, a7);                                                   \
+  } while (0)
+
+/* not inlined, which keeps its FPU register saves out of short calls */
+__attribute__((noinline)) static void taps8(const Flt *h, const float *s,
+                                            float *y, uint32_t t, uint32_t m) {
+  for (uint32_t j = 0U; j < m; j += 8U) {
+    const float *p = s + j;
+    float a0 = 0.0f, a1 = 0.0f, a2 = 0.0f, a3 = 0.0f;
+    float a4 = 0.0f, a5 = 0.0f, a6 = 0.0f, a7 = 0.0f;
+    float r0 = p[0], r1 = p[1], r2 = p[2], r3 = p[3], r4 = p[4], r5 = p[5];
+    float r6 = p[6], r7;
+    uint32_t k = 0U;
+    for (; k + 8U <= t; k += 8U) {
+      const float *q = p + k;
+      r7 = q[7];
+      FMA8(h[k], r0, r1, r2, r3, r4, r5, r6, r7);
+      r0 = q[8];
+      FMA8(h[k + 1U], r1, r2, r3, r4, r5, r6, r7, r0);
+      r1 = q[9];
+      FMA8(h[k + 2U], r2, r3, r4, r5, r6, r7, r0, r1);
+      r2 = q[10];
+      FMA8(h[k + 3U], r3, r4, r5, r6, r7, r0, r1, r2);
+      r3 = q[11];
+      FMA8(h[k + 4U], r4, r5, r6, r7, r0, r1, r2, r3);
+      r4 = q[12];
+      FMA8(h[k + 5U], r5, r6, r7, r0, r1, r2, r3, r4);
+      r5 = q[13];
+      FMA8(h[k + 6U], r6, r7, r0, r1, r2, r3, r4, r5);
+      r6 = q[14];
+      FMA8(h[k + 7U], r7, r0, r1, r2, r3, r4, r5, r6);
+    }
+    for (; k < t; k++) {
+      r7 = p[k + 7U];
+      FMA8(h[k], r0, r1, r2, r3, r4, r5, r6, r7);
+      r0 = r1;
+      r1 = r2;
+      r2 = r3;
+      r3 = r4;
+      r4 = r5;
+      r5 = r6;
+      r6 = r7;
+    }
+    y[j] = a0;
+    y[j + 1U] = a1;
+    y[j + 2U] = a2;
+    y[j + 3U] = a3;
+    y[j + 4U] = a4;
+    y[j + 5U] = a5;
+    y[j + 6U] = a6;
+    y[j + 7U] = a7;
+  }
+}
+
+/* Output j is the sum over k of h[k] s[j + k], in the order of k. */
 static void taps(const Flt *h, const float *s, float *y, uint32_t t,
                  uint32_t m) {
-  uint32_t j = 0U;
+  uint32_t j = m & ~7U;
+  if (j != 0U) {
+    taps8(h, s, y, t, j);
+  }
   for (; j + 4U <= m; j += 4U) {
     const float *p = s + j;
     float a0 = 0.0f, a1 = 0.0f, a2 = 0.0f, a3 = 0.0f;
@@ -60,26 +125,26 @@ static void taps(const Flt *h, const float *s, float *y, uint32_t t,
     uint32_t k = 0U;
     for (; k + 4U <= t; k += 4U) {
       float c0 = h[k], c1 = h[k + 1U], c2 = h[k + 2U], c3 = h[k + 3U];
-      float x3 = p[k + 3U], x4 = p[k + 4U], x5 = p[k + 5U], x6 = p[k + 6U];
+      float x3 = p[k + 3U];
       a0 = fx_fmaf(c0, x0, a0);
       a1 = fx_fmaf(c0, x1, a1);
       a2 = fx_fmaf(c0, x2, a2);
       a3 = fx_fmaf(c0, x3, a3);
+      x0 = p[k + 4U];
       a0 = fx_fmaf(c1, x1, a0);
       a1 = fx_fmaf(c1, x2, a1);
       a2 = fx_fmaf(c1, x3, a2);
-      a3 = fx_fmaf(c1, x4, a3);
+      a3 = fx_fmaf(c1, x0, a3);
+      x1 = p[k + 5U];
       a0 = fx_fmaf(c2, x2, a0);
       a1 = fx_fmaf(c2, x3, a1);
-      a2 = fx_fmaf(c2, x4, a2);
-      a3 = fx_fmaf(c2, x5, a3);
+      a2 = fx_fmaf(c2, x0, a2);
+      a3 = fx_fmaf(c2, x1, a3);
+      x2 = p[k + 6U];
       a0 = fx_fmaf(c3, x3, a0);
-      a1 = fx_fmaf(c3, x4, a1);
-      a2 = fx_fmaf(c3, x5, a2);
-      a3 = fx_fmaf(c3, x6, a3);
-      x0 = x4;
-      x1 = x5;
-      x2 = x6;
+      a1 = fx_fmaf(c3, x0, a1);
+      a2 = fx_fmaf(c3, x1, a2);
+      a3 = fx_fmaf(c3, x2, a3);
     }
     for (; k < t; k++) {
       float c = h[k], x3 = p[k + 3U];
