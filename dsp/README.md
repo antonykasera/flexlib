@@ -201,7 +201,7 @@ samples take 3926 cycles, 28% fewer than without the extension.
 
 On cores with an FPU, `fd_biquad_f32` uses it, with five roundings a section
 output and the bound in `fd_biquad.h`. On an STM32H562 at 250 MHz (`-O2`,
-instruction cache warm), 4 sections over 64 samples take 6213 cycles, 87%
+instruction cache warm), 4 sections over 64 samples take 5564 cycles, 88%
 fewer than without the FPU.
 
 Sections with `|b0| + |b1| + |b2| + |a1| + |a2|` >= 4, typical of shelves and
@@ -283,7 +283,7 @@ which accounts for the cycle difference against CMSIS-DSP.
 
 On cores with an FPU, the float transforms use it, radix-4 in float, with the
 SNR in `fd_fft.h`. On an STM32H562 at 250 MHz (`-O2`, instruction cache warm),
-`fd_cfft_f32` over 256 points takes 22459 cycles, 68% fewer than without the
+`fd_cfft_f32` over 256 points takes 21813 cycles, 68% fewer than without the
 FPU.
 
 | Item | Format |
