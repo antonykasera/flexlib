@@ -44,7 +44,7 @@ config FLEXLIB_MATH_LUT_IN_RAM
 	depends on FLEXLIB_MATH
 
 config FLEXLIB_FFT_MAX
-	int "Largest FFT length (FD_FFT_MAX)"
+	int "Largest FFT length in samples (FD_FFT_MAX)"
 	depends on FLEXLIB_DSP
 	default 1024
 	range 4 4096
