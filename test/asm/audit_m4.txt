@@ -81,6 +81,7 @@ fd_cdot_q15     no-calls  smlsld smlaldx
 
 # The q15 FIR takes two taps an instruction
 fd_fir_q15      smladx smlaldx !call=memcpy
+fd_halfband_interp_q15  smladx !call=memcpy
 
 # The narrow q15 biquad section takes its pairs of taps in one instruction
 fd_biquad_q15   smlad smladx

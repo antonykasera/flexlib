@@ -274,6 +274,66 @@ FX_INLINE void hk15(const fm_q15 *h, uint32_t t, const fm_q15 *b, uint32_t bs,
   }
 }
 
+#if FX_DSP_PATH
+#define SMLADX4(c, s0, s1, s2, s3)                                             \
+  do {                                                                         \
+    a0 = fx_smladx(a0, (c), (s0));                                             \
+    a1 = fx_smladx(a1, (c), (s1));                                             \
+    a2 = fx_smladx(a2, (c), (s2));                                             \
+    a3 = fx_smladx(a3, (c), (s3));                                             \
+  } while (0)
+
+FX_INLINE void hk15p(const fm_q15 *h, uint32_t t, const fm_q15 *b, uint32_t s,
+                     fm_q15 *y, uint32_t ys, uint32_t m) {
+  for (; m != 0U; m -= 4U) {
+    int32_t a0 = 0, a1 = 0, a2 = 0, a3 = 0;
+    int32_t x0 = ld15x2(b), x1 = ld15x2(b + 1), x2, x3;
+    uint32_t k = 0U;
+    for (; k + 8U <= t; k += 8U) {
+      const int32_t c0 = ld15x2(h + (t - 2U - k));
+      const int32_t c1 = ld15x2(h + (t - 4U - k));
+      const int32_t c2 = ld15x2(h + (t - 6U - k));
+      const int32_t c3 = ld15x2(h + (t - 8U - k));
+      x2 = ld15x2(b + k + 2U);
+      x3 = ld15x2(b + k + 3U);
+      SMLADX4(c0, x0, x1, x2, x3);
+      x0 = ld15x2(b + k + 4U);
+      x1 = ld15x2(b + k + 5U);
+      SMLADX4(c1, x2, x3, x0, x1);
+      x2 = ld15x2(b + k + 6U);
+      x3 = ld15x2(b + k + 7U);
+      SMLADX4(c2, x0, x1, x2, x3);
+      x0 = ld15x2(b + k + 8U);
+      x1 = ld15x2(b + k + 9U);
+      SMLADX4(c3, x2, x3, x0, x1);
+    }
+    if (k + 4U <= t) {
+      const int32_t c0 = ld15x2(h + (t - 2U - k));
+      const int32_t c1 = ld15x2(h + (t - 4U - k));
+      x2 = ld15x2(b + k + 2U);
+      x3 = ld15x2(b + k + 3U);
+      SMLADX4(c0, x0, x1, x2, x3);
+      x0 = ld15x2(b + k + 4U);
+      x1 = ld15x2(b + k + 5U);
+      SMLADX4(c1, x2, x3, x0, x1);
+      k += 4U;
+    }
+    if (k + 2U <= t) {
+      const int32_t c0 = ld15x2(h + (t - 2U - k));
+      x2 = ld15x2(b + k + 2U);
+      x3 = ld15x2(b + k + 3U);
+      SMLADX4(c0, x0, x1, x2, x3);
+    }
+    y[0] = rnd15(a0, s);
+    y[ys] = rnd15(a1, s);
+    y[2U * ys] = rnd15(a2, s);
+    y[3U * ys] = rnd15(a3, s);
+    y += 4U * ys;
+    b += 4;
+  }
+}
+#endif
+
 /* q15, any gain: 64-bit sums */
 static void hk15w(const fm_q15 *h, uint32_t t, const fm_q15 *b, uint32_t bs,
                   const fm_q15 *cz, uint32_t s, fm_q15 *y, uint32_t ys,
@@ -518,7 +578,13 @@ void fd_halfband_interp_q15(FD_HalfbandQ15 *p, const fm_q15 *x, fm_q15 *y,
     if (f->wide != 0U) {
       hk15w(f->h, 2U * k, b, 1U, NULL, 14U, y, 2U, c);
     } else {
+#if FX_DSP_PATH
+      const uint32_t g = c & ~3U;
+      hk15p(f->h, 2U * k, b, 14U, y, 2U, g);
+      hk15(f->h, 2U * k, b + g, 1U, NULL, 14U, y + 2U * g, 2U, c - g);
+#else
       hk15(f->h, 2U * k, b, 1U, NULL, 14U, y, 2U, c);
+#endif
     }
     const fm_q15 *cz = f->state + f->w - (k - 1U);
     for (uint32_t i = 0U; i < c; i++) {

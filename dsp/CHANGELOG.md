@@ -5,6 +5,7 @@
 - `fd_cfft_f32`, `fd_icfft_f32`, `fd_rfft_f32` and `fd_irfft_f32` check the input for NaN and inf during their first pass over it, not in a pass of its own. On a Cortex-M33 they take 2 to 3% fewer cycles, with identical outputs.
 - `fd_biquad_f32` runs its sections inline and checks for NaN and inf in the last section instead of a second pass over the block. Four sections take 10% fewer cycles on a Cortex-M33, and the outputs do not change.
 - `fd_fir_f32` on the FPU computes eight outputs at a time, up from four, with the sums in the same order. On a Cortex-M33, 32 taps over 64 samples take 12% fewer cycles.
+- `fd_halfband_interp_q15` multiplies tap pairs with SMLADX on cores with the DSP extension, with identical outputs. A 31-tap filter over 64 inputs takes 22% fewer cycles on a Cortex-M33.
 
 ## 0.11.0 (2026-12-17)
 
