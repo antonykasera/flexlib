@@ -1117,8 +1117,8 @@ static void fd_lms_rows(void) {
   arm_lms_instance_q31 c31;
   const q15_t mu15 = 32; /* 2^-10 */
   const q31_t mu31 = 1 << 21;
-  fd_lms_init_q15(&f15, w15, T, st15, T + 64, mu15, FD_LMS_PLAIN);
-  fd_lms_init_q31(&f31, w31, T, st31, T + 64, mu31, FD_LMS_PLAIN);
+  fd_lms_init_q15(&f15, w15, T, mu15, FD_LMS_PLAIN, st15, T + 64);
+  fd_lms_init_q31(&f31, w31, T, mu31, FD_LMS_PLAIN, st31, T + 64);
   memset(cw15, 0, sizeof cw15);
   memset(cw31, 0, sizeof cw31);
   arm_lms_init_q15(&c15, T, cw15, cs15, mu15, 64, 0);

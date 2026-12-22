@@ -44,7 +44,7 @@ static void filters(void) {
   conv1 = cv[1];
   FD_LmsQ15 f;
   fm_q15 out;
-  fd_lms_init_q15(&f, w, 2U, st, 4U, 16384, FD_LMS_PLAIN);
+  fd_lms_init_q15(&f, w, 2U, 16384, FD_LMS_PLAIN, st, 4U);
   fd_lms_q15(&f, &xs, &ds, &out, NULL, 1U);
   lms_y = out;
   static const fm_q15 half[2] = {16384, 16384};

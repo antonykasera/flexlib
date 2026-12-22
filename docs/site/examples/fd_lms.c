@@ -19,8 +19,7 @@ int main(void) {
   int32_t w[4];
   fm_q15 st[FD_LMS_STATE_LEN(4U, 64U)], h[4];
   FD_LmsQ15 f;
-  fd_lms_init_q15(&f, w, 4U, st, FD_LMS_STATE_LEN(4U, 64U), 8192,
-                  FD_LMS_NORM);
+  fd_lms_init_q15(&f, w, 4U, 8192, FD_LMS_NORM, st, FD_LMS_STATE_LEN(4U, 64U));
   fd_lms_q15(&f, x, d, NULL, NULL, 4000U);
   fd_lms_coefs_q15(&f, h);
 

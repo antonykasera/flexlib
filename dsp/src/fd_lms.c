@@ -70,8 +70,8 @@ static int32_t qdiv(FD_U128 num, bool neg, FD_U128 den, uint32_t lim) {
   return qround(q, neg, r.hi == 0U && r.lo == 0U, lim);
 }
 
-void fd_lms_init_q15(FD_LmsQ15 *f, int32_t *w, uint32_t ntaps, fm_q15 *state,
-                     uint32_t state_len, fm_q15 mu, FD_LmsMode mode) {
+void fd_lms_init_q15(FD_LmsQ15 *f, int32_t *w, uint32_t ntaps, fm_q15 mu,
+                     FD_LmsMode mode, fm_q15 *state, uint32_t state_len) {
   FX_ASSERT(ntaps >= 1U && state_len > ntaps && mu >= 0);
   f->w = w;
   f->state = state;
@@ -176,8 +176,8 @@ void fd_lms_set_mu_q15(FD_LmsQ15 *f, fm_q15 mu) {
 
 /* ---- q31 ---- */
 
-void fd_lms_init_q31(FD_LmsQ31 *f, int32_t *w, uint32_t ntaps, fm_q31 *state,
-                     uint32_t state_len, fm_q31 mu, FD_LmsMode mode) {
+void fd_lms_init_q31(FD_LmsQ31 *f, int32_t *w, uint32_t ntaps, fm_q31 mu,
+                     FD_LmsMode mode, fm_q31 *state, uint32_t state_len) {
   FX_ASSERT(ntaps >= 1U && state_len > ntaps && mu >= 0);
   f->w = w;
   f->state = state;

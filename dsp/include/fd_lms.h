@@ -51,13 +51,13 @@ typedef struct {
  * @param f         state
  * @param w         ntaps weights; must outlive f
  * @param ntaps     $>= 1$
- * @param state     history buffer; must outlive f
- * @param state_len $> ntaps$, `FD_LMS_STATE_LEN(ntaps, chunk)`
  * @param mu        step size, $mu >= 0$
  * @param mode      update rule
+ * @param state     history buffer; must outlive f
+ * @param state_len $> ntaps$, `FD_LMS_STATE_LEN(ntaps, chunk)`
  */
-void fd_lms_init_q15(FD_LmsQ15 *f, int32_t *w, uint32_t ntaps, fm_q15 *state,
-                     uint32_t state_len, fm_q15 mu, FD_LmsMode mode);
+void fd_lms_init_q15(FD_LmsQ15 *f, int32_t *w, uint32_t ntaps, fm_q15 mu,
+                     FD_LmsMode mode, fm_q15 *state, uint32_t state_len);
 
 /** Filter n samples of x and adapt towards d; y and e (may be NULL) get the
  * output and the error. */
@@ -90,8 +90,8 @@ typedef struct {
 } FD_LmsQ31;
 
 /** q31 form of fd_lms_init_q15(). */
-void fd_lms_init_q31(FD_LmsQ31 *f, int32_t *w, uint32_t ntaps, fm_q31 *state,
-                     uint32_t state_len, fm_q31 mu, FD_LmsMode mode);
+void fd_lms_init_q31(FD_LmsQ31 *f, int32_t *w, uint32_t ntaps, fm_q31 mu,
+                     FD_LmsMode mode, fm_q31 *state, uint32_t state_len);
 /** Filter n samples of x and adapt towards d; y and e (may be NULL) get the
  * output and the error. */
 void fd_lms_q31(FD_LmsQ31 *f, const fm_q31 *x, const fm_q31 *d, fm_q31 *y,

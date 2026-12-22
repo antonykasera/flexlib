@@ -433,8 +433,8 @@ function fd_irfft_q31(fm_q31 *, uint32_t) -> int32_t
 function fd_levinson_q31(const fm_q31 *, uint32_t, uint32_t, fm_q31 *, fm_q31 *, fm_q31 *) -> FD_Status
 function fd_lms_coefs_q15(FD_LmsQ15 *, fm_q15 *) -> void
 function fd_lms_coefs_q31(FD_LmsQ31 *, fm_q31 *) -> void
-function fd_lms_init_q15(FD_LmsQ15 *, int32_t *, uint32_t, fm_q15 *, uint32_t, fm_q15, FD_LmsMode) -> void
-function fd_lms_init_q31(FD_LmsQ31 *, int32_t *, uint32_t, fm_q31 *, uint32_t, fm_q31, FD_LmsMode) -> void
+function fd_lms_init_q15(FD_LmsQ15 *, int32_t *, uint32_t, fm_q15, FD_LmsMode, fm_q15 *, uint32_t) -> void
+function fd_lms_init_q31(FD_LmsQ31 *, int32_t *, uint32_t, fm_q31, FD_LmsMode, fm_q31 *, uint32_t) -> void
 function fd_lms_q15(FD_LmsQ15 *, const fm_q15 *, const fm_q15 *, fm_q15 *, fm_q15 *, uint32_t) -> void
 function fd_lms_q31(FD_LmsQ31 *, const fm_q31 *, const fm_q31 *, fm_q31 *, fm_q31 *, uint32_t) -> void
 function fd_lms_reset_q15(FD_LmsQ15 *) -> void

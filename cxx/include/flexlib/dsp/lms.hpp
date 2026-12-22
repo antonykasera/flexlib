@@ -37,9 +37,9 @@ public:
   /** Set the step size and rule, and zero the weights and history. */
   void init(T mu, FD_LmsMode mode) noexcept {
     if constexpr (detail::is_q15<T>) {
-      fd_lms_init_q15(&f_, w_, Taps, state_, Len, mu, mode);
+      fd_lms_init_q15(&f_, w_, Taps, mu, mode, state_, Len);
     } else {
-      fd_lms_init_q31(&f_, w_, Taps, state_, Len, mu, mode);
+      fd_lms_init_q31(&f_, w_, Taps, mu, mode, state_, Len);
     }
   }
 

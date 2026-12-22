@@ -193,8 +193,8 @@ BENCH_UNARY_DEF(b_lev31, uint32_t, in_off, uint32_t,
       name, uint32_t, in_off, uint32_t,                                        \
       (fd_lms_q15(&lms15, a15 + x, d15 + x, out.q15, NULL, LB), 0U),           \
       OUT(LB * 2U),                                                            \
-      fd_lms_init_q15(&lms15, lw, LT, ls15, FD_LMS_STATE_LEN(LT, LB), (mu),    \
-                      (mode)))
+      fd_lms_init_q15(&lms15, lw, LT, (mu), (mode), ls15,                      \
+                      FD_LMS_STATE_LEN(LT, LB)))
 LMS(b_lms15, FD_LMS_PLAIN, 0x0400)
 LMS(b_nlms15, FD_LMS_NORM, 0x4000)
 LMS(b_slms15, FD_LMS_SIGN, 0x0010)
@@ -203,8 +203,8 @@ LMS(b_slms15, FD_LMS_SIGN, 0x0010)
       name, uint32_t, in_off, uint32_t,                                        \
       (fd_lms_q31(&lms31, a31 + x, a31d + x, out.q31, NULL, LB), 0U),          \
       OUT(LB * 4U),                                                            \
-      fd_lms_init_q31(&lms31, lw, LT, ls31, FD_LMS_STATE_LEN(LT, LB), (mu),    \
-                      (mode)))
+      fd_lms_init_q31(&lms31, lw, LT, (mu), (mode), ls31,                      \
+                      FD_LMS_STATE_LEN(LT, LB)))
 LMS31(b_lms31, FD_LMS_PLAIN, 0x04000000)
 LMS31(b_nlms31, FD_LMS_NORM, 0x40000000)
 LMS31(b_slms31, FD_LMS_SIGN, 0x00100000)

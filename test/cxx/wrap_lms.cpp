@@ -21,7 +21,7 @@ static void lms_q15() {
   FD_LmsQ15 f;
   int32_t wts[16];
   fm_q15 st[LEN];
-  fd_lms_init_q15(&f, wts, 16U, st, LEN, 3277, FD_LMS_NORM);
+  fd_lms_init_q15(&f, wts, 16U, 3277, FD_LMS_NORM, st, LEN);
   fd_lms_q15(&f, x, d, yc, ec, 200U);
 
   Lms<fm_q15, 16> w(3277, FD_LMS_NORM);
@@ -50,7 +50,7 @@ static void lms_q31() {
   FD_LmsQ31 f;
   int32_t wts[8];
   fm_q31 st[LEN];
-  fd_lms_init_q31(&f, wts, 8U, st, LEN, 1 << 24, FD_LMS_SIGN);
+  fd_lms_init_q31(&f, wts, 8U, 1 << 24, FD_LMS_SIGN, st, LEN);
   fd_lms_q31(&f, x, d, nullptr, ec, 100U);
 
   static Lms<fm_q31, 8> w;

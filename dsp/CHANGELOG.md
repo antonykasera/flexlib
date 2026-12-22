@@ -3,6 +3,7 @@
 ## Unreleased
 
 - An interpolator's state passed to `fd_halfband_decim_*` compiled and read outside its buffer. The decimator and interpolator now take `FD_HalfbandDecimQ15` and `FD_HalfbandInterpQ15` (and the q31 forms) with their own resets, and code using `FD_HalfbandQ15`, `FD_HalfbandQ31` or `fd_halfband_reset_*` must be updated.
+- `fd_lms_init_q15` and `fd_lms_init_q31` now take `(f, w, ntaps, mu, mode, state, state_len)`, with the step size and mode ahead of the history buffer. Calls in the old order must be reordered, and GCC 14 rejects them (older versions warn).
 - `fd_cfft_f32`, `fd_icfft_f32`, `fd_rfft_f32` and `fd_irfft_f32` check the input for NaN and inf during their first pass over it, not in a pass of its own. On a Cortex-M33 they take 2 to 3% fewer cycles, with identical outputs.
 - `fd_biquad_f32` runs its sections inline and checks for NaN and inf in the last section instead of a second pass over the block. Four sections take 10% fewer cycles on a Cortex-M33, and the outputs do not change.
 - `fd_fir_f32` on the FPU computes eight outputs at a time, up from four, with the sums in the same order. On a Cortex-M33, 32 taps over 64 samples take 12% fewer cycles.

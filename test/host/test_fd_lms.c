@@ -116,8 +116,8 @@ void test_fd_lms_q15(void) {
           target(x, d, NS, kind);
           FD_LmsQ15 f;
           uint32_t chunk = 1U + test_rng_u32(&rng) % 79U;
-          fd_lms_init_q15(&f, w, t, st, FD_LMS_STATE_LEN(t, chunk),
-                          (fm_q15)mus[mi], (FD_LmsMode)mode);
+          fd_lms_init_q15(&f, w, t, (fm_q15)mus[mi], (FD_LmsMode)mode, st,
+                          FD_LMS_STATE_LEN(t, chunk));
           Model m;
           model_init(&m, t, mus[mi], mode);
           for (uint32_t i = 0U; i < NS;) {
@@ -168,7 +168,7 @@ void test_fd_lms_ties(void) {
   for (int sign = -1; sign <= 1; sign += 2) {
     fm_q15 d[4] = {0, 0, 0, (fm_q15)(3 * sign)};
     FD_LmsQ15 f;
-    fd_lms_init_q15(&f, w, 4U, st, 8U, 2, FD_LMS_NORM);
+    fd_lms_init_q15(&f, w, 4U, 2, FD_LMS_NORM, st, 8U);
     fd_lms_q15(&f, x, d, NULL, NULL, 4U);
     ASSERT_EQ(f.energy, 131071U);
     ASSERT_EQ(f.step, sign < 0 ? -1 : 2);
@@ -186,9 +186,8 @@ void test_fd_lms_converge(void) {
   static const int32_t want[5] = {9000, -14000, 6000, 2500, -1200};
   for (int mode = 0; mode < 3; mode++) {
     FD_LmsQ15 f;
-    fd_lms_init_q15(&f, w, 8U, st, 64U,
-                    mode == 1 ? 2000 : (mode == 2 ? 64 : 8000),
-                    (FD_LmsMode)mode);
+    fd_lms_init_q15(&f, w, 8U, mode == 1 ? 2000 : (mode == 2 ? 64 : 8000),
+                    (FD_LmsMode)mode, st, 64U);
     fd_lms_q15(&f, x, d, NULL, NULL, 8000U);
     fd_lms_coefs_q15(&f, h);
     double worst = 0.0;
@@ -283,8 +282,8 @@ void test_fd_lms_q31(void) {
           }
           FD_LmsQ31 f;
           uint32_t chunk = 1U + test_rng_u32(&rng) % 79U;
-          fd_lms_init_q31(&f, w, t, st, FD_LMS_STATE_LEN(t, chunk), mus[mi],
-                          (FD_LmsMode)mode);
+          fd_lms_init_q31(&f, w, t, mus[mi], (FD_LmsMode)mode, st,
+                          FD_LMS_STATE_LEN(t, chunk));
           Model31 m;
           memset(&m, 0, sizeof m);
           m.t = t;
