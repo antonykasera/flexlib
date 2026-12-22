@@ -1,5 +1,9 @@
 # flexdsp changelog
 
+## Unreleased
+
+- On a Cortex-M33, `fd_cfft_f32`, `fd_icfft_f32`, `fd_rfft_f32` and `fd_irfft_f32` take 2 to 3% fewer cycles, with the same results.
+
 ## 0.11.0 (2026-12-17)
 
 - `fd_fir_decim_reset_*`, `fd_fir_interp_reset_*`, `fd_dcblock_reset_*` and `fd_movavg_reset_*` clear the history. `fd_onepole_reset_*` restarts from a given output.

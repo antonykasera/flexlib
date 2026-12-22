@@ -63,27 +63,47 @@ static void flip(float *x, uint32_t n) {
   }
 }
 
-/* the first stage scales by g when sc */
-FX_INLINE void t2(float *x, uint32_t n, float g, bool sc) {
+/* c stays 0 for a finite v, and becomes NaN once v is inf or NaN */
+FX_INLINE float chk(float c, float v) { return fx_fmaf(v, 0.0f, c); }
+
+/* the first stage scales by g when sc; with ck it returns 0 when all inputs
+ * are finite, NaN otherwise */
+FX_INLINE float t2(float *x, uint32_t n, float g, bool sc, bool ck) {
+  float c0 = 0.0f, c1 = 0.0f, c2 = 0.0f, c3 = 0.0f;
   for (uint32_t k = n >> 1; k != 0U; k--) {
     float ar = x[0], ai = x[1], br = x[2], bi = x[3];
+    if (ck) {
+      c0 = chk(c0, ar);
+      c1 = chk(c1, ai);
+      c2 = chk(c2, br);
+      c3 = chk(c3, bi);
+    }
     x[0] = sc ? (ar + br) * g : ar + br;
     x[1] = sc ? (ai + bi) * g : ai + bi;
     x[2] = sc ? (ar - br) * g : ar - br;
     x[3] = sc ? (ai - bi) * g : ai - bi;
     x += 4;
   }
+  return (c0 + c1) + (c2 + c3);
 }
 
 #define OUT(v) (sc ? (v) * g : (v))
 
-/* the j = 0 butterflies of stage q */
-FX_INLINE void t4(float *x, uint32_t n, uint32_t q, float g, bool sc) {
+/* the j = 0 butterflies of stage q, with the check of t2() */
+FX_INLINE float t4(float *x, uint32_t n, uint32_t q, float g, bool sc,
+                   bool ck) {
   const uint32_t qs = 2U * q;
+  float c0 = 0.0f, c1 = 0.0f, c2 = 0.0f, c3 = 0.0f;
   for (uint32_t k = n >> (lg2(q) + 2U); k != 0U; k--) {
     float x0r = x[0], x0i = x[1], x1r = x[qs], x1i = x[qs + 1U];
     float x2r = x[2U * qs], x2i = x[2U * qs + 1U];
     float x3r = x[3U * qs], x3i = x[3U * qs + 1U];
+    if (ck) {
+      c0 = chk(chk(c0, x0r), x2r);
+      c1 = chk(chk(c1, x0i), x2i);
+      c2 = chk(chk(c2, x1r), x3r);
+      c3 = chk(chk(c3, x1i), x3i);
+    }
     float ar = x0r + x1r, ai = x0i + x1i, br = x0r - x1r, bi = x0i - x1i;
     float cr = x2r + x3r, ci = x2i + x3i, dr = x2r - x3r, di = x2i - x3i;
     x[0] = OUT(ar + cr);
@@ -96,6 +116,7 @@ FX_INLINE void t4(float *x, uint32_t n, uint32_t q, float g, bool sc) {
     x[3U * qs + 1U] = OUT(bi + dr);
     x += 4U * qs;
   }
+  return (c0 + c1) + (c2 + c3);
 }
 
 /* x (c - i s), with the product by c fused */
@@ -145,41 +166,32 @@ static void r4f(float *x, uint32_t n, uint32_t q) {
   }
 }
 
-FX_INLINE void cfft(float *x, uint32_t n, float g, bool sc) {
+FX_INLINE float cfft(float *x, uint32_t n, float g, bool sc, bool ck) {
   uint32_t q = 1U;
+  float c;
   if (n > 2U) {
     rev(x, n);
   }
   if ((fx_clz(n) & 1U) == 0U) { /* log2 n odd */
-    t2(x, n, g, sc);
+    c = t2(x, n, g, sc, ck);
     q = 2U;
   } else {
-    t4(x, n, 1U, g, sc);
+    c = t4(x, n, 1U, g, sc, ck);
     q = 4U;
   }
   for (; q < n; q *= 4U) {
-    t4(x, n, q, 1.0f, false);
+    t4(x, n, q, 1.0f, false, false);
     r4f(x, n, q);
   }
+  return c;
 }
 
-static void cfft_fwd(float *x, uint32_t n) { cfft(x, n, 1.0f, false); }
+static float cfft_fwd_ck(float *x, uint32_t n) {
+  return cfft(x, n, 1.0f, false, true);
+}
 
-/* true for a NaN or inf in the m values (m a multiple of 4), which turns all
- * of them to NaN */
-static bool bad(float *x, uint32_t m) {
-  float a = 0.0f, b = 0.0f, c = 0.0f, d = 0.0f;
-  for (uint32_t i = 0U; i < m; i += 4U) {
-    a += x[i] - x[i];
-    b += x[i + 1U] - x[i + 1U];
-    c += x[i + 2U] - x[i + 2U];
-    d += x[i + 3U] - x[i + 3U];
-  }
-  if (FX_UNLIKELY((a + b) + (c + d) != 0.0f)) {
-    spoil(x, m);
-    return true;
-  }
-  return false;
+static void cfft_fwd(float *x, uint32_t n) {
+  (void)cfft(x, n, 1.0f, false, false);
 }
 
 /* a = Z[k], b = Z[m - k], W = c - i s: X[k] = (a + conj b + W (a - conj b) / i)
@@ -206,19 +218,25 @@ static void split(float *x, uint32_t n) {
 }
 
 /* p = X[k], r = X[m - k]: 2Z[k] = p + conj r + i conj(W) (p - conj r), and
- * 2Z[m - k], in each other's slot, times g = 1/n */
-static void join(float *x, uint32_t n) {
+ * 2Z[m - k], in each other's slot, times g = 1/n; with the check of t2() */
+static float join(float *x, uint32_t n) {
   const uint32_t m = n / 2U, step = 4U * QP >> lg2(n);
   const float g = 1.0f / (float)n, g2 = 2.0f * g;
-  float ar = x[0], ai = x[1];
+  float ar = x[0], ai = x[1], mr = x[m], mi = x[m + 1U];
+  float c0 = chk(0.0f, ar), c1 = chk(0.0f, ai);
+  float c2 = chk(0.0f, mr), c3 = chk(0.0f, mi);
   x[0] = (ar + ai) * g;
   x[1] = (ar - ai) * g;
-  x[m] = x[m] * g2;
-  x[m + 1U] = -x[m + 1U] * g2;
+  x[m] = mr * g2;
+  x[m + 1U] = -mi * g2;
   float *lo = x + 2, *hp = x + 2U * (m - 1U);
   for (uint32_t i = 1U; i < m / 2U; i++) {
     float s = twf(TAB[i * step]), c = twf(TAB[QP - i * step]);
     float pr = lo[0], pi = lo[1], qr = hp[0], qi = hp[1];
+    c0 = chk(c0, pr);
+    c1 = chk(c1, pi);
+    c2 = chk(c2, qr);
+    c3 = chk(c3, qi);
     float er = pr + qr, ei = pi - qi, dr = pr - qr, di = pi + qi;
     float or_ = fx_fmaf(c, dr, -(s * di)), oi = fx_fmaf(s, dr, c * di);
     hp[0] = (er - oi) * g;
@@ -228,13 +246,15 @@ static void join(float *x, uint32_t n) {
     lo += 2;
     hp -= 2;
   }
+  return (c0 + c1) + (c2 + c3);
 }
 
 void fd_cfft_f32(fd_cf32 *x, uint32_t n, fd_cq31 *work) {
   FX_ASSERT(fd_fft_size_ok(n, 2U));
   (void)work;
-  if (!bad((float *)(void *)x, 2U * n)) {
-    cfft_fwd((float *)(void *)x, n);
+  float *f = (float *)(void *)x;
+  if (FX_UNLIKELY(cfft_fwd_ck(f, n) != 0.0f)) {
+    spoil(f, 2U * n);
   }
 }
 
@@ -242,17 +262,20 @@ void fd_cfft_f32(fd_cf32 *x, uint32_t n, fd_cq31 *work) {
 void fd_icfft_f32(fd_cf32 *x, uint32_t n, fd_cq31 *work) {
   FX_ASSERT(fd_fft_size_ok(n, 2U));
   (void)work;
-  if (!bad((float *)(void *)x, 2U * n)) {
-    cfft((float *)(void *)x, n, 1.0f / (float)n, true);
-    flip((float *)(void *)x, n);
+  float *f = (float *)(void *)x;
+  if (FX_UNLIKELY(cfft(f, n, 1.0f / (float)n, true, true) != 0.0f)) {
+    spoil(f, 2U * n);
+  } else {
+    flip(f, n);
   }
 }
 
 void fd_rfft_f32(float *x, uint32_t n, fm_q31 *work) {
   FX_ASSERT(fd_fft_size_ok(n, 4U));
   (void)work;
-  if (!bad(x, n)) {
-    cfft_fwd(x, n / 2U);
+  if (FX_UNLIKELY(cfft_fwd_ck(x, n / 2U) != 0.0f)) {
+    spoil(x, n);
+  } else {
     split(x, n);
   }
 }
@@ -260,8 +283,9 @@ void fd_rfft_f32(float *x, uint32_t n, fm_q31 *work) {
 void fd_irfft_f32(float *x, uint32_t n, fm_q31 *work) {
   FX_ASSERT(fd_fft_size_ok(n, 4U));
   (void)work;
-  if (!bad(x, n)) {
-    join(x, n);
+  if (FX_UNLIKELY(join(x, n) != 0.0f)) {
+    spoil(x, n);
+  } else {
     cfft_fwd(x, n / 2U);
   }
 }
