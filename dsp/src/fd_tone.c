@@ -13,10 +13,10 @@
 
 /* ---- Goertzel ---- */
 
-void fd_goertzel_init(FD_Goertzel *g, uint32_t freq, uint32_t shift) {
+void fd_goertzel_init(FD_Goertzel *g, uint32_t inc, uint32_t shift) {
   FX_ASSERT(shift <= 31U);
-  g->c = fm_cos_q31(freq); /* 2 cos w in Q2.30 is cos w in q31 */
-  fm_sincos_q31(freq, &g->sw, &g->cw);
+  g->c = fm_cos_q31(inc); /* 2 cos w in Q2.30 is cos w in q31 */
+  fm_sincos_q31(inc, &g->sw, &g->cw);
   g->shift = shift;
   fd_goertzel_reset(g);
 }

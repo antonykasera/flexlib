@@ -36,9 +36,9 @@ typedef struct {
   uint32_t shift;
 } FD_Goertzel;
 
-/** Set up for phase step freq; $shift <= 31$, and $shift <= 16$ for q15
+/** Set up for phase step inc; $shift <= 31$, and $shift <= 16$ for q15
  * input. */
-void fd_goertzel_init(FD_Goertzel *g, uint32_t freq, uint32_t shift);
+void fd_goertzel_init(FD_Goertzel *g, uint32_t inc, uint32_t shift);
 /** Clear the state for a new block. */
 void fd_goertzel_reset(FD_Goertzel *g);
 /** Feed n samples. */

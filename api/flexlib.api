@@ -86,7 +86,7 @@ class flexlib::dsp::FirInterp<typename T, uint32_t Taps, uint32_t L, uint32_t Ch
 class flexlib::dsp::FirInterp<typename T, uint32_t Taps, uint32_t L, uint32_t Chunk=32> :: void reset()noexcept
 class flexlib::dsp::Goertzel
 class flexlib::dsp::Goertzel :: FD_Goertzel & c()noexcept
-class flexlib::dsp::Goertzel :: Goertzel(uint32_t freq, uint32_t shift)noexcept
+class flexlib::dsp::Goertzel :: Goertzel(uint32_t inc, uint32_t shift)noexcept
 class flexlib::dsp::Goertzel :: const FD_Goertzel & c()const noexcept
 class flexlib::dsp::Goertzel :: uint64_t power()const noexcept
 class flexlib::dsp::Goertzel :: void dft(int64_t & re, int64_t & im)const noexcept

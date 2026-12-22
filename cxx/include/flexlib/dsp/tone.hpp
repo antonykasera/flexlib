@@ -18,10 +18,10 @@ namespace flexlib::dsp {
  * Frequencies are phase steps per sample, a full turn being $2^32$. */
 class Goertzel {
 public:
-  /** A detector for phase step freq; $shift <= 31$, and $shift <= 16$ for
+  /** A detector for phase step inc; $shift <= 31$, and $shift <= 16$ for
    * q15 input. */
-  Goertzel(uint32_t freq, uint32_t shift) noexcept {
-    fd_goertzel_init(&g_, freq, shift);
+  Goertzel(uint32_t inc, uint32_t shift) noexcept {
+    fd_goertzel_init(&g_, inc, shift);
   }
 
   /** Feed n q15 samples. */

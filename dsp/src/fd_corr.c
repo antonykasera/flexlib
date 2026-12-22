@@ -695,24 +695,24 @@ FX_INLINE fm_q16 vertex(uint32_t i, uint32_t n, int64_t ym, int64_t y0,
   return (fm_q16)(int32_t)((i << 16) + (uint32_t)d);
 }
 
-fm_q16 fd_peak_q15(const fm_q15 *y, uint32_t n, fm_q15 *peak) {
+fm_q16 fd_peak_q15(const fm_q15 *x, uint32_t n, fm_q15 *peak) {
   FX_ASSERT(n >= 1U && n <= 32768U);
   uint32_t i;
-  fm_q15 v = fd_max_q15(y, n, &i);
+  fm_q15 v = fd_max_q15(x, n, &i);
   if (peak != NULL) {
     *peak = v;
   }
-  return vertex(i, n, i > 0U ? y[i - 1U] : 0, v, i + 1U < n ? y[i + 1U] : 0);
+  return vertex(i, n, i > 0U ? x[i - 1U] : 0, v, i + 1U < n ? x[i + 1U] : 0);
 }
 
-fm_q16 fd_peak_q31(const fm_q31 *y, uint32_t n, fm_q31 *peak) {
+fm_q16 fd_peak_q31(const fm_q31 *x, uint32_t n, fm_q31 *peak) {
   FX_ASSERT(n >= 1U && n <= 32768U);
   uint32_t i;
-  fm_q31 v = fd_max_q31(y, n, &i);
+  fm_q31 v = fd_max_q31(x, n, &i);
   if (peak != NULL) {
     *peak = v;
   }
-  return vertex(i, n, i > 0U ? y[i - 1U] : 0, v, i + 1U < n ? y[i + 1U] : 0);
+  return vertex(i, n, i > 0U ? x[i - 1U] : 0, v, i + 1U < n ? x[i + 1U] : 0);
 }
 
 /* ---- Levinson-Durbin ---- */

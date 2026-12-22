@@ -136,11 +136,11 @@ int32_t fd_autocorr_q31(const fm_q31 *x, uint32_t n, fm_q31 *r, uint32_t nlags);
 /** Index of the first largest value, moved to the vertex of the parabola
  * through it and its neighbours, in Q16.16 (to nearest); peak (may be NULL)
  * gets the value. $1 <= n <= 32768$. */
-fm_q16 fd_peak_q15(const fm_q15 *y, uint32_t n, fm_q15 *peak);
+fm_q16 fd_peak_q15(const fm_q15 *x, uint32_t n, fm_q15 *peak);
 /** Index of the first largest value, moved to the vertex of the parabola
  * through it and its neighbours, in Q16.16 (to nearest); peak (may be NULL)
  * gets the value. $1 <= n <= 32768$. */
-fm_q16 fd_peak_q31(const fm_q31 *y, uint32_t n, fm_q31 *peak);
+fm_q16 fd_peak_q31(const fm_q31 *x, uint32_t n, fm_q31 *peak);
 
 /** @} */
 
