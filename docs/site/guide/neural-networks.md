@@ -121,7 +121,8 @@ rest of the C++ classes.
 ## Choosing a rounding mode
 
 Int8 inference rounds each layer's sums back to int8, and the common
-implementations disagree on how. Their results differ by 1 in some outputs. `FNN_ROUNDING` picks the rule for the whole build:
+implementations disagree on how. `FNN_ROUNDING` picks the rule for the whole
+build:
 
 | `FNN_ROUNDING` | Rounding | Matches |
 | --- | --- | --- |
@@ -133,6 +134,9 @@ implementations disagree on how. Their results differ by 1 in some outputs. `FNN
 `--check` builds in `FNN_ROUND_TFLITE` unless you pass `--rounding`. To get
 the integers you checked on the PC, build the firmware in the same mode. The
 example above was built in `FNN_ROUND_TFLITE`.
+
+A layer's outputs differ by at most 1 between modes. The differences add up
+through a model, and a softmax at the end can make them larger.
 
 ## What the converter accepts
 
