@@ -100,7 +100,7 @@ Other cores keep the packed layout. `--rows` forces the row layout.
 
 On an STM32H562 at 250 MHz (`-O2`, weights in flash, instruction cache warm),
 R2 in rows takes 21% fewer cycles than with packed weights, R3 20% fewer and R5
-12% fewer. Results are in [docs/results/h562.md](../docs/results/h562.md).
+28% fewer. Results are in [docs/results/h562.md](../docs/results/h562.md).
 
 ## Layers
 
