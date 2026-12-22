@@ -53,7 +53,7 @@ config FLEXLIB_FFT_MAX
 
 config FLEXLIB_FFT_LUT_IN_RAM
 	bool "The FFT table of 2048 and 4096 in RAM (FD_LUT_IN_RAM)"
-	depends on FLEXLIB_DSP
+	depends on FLEXLIB_DSP && FLEXLIB_FFT_MAX > 1024
 
 choice FLEXLIB_ROUNDING
 	prompt "flexnn rounding (FNN_ROUNDING)"

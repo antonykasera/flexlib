@@ -4,6 +4,10 @@ Repository releases. Per library: [utils/CHANGELOG.md](utils/CHANGELOG.md),
 [math/CHANGELOG.md](math/CHANGELOG.md), [dsp/CHANGELOG.md](dsp/CHANGELOG.md),
 [nn/CHANGELOG.md](nn/CHANGELOG.md).
 
+## Unreleased
+
+- Zephyr: `CONFIG_FLEXLIB_FFT_LUT_IN_RAM` now needs `CONFIG_FLEXLIB_FFT_MAX` above 1024. Up to 1024 there is no separate FFT table to move, and Zephyr warns if the option is set.
+
 ## v0.20.0 (2026-12-22)
 
 flexutils 1.0.0-rc.1 and flexmath 1.0.0-rc.1.
