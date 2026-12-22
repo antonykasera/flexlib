@@ -30,8 +30,8 @@ extern "C" {
 /** Goertzel state; opaque. */
 typedef struct {
   /** @privatesection */
-  int32_t c;      /* 2 cos w, Q2.30 */
-  int32_t cw, sw; /* cos w, sin w */
+  int32_t c;
+  int32_t cw, sw;
   int32_t s1, s2;
   uint32_t shift;
 } FD_Goertzel;
@@ -93,8 +93,8 @@ void fd_nco_cplx_q31(FD_Nco *o, fd_cq31 *y, uint32_t n);
 /** Oscillator state; opaque. */
 typedef struct {
   /** @privatesection */
-  int32_t c, s;   /* cos, sin of the phase, Q30 */
-  int32_t cw, sw; /* the rotation, q31 */
+  int32_t c, s;
+  int32_t cw, sw;
   uint32_t count;
 } FD_Osc;
 

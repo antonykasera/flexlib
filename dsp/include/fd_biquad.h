@@ -33,7 +33,7 @@ typedef struct {
   fm_q31 *state;
   uint32_t nsec;
   uint32_t bshift;
-  uint32_t wide; /* a section's sum |c| >= 4: wider sums for it */
+  uint32_t wide;
   uint32_t ef;
 } FD_BiquadQ31;
 
@@ -44,7 +44,7 @@ typedef struct {
   fm_q15 *state;
   uint32_t nsec;
   uint32_t bshift;
-  uint32_t wide; /* a section's sum |c| >= 4: wider sums for it */
+  uint32_t wide;
 } FD_BiquadQ15;
 
 /**

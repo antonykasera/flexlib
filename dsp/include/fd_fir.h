@@ -35,7 +35,7 @@ typedef struct {
   uint32_t ntaps;
   uint32_t len;
   uint32_t w;
-  uint32_t wide; /* sum |h| >= 2: 64-bit sums */
+  uint32_t wide;
 } FD_FirQ15;
 
 /** FIR state; opaque. */
@@ -46,7 +46,7 @@ typedef struct {
   uint32_t ntaps;
   uint32_t len;
   uint32_t w;
-  uint32_t wide; /* sum |h| >= 2: 96-bit sums */
+  uint32_t wide;
 } FD_FirQ31;
 
 /**
@@ -176,7 +176,7 @@ uint32_t fd_fir_decim_q31(FD_FirDecimQ31 *d, const fm_q31 *x, fm_q31 *y,
 /** Interpolator state; opaque. */
 typedef struct {
   /** @privatesection */
-  FD_FirQ15 fir; /* over the branches: ntaps = ceil(ntaps / l) */
+  FD_FirQ15 fir;
   uint32_t l;
   uint32_t ntaps;
 } FD_FirInterpQ15;
