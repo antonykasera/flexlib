@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>API conventions | flexlib</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=fd345fa6" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../_static/documentation_options.js?v=a8d1d600"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=529101c1"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'api/conventions';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://antonykasera.github.io/flexlib/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '0.21.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Shared layer" href="arch/index.html" />
+    <link rel="prev" title="API reference" href="index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.21.0" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">flexlib</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../quickref/index.html">
+    Quick reference
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../perf/index.html">
+    Performance and accuracy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../design/index.html">
+    Design notes
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/antonykasera/flexlib" title="Repository" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">Repository</span></a>
+        </li>
+</ul></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../getting-started/index.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../guide/index.html">
+    User guide
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../quickref/index.html">
+    Quick reference
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../perf/index.html">
+    Performance and accuracy
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../design/index.html">
+    Design notes
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<button type="button" class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/antonykasera/flexlib" title="Repository" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">Repository</span></a>
+        </li>
+</ul></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">API conventions</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="arch/index.html">Shared layer</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="arch/fx_arch.html">fx_arch.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="arch/fx_version.html">fx_version.h</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="utils/index.html">flexutils</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="utils/fu_bits.html">fu_bits.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils/fu_fmt.html">fu_fmt.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils/fu_parse.html">fu_parse.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils/fu_crc.html">fu_crc.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils/fu_ring.html">fu_ring.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils/fu_cobs.html">fu_cobs.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils/fu_debounce.html">fu_debounce.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="utils/fu_rand.html">fu_rand.h</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="math/index.html">flexmath</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="math/fm_fixed.html">fm_fixed.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="math/fm_sqrt.html">fm_sqrt.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="math/fm_div.html">fm_div.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="math/fm_trig.html">fm_trig.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="math/fm_atan.html">fm_atan.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="math/fm_exp.html">fm_exp.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="math/fm_float.html">fm_float.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="math/fm_linalg.html">fm_linalg.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="math/fm_quat.html">fm_quat.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="math/fm_pid.html">fm_pid.h</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="dsp/index.html">flexdsp</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="dsp/fd_types.html">fd_types.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dsp/fd_vec.html">fd_vec.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dsp/fd_fir.html">fd_fir.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dsp/fd_biquad.html">fd_biquad.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dsp/fd_filt.html">fd_filt.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dsp/fd_window.html">fd_window.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dsp/fd_tone.html">fd_tone.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dsp/fd_noise.html">fd_noise.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dsp/fd_fft.html">fd_fft.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dsp/fd_corr.html">fd_corr.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dsp/fd_lms.html">fd_lms.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dsp/fd_resample.html">fd_resample.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dsp/fd_mfcc.html">fd_mfcc.h</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="nn/index.html">flexnn</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="nn/fnn.html">fnn.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nn/fnn_types.html">fnn_types.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nn/fnn_quant.html">fnn_quant.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nn/fnn_dense.html">fnn_dense.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nn/fnn_conv.html">fnn_conv.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nn/fnn_dwconv.html">fnn_dwconv.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nn/fnn_fused.html">fnn_fused.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nn/fnn_stream.html">fnn_stream.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nn/fnn_pool.html">fnn_pool.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nn/fnn_elem.html">fnn_elem.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nn/fnn_shape.html">fnn_shape.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nn/fnn_lut.html">fnn_lut.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nn/fnn_softmax.html">fnn_softmax.h</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nn/fnn_convert.html">fnn_convert.h</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none"></div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="api-conventions">
+<h1>API conventions<a class="headerlink" href="#api-conventions" title="Link to this heading">#</a></h1>
+<p>The four libraries share their naming, argument order, state handling and
+error handling. The reference pages list the declarations. This page gives
+the rules they follow.</p>
+<section id="names">
+<h2>Names<a class="headerlink" href="#names" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>Rule</p></th>
+<th class="head"><p>Example</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Functions</p></td>
+<td><p>the library prefix, then the format</p></td>
+<td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fd_fir_q15</span></code>, <code class="fl-fn docutils literal notranslate"><span class="pre">fm_sqrt_q31</span></code>, <code class="docutils literal notranslate"><span class="pre">fnn_dense_s8</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Formats</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">_q15</span></code>, <code class="docutils literal notranslate"><span class="pre">_q31</span></code>, <code class="docutils literal notranslate"><span class="pre">_q16</span></code> for Q16.16, <code class="docutils literal notranslate"><span class="pre">_f32</span></code>, and <code class="docutils literal notranslate"><span class="pre">_s8</span></code> in flexnn</p></td>
+<td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_div_q16</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Float functions with a C library twin</p></td>
+<td><p>the C library name with the <code class="docutils literal notranslate"><span class="pre">fm_</span></code> prefix</p></td>
+<td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fm_sqrtf</span></code>, <code class="fl-fn docutils literal notranslate"><span class="pre">fm_atan2f</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>flexnn conversions</p></td>
+<td><p>the TFLite verb, then the source and target formats</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fnn_quantize_f32_s8</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Types</p></td>
+<td><p>the prefix in capitals, then the name and format</p></td>
+<td><p><code class="fl-type docutils literal notranslate"><span class="pre">FD_FirQ15</span></code>, <code class="fl-type docutils literal notranslate"><span class="pre">FU_Ring</span></code>, <code class="fl-type docutils literal notranslate"><span class="pre">FM_PidQ16</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Macros</p></td>
+<td><p>the prefix in capitals</p></td>
+<td><p><code class="fl-macro docutils literal notranslate"><span class="pre">FD_FIR_STATE_LEN</span></code>, <code class="fl-macro docutils literal notranslate"><span class="pre">FNN_LAYOUT_VERSION</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>The shared layer</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fx_</span></code> and <code class="fl-macro docutils literal notranslate"><span class="pre">FX_</span></code></p></td>
+<td><p><code class="fl-fn docutils literal notranslate"><span class="pre">fx_clz</span></code>, <code class="fl-macro docutils literal notranslate"><span class="pre">FX_ASSERT</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>C++ classes</p></td>
+<td><p>a namespace per library, with the format as a template parameter or, where the C type cannot tell, in the name</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">flexlib::dsp::Fir&lt;fm_q15,</span> <span class="pre">32&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">flexlib::math::PidQ16</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="fl-type docutils literal notranslate"><span class="pre">fm_q31</span></code> and <code class="fl-type docutils literal notranslate"><span class="pre">fm_q16</span></code> are the same C type, <code class="fl-type docutils literal notranslate"><span class="pre">int32_t</span></code>. The function name
+carries the format.</p>
+</section>
+<section id="arguments">
+<h2>Arguments<a class="headerlink" href="#arguments" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Library</p></th>
+<th class="head"><p>Order</p></th>
+<th class="head"><p>Example</p></th>
+<th class="head"><p>Counts</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>flexutils</p></td>
+<td><p>destination, then source</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fu_cobs_encode(dst,</span> <span class="pre">src,</span> <span class="pre">n)</span></code></p></td>
+<td><p>bytes, in <code class="fl-type docutils literal notranslate"><span class="pre">size_t</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>flexmath, flexdsp, flexnn</p></td>
+<td><p>state or descriptor, input, output, count</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fd_fir_q15(f,</span> <span class="pre">x,</span> <span class="pre">y,</span> <span class="pre">n)</span></code></p></td>
+<td><p>samples, in <code class="fl-type docutils literal notranslate"><span class="pre">uint32_t</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Set-up functions in flexdsp take the state, then the coefficients, their count
+and the settings, and last the history buffer and its length
+(<code class="docutils literal notranslate"><span class="pre">fd_resample_init_q15(r,</span> <span class="pre">h,</span> <span class="pre">ntaps,</span> <span class="pre">l,</span> <span class="pre">m,</span> <span class="pre">state,</span> <span class="pre">state_len)</span></code>). Design and
+window functions take the output array first, then its length and the settings
+(<code class="docutils literal notranslate"><span class="pre">fd_fir_design(h,</span> <span class="pre">ntaps,</span> <span class="pre">band,</span> <span class="pre">f1,</span> <span class="pre">f2,</span> <span class="pre">win)</span></code>).</p>
+<p>The header says where an output may be the input (&quot;y may be x&quot;). Elsewhere
+input and output must not overlap. <a class="reference internal" href="../guide/state.html"><span class="std std-doc">State, buffers and
+aliasing</span></a> shows both cases.</p>
+</section>
+<section id="state">
+<h2>State<a class="headerlink" href="#state" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">*_init_*</span></code> takes the coefficients and the buffers the state uses, which must
+outlive it, and starts from zero history. <code class="docutils literal notranslate"><span class="pre">*_reset_*</span></code> clears the history and
+keeps the coefficients. The processing functions take the state first.</p>
+</section>
+<section id="errors">
+<h2>Errors<a class="headerlink" href="#errors" title="Link to this heading">#</a></h2>
+<p>A programmer error, such as a zero length or a shift out of range, fails an
+<code class="fl-macro docutils literal notranslate"><span class="pre">FX_ASSERT</span></code>, which traps. Define <code class="fl-macro docutils literal notranslate"><span class="pre">FX_ASSERT_FAIL</span></code> to report it instead, or
+<code class="fl-macro docutils literal notranslate"><span class="pre">FX_DISABLE_ASSERT</span></code> to compile the checks out.</p>
+<p>A failure that depends on run-time data returns a status. The values are
+fixed.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Type</p></th>
+<th class="head"><p>Success</p></th>
+<th class="head"><p>Failures</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="fl-type docutils literal notranslate"><span class="pre">FD_Status</span></code></p></td>
+<td><p><code class="fl-macro docutils literal notranslate"><span class="pre">FD_OK</span></code> = 0</p></td>
+<td><p><code class="fl-macro docutils literal notranslate"><span class="pre">FD_ERR_UNSTABLE</span></code> = 2, <code class="fl-macro docutils literal notranslate"><span class="pre">FD_ERR_RANGE</span></code> = 3</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">FNN_Status</span></code></p></td>
+<td><p><code class="fl-macro docutils literal notranslate"><span class="pre">FNN_OK</span></code> = 0</p></td>
+<td><p><code class="fl-macro docutils literal notranslate"><span class="pre">FNN_ERR_SHAPE</span></code> = 1, <code class="fl-macro docutils literal notranslate"><span class="pre">FNN_ERR_RANGE</span></code> = 2, <code class="fl-macro docutils literal notranslate"><span class="pre">FNN_ERR_QUANT</span></code> = 3</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="fl-type docutils literal notranslate"><span class="pre">FU_ParseStatus</span></code></p></td>
+<td><p><code class="fl-macro docutils literal notranslate"><span class="pre">FU_PARSE_OK</span></code> = 0</p></td>
+<td><p><code class="fl-macro docutils literal notranslate"><span class="pre">FU_PARSE_SYNTAX</span></code> = 1, <code class="fl-macro docutils literal notranslate"><span class="pre">FU_PARSE_RANGE</span></code> = 2</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="structs">
+<h2>Structs<a class="headerlink" href="#structs" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Kind</p></th>
+<th class="head"><p>Types</p></th>
+<th class="head"><p>Rule</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Opaque</p></td>
+<td><p>filter, ring and controller states such as <code class="fl-type docutils literal notranslate"><span class="pre">FD_FirQ15</span></code>, <code class="fl-type docutils literal notranslate"><span class="pre">FU_Ring</span></code>, <code class="fl-type docutils literal notranslate"><span class="pre">FM_PidQ16</span></code></p></td>
+<td><p>set up through the init functions. Their fields can change in a later release.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Value types</p></td>
+<td><p><code class="fl-type docutils literal notranslate"><span class="pre">fd_cq15</span></code>, <code class="fl-type docutils literal notranslate"><span class="pre">fd_cq31</span></code>, <code class="fl-type docutils literal notranslate"><span class="pre">fd_cf32</span></code>, <code class="fl-type docutils literal notranslate"><span class="pre">FM_Quat</span></code>, <code class="fl-type docutils literal notranslate"><span class="pre">FD_BiquadDesign</span></code>, <code class="fl-type docutils literal notranslate"><span class="pre">FD_Nco</span></code>, <code class="docutils literal notranslate"><span class="pre">FNN_Shape</span></code>, <code class="docutils literal notranslate"><span class="pre">FNN_Quant</span></code>, <code class="docutils literal notranslate"><span class="pre">FNN_Out</span></code></p></td>
+<td><p>fields fixed. Initializers in field order work.</p></td>
+</tr>
+<tr class="row-even"><td><p>Layer descriptors</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FNN_Dense</span></code>, <code class="docutils literal notranslate"><span class="pre">FNN_Conv</span></code>, <code class="docutils literal notranslate"><span class="pre">FNN_DwConv</span></code>, <code class="docutils literal notranslate"><span class="pre">FNN_Pool</span></code>, <code class="docutils literal notranslate"><span class="pre">FNN_Mean</span></code>, <code class="docutils literal notranslate"><span class="pre">FNN_Add</span></code></p></td>
+<td><p>a later release can add fields. Fill them with designated initializers, which leave new fields at zero.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Documented fields of opaque structs</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FU_CobsRx.errors</span></code>, <code class="docutils literal notranslate"><span class="pre">FU_Debounce.state</span></code>, <code class="docutils literal notranslate"><span class="pre">FU_Debounce32.state</span></code></p></td>
+<td><p>readable. The other fields are opaque.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="what-is-public">
+<h2>What is public<a class="headerlink" href="#what-is-public" title="Link to this heading">#</a></h2>
+<p>The public API is the documented declarations in <code class="docutils literal notranslate"><span class="pre">arch/</span></code> and in the
+libraries' <code class="docutils literal notranslate"><span class="pre">include/</span></code> directories, the C++ classes in <code class="docutils literal notranslate"><span class="pre">cxx/include/flexlib/</span></code>,
+the build-system names and the converter's options and generated names.
+Headers in <code class="docutils literal notranslate"><span class="pre">src/</span></code> and <code class="docutils literal notranslate"><span class="pre">internal/</span></code>, private struct fields and undocumented
+declarations are not part of it.</p>
+<p>The repository lists the public API in
+<a class="reference external" href="https://github.com/antonykasera/flexlib/blob/master/api/flexlib.api"><code class="docutils literal notranslate"><span class="pre">api/flexlib.api</span></code></a>,
+and CI checks it against the headers. <a class="reference internal" href="../getting-started/versions.html"><span class="std std-doc">Versions</span></a>
+says what a release keeps compatible.</p>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#names">Names</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#arguments">Arguments</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#state">State</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#errors">Errors</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#structs">Structs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-is-public">What is public</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item"><p class="fl-footer">flexlib 0.21.0 (5cb0c4d)
+  &middot; Apache-2.0
+  &middot; <a href="https://github.com/antonykasera/flexlib/blob/master/CHANGELOG.md">Changelog</a></p></div>
+      
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>
