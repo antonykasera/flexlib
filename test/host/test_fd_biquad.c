@@ -473,8 +473,6 @@ void test_fd_biquad_ef(void) {
   ASSERT_TRUE(snr_db(&se) > snr_db(&sp) + 40.0);
 }
 
-/* ---- fd_filt ---- */
-
 void test_fd_filt(void) {
   static fm_q15 x[NX], y[NX], buf[300];
   static fm_q31 X[NX], Y[NX], BUF[300];

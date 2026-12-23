@@ -97,8 +97,6 @@ void test_fu_fmt_hex32(void) {
   }
 }
 
-/* ---- Q16.16 and float, against printf's "%.*f" (exact, ties to even) ---- */
-
 static void check_q16(int32_t v, uint32_t d) {
   char want[64];
   char got[64];
@@ -175,8 +173,6 @@ void test_fu_fmt_f32(void) {
               (u >> 7) % 10U);
   }
 }
-
-/* ---- fu_snprintf ---- */
 
 #define CHECK_PRINTF(fmt, ...)                                                 \
   do {                                                                         \

@@ -314,8 +314,6 @@ void test_fd_corr_conv_reversed(void) {
   }
 }
 
-/* ---- autocorrelation: the exact sums, the exponent rule ---- */
-
 static int32_t ref_rs(i128 r0) {
   int32_t b = 0;
   while (b < 127 && (r0 >> b) != 0) {
@@ -400,7 +398,7 @@ void test_fd_corr_autocorr(void) {
   check_ac(wa, 7U, 3U, r, e, false);
 }
 
-/* ---- peak: round((yp - ym) 2^16 / (2 (2 y0 - ym - yp))) ---- */
+/* The offset is round((yp - ym) 2^16 / (2 (2 y0 - ym - yp))). */
 
 static int32_t ref_peak(const int32_t *y, uint32_t n) {
   uint32_t i = 0U;
@@ -448,8 +446,6 @@ void test_fd_corr_peak(void) {
   y[0] = 7;
   ASSERT_EQ(fd_peak_q15(y, 1U, NULL), 0);
 }
-
-/* ---- Levinson against a double recursion ---- */
 
 static int ref_lev(const double *r, uint32_t p, double *a, double *k,
                    double *err) {
@@ -613,8 +609,6 @@ void test_fd_corr_levinson(void) {
   r[2]--;
   ASSERT_EQ(fd_levinson_q31(r, 2U, 0U, a, NULL, NULL), FD_ERR_RANGE);
 }
-
-/* ---- correlation through FFTs: SNR against the exact sums, peak lags ---- */
 
 #include "fd_fft.h"
 

@@ -493,8 +493,6 @@ static void quat_rows(void) {
   }
 }
 
-/* ---- flexdsp: blocks of 64 ---- */
-
 __extension__ typedef __int128 i128;
 #define BLK 64U
 #define NBLK 100000
@@ -1417,9 +1415,6 @@ static void fd_biquad_rows(float fc, const char *label, int q15_rows) {
     row(&e[i], impl[i], "10^6 samples of half-scale noise");
   }
 }
-
-/* ---- transforms: error energy and the peak error, both against the
- * largest bin, as the output formats differ (block exponent vs X / n) ---- */
 
 typedef struct {
   double sig, err, peak, worst; /* sums of squares; largest |X|, |error| */

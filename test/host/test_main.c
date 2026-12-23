@@ -31,20 +31,17 @@ int test_summary(void) {
   return tests_failed == 0 ? 0 : 1;
 }
 
-/* --- harness (test_harness.c) --- */
 void test_rng_reproducible(void);
 void test_stats_tracks_max_mean_bias(void);
 void test_harness_traps(void);
 void test_ulp_err_f32(void);
 
-/* --- DSP references (test_ref_dsp.c) --- */
 void test_snr_stats(void);
 void test_ref_fir_conv_corr(void);
 void test_ref_biquad(void);
 void test_ref_dft(void);
 void test_ref_window_resample(void);
 
-/* --- fd_vec (test_fd_vec.c) --- */
 void test_fd_vec_binary(void);
 void test_fd_vec_in_place(void);
 void test_fd_vec_unary(void);
@@ -55,7 +52,6 @@ void test_fd_vec_complex(void);
 void test_fd_vec_wide(void);
 void test_fd_vec_cdot_long(void);
 
-/* --- fd_fir (test_fd_fir.c) --- */
 void test_fd_fir_q15(void);
 void test_fd_fir_q31(void);
 void test_fd_fir_decim(void);
@@ -64,7 +60,6 @@ void test_fd_fir_interp_gain2(void);
 void test_fd_fir_multirate_reset(void);
 void test_fd_fir_design(void);
 
-/* --- fd_biquad, fd_filt (test_fd_biquad.c) --- */
 void test_fd_biquad_q31(void);
 void test_fd_biquad_q15(void);
 void test_fd_biquad_gain4(void);
@@ -75,19 +70,16 @@ void test_fd_filt(void);
 void test_fd_filt_reset(void);
 void test_fd_biquad_edges(void);
 
-/* --- fd_window (test_fd_window.c) --- */
 void test_fd_window(void);
 void test_fd_window_param(void);
 void test_fd_window_gains(void);
 
-/* --- fd_mfcc (test_fd_mfcc.c) --- */
 void test_fd_mel_design(void);
 void test_fd_mel_init_range(void);
 void test_fd_mel_sums(void);
 void test_fd_log(void);
 void test_fd_dct2(void);
 
-/* --- fd_tone, fd_noise (test_fd_tone.c) --- */
 void test_fd_goertzel(void);
 void test_fd_nco(void);
 void test_fd_osc(void);
@@ -95,7 +87,6 @@ void test_fd_noise(void);
 void test_fd_window_edges(void);
 void test_fd_tone_edges(void);
 
-/* --- fd_fft (test_fd_fft.c) --- */
 void test_fd_fft_scan(void);
 void test_fd_fft_twiddles(void);
 void test_fd_fft_model(void);
@@ -108,7 +99,6 @@ void test_fd_fft_edges(void);
 void test_fd_fft_rescale(void);
 void test_fd_fft_db(void);
 
-/* --- fd_corr (test_fd_corr.c) --- */
 void test_fd_corr_q15(void);
 void test_fd_corr_windows(void);
 void test_fd_corr_q31(void);
@@ -120,13 +110,11 @@ void test_fd_corr_peak(void);
 void test_fd_corr_levinson(void);
 void test_fd_corr_fft(void);
 
-/* --- fd_lms (test_fd_lms.c) --- */
 void test_fd_lms_q15(void);
 void test_fd_lms_converge(void);
 void test_fd_lms_q31(void);
 void test_fd_lms_ties(void);
 
-/* --- fd_resample (test_fd_resample.c) --- */
 void test_fd_resample_oracle(void);
 void test_fd_resample_large(void);
 void test_fd_resample_reset(void);
@@ -138,13 +126,11 @@ void test_fd_resample_cic(void);
 void test_fd_resample_cic_edges(void);
 void test_fd_resample_cic_comp(void);
 
-/* --- fd_bfp (test_fd_bfp.c) --- */
 void test_fd_bfp_blocks(void);
 void test_fd_bfp_edges(void);
 void test_fd_bfp_sampled(void);
 void test_fd_bfp_s64(void);
 
-/* --- fd_fir_f32 (test_fd_fir_f32.c) --- */
 void test_fd_fir_f32_bound(void);
 void test_fd_fir_f32_coefs(void);
 void test_fd_fir_f32_nonfinite(void);
@@ -152,14 +138,12 @@ void test_fd_fir_f32_state(void);
 void test_fd_fir_f32_coef_exp(void);
 void test_fd_fir_f32_exp_schedule(void);
 
-/* --- fd_corr float (test_fd_corr_f32.c) --- */
 void test_fd_corr_f32_model(void);
 void test_fd_corr_f32_integers(void);
 void test_fd_corr_f32_conv_reversed(void);
 void test_fd_corr_f32_edges(void);
 void test_fd_corr_f32_short_exp(void);
 
-/* --- fd_vec, fd_fft float (test_fd_f32.c) --- */
 void test_fd_f32_sums(void);
 void test_fd_f32_sums_edges(void);
 void test_fd_f32_fft(void);
@@ -169,7 +153,6 @@ void test_fd_f32_biquad(void);
 void test_fd_f32_biquad_edges(void);
 void test_fd_f32_elementwise(void);
 
-/* --- arch (test_fx_arch.c) --- */
 void test_fx_clz_ctz(void);
 void test_fx_rbit_rev(void);
 void test_fx_ssat(void);
@@ -178,7 +161,6 @@ void test_fx_multiplies(void);
 void test_fx_packed(void);
 void test_fx_version(void);
 
-/* --- fu_bits (test_fu_bits.c) --- */
 void test_fu_counts_edges(void);
 void test_fu_counts_random(void);
 void test_fu_is_pow2(void);
@@ -186,7 +168,6 @@ void test_fu_reversal(void);
 void test_fu_load_store(void);
 void test_fu_sext(void);
 
-/* --- fu_fmt (test_fu_fmt.c) --- */
 void test_fu_fmt_u32(void);
 void test_fu_fmt_i32(void);
 void test_fu_fmt_hex32(void);
@@ -194,66 +175,53 @@ void test_fu_fmt_q16(void);
 void test_fu_fmt_f32(void);
 void test_fu_snprintf(void);
 
-/* --- fu_crc (test_fu_crc.c) --- */
 void test_fu_crc_check_values(void);
 void test_fu_crc_vs_bitwise(void);
 void test_fu_crc_chaining(void);
 
-/* --- fu_ring (test_fu_ring.c) --- */
 void test_fu_ring_vs_model(void);
 void test_fu_queue_vs_model(void);
 void test_fu_ring_from_dma(void);
 
-/* --- fu_parse (test_fu_parse.c) --- */
 void test_fu_parse_edges(void);
 void test_fu_parse_q16_vs_exact(void);
 void test_fu_parse_round_trips(void);
 void test_fu_parse_q16_ties(void);
 
-/* --- fu_cobs (test_fu_cobs.c) --- */
 void test_fu_cobs_vectors(void);
 void test_fu_cobs_random(void);
 void test_fu_cobs_malformed(void);
 void test_fu_cobs_rx(void);
 
-/* --- fu_debounce (test_fu_debounce.c) --- */
 void test_fu_debounce32_vs_reference(void);
 void test_fu_debounce_vs_reference(void);
 void test_fu_debounce_glitch(void);
 
-/* --- fu_rand (test_fu_rand.c) --- */
 void test_fu_rand_known_answers(void);
 void test_fu_rand_below(void);
 
-/* --- fm_fixed (test_fm_fixed.c) --- */
 void test_fm_fixed_arith(void);
 void test_fm_fixed_convert(void);
 
-/* --- fm_sqrt (test_fm_sqrt.c) --- */
 void test_fm_isqrt(void);
 void test_fm_sqrt_fixed(void);
 
-/* --- fm_div (test_fm_div.c) --- */
 void test_fm_div_q15(void);
 void test_fm_div_q31_q16(void);
 void test_fm_div_near_half(void);
 void test_fm_recip_q16(void);
 
-/* --- fm_trig (test_fm_trig.c) --- */
 void test_fm_trig_q15(void);
 void test_fm_trig_q31(void);
 
-/* --- fm_atan (test_fm_atan.c) --- */
 void test_fm_atan2_q15(void);
 void test_fm_asin_q15(void);
 void test_fm_atan_q31(void);
 
-/* --- fm_exp (test_fm_exp.c) --- */
 void test_fm_log(void);
 void test_fm_exp(void);
 void test_fm_pow(void);
 
-/* --- fm_float (test_fm_float.c) --- */
 void test_fm_sqrtf(void);
 void test_fm_recipf(void);
 void test_fm_rsqrtf(void);
@@ -263,18 +231,14 @@ void test_fm_asinf_acosf(void);
 void test_fm_log2f_logf(void);
 void test_fm_exp2f_expf(void);
 
-/* --- fm_linalg (test_fm_linalg.c) --- */
 void test_fm_linalg_q31(void);
 void test_fm_linalg_f32(void);
 
-/* --- fm_quat (test_fm_quat.c) --- */
 void test_fm_quat(void);
 
-/* --- fm_pid (test_fm_pid.c) --- */
 void test_fm_pid_q16(void);
 void test_fm_pid_f32(void);
 
-/* --- fnn_quant (test_fnn_quant.c) --- */
 void test_fnn_requant_grid(void);
 void test_fnn_requant_ties(void);
 void test_fnn_requant_block(void);
@@ -282,7 +246,6 @@ void test_fnn_clamp(void);
 void test_fnn_quant_from_scale(void);
 void test_fnn_quant_from_tflite(void);
 
-/* --- fnn_dense (test_fnn_dense.c) --- */
 void test_fnn_dense_random(void);
 void test_fnn_dense_extremes(void);
 void test_fnn_dense_wrap(void);
@@ -290,12 +253,10 @@ void test_fnn_dense_edges(void);
 void test_fnn_dense_misuse(void);
 void test_fnn_dense_pack(void);
 
-/* --- fnn_lut (test_fnn_lut.c) --- */
 void test_fnn_lut_build(void);
 void test_fnn_lut_build_edges(void);
 void test_fnn_lut_apply(void);
 
-/* --- fnn_softmax (test_fnn_softmax.c) --- */
 void test_fnn_softmax_build(void);
 void test_fnn_softmax_random(void);
 void test_fnn_softmax_edges(void);
@@ -303,7 +264,6 @@ void test_fnn_softmax_ties(void);
 void test_fnn_softmax_misuse(void);
 void test_fnn_argmax(void);
 
-/* --- fnn_convert (test_fnn_convert.c) --- */
 void test_fnn_quantize_q15(void);
 void test_fnn_quantize_q31(void);
 void test_fnn_quantize_f32(void);
@@ -311,42 +271,35 @@ void test_fnn_dequantize_q15(void);
 void test_fnn_dequantize_f32(void);
 void test_fnn_convert_zero_point(void);
 
-/* --- fnn_conv (test_fnn_conv.c) --- */
 void test_fnn_conv_random(void);
 void test_fnn_conv_shapes(void);
 void test_fnn_conv_check(void);
 
-/* --- sub-byte fnn_conv (test_fnn_conv_sub.c) --- */
 void test_fnn_conv_s4_random(void);
 void test_fnn_conv_s2_random(void);
 void test_fnn_conv_pack_sub(void);
 
-/* --- fnn_dwconv (test_fnn_dwconv.c) --- */
 void test_fnn_dwconv_random(void);
 void test_fnn_dwconv_shapes(void);
 void test_fnn_dwconv_3x3(void);
 void test_fnn_dwconv_no_bias(void);
 void test_fnn_dwconv_check(void);
 
-/* --- fnn_fused (test_fnn_fused.c) --- */
 void test_fnn_dwpw_random(void);
 void test_fnn_dwpw_check(void);
 void test_fnn_convpool_random(void);
 void test_fnn_convpool_check(void);
 
-/* --- fnn_stream (test_fnn_stream.c) --- */
 void test_fnn_stream_random(void);
 void test_fnn_stream_push(void);
 void test_fnn_stream_conv1d_check(void);
 
-/* --- fnn_pool (test_fnn_pool.c) --- */
 void test_fnn_pool_random(void);
 void test_fnn_pool_shapes(void);
 void test_fnn_pool_check(void);
 void test_fnn_mean_random(void);
 void test_fnn_mean_shapes(void);
 
-/* --- fnn_elem, fnn_shape (test_fnn_elem.c) --- */
 void test_fnn_add_pairs(void);
 void test_fnn_add_random(void);
 void test_fnn_add_ties(void);

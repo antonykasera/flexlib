@@ -23,8 +23,6 @@ __extension__ typedef __int128 i128;
 static uint64_t rng = 0x5EEDF00DU;
 static const double two_pi = 6.283185307179586476925286766559;
 
-/* ---- the model: group-major, 128-bit sums, explicit floors ---- */
-
 static unsigned model_overflows; /* stage outputs outside their type */
 
 static i128 fl(i128 v, uint32_t k) {
@@ -339,8 +337,6 @@ static int32_t m_irfft(int64_t *x, uint32_t n, int q31) {
   return allzero ? 0 : e + sh - 1;
 }
 
-/* ---- inputs ---- */
-
 static int64_t m_x[2U * NMAX], m_y[2U * NMAX];
 static fd_cq15 b15[NMAX];
 static fd_cq31 b31[NMAX];
@@ -444,8 +440,6 @@ static unsigned diff31(const int64_t *v, uint32_t n) {
   }
   return d;
 }
-
-/* ---- tests ---- */
 
 void test_fd_fft_scan(void) {
   for (int32_t v = -32768; v <= 32767; v++) {

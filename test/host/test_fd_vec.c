@@ -81,8 +81,6 @@ static bool canary_ok(const void *p, size_t bytes) {
   return true;
 }
 
-/* ---- element-wise: out of place, then in place ---- */
-
 typedef void (*Bin15)(const fm_q15 *, const fm_q15 *, fm_q15 *, uint32_t);
 typedef void (*Bin31)(const fm_q31 *, const fm_q31 *, fm_q31 *, uint32_t);
 
@@ -332,8 +330,6 @@ void test_fd_vec_db(void) {
   ASSERT_STATS_MAX(&s31, 0.97);
 }
 
-/* ---- statistics ---- */
-
 /* round(sqrt(num / d)) exactly, from a long double guess */
 static uint64_t ref_sqrt_round(u128 num, u128 d) {
   long double g = sqrtl((long double)num / (long double)d);
@@ -553,8 +549,6 @@ void test_fd_vec_cdot_long(void) {
   ASSERT_TRUE(re == (int64_t)clampi(rdiv(sr, 14U), INT64_MIN, INT64_MAX));
   ASSERT_TRUE(im == (int64_t)clampi(rdiv(si, 14U), INT64_MIN, INT64_MAX));
 }
-
-/* ---- complex ---- */
 
 void test_fd_vec_complex(void) {
   static fd_cq15 a[CAP], b[CAP], y[CAP];

@@ -201,8 +201,6 @@ void test_fd_lms_converge(void) {
   }
 }
 
-/* ---- q31 ---- */
-
 typedef struct {
   int32_t w[MAXT];
   int32_t hist[MAXT + 1U];

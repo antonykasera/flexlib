@@ -181,8 +181,6 @@ void test_fd_resample_design(void) {
   ASSERT_EQ(fd_fir_quantize_q15(h, q, 96U), FD_OK);
 }
 
-/* ---- half-band ---- */
-
 #define MAXK 16U
 
 static fm_q15 hb15[2U * MAXK], full15[4U * MAXK];
@@ -325,8 +323,6 @@ void test_fd_resample_halfband_design(void) {
   static fm_q15 q[16];
   ASSERT_EQ(fd_fir_quantize_q15(hb, q, 16U), FD_OK);
 }
-
-/* ---- CIC ---- */
 
 /* order moving sums of ratio over x (zero before it), sampled after every
  * ratio-th input, aligned to q31 as the header states */

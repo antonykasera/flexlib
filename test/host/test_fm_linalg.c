@@ -25,8 +25,6 @@ static float u2f(uint32_t b) {
   return x;
 }
 
-/* ---- q31 ---- */
-
 /* round(sum / 2^31), ties up, saturated */
 static fm_q31 ref_q31(const fm_q31 *a, const fm_q31 *b, int bs, int n,
                       unsigned neg) {
@@ -116,8 +114,6 @@ void test_fm_linalg_q31(void) {
     }
   }
 }
-
-/* ---- float ---- */
 
 static double excess(float got, long double ref, long double sabs) {
   if (fabsl(ref) >= (long double)FLT_MAX * (1.0L + 0x1p-25L)) {

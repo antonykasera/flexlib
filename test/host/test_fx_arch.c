@@ -105,8 +105,6 @@ void test_fx_multiplies(void) {
   }
 }
 
-/* ---- packed pairs, against arithmetic on the halves ---- */
-
 static int64_t ref_half(int32_t x, unsigned k) {
   int64_t h = (int64_t)(((uint32_t)x >> (16U * k)) & 0xFFFFU);
   return h >= 32768 ? h - 65536 : h;
