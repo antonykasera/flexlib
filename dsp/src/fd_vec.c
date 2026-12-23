@@ -114,8 +114,6 @@ FX_INLINE fm_q31 mulr31(fm_q31 a, fm_q31 b) {
   return hi == 0x40000000 ? INT32_MAX : r;
 }
 
-/* ---- add, sub, mul ---- */
-
 void fd_add_q15(const fm_q15 *a, const fm_q15 *b, fm_q15 *y, uint32_t n) {
 #if FX_DSP_PATH
   FD_MAP2W(a, b, y, n, fx_qadd16, fm_add_q15);
@@ -147,8 +145,6 @@ void fd_mul_q15(const fm_q15 *a, const fm_q15 *b, fm_q15 *y, uint32_t n) {
 void fd_mul_q31(const fm_q31 *a, const fm_q31 *b, fm_q31 *y, uint32_t n) {
   FD_MAP2(fm_q31, a, b, y, n, mulr31);
 }
-
-/* ---- scale, shift ---- */
 
 /* p >> r, 1 <= r <= 31, saturated: it fits when -lim <= hi < lim */
 FX_INLINE fm_q31 scale_lo(int64_t p, uint32_t r, uint32_t l, int32_t lim) {
@@ -243,8 +239,6 @@ void fd_shift_q31(const fm_q31 *x, int32_t shift, fm_q31 *y, uint32_t n) {
   }
 }
 
-/* ---- offset, negate, abs, clip ---- */
-
 void fd_offset_q15(const fm_q15 *x, fm_q15 c, fm_q15 *y, uint32_t n) {
 #define OFF15(v) fm_add_q15((v), c)
 #if FX_DSP_PATH
@@ -303,7 +297,7 @@ void fd_clip_q31(const fm_q31 *x, fm_q31 lo, fm_q31 hi, fm_q31 *y, uint32_t n) {
   FD_MAP1(fm_q31, x, y, n, CLIP);
 }
 
-/* ---- fill, copy (FX_OPAQUE: GCC would call newlib's byte-wise memcpy) ---- */
+/* FX_OPAQUE stops GCC from calling newlib's byte-wise memcpy. */
 
 #define FD_FILL(y, n, c)                                                       \
   do {                                                                         \
@@ -340,8 +334,6 @@ void fd_copy_q31(const fm_q31 *x, fm_q31 *y, uint32_t n) {
   FX_OPAQUE(y);
   FD_MAP1(fm_q31, x, y, n, SAME);
 }
-
-/* ---- conversions ---- */
 
 #define Q15_TO_Q31(v) (fm_q31)((uint32_t)(v) << 16)
 /* v + 2^15 is a multiple of 2^16 only for even v: (v >> 1) rounds the same */
@@ -398,7 +390,7 @@ void fd_f32_to_q31(const float *x, fm_q31 *y, uint32_t n) {
   FD_MAP1(float, x, y, n, fm_f32_to_q31);
 }
 
-/* ---- dB: fm_db_q16 reads the word as Q16.16; these move it to full scale */
+/* fm_db_q16 reads the word as Q16.16. The offsets move it to full scale. */
 
 #define DB_Q15_OFFSET 394566   /* 20 log10(2) 2^16 */
 #define DB_Q31_OFFSET -5918491 /* -15 x 20 log10(2) 2^16 */

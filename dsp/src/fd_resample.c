@@ -204,8 +204,6 @@ FD_Status fd_resample_design(float *h, uint32_t ntaps, uint32_t l, uint32_t m,
   return st;
 }
 
-/* ---- half-band ---- */
-
 /* m outputs: output i sums h[t - 1 - k] b[(i + k) bs] over k < t, plus
  * cz[i bs] / 2 when cz is set, rounded over 2^s into y[i ys] */
 FX_INLINE fm_q15 rnd15(int32_t a, uint32_t s) {

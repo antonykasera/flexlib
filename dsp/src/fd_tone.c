@@ -11,8 +11,6 @@
 #include "fm_trig.h"
 #include <stddef.h>
 
-/* ---- Goertzel ---- */
-
 void fd_goertzel_init(FD_Goertzel *g, uint32_t inc, uint32_t shift) {
   FX_ASSERT(shift <= 31U);
   g->c = fm_cos_q31(inc); /* 2 cos w in Q2.30 is cos w in q31 */
@@ -85,8 +83,6 @@ uint64_t fd_goertzel_power(const FD_Goertzel *g) {
   }
   return s.hi > 0 ? UINT64_MAX : s.lo;
 }
-
-/* ---- NCO ---- */
 
 void fd_nco_init(FD_Nco *o, uint32_t phase, uint32_t inc, int32_t dinc) {
   o->phase = phase;
@@ -164,7 +160,7 @@ void fd_nco_cplx_q15(FD_Nco *o, fd_cq15 *y, uint32_t n) {
   o->inc = inc;
 }
 
-/* ---- oscillator: Q30 state, renormalised every 256 samples ---- */
+/* The oscillator's state is Q30, renormalised every 256 samples. */
 
 #define OSC_RENORM 256U
 

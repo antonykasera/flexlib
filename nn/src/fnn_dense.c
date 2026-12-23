@@ -90,7 +90,6 @@ static NOINLINE DSP_ORDER void dense_r4(const int8_t *x, const int8_t *w,
   uint32_t a0 = sum[0], a1 = sum[1], a2 = sum[2], a3 = sum[3];
   uint32_t i = 0U;
 #if FX_DSP_PATH
-  /* Values are computed two instructions before their use. */
   for (const int8_t *p = w, *r = w2, *end = x + (n & ~3U); x != end;) {
     int32_t v = word(x), q0 = word(p), q1 = word(p + n);
     int32_t xe = fx_sxtb16(v), e0 = fx_sxtb16(q0);

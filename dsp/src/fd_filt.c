@@ -9,8 +9,8 @@
 #include "fd_filt.h"
 #include "fm_float.h"
 
-/* ---- DC blocker: x - x1 is an integer, so adding the rounded a y1 rounds
- * the exact value once ---- */
+/* x - x1 is an integer, and adding the rounded a y1 rounds the exact value
+ * once. */
 
 void fd_dcblock_init_q15(FD_DcBlockQ15 *d, fm_q15 a) {
   d->a = a;
@@ -59,7 +59,7 @@ void fd_dcblock_q31(FD_DcBlockQ31 *d, const fm_q31 *x, fm_q31 *y, uint32_t n) {
   d->y1 = y1;
 }
 
-/* ---- one pole: y moves toward x by a fraction a < 1, never past it ---- */
+/* y moves toward x by a fraction a < 1 and does not pass it. */
 
 void fd_onepole_init_q15(FD_OnePoleQ15 *p, fm_q15 a, fm_q15 y0) {
   FX_ASSERT(a >= 0);
@@ -114,8 +114,6 @@ fm_q31 fd_onepole_coef_q31(float fc) {
   FX_ASSERT(fc > 0.0f && fc < 0.5f);
   return fm_f32_to_q31(onepole_coef(fc));
 }
-
-/* ---- moving average: an exact running sum ---- */
 
 static uint32_t pow2_shift(uint32_t n) {
   return (n & (n - 1U)) == 0U ? fx_ctz(n) : 32U;

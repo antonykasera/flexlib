@@ -15,8 +15,6 @@
 /* a = Z[k], b = Z[m - k], W = c - i s: 2X[k] = a + conj b + W (a - conj b) / i,
  * 2X[m - k] its conj mirror; |2X| < (2 + 2 sqrt 2) 2^b, rounded once */
 
-/* ---- q15 ---- */
-
 FX_INLINE int16_t out15(int32_t v, uint32_t k) { return (int16_t)(v >> k); }
 
 /* ps 0: exact in int32 (b <= 13); ps 2: each product enters as p >> 2 */
@@ -131,8 +129,8 @@ int32_t fd_irfft_q15(fm_q15 *x, uint32_t n) {
   return e - (31 - (int32_t)fx_clz(m)) + sh - 1;
 }
 
-/* ---- q31: as r4_31, hi (sh >= 1) has twiddles at 2^(32 - sh) and keeps the
- * high word; else twiddles at 2^31, the sum >> (31 + sh) ---- */
+/* hi (sh >= 1) has twiddles at 2^(32 - sh) and keeps the high word. Otherwise
+ * the twiddles are at 2^31 and the sum is shifted by 31 + sh. */
 
 FX_INLINE int64_t lsl64(int64_t x, uint32_t s) {
   return (int64_t)((uint64_t)x << s);
@@ -261,8 +259,6 @@ int32_t fd_irfft_q31(fm_q31 *x, uint32_t n) {
   }
   return e - (31 - (int32_t)fx_clz(m)) + sh - 1;
 }
-
-/* ---- dB ---- */
 
 #define DB10_Q30 3232284966U /* 10 log10 2 */
 

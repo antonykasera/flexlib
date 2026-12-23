@@ -19,9 +19,8 @@ FX_INLINE int32_t qround(uint64_t q, bool neg, bool exact, uint32_t lim) {
   return neg ? -(int32_t)m : (int32_t)m;
 }
 
-/* round(num / den), clamped to +-32767: den > 0, num < 2^46. With den cut
- * to its top 16 bits, 2 num / den is one 32-bit divide, then corrected
- * against the exact product. */
+/* round(num / den) clamped to +-32767, den > 0, num < 2^46. The quotient from
+ * den's top 16 bits is corrected against the exact product. */
 static int32_t qdiv15(uint64_t num, bool neg, uint64_t den) {
   const uint64_t n2 = num << 1;
   if (n2 >= den << 16) {
@@ -48,9 +47,8 @@ FX_INLINE uint32_t bits128(FD_U128 v) {
   return h != 0U ? 64U - fx_clz(h) : 32U - fx_clz((uint32_t)v.lo);
 }
 
-/* round(num / den) to nearest (ties up in sign), clamped to +-lim: den > 0.
- * The quotient of 2 num / den is estimated from den's top 32 bits (Knuth),
- * then corrected against the exact product. */
+/* round(num / den) clamped to +-lim, ties up in sign, den > 0. The quotient
+ * from den's top 32 bits (Knuth) is corrected against the exact product. */
 static int32_t qdiv(FD_U128 num, bool neg, FD_U128 den, uint32_t lim) {
   const FD_U128 n2 = fd_u128_shl(num, 1U);
   if (fd_u128_ge(n2, fd_u128_shl(den, 32U))) {
@@ -173,8 +171,6 @@ void fd_lms_set_mu_q15(FD_LmsQ15 *f, fm_q15 mu) {
   FX_ASSERT(mu >= 0);
   f->mu = mu;
 }
-
-/* ---- q31 ---- */
 
 void fd_lms_init_q31(FD_LmsQ31 *f, int32_t *w, uint32_t ntaps, fm_q31 mu,
                      FD_LmsMode mode, fm_q31 *state, uint32_t state_len) {

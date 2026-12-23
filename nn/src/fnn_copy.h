@@ -16,7 +16,6 @@
 #include <stdint.h>
 #include <string.h>
 
-/* Copies a word at a time, unaligned if need be, then the bytes left. */
 FX_INLINE void fnn_copy(int8_t *d, const int8_t *s, uint32_t n) {
   uint32_t i = 0U;
   for (; i + 4U <= n; i += 4U) {

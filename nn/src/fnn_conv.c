@@ -242,7 +242,6 @@ static NOINLINE void conv_s8(const FNN_Conv *l, const int8_t *x, int8_t *y,
     for (uint32_t ox = 0U; ox < l->out.w; ox++) {
       int32_t ix = (int32_t)(ox * l->sw) - (int32_t)l->pl;
       const int8_t *p;
-      /* A window inside the input whose rows are one run needs no copy. */
       if (rows_in && ix >= 0 && ix + (int32_t)l->kw <= (int32_t)l->in.w &&
           (l->kh == 1U || l->kw == l->in.w)) {
         p = x + ((uint32_t)iy * l->in.w + (uint32_t)ix) * c;

@@ -13,8 +13,6 @@
 #include <stddef.h>
 #include <string.h>
 
-/* ---- exact sums ---- */
-
 #if FX_DSP_PATH
 FX_INLINE int32_t ld2(const fm_q15 *p) {
   int32_t v;
@@ -217,7 +215,7 @@ uint64_t fd_power_q31(const fm_q31 *x, uint32_t n) {
   return (s.hi << 50) | (s.lo >> 14);
 }
 
-/* ---- rms, var, std: correctly rounded from the exact sums ---- */
+/* rms, var and std round once, from the exact sums. */
 
 /* round(sqrt(num / (d1 d2))); the quotient fits 64 bits */
 static uint32_t sqrt_round(FD_U128 num, uint32_t d1, uint32_t d2) {
@@ -348,8 +346,6 @@ fm_q31 fd_std_q31(const fm_q31 *x, uint32_t n) {
   uint32_t r = sqrt_round(var_num(s1, s2, n), n, n - 1U);
   return (fm_q31)(r > (uint32_t)INT32_MAX ? (uint32_t)INT32_MAX : r);
 }
-
-/* ---- min, max ---- */
 
 #define FD_PICK(v, i, better)                                                  \
   if ((v)better best) {                                                        \

@@ -22,7 +22,7 @@
 #include <stdint.h>
 #include <string.h>
 
-/* ---- output rounding (ties up), saturated ---- */
+/* The outputs round ties up and saturate. */
 
 /* |a| <= 2^31 - 2^15 (sum |h| < 2) */
 FX_INLINE fm_q15 out15(int32_t a) { return fm_sat_q15((a + 0x4000) >> 15); }
@@ -368,8 +368,7 @@ FX_INLINE void k31(const fm_q31 *h, uint32_t hs, bool up, uint32_t t,
 }
 #undef G
 
-/* ---- decimators: output i of m over b[i ws ..], taps h[k hs], into y[i ys];
- * plain static like the state helpers, inlined where it pays ---- */
+/* Output i of m sums b[i ws ..] with the taps h[k hs], and goes to y[i ys]. */
 
 #define FIR_LOCAL static __attribute__((unused))
 
@@ -461,7 +460,7 @@ FIR_LOCAL void k31w(const fm_q31 *h, uint32_t hs, uint32_t t, const fm_q31 *b,
   }
 }
 
-/* ---- state: the history, then room for new samples ---- */
+/* The state holds the history, then room for new samples. */
 
 /* forward copies, so they may move the history down over itself */
 FIR_LOCAL void move15(fm_q15 *d, const fm_q15 *s, uint32_t n) {
@@ -498,8 +497,6 @@ FIR_LOCAL uint32_t take31(FD_FirQ31 *f, const fm_q31 *x, uint32_t n) {
   move31(f->state + f->w, x, m);
   return m;
 }
-
-/* ---- design ---- */
 
 #define PI_F 3.14159265358979f
 

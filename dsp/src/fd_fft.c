@@ -29,8 +29,6 @@ _Static_assert(FD_FFT_MAX >= 4U && FD_FFT_MAX <= 4096U &&
       fd_cq15 *: (int16_t *)(void *)(x),                                       \
       fd_cq31 *: (int32_t *)(void *)(x))
 
-/* ---- q15: a complex value is one aligned word ---- */
-
 FX_INLINE uint32_t ld32(const int16_t *p) {
   uint32_t w;
   memcpy(&w, p, 4U);
@@ -292,8 +290,6 @@ int32_t fd_fft15_cfft(int16_t *x, uint32_t n) {
   return e;
 }
 
-/* ---- q31 ---- */
-
 FX_INLINE uint32_t bits31(int32_t v) {
   return (uint32_t)v ^ ((uint32_t)v << 1);
 }
@@ -324,7 +320,6 @@ FX_INLINE uint32_t bits2(const int32_t *v) {
   return bits31(v[0]) | bits31(v[1]);
 }
 
-/* as rev15 */
 FX_INLINE uint32_t rev31(int32_t *x, uint32_t n) {
   const uint32_t h = n >> 1;
   const uint32_t s = fx_clz(n) + 1U;
@@ -594,8 +589,6 @@ int32_t fd_fft31_cfft(int32_t *x, uint32_t n) {
   }
   return e;
 }
-
-/* ---- API ---- */
 
 FX_INLINE int32_t log2u(uint32_t n) { return 31 - (int32_t)fx_clz(n); }
 

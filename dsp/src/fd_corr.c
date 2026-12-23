@@ -14,11 +14,8 @@
 #include "fm_div.h"
 #include <math.h>
 
-/* Output i windows a from s = s0 + i: a[s + p] times c(p) for the p in
- * [0, nb) that fall inside a, with c(p) = b[nb - 1 - p] (convolution, rev)
- * or b[p] (correlation). Runs of whole windows go to the FIR kernels; at the
- * edges each group of outputs runs the kernel over the union of their p, the
- * samples outside a read as zero. */
+/* Output i sums a[s + p] c(p) over the p in [0, nb) inside a, with s = s0 + i.
+ * At the edges, the samples outside a read as zero. */
 
 #define C(p) (rev ? b[nb - 1 - (p)] : b[p])
 #define NOINLINE __attribute__((noinline))
@@ -29,11 +26,8 @@ FX_INLINE int32_t hi_of(int32_t s, int32_t na, int32_t nb) {
   return na - 1 - s < nb - 1 ? na - 1 - s : nb - 1;
 }
 
-/* Every partial sum is at most max |a| sum |b|, and max |b| sum |a|: under
- * the bound the narrow kernels are exact. The scan stops once the answer is
- * known: both products over (wide), or one input done with the largest
- * possible max of the other times its sum under (narrow). b, usually the
- * filter or template, is read to the end before the rest of a. */
+/* Partial sums stay under max |a| sum |b| and max |b| sum |a|. The scan stops
+ * once it is known whether the narrow kernels are exact. */
 typedef struct {
   uint64_t s;
   uint32_t m, i;
@@ -329,8 +323,6 @@ FX_INLINE void xc31(const fm_q31 *a, int32_t na, const fm_q31 *b, int32_t nb,
   }
 }
 
-/* ---- the public forms: one body each for convolution and correlation ---- */
-
 void fd_conv_part_q15(const fm_q15 *a, uint32_t na, const fm_q15 *b,
                       uint32_t nb, uint32_t shift, uint32_t first, uint32_t n,
                       fm_q15 *y) {
@@ -567,7 +559,7 @@ void fd_corr_f32(const float *a, uint32_t na, const float *b, uint32_t nb,
   xcf(a, na, b, nb, false, lag0, nlags, y, work);
 }
 
-/* ---- autocorrelation: block floating, r[0] in [2^30, 2^31) ---- */
+/* The exponent of the block puts r[0] in [2^30, 2^31). */
 
 FX_INLINE uint32_t bits64(uint64_t v) {
   uint32_t h = (uint32_t)(v >> 32);
@@ -641,8 +633,6 @@ int32_t fd_autocorr_q31(const fm_q31 *x, uint32_t n, fm_q31 *r,
   return rs - 31;
 }
 
-/* ---- correlation through q15 FFTs ---- */
-
 /* round(v / 2^16), saturated: v in (-2^31, 2^31] */
 FX_INLINE fm_q15 rnd16(int64_t v) {
   int64_t r = (v + 0x8000) >> 16;
@@ -666,8 +656,6 @@ int32_t fd_corr_fft_q15(fm_q15 *a, fm_q15 *b, uint32_t n) {
   cmulc15(a, b, n);
   return fd_irfft_q15(a, n) + ea + eb + 1;
 }
-
-/* ---- peak ---- */
 
 /* round(num 2^16 / den) (ties up), den > 0, |num| <= den / 2 */
 static int32_t frac16(int64_t num, uint64_t den) {
@@ -714,8 +702,6 @@ fm_q16 fd_peak_q31(const fm_q31 *x, uint32_t n, fm_q31 *peak) {
   }
   return vertex(i, n, i > 0U ? x[i - 1U] : 0, v, i + 1U < n ? x[i + 1U] : 0);
 }
-
-/* ---- Levinson-Durbin ---- */
 
 /* round(s / 2^sh) for 1 <= sh <= 31, saturated to int64 */
 static int64_t round96(Sum96 s, uint32_t sh) {

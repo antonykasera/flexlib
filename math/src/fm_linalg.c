@@ -13,8 +13,6 @@
 
 #define F32_QNAN 0x7FC00000U
 
-/* ---- q31 ---- */
-
 FX_INLINE fm_q31 dot_q31(const fm_q31 *a, const fm_q31 *b, uint32_t bs,
                          uint32_t n) {
   FM_SumQ31 acc = {0U, 0};
@@ -86,8 +84,6 @@ void fm_mat4_mul_q31(fm_q31 r[16], const fm_q31 a[16], const fm_q31 b[16]) {
 void fm_mat4_vec_q31(fm_q31 r[4], const fm_q31 m[16], const fm_q31 v[4]) {
   mat_q31(r, m, v, 4U, 1U);
 }
-
-/* ---- float ---- */
 
 FX_INLINE uint32_t f2u(float x) {
   uint32_t b;

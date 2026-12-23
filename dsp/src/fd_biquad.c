@@ -12,7 +12,7 @@
 #include "fm_float.h"
 #include <string.h>
 
-/* ---- q15: Q2.14 coefficients, int32 sums (sum |c| < 4) ---- */
+/* q15 uses Q2.14 coefficients and int32 sums, exact for sum |c| < 4. */
 
 /* |acc| < 2^31 - 2^13 */
 FX_INLINE fm_q15 out15(int32_t acc) { return fm_sat_q15((acc + 0x2000) >> 14); }
@@ -166,7 +166,7 @@ FX_INLINE void sec15s(const fm_q15 *c, uint32_t s, int32_t *xh, fm_q15 *yh,
   yh[1] = (fm_q15)y2;
 }
 
-/* ---- q31: Q2.30 coefficients, int64 sums (sum |c| < 4) ---- */
+/* q31 uses Q2.30 coefficients and int64 sums, exact for sum |c| < 4. */
 
 /* floor(u / 2^30) saturated, u holding the rounding term already; with ef the
  * residue goes to *e */
@@ -324,8 +324,6 @@ FX_INLINE void sec31w(const fm_q31 *c, uint32_t s, int32_t *xh, fm_q31 *yh,
   yh[1] = y2;
   *e = r;
 }
-
-/* ---- cascades ---- */
 
 enum { SEC_NARROW, SEC_SPLIT, SEC_WIDE };
 
@@ -534,8 +532,6 @@ void fd_biquad_q15(FD_BiquadQ15 *f, const fm_q15 *x, fm_q15 *y, uint32_t n) {
     cascade15(f, x, y, n, true);
   }
 }
-
-/* ---- design ---- */
 
 #define PI_F 3.14159265358979f
 

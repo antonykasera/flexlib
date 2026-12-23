@@ -11,8 +11,6 @@
 #include "fd_fir_core.h"
 #include "fm_float.h"
 
-/* ---- the coefficients' gain ---- */
-
 static uint64_t abs_sum15(const fm_q15 *h, uint32_t hs, uint32_t n) {
   uint64_t s = 0U;
   for (uint32_t i = 0U; i < n; i++) {
@@ -30,8 +28,6 @@ static uint64_t abs_sum31(const fm_q31 *h, uint32_t hs, uint32_t n) {
   }
   return s;
 }
-
-/* ---- FIR ---- */
 
 void fd_fir_init_q15(FD_FirQ15 *f, const fm_q15 *h, uint32_t ntaps,
                      fm_q15 *state, uint32_t state_len) {
@@ -170,8 +166,6 @@ fm_q31 fd_fir_sample_q31(FD_FirQ31 *f, fm_q31 x) {
   return y;
 }
 
-/* ---- decimators ---- */
-
 void fd_fir_decim_init_q15(FD_FirDecimQ15 *d, const fm_q15 *h, uint32_t ntaps,
                            uint32_t m, fm_q15 *state, uint32_t state_len) {
   FX_ASSERT(m >= 1U);
@@ -251,8 +245,6 @@ uint32_t fd_fir_decim_q31(FD_FirDecimQ31 *d, const fm_q31 *x, fm_q31 *y,
   }
   return out;
 }
-
-/* ---- interpolators: branch p is h[p], h[p + l], ... ---- */
 
 void fd_fir_interp_init_q15(FD_FirInterpQ15 *p, const fm_q15 *h, uint32_t ntaps,
                             uint32_t l, fm_q15 *state, uint32_t state_len) {
@@ -342,8 +334,6 @@ void fd_fir_interp_q31(FD_FirInterpQ31 *p, const fm_q31 *x, fm_q31 *y,
     n -= m;
   }
 }
-
-/* ---- design ---- */
 
 /* sin(2 pi f m) / (pi m), the ideal lowpass at f */
 static float sinc_lp(float f, float m) {

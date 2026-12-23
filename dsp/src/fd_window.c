@@ -119,8 +119,6 @@ void fd_window_q31(fm_q31 *w, uint32_t n, FD_Window type, bool periodic) {
   generate(w, NULL, n, type, periodic);
 }
 
-/* ---- parametric windows, in float ---- */
-
 typedef enum { KAISER, GAUSS, TUKEY } Param;
 
 /* I0(x) by its series, to float precision */
@@ -185,8 +183,6 @@ void fd_window_tukey_q31(fm_q31 *w, uint32_t n, float alpha, bool periodic) {
   FX_ASSERT(alpha >= 0.0f && alpha <= 1.0f);
   param(w, NULL, n, TUKEY, alpha, periodic);
 }
-
-/* ---- gains ---- */
 
 /* round(num / den), ties up, num >= 0 or not */
 static fm_q16 ratio(int64_t num, uint64_t den) {
