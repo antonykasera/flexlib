@@ -4,8 +4,12 @@ Repository releases. Per library: [utils/CHANGELOG.md](utils/CHANGELOG.md),
 [math/CHANGELOG.md](math/CHANGELOG.md), [dsp/CHANGELOG.md](dsp/CHANGELOG.md),
 [nn/CHANGELOG.md](nn/CHANGELOG.md).
 
-## Unreleased
+## v0.21.0 (2026-12-23)
 
+flexdsp 0.12.0 and flexnn 0.12.0.
+
+- flexdsp: the half-band decimator and interpolator have separate types, and `fd_lms_init_*` takes the step size and mode before the history buffer. Code that uses either must be updated ([dsp/CHANGELOG.md](dsp/CHANGELOG.md)).
+- flexnn: models converted by this release no longer link with a library built in another `FNN_ROUNDING` mode ([nn/CHANGELOG.md](nn/CHANGELOG.md)).
 - Zephyr: `CONFIG_FLEXLIB_FFT_LUT_IN_RAM` now needs `CONFIG_FLEXLIB_FFT_MAX` above 1024. Up to 1024 there is no separate FFT table to move, and Zephyr warns if the option is set.
 
 ## v0.20.0 (2026-12-22)

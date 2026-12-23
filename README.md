@@ -42,13 +42,13 @@ Add the repository as a submodule pinned to a release:
 
 ```sh
 git submodule add https://github.com/antonykasera/flexlib.git lib/flexlib
-git -C lib/flexlib checkout v0.20.0
+git -C lib/flexlib checkout v0.21.0
 ```
 
 Or extract the release archive:
 
 ```sh
-tar xf flexlib-0.20.0.tar.gz -C lib
+tar xf flexlib-0.21.0.tar.gz -C lib
 ```
 
 ## Usage
@@ -74,7 +74,7 @@ SRCS   += $(FLEXLIB_SRCS)
 ### CMake
 
 ```cmake
-set(FLEXLIB_REQUIRE 0.20.0)          # optional minimum version
+set(FLEXLIB_REQUIRE 0.21.0)          # optional minimum version
 set(FLEXLIB_DEFINES "FU_CRC_SMALL")  # optional build options
 add_subdirectory(lib/flexlib)
 target_link_libraries(app PRIVATE flexlib::dsp)
@@ -87,8 +87,8 @@ the release archive:
 ```cmake
 include(FetchContent)
 FetchContent_Declare(flexlib
-  URL https://github.com/antonykasera/flexlib/releases/download/v0.20.0/flexlib-0.20.0.tar.gz
-  URL_HASH SHA256=...)   # from flexlib-0.20.0.tar.gz.sha256
+  URL https://github.com/antonykasera/flexlib/releases/download/v0.21.0/flexlib-0.21.0.tar.gz
+  URL_HASH SHA256=...)   # from flexlib-0.21.0.tar.gz.sha256
 FetchContent_MakeAvailable(flexlib)
 ```
 
@@ -108,7 +108,7 @@ platform = ststm32
 board = bluepill_f103c8
 framework = cmsis
 platform_packages = platformio/toolchain-gccarmnoneeabi@~1.140201.0
-lib_deps = antonykasera/flexlib@^0.20.0
+lib_deps = antonykasera/flexlib@^0.21.0
 build_flags = -DFU_CRC_SMALL
 ```
 
@@ -124,7 +124,7 @@ manifest:
   projects:
     - name: flexlib
       url: https://github.com/antonykasera/flexlib
-      revision: v0.20.0
+      revision: v0.21.0
       path: modules/lib/flexlib
 ```
 
@@ -215,9 +215,9 @@ cc -std=c11 -Iarch -Iutils/include -Imath/include first.c \
 
 ## Versioning
 
-The libraries are versioned and tagged separately (`flexdsp-v0.11.0`). A
-repository release (`v0.20.0`) bundles flexutils 1.0.0-rc.1, flexmath
-1.0.0-rc.1, flexdsp 0.11.0 and flexnn 0.11.0. Changes are listed in
+The libraries are versioned and tagged separately (`flexdsp-v0.12.0`). A
+repository release (`v0.21.0`) bundles flexutils 1.0.0-rc.1, flexmath
+1.0.0-rc.1, flexdsp 0.12.0 and flexnn 0.12.0. Changes are listed in
 [CHANGELOG.md](CHANGELOG.md) and the per-library changelogs.
 
 Before 1.0, minor releases may change the API and patch releases do not. From
@@ -237,7 +237,7 @@ marked `FX_DEPRECATED` for at least two minor releases before a major release
 removes it.
 
 The repository stays at 0.x until all four libraries reach 1.0. A caret on a
-0.x version, such as `^0.20.0` in PlatformIO, takes patch releases of that
+0.x version, such as `^0.21.0` in PlatformIO, takes patch releases of that
 minor.
 
 Issues are read and pull requests reviewed at the maintainer's pace. Security

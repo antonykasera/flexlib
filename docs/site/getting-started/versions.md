@@ -26,7 +26,7 @@ API and a patch release does not.
 The repository release stays at 0.x until all four libraries reach 1.0. Its
 release notes name the libraries that are past 1.0. On PlatformIO and other
 tools that read versions as semver, a caret on a 0.x version such as
-`^0.20.0` takes the 0.20 patch releases and stops before 0.21.0.
+`^0.21.0` takes the 0.21 patch releases and stops before 0.22.0.
 
 [API conventions](../api/conventions.md) has the struct rules and the list of
 what is public.
