@@ -67,8 +67,6 @@ static void prep(void) {
   BENCH_UNARY_DEF(name, uint32_t, in_off, uint32_t, ((call), 0U), OUT(bytes),  \
                   prep())
 
-/* ---- candidates ---- */
-
 /* a 16-bit phase into fm_sin_q15: up to 1.6 LSB from the truncated phase */
 BENCH_CALL static void nco_q15_short(fm_q15 *y, uint32_t n) {
   uint32_t ph = nco.phase;

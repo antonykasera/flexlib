@@ -13,8 +13,6 @@
 #include "arm_math.h"
 #endif
 
-/* ---- data: operands from two pools, the result in out ---- */
-
 #define POOL 80U
 static fm_q31 qpool[POOL];
 static float fpool[POOL];
@@ -51,8 +49,6 @@ static inline uint32_t in_off(uint32_t u) {
 #define FB (fpool + 63U - x)
 #define QOUT(n) h = bench_hash(h, qout, (n) * 4U)
 #define FOUT(n) h = bench_hash(h, fout, (n) * 4U)
-
-/* ---- candidates ---- */
 
 /* mat4 q31 with SMLAL into int64: wraps when |sum| >= 2 */
 BENCH_CALL static void mat4_q31_smlal(fm_q31 *r, const fm_q31 *a,
@@ -100,8 +96,6 @@ BENCH_CALL static void mat4_f32_per_sum(float *r, const float *a,
   }
 }
 
-/* ---- plain C (float: libgcc soft-float) ---- */
-
 BENCH_CALL static float dot3_plain(const float *a, const float *b) {
   return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 }
@@ -140,8 +134,6 @@ BENCH_CALL static void mat4_cmsis_f32(float *r, float *a, float *b) {
   (void)arm_mat_mult_f32(&ma, &mb, &mr);
 }
 #endif
-
-/* ---- cases ---- */
 
 BENCH_UNARY(l_dot3_q31, uint32_t, in_off, fm_q31, fm_dot3_q31(QA, QB))
 BENCH_UNARY_POST(l_cross3_q31, uint32_t, in_off, uint32_t,

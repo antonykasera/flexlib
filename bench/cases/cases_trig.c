@@ -11,8 +11,6 @@
 #include "fm_trig.h"
 #include <stdbool.h>
 
-/* ---- candidates ---- */
-
 /* odd minimax sin(pi x / 2) on [0, 1], degree 7 (2e-2 LSB): no table */
 BENCH_CALL static fm_q15 sin15_poly(uint16_t a) {
   int32_t p = a & 0x3FFF;
@@ -104,8 +102,6 @@ static inline int32_t sincos31(uint32_t a) {
   fm_sincos_q31(a, &s, &c);
   return s ^ c;
 }
-
-/* ---- inputs: uniform angles ---- */
 
 static inline uint16_t in_a16(uint32_t u) { return (uint16_t)(u >> 16); }
 static inline uint32_t in_a32(uint32_t u) { return u; }

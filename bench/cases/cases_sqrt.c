@@ -10,8 +10,6 @@
 #include "fm_sqrt.h"
 #include <math.h>
 
-/* ---- candidates ---- */
-
 /* digit by digit: no table, no divide */
 BENCH_CALL static uint32_t isqrt32_bits(uint32_t x) {
   uint32_t r = 0U;
@@ -61,8 +59,6 @@ BENCH_CALL static uint32_t isqrt64_bits(uint64_t x) {
   }
   return (uint32_t)r;
 }
-
-/* ---- inputs: every magnitude ---- */
 
 static inline uint32_t in_u32(uint32_t u) { return u >> (u & 31U); }
 static inline uint64_t in_u64(uint32_t u) {

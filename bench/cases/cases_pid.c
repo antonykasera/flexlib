@@ -34,8 +34,6 @@ static inline float in_f32(uint32_t u) {
   return (float)(int32_t)u * 0x1p-25f;
 }
 
-/* ---- candidate: e and d as saturated int32 differences ---- */
-
 static inline int64_t sat32(int64_t v) {
   return v > INT32_MAX ? INT32_MAX : (v < INT32_MIN ? INT32_MIN : v);
 }
@@ -55,8 +53,6 @@ BENCH_CALL static fm_q16 pid_q16_sat(FM_PidQ16 *p, fm_q16 sp, fm_q16 pv) {
   int64_t o = i + (int64_t)p->kp * e + (int64_t)p->kd * d;
   return (fm_q16)((clamp64(o, lo, hi) + 32768) >> 16);
 }
-
-/* ---- plain float, the same controller ---- */
 
 static inline float clampf(float v, float lo, float hi) {
   return v < lo ? lo : (v > hi ? hi : v);
@@ -89,8 +85,6 @@ static void prep_cmsis(unsigned i) {
 BENCH_CALL static q31_t pid_cmsis_q31(q31_t x) { return arm_pid_q31(&cq, x); }
 BENCH_CALL static float pid_cmsis_f32(float x) { return arm_pid_f32(&cf, x); }
 #endif
-
-/* ---- cases ---- */
 
 BENCH_BINARY_DEF(p_q16, fm_q16, in_q16, fm_q16, in_q16, fm_q16,
                  fm_pid_q16(&pq, a, b), prep_q16(i))

@@ -13,8 +13,6 @@
 #include <math.h>
 #include <stdlib.h>
 
-/* ---- candidates ---- */
-
 /* the scalar decimal loop fu_parse_u32 had before the SWAR one */
 BENCH_CALL static FU_ParseStatus u32_scalar(const char *s, size_t len,
                                             uint32_t *out, size_t *used) {
@@ -79,8 +77,6 @@ BENCH_CALL static FU_ParseStatus hex_branch(const char *s, size_t len,
   return ovf ? FU_PARSE_RANGE : FU_PARSE_OK;
 }
 
-/* ---- inputs: text made by fu_fmt, one entry per bench input ---- */
-
 /* in bench_scratch */
 static char (*const text)[12] = (char (*)[12])bench_scratch;
 static uint8_t *const text_len = bench_scratch + BENCH_N * 12U;
@@ -121,8 +117,6 @@ static inline uint32_t in_q16_4(uint32_t u) {
 
 static uint32_t val;
 #define VAL_HASH h = bench_hash(h, &val, sizeof val)
-
-/* ---- cases ---- */
 
 BENCH_UNARY_POST(p_u32_log, uint32_t, in_u32_log, uint32_t,
                  fu_parse_u32(text[x], text_len[x], &val, NULL), VAL_HASH)

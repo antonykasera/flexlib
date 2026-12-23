@@ -14,8 +14,6 @@
 #include "arm_math.h"
 #endif
 
-/* ---- data: unit quaternions, vectors and rates from fixed pools ---- */
-
 #define NQ 64U
 static FM_Quat qpool[NQ];
 static float vpool[NQ + 2U];
@@ -57,9 +55,6 @@ static inline uint32_t in_q(uint32_t u) {
 #define QOUT h = bench_hash(h, &qout, sizeof qout)
 #define VOUT h = bench_hash(h, vout, sizeof vout)
 
-/* ---- candidate: first-order integration, q (x) (1, w dt / 2), normalised ----
- */
-
 static inline uint32_t mulf(uint32_t x, uint32_t y, int32_t d) {
   int32_t ex;
   int32_t ey;
@@ -83,8 +78,6 @@ BENCH_CALL static void integrate_first(FM_Quat *r, const FM_Quat *q,
   fm_quat_mul(r, q, &dq);
   fm_quat_normalize(r, r);
 }
-
-/* ---- plain float (libgcc soft-float, libm) ---- */
 
 BENCH_CALL static void mul_plain(FM_Quat *r, const FM_Quat *a,
                                  const FM_Quat *b) {
@@ -134,8 +127,6 @@ BENCH_CALL static void normalize_cmsis(FM_Quat *r, const FM_Quat *q) {
   arm_quaternion_normalize_f32(&q->w, &r->w, 1U);
 }
 #endif
-
-/* ---- cases ---- */
 
 BENCH_UNARY_POST(k_mul, uint32_t, in_q, uint32_t,
                  (fm_quat_mul(&qout, QA, QB), 0U), QOUT)

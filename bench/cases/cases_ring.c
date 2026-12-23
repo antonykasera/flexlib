@@ -18,8 +18,6 @@ static uint8_t *const dma = bench_scratch + 480;
 _Static_assert(608U <= BENCH_SCRATCH_SIZE, "ring data");
 static FU_Ring ring = {bench_scratch, 255U, 0U, 0U};
 
-/* ---- candidates: fu_ring_write / fu_ring_read with another copy ---- */
-
 /* one word per step, not unrolled (FX_OPAQUE: GCC made memcpy calls of it) */
 FX_INLINE void copy_w(uint8_t *d, const uint8_t *s, size_t n) {
   for (; n >= 4U; n -= 4U, d += 4, s += 4) {
@@ -128,7 +126,7 @@ BENCH_CALL static uint32_t dma_lib(uint32_t off) {
   return (uint32_t)(k + fu_ring_read(&ring, dst, 64U));
 }
 
-/* ---- inputs: the ring position, so 1 in 4 transfers of 64 B wraps ---- */
+/* One in four transfers of 64 bytes wraps. */
 
 static inline uint32_t in_off(uint32_t u) {
   static const char id = 0;

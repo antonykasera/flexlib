@@ -10,8 +10,6 @@
 #include "fm_atan.h"
 #include <stdbool.h>
 
-/* ---- candidates: the library's octant fold, another atan(mn / mx) ---- */
-
 FX_INLINE uint32_t mag(int32_t x) {
   return x < 0 ? 0U - (uint32_t)x : (uint32_t)x;
 }
@@ -76,8 +74,6 @@ FX_INLINE uint32_t atan_cordic(uint32_t mn, uint32_t mx) {
 
 ATAN2_15(atan2_poly, atan_poly)
 ATAN2_15(atan2_cordic, atan_cordic)
-
-/* ---- inputs ---- */
 
 static inline int16_t in_q15(uint32_t u) { return (int16_t)(u >> 16); }
 /* every magnitude */

@@ -73,8 +73,6 @@ static inline uint32_t in_off(uint32_t u) {
 #define BLOCK(name, call, bytes)                                               \
   BENCH_UNARY_POST(name, uint32_t, in_off, uint32_t, ((call), 0U), OUT(bytes))
 
-/* ---- candidates ---- */
-
 /* word pairs: two LDR, split, two SSAT, pack, one STR (n even, aligned) */
 BENCH_CALL static void add_q15_pairs(const fm_q15 *a, const fm_q15 *b,
                                      fm_q15 *y, uint32_t n) {
@@ -113,8 +111,6 @@ BENCH_CALL static int64_t dot_q15_mul_add(const fm_q15 *a, const fm_q15 *b,
   return s;
 }
 
-/* ---- element-wise ---- */
-
 BLOCK(b_add15, fd_add_q15(A15, B15, out.q15, BLK), 128U)
 BLOCK(b_add15_pairs, add_q15_pairs(A15, B15, out.q15, BLK), 128U)
 BLOCK(b_add31, fd_add_q31(A31, B31, out.q31, BLK), 256U)
@@ -136,8 +132,6 @@ BLOCK(b_q15_to_f32, fd_q15_to_f32(A15, out.f, BLK), 256U)
 BLOCK(b_f32_to_q15, fd_f32_to_q15(pf, out.q15, BLK), 128U)
 BLOCK(b_db15, fd_db_q15(A15, out.q31, BLK), 256U)
 
-/* ---- statistics ---- */
-
 BENCH_UNARY(b_sum15, uint32_t, in_off, int64_t, fd_sum_q15(A15, BLK))
 BENCH_UNARY(b_mean15, uint32_t, in_off, fm_q15, fd_mean_q15(A15, BLK))
 BENCH_UNARY(b_dot15, uint32_t, in_off, int64_t, fd_dot_q15(A15, B15, BLK))
@@ -154,8 +148,6 @@ BENCH_UNARY(b_std31, uint32_t, in_off, fm_q31, fd_std_q31(A31, BLK))
 BENCH_UNARY(b_max15, uint32_t, in_off, fm_q15, fd_max_q15(A15, BLK, NULL))
 BENCH_UNARY(b_absmax15, uint32_t, in_off, fm_q15,
             fd_absmax_q15(A15, BLK, NULL))
-
-/* ---- complex ---- */
 
 BLOCK(b_cmul15, fd_cmul_q15(CA15, CB15, out.c15, BLK), 256U)
 BLOCK(b_cmul31, fd_cmul_q31(CA31, CB31, out.c31, 32U), 256U)

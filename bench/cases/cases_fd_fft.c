@@ -66,8 +66,6 @@ static void tone(uint32_t n, uint32_t seed) {
 #define CASE(name, call, bytes, before)                                        \
   BENCH_UNARY_DEF(name, uint32_t, in_u, int32_t, (call), HASH(bytes), before)
 
-/* ---- candidates (bench copies where they change a kernel) ---- */
-
 #define QP FD_FFT_QP
 #define TAB FD_FFT_TAB
 
@@ -389,8 +387,6 @@ BENCH_CALL static void r4_round(int32_t *x, uint32_t n, uint32_t q,
     }
   }
 }
-
-/* ---- cases ---- */
 
 #define N15(n) noise((n), i)
 #define N31(n) noise(2U * (n), i)

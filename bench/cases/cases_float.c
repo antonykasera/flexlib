@@ -24,8 +24,6 @@ static inline float u2f(uint32_t b) {
   return x;
 }
 
-/* ---- candidates (specials go to fm_sqrtf) ---- */
-
 /* fm_sqrtf with the s^2 test on every input */
 BENCH_CALL static float sqrtf_fix_all(float x) {
   uint32_t b = f2u(x);
@@ -241,8 +239,6 @@ BENCH_CALL static float exp2f_poly(float x) {
   uint32_t p = 0x80000000U + (uint32_t)(fx_umull(f, t) >> 32);
   return u2f(((uint32_t)(i + 126) << 23) + (((p >> 7) + 1U) >> 1));
 }
-
-/* ---- inputs ---- */
 
 /* positive normals 2^-31 .. 2^33, uniform in the exponent */
 static inline float in_posf(uint32_t u) { return u2f(0x30000000U + (u >> 3)); }

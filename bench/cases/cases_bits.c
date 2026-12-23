@@ -9,8 +9,6 @@
 #include "bench.h"
 #include "fu_bits.h"
 
-/* ---- popcount candidates (fu_popcount is the SWAR one) ---- */
-
 static const uint8_t pop8[256] __attribute__((aligned(32))) = {
 #define P2(n) n, n + 1, n + 1, n + 2
 #define P4(n) P2(n), P2(n + 1), P2(n + 1), P2(n + 2)
@@ -50,7 +48,6 @@ BENCH_CALL static uint32_t pop_swar_call(uint32_t x) {
   return fu_popcount(x);
 }
 
-
 static inline uint32_t clz64_mla(uint64_t x) {
   uint32_t h = fx_clz((uint32_t)(x >> 32));
   return h + fx_clz((uint32_t)x) * (h >> 5);
@@ -60,8 +57,6 @@ static inline uint32_t ctz64_mla(uint64_t x) {
   uint32_t l = fx_ctz((uint32_t)x);
   return l + fx_ctz((uint32_t)(x >> 32)) * (l >> 5);
 }
-
-/* ---- inputs ---- */
 
 static inline uint32_t in_u32(uint32_t u) { return u; }
 static inline uint32_t in_bits(uint32_t u) { return 1U + (u & 31U); }

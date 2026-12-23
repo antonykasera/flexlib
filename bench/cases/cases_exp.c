@@ -10,8 +10,6 @@
 #include "fm_exp.h"
 #include <math.h>
 
-/* ---- candidates ---- */
-
 /* 17 squarings of the mantissa, one bit each, then rounded: no table */
 BENCH_CALL static int32_t log2_bits(int32_t x) {
   if (x <= 0) {
@@ -72,8 +70,6 @@ BENCH_CALL static int32_t exp2_poly(int32_t x) {
   uint64_t v = (1ULL << 32) + fx_umull_hi(p, f);
   return (int32_t)((v + (1ULL << (15 - i))) >> (16 - i));
 }
-
-/* ---- inputs ---- */
 
 /* positive, every magnitude */
 static inline int32_t in_pos(uint32_t u) {

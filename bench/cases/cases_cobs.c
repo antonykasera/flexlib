@@ -9,8 +9,6 @@
 #include "bench.h"
 #include "fu_cobs.h"
 
-/* ---- candidates: one byte per step ---- */
-
 BENCH_CALL static size_t enc_bytes(uint8_t *d, const uint8_t *s, size_t n) {
   size_t code_at = 0U;
   size_t o = 1U;
@@ -58,7 +56,7 @@ BENCH_CALL static bool dec_bytes(uint8_t *d, const uint8_t *s, size_t n,
   return true;
 }
 
-/* ---- data: "random" has a 0 about 1 byte in 256, "sparse" 1 in 4 ---- */
+/* "random" has a 0 in about 1 byte of 256, "sparse" in 1 of 4. */
 
 #define FRAMES 8U
 #define ENC_MAX FU_COBS_MAX(64U)

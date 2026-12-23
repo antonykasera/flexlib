@@ -168,8 +168,6 @@ static void prep_firi(void) {
 #define BLOCK(name, call, bytes, before)                                       \
   BENCH_UNARY_DEF(name, uint32_t, in_off, uint32_t, (call), OUT(bytes), before)
 
-/* ---- candidates: the shipped driver with path forced ---- */
-
 /* by residue (grouped) or one output at a time in phase order */
 BENCH_CALL static uint32_t cand15(FD_ResampleQ15 *r, const fm_q15 *x, fm_q15 *y,
                                   uint32_t n, bool grouped) {

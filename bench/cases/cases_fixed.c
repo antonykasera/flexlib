@@ -9,8 +9,6 @@
 #include "bench.h"
 #include "fm_fixed.h"
 
-/* ---- candidates ---- */
-
 FX_INLINE int32_t add_q31_clamp(int32_t a, int32_t b) {
   return fm_sat_q31((int64_t)a + b);
 }
@@ -25,8 +23,6 @@ FX_INLINE int32_t add_q31_xor(int32_t a, int32_t b) {
 FX_INLINE fm_q16 mul_q16_clamp(fm_q16 a, fm_q16 b) {
   return fm_sat_q31(((int64_t)a * b + 0x8000) >> 16);
 }
-
-/* ---- inputs ---- */
 
 /* every magnitude, so a share of sums and products saturate */
 static inline int32_t in_q31(uint32_t u) { return (int32_t)u >> (u & 7U); }

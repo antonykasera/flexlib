@@ -117,8 +117,6 @@ BenchResult bench_run(const BenchCase *c, uint32_t overhead,
 
 BenchGoldenStatus bench_golden_check(const BenchCase *c, uint32_t hash);
 
-/* ---- timing primitives ---- */
-
 #define BENCH_HASH_INIT 2166136261U /* FNV-1a */
 
 static inline uint32_t bench_hash(uint32_t h, const void *p, unsigned n) {

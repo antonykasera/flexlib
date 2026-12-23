@@ -10,7 +10,7 @@
 #include "bench.h"
 #include "fm_div.h"
 
-/* ---- candidates: floor(n / d) and the remainder, d in [2^31, 2^32), n < d 2^32 ---- */
+/* d is in [2^31, 2^32), and n < d 2^32. */
 
 FX_INLINE uint32_t mag(int32_t x) {
   return x < 0 ? 0U - (uint32_t)x : (uint32_t)x;
@@ -151,8 +151,6 @@ BENCH_CALL static int32_t div16_preshift(int32_t a, int32_t b) {
 BENCH_CALL static int32_t recip16_int64(int32_t x) {
   return (int32_t)(0x100000000LL / x);
 }
-
-/* ---- inputs: mostly quotients in range ---- */
 
 static inline int16_t in_q15_num(uint32_t u) {
   return (int16_t)((int16_t)(u >> 16) >> (1U + (u & 7U)));

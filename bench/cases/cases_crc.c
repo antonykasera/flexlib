@@ -11,8 +11,6 @@
 #include "fu_crc.h"
 #include "fu_crc_tab.h"
 
-/* ---- CRC-32 candidates (fu_crc32: slice-by-4) ---- */
-
 BENCH_CALL static uint32_t crc32_byte(const uint8_t *p, size_t len) {
   uint32_t c = 0xFFFFFFFFU;
   for (; len != 0U; len--) {
@@ -62,8 +60,6 @@ BENCH_CALL static uint32_t crc32_hw(const uint8_t *p, size_t len) {
 #else
 #define crc32_hw(p, len) fu_crc32(FU_CRC32_INIT, (p), (len))
 #endif
-
-/* ---- CRC-16 / CRC-8: nibble tables (FU_CRC_SMALL) and bitwise ---- */
 
 BENCH_CALL static uint32_t ccitt_nibble(const uint8_t *p, size_t len) {
   uint32_t c = 0xFFFFU;
@@ -149,8 +145,6 @@ BENCH_CALL static uint32_t maxim_bitwise(const uint8_t *p, size_t len) {
   return c;
 }
 
-/* ---- more candidates: aligned head, byte loops ---- */
-
 /* the bytes before the next 4-aligned address, at most len */
 static inline size_t head_len(const uint8_t *p, size_t len) {
   size_t h = (0U - (uintptr_t)p) & 3U;
@@ -208,8 +202,6 @@ BENCH_CALL static uint32_t maxim_byte(const uint8_t *p, size_t len) {
   }
   return c;
 }
-
-/* ---- inputs: an offset into fixed pseudo-random data ---- */
 
 #define DATA_LEN 512U
 static uint8_t *const data = bench_scratch;

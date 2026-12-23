@@ -97,8 +97,6 @@ static void prep(void) {
   BENCH_UNARY_DEF(name, uint32_t, in_off, uint32_t, ((call), 0U), OUT(bytes),  \
                   prep())
 
-/* ---- candidates: the library's buffer handling, other kernels ---- */
-
 FX_INLINE fm_q15 o15(int32_t a) { return fm_sat_q15((a + 0x4000) >> 15); }
 
 FX_INLINE fm_q31 o31(int64_t a) {

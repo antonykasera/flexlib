@@ -16,8 +16,6 @@
 static char text[16];
 static char line[64]; /* f32 and printf cases */
 
-/* ---- decimal candidates (fu_fmt_u32: two digits per step, a loop) ---- */
-
 /* fu_fmt_dec_digits, inlined as in fu_fmt_u32 */
 static const uint32_t pow10_tab[10] = {
     1U,      10U,      100U,      1000U,      10000U,
@@ -163,8 +161,6 @@ BENCH_CALL static size_t u32_udiv(char *buf, uint32_t v) {
   } while (v != 0U);
   return n;
 }
-
-/* ---- fu_snprintf candidates ---- */
 
 /* the first version: each conversion into tmp, then newlib memcpy/memset */
 static size_t v1_vsnprintf(char *buf, size_t size, const char *fmt,
@@ -332,8 +328,6 @@ static size_t v1_vsnprintf(char *buf, size_t size, const char *fmt,
   }
   return o.n;
 }
-
-/* ---- inputs ---- */
 
 /* 1e9 .. 2^32 - 1: always 10 digits */
 static inline uint32_t in_10dig(uint32_t u) {
