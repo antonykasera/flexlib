@@ -152,7 +152,8 @@ typedef struct {
  * @param f0      centre or corner, cycles per sample, $0 < f0 < 0.5$
  * @param q       $> 0$
  * @param gain_db for peak and shelves; ignored otherwise
- * @retval FD_ERR_RANGE f0, q or type out of range
+ * @retval FD_ERR_RANGE f0, q or type out of range, or a coefficient that is not
+ *                      finite; s is not written
  */
 FD_Status fd_biquad_design(FD_BiquadDesign *s, FD_BiquadType type, float f0,
                            float q, float gain_db);

@@ -10,6 +10,7 @@
 #include "../../internal/fx_build.h"
 #include "fd_wide.h"
 #include "fm_float.h"
+#include <float.h>
 #include <math.h>
 #include <string.h>
 
@@ -538,8 +539,13 @@ void fd_biquad_q15(FD_BiquadQ15 *f, const fm_q15 *x, fm_q15 *y, uint32_t n) {
 
 FD_Status fd_biquad_design(FD_BiquadDesign *d, FD_BiquadType type, float f0,
                            float q, float gain_db) {
-  if (!(f0 > 0.0f && f0 < 0.5f) || !(q > 0.0f) ||
+  if (!(f0 > 0.0f && f0 < 0.5f) || !(q > 0.0f && q <= FLT_MAX) ||
       (uint32_t)type > (uint32_t)FD_BQ_ALLPASS) {
+    return FD_ERR_RANGE;
+  }
+  const bool gains =
+      type == FD_BQ_PEAK || type == FD_BQ_LOWSHELF || type == FD_BQ_HIGHSHELF;
+  if (gains && !(fabsf(gain_db) <= FLT_MAX)) {
     return FD_ERR_RANGE;
   }
   const float w = 2.0f * PI_F * f0;
@@ -606,11 +612,12 @@ FD_Status fd_biquad_design(FD_BiquadDesign *d, FD_BiquadType type, float f0,
   }
   }
   const float r = 1.0f / p0;
-  d->b0 = b0 * r;
-  d->b1 = b1 * r;
-  d->b2 = b2 * r;
-  d->d1 = q1 * r;
-  d->d2 = q2 * r;
+  const FD_BiquadDesign s = {b0 * r, b1 * r, b2 * r, q1 * r, q2 * r};
+  const float sum = fabsf(s.b0) + fabsf(s.b1) + fabsf(s.b2) + s.d1 + s.d2;
+  if (!(sum <= FLT_MAX)) {
+    return FD_ERR_RANGE;
+  }
+  *d = s;
   return FD_OK;
 }
 

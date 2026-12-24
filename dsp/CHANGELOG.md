@@ -4,6 +4,7 @@
 
 - The one-pole smoother and the DC blocker settle to the exact final value for a constant input, which changes their q15 and q31 outputs. `fd_onepole_q31` takes 18% more cycles on a Cortex-M3.
 - `fd_biquad_quantize_q15` and `fd_biquad_quantize_q31` return `FD_ERR_GAIN` when rounding changes the response of a section by more than about 10% of its peak. Code that gets this error with q15 coefficients should use q31.
+- `fd_biquad_design` returns `FD_ERR_RANGE` for an infinite Q, and for a gain that is infinite or NaN.
 
 ## 0.12.0 (2026-12-23)
 

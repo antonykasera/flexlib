@@ -732,6 +732,26 @@ void test_fd_biquad_gain(void) {
   check_gain_random();
 }
 
+void test_fd_biquad_design_nonfinite(void) {
+  const FD_BiquadDesign before = {1.0f, 2.0f, 3.0f, 4.0f, 5.0f};
+  FD_BiquadDesign d = before;
+  static const FD_BiquadType gains[] = {FD_BQ_PEAK, FD_BQ_LOWSHELF,
+                                        FD_BQ_HIGHSHELF};
+  for (uint32_t i = 0U; i < COUNT(gains); i++) {
+    ASSERT_EQ(fd_biquad_design(&d, gains[i], 0.1f, 1.0f, NAN), FD_ERR_RANGE);
+    ASSERT_EQ(fd_biquad_design(&d, gains[i], 0.1f, 1.0f, INFINITY),
+              FD_ERR_RANGE);
+    ASSERT_EQ(fd_biquad_design(&d, gains[i], 0.1f, 1.0f, -INFINITY),
+              FD_ERR_RANGE);
+  }
+  ASSERT_EQ(fd_biquad_design(&d, FD_BQ_PEAK, 0.1f, 1.0f, 3e4f), FD_ERR_RANGE);
+  ASSERT_EQ(fd_biquad_design(&d, FD_BQ_LOWPASS, 0.1f, INFINITY, 0.0f),
+            FD_ERR_RANGE);
+  ASSERT_EQ(fd_biquad_design(&d, FD_BQ_LOWPASS, 0.1f, NAN, 0.0f), FD_ERR_RANGE);
+  ASSERT_EQ(memcmp(&d, &before, sizeof d), 0);
+  ASSERT_EQ(fd_biquad_design(&d, FD_BQ_LOWPASS, 0.1f, 1.0f, NAN), FD_OK);
+}
+
 /* exact boundaries: saturation at +-2^31, ties, the shift in the gain sum */
 void test_fd_biquad_edges(void) {
   fm_q31 st[FD_BIQUAD_STATE_LEN(1U)], y[2];
