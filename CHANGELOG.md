@@ -4,6 +4,13 @@ Repository releases. Per library: [utils/CHANGELOG.md](utils/CHANGELOG.md),
 [math/CHANGELOG.md](math/CHANGELOG.md), [dsp/CHANGELOG.md](dsp/CHANGELOG.md),
 [nn/CHANGELOG.md](nn/CHANGELOG.md).
 
+## v0.22.0 (2026-12-24)
+
+flexdsp 0.13.0.
+
+- flexdsp: `fd_biquad_quantize_q15` and `fd_biquad_quantize_q31` return the new status `FD_ERR_GAIN` when rounding distorts a section. The q15 and q31 one-pole smoother and DC blocker settle to the exact final value, which changes their outputs ([dsp/CHANGELOG.md](dsp/CHANGELOG.md)).
+- `make stack` writes the stack use of the public functions to `docs/results/stack.md`.
+
 ## v0.21.0 (2026-12-23)
 
 flexdsp 0.12.0 and flexnn 0.12.0.

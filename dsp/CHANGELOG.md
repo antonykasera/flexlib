@@ -1,6 +1,6 @@
 # flexdsp changelog
 
-## Unreleased
+## 0.13.0 (2026-12-24)
 
 - The one-pole smoother and the DC blocker settle to the exact final value for a constant input, which changes their q15 and q31 outputs. `fd_onepole_q31` takes 18% more cycles on a Cortex-M3.
 - `fd_biquad_quantize_q15` and `fd_biquad_quantize_q31` return `FD_ERR_GAIN` when rounding changes the response of a section by more than about 10% of its peak. Code that gets this error with q15 coefficients should use q31.
