@@ -150,12 +150,12 @@ fewer than without the extension.
 
 | Function (32 taps) | Cycles | CMSIS-DSP | Error | CMSIS-DSP error |
 | --- | --: | --: | --: | --: |
-| `fd_fir_q15` | 8078 | 19863 (`fast` 13941) | 0.5 LSB | 1 LSB |
-| `fd_fir_q15`, sum \|h\| >= 2 | 18134 | | 0.5 LSB | |
-| `fd_fir_q31` | 17836 | 16593 (`fast` 22446) | 0.5 LSB | 1 LSB (`fast` 17) |
-| `fd_fir_decim_q15` by 4 | 3686 | 4854 | 0.5 LSB | |
-| `fd_fir_interp_q15` by 4 | 12522 | 20806 | 0.5 LSB | |
-| `fd_fir_f32` | 22735 | 180335 (soft float) | mean 0.37 ulp | mean 4.4 ulp |
+| `fd_fir_q15` | 8113 | 19863 (`fast` 13941) | 0.5 LSB | 1 LSB |
+| `fd_fir_q15`, sum \|h\| >= 2 | 18169 | | 0.5 LSB | |
+| `fd_fir_q31` | 17807 | 16593 (`fast` 22446) | 0.5 LSB | 1 LSB (`fast` 17) |
+| `fd_fir_decim_q15` by 4 | 3721 | 4854 | 0.5 LSB | |
+| `fd_fir_interp_q15` by 4 | 12581 | 20806 | 0.5 LSB | |
+| `fd_fir_f32` | 22476 | 180335 (soft float) | mean 0.37 ulp | mean 4.4 ulp |
 
 Filters with sum |h| < 2 use 32-bit (q15) or 64-bit (q31) accumulators, and
 wider ones use wider sums with the same results. `h[0]` multiplies the newest
@@ -184,10 +184,10 @@ FPU.
 
 | Function (4 sections) | Cycles | CMSIS-DSP | Error, fc 0.01 | CMSIS-DSP error |
 | --- | --: | --: | --: | --: |
-| `fd_biquad_q15` | 6120 | 13291 (`fast` 8778) | 96 LSB | 355 LSB |
-| `fd_biquad_q31` | 14200 | 11883 (`fast` 16631) | 80 LSB | 349 LSB |
-| `fd_biquad_q31` with error feedback | 18052 | `32x64` 25739 | 5 LSB | `32x64` 1.7 LSB |
-| `fd_biquad_f32` | 57635 | `df2T` 113574 | mean 207 ulp | mean 574 ulp |
+| `fd_biquad_q15` | 6113 | 13291 (`fast` 8778) | 96 LSB | 355 LSB |
+| `fd_biquad_q31` | 14444 | 11883 (`fast` 16631) | 80 LSB | 349 LSB |
+| `fd_biquad_q31` with error feedback | 17796 | `32x64` 25739 | 5 LSB | `32x64` 1.7 LSB |
+| `fd_biquad_f32` | 58216 | `df2T` 113574 | mean 207 ulp | mean 574 ulp |
 
 DF1 sections with the CMSIS-DSP coefficient order and signs, in Q2.30 / Q2.14.
 Section outputs are exact sums rounded once. Gain is applied as a shift on the
@@ -210,8 +210,8 @@ the b or a part alone reaches 4 use 96 / 64-bit sums.
 
 | 48 kHz EQ, 4 sections x 64 | q15 | q31 | q31 with error feedback |
 | --- | --: | --: | --: |
-| `bshift` 0 | 8070 | 16815 | 17831 |
-| `bshift` 1 (+12 dB high shelf) | 9908 | 22818 | |
+| `bshift` 0 | 8076 | 16809 | 17825 |
+| `bshift` 1 (+12 dB high shelf) | 9914 | 22814 | |
 
 `fd_biquad_design` returns RBJ sections (lowpass, highpass, bandpass, notch,
 peak, shelves, allpass) and keeps low-frequency poles exact in Q2.30.
@@ -241,7 +241,7 @@ one of these errors. Use q31 there.
 | --- | --: | --: | --: |
 | `fd_window_q15` Hann | 23464 | `arm_hanning_f32` 396495 | 0.5 LSB |
 | `fd_window_q31` Blackman-Harris | 54203 | | 3 LSB |
-| `fd_window_kaiser_q15`, beta 8 | 750638 | | 0.52 LSB |
+| `fd_window_kaiser_q15`, beta 8 | 748168 | | 0.52 LSB |
 
 Rectangular, Hann, Hamming, Blackman, Blackman-Harris, Nuttall, flat-top and
 Bartlett windows are generated at run time, symmetric or periodic, and checked
@@ -268,7 +268,7 @@ the coherent and power gains.
 | `fd_cfft_q15`, 256 | 32433 | 32665 | 72.4 dB | 60.1 dB |
 | `fd_cfft_q15`, 1024 | 157075 | 159716 | 68.3 dB | 54.0 dB |
 | `fd_cfft_q31`, 256 | 59677 | 36223 | 167.8 dB | 152.6 dB |
-| `fd_rfft_q15`, 512 | 40107 | 109567 | 69.8 dB | 57.1 dB |
+| `fd_rfft_q15`, 512 | 40107 | 109454 | 69.8 dB | 57.1 dB |
 | `fd_rfft_q31`, 512 | 81801 | | 166.7 dB | 150.8 dB |
 | `fd_icfft_q15`, 256 / `fd_irfft_q15`, 512 | 33849 / 39724 | | | |
 | `fd_fft_db_q15`, 128 bins | 15160 | | 0.5003 LSB | |
@@ -316,14 +316,14 @@ A full-scale sine reads 20 log10(n/2) dB less the coherent gain of the window.
 
 | Function | Cycles | CMSIS-DSP | Error | CMSIS-DSP error |
 | --- | --: | --: | --: | --: |
-| `fd_conv_q15`, 64 x 64 | 20270 | 123619 (`fast` 42252) | 0.5 LSB | 1 LSB |
-| `fd_conv_q31`, 64 x 64 | 47073 | 49642 | 0.5 LSB | 1 LSB |
-| `fd_corr_q15`, 256 x 256, all lags | 614396 | 1738429 | 0.5 LSB | 1 LSB |
-| `fd_corr_q31`, 64 x 64, all lags | 46647 | 51009 | 0.5 LSB | |
-| `fd_conv_f32`, 64 x 64 | 61126 | 500890 (soft float) | mean 0.42 ulp | mean 6.9 ulp |
-| `fd_corr_f32`, 64 x 64, all lags | 62492 | 481099 (soft float) | mean 0.38 ulp | mean 6.2 ulp |
+| `fd_conv_q15`, 64 x 64 | 20286 | 123619 (`fast` 42252) | 0.5 LSB | 1 LSB |
+| `fd_conv_q31`, 64 x 64 | 46972 | 49642 | 0.5 LSB | 1 LSB |
+| `fd_corr_q15`, 256 x 256, all lags | 597373 | 1738429 | 0.5 LSB | 1 LSB |
+| `fd_corr_q31`, 64 x 64, all lags | 46630 | 51009 | 0.5 LSB | |
+| `fd_conv_f32`, 64 x 64 | 61390 | 500890 (soft float) | mean 0.42 ulp | mean 6.9 ulp |
+| `fd_corr_f32`, 64 x 64, all lags | 63298 | 481099 (soft float) | mean 0.38 ulp | mean 6.2 ulp |
 | `fd_corr_fft_q15`, 256 x 256 in 512 | 131431 | | 41 dB SNR | |
-| `fd_autocorr_q15`, 256, 16 lags | 38605 | | 0.5 LSB | |
+| `fd_autocorr_q15`, 256, 16 lags | 38488 | | 0.5 LSB | |
 | `fd_peak_q15`, 128 | 1325 | | 0.5 LSB (Q16.16) | |
 | `fd_levinson_q31`, order 10 | 4909 | 3779 | 7.7 LSB | 82 LSB |
 
@@ -356,10 +356,10 @@ cycles, 40% fewer than without the FPU.
 
 | Function (32 taps) | Cycles | CMSIS-DSP |
 | --- | --: | --: |
-| `fd_lms_q15` | 35585 | 42696 |
+| `fd_lms_q15` | 35586 | 42696 |
 | `fd_lms_q15` normalised | 40057 | 48624 |
 | `fd_lms_q15` sign-error | 35550 | |
-| `fd_lms_q31` | 64066 | 71613 |
+| `fd_lms_q31` | 64067 | 71613 |
 | `fd_lms_q31` normalised | 80848 | |
 
 LMS in q15 and q31, in plain (`w += mu e x`), normalised (`mu e x / x'x`) and
@@ -374,11 +374,11 @@ history and keeps the weights, and `fd_lms_set_mu_*` changes the step size.
 
 | Function (64 inputs) | Cycles | CMSIS-DSP | Error | CMSIS-DSP error |
 | --- | --: | --: | --: | --: |
-| `fd_resample_q15` 3 / 2, 24 taps | 6577 | 18188 \* | 0.5 LSB | 1 LSB |
-| `fd_resample_q31` 3 / 2, 24 taps | 12347 | 19674 \* | 0.5 LSB | 1 LSB |
-| `fd_resample_q15` 160 / 147, 1280 taps | 7923 | | 0.5 LSB | |
-| `fd_halfband_decim_q15`, 31 taps | 2988 | | 0.5 LSB | |
-| `fd_halfband_interp_q15`, 31 taps | 5293 | | 0.5 LSB | |
+| `fd_resample_q15` 3 / 2, 24 taps | 6636 | 18188 \* | 0.5 LSB | 1 LSB |
+| `fd_resample_q31` 3 / 2, 24 taps | 12349 | 19674 \* | 0.5 LSB | 1 LSB |
+| `fd_resample_q15` 160 / 147, 1280 taps | 7982 | | 0.5 LSB | |
+| `fd_halfband_decim_q15`, 31 taps | 3024 | | 0.5 LSB | |
+| `fd_halfband_interp_q15`, 31 taps | 5344 | | 0.5 LSB | |
 | `fd_cic_decim_q15` order 3 by 64, 12-bit, 256 inputs | 2012 | | exact | |
 | `fd_cic_decim_q15`, 16-bit input (64-bit registers) | 2932 | | 0.5 LSB | |
 
@@ -413,7 +413,7 @@ code.
 | `fd_mel_q15` | 4774 | |
 | `fd_log_q16` | 4651 | |
 | `fd_dct2_q31`, 40 to 10 | 6235 | |
-| Frame: Hann window, `fd_rfft_q15`, mel, log, DCT | 60247 | `arm_mfcc_q15` 199630 |
+| Frame: Hann window, `fd_rfft_q15`, mel, log, DCT | 60247 | `arm_mfcc_q15` 199517 |
 
 `fd_mel_q15` sums the power spectrum into mel bands, `fd_log_q16` returns
 their natural log in Q16.16, and `fd_dct2_q31` returns the first DCT-II
