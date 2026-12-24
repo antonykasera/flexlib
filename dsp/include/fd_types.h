@@ -38,6 +38,7 @@ FX_STATIC_ASSERT(sizeof(fd_cq31) == 8U, "fd_cq31 is two words");
  * void. */
 typedef enum {
   FD_OK = 0,           /**< done */
+  FD_ERR_GAIN = 1,     /**< coefficient rounding distorts the response */
   FD_ERR_UNSTABLE = 2, /**< quantised poles on or outside the unit circle */
   FD_ERR_RANGE = 3,    /**< a parameter outside its stated range */
 } FD_Status;

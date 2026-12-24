@@ -10,6 +10,7 @@
 #include "../../internal/fx_build.h"
 #include "fd_wide.h"
 #include "fm_float.h"
+#include <math.h>
 #include <string.h>
 
 /* q15 uses Q2.14 coefficients and int32 sums, exact for sum |c| < 4. */
@@ -639,6 +640,43 @@ static int64_t fix(float v, uint32_t k) {
   return fm_f32_to_q31(v / (float)(1ULL << (31U - k)));
 }
 
+static float mul(float a, float b) { return fx_unfusedf(a * b); }
+
+/* The squared magnitude of re + j im sin w, with u = 1 - cos w. */
+static float mag2(float re, float im, float u) {
+  return mul(re, re) + mul(im * im * u, 2.0f - u);
+}
+
+/* Compares the responses of s and s + e at 0, pi and both pole frequencies. */
+static bool same_gain(const FD_BiquadDesign *s, const FD_BiquadDesign *e) {
+  const float d1 = s->d1 + e->d1, d2 = s->d2 + e->d2;
+  const float us[4] = {0.0f, 2.0f, (s->d1 - s->d2) / (2.0f - s->d2),
+                       (d1 - d2) / (2.0f - d2)};
+  float peak = 0.0f, worst = 0.0f;
+  for (uint32_t i = 0U; i < 4U; i++) {
+    const float u = us[i];
+    /* numerator B, denominator A and their changes, as re + j im sin w */
+    const float br = s->b0 + s->b1 + s->b2 - mul(s->b0 + s->b2, u);
+    const float bi = s->b0 - s->b2;
+    const float ar = s->d1 - s->d2 - mul(2.0f - s->d2, u), ai = s->d2;
+    const float dbr = e->b0 + e->b1 + e->b2 - mul(e->b0 + e->b2, u);
+    const float dbi = e->b0 - e->b2;
+    const float dar = e->d1 - e->d2 + mul(e->d2, u), dai = e->d2;
+    const float w2 = u * (2.0f - u);
+    /* the change of B / A is (dB A - B dA) / (A (A + dA)) */
+    const float nr =
+        mul(dbr, ar) - mul(dbi * ai, w2) - (mul(br, dar) - mul(bi * dai, w2));
+    const float ni =
+        mul(dbr, ai) + mul(dbi, ar) - (mul(br, dai) + mul(bi, dar));
+    const float a2 = mag2(ar, ai, u);
+    const float h2 = mag2(br, bi, u) / a2;
+    const float e2 = mag2(nr, ni, u) / (a2 * mag2(ar + dar, ai + dai, u));
+    peak = h2 > peak ? h2 : peak;
+    worst = !(e2 <= worst) ? e2 : worst;
+  }
+  return worst <= 0.01f * peak;
+}
+
 /* f fraction bits: 30 (Q2.30) or 14 (Q2.14) */
 static FD_Status quantize(const FD_BiquadDesign *s, uint32_t nsec, uint32_t f,
                           int32_t *c, uint32_t *bshift) {
@@ -680,6 +718,16 @@ static FD_Status quantize(const FD_BiquadDesign *s, uint32_t nsec, uint32_t f,
     }
     q[3] = (int32_t)a1;
     q[4] = (int32_t)a2;
+    const float lsb = 1.0f / (float)one;
+    const FD_BiquadDesign p = {mul(s[k].b0, bsc), mul(s[k].b1, bsc),
+                               mul(s[k].b2, bsc), d1, d2};
+    const FD_BiquadDesign e = {
+        mul((float)q[0], lsb) - p.b0, mul((float)q[1], lsb) - p.b1,
+        mul((float)q[2], lsb) - p.b2, mul((float)(2 * one - a1), lsb) - d1,
+        mul((float)(a2 + one), lsb) - d2};
+    if (st == FD_OK && !same_gain(&p, &e)) {
+      st = FD_ERR_GAIN;
+    }
   }
   *bshift = sh;
   return st;

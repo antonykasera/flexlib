@@ -68,6 +68,7 @@ void test_fd_biquad_design(void);
 void test_fd_biquad_ef(void);
 void test_fd_filt(void);
 void test_fd_filt_slow(void);
+void test_fd_biquad_gain(void);
 void test_fd_filt_reset(void);
 void test_fd_biquad_edges(void);
 
@@ -351,6 +352,7 @@ int main(int argc, char **argv) {
   TEST_RUN(test_fd_biquad_ef);
   TEST_RUN(test_fd_filt);
   TEST_RUN(test_fd_filt_slow);
+  TEST_RUN(test_fd_biquad_gain);
   TEST_RUN(test_fd_filt_reset);
   TEST_RUN(test_fd_biquad_edges);
   TEST_RUN(test_fd_window);

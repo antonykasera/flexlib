@@ -216,8 +216,14 @@ the b or a part alone reaches 4 use 96 / 64-bit sums.
 `fd_biquad_design` returns RBJ sections (lowpass, highpass, bandpass, notch,
 peak, shelves, allpass) and keeps low-frequency poles exact in Q2.30.
 `fd_biquad_butter` returns even-order Butterworth cascades.
-`fd_biquad_quantize_q31` / `_q15` convert sections, select the `b` shift and
-report sections made unstable by rounding.
+`fd_biquad_quantize_q31` / `_q15` convert sections and select the `b` shift.
+They report a section that rounding makes unstable (`FD_ERR_UNSTABLE`), and one
+whose response changes by more than about 10% of its peak (`FD_ERR_GAIN`). The
+check covers four frequencies per section, and a change between them can reach
+about 20%.
+
+With q15, most lowpass and highpass corners below 0.004 cycles per sample give
+one of these errors. Use q31 there.
 
 ## Small filters (`fd_filt.h`)
 

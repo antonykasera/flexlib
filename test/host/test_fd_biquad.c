@@ -634,6 +634,104 @@ void test_fd_filt_slow(void) {
   }
 }
 
+static double response_change(const FD_BiquadDesign *d, const fm_q15 *c,
+                              uint32_t sh, double f0) {
+  const double p[5] = {(double)d->b0, (double)d->b1, (double)d->b2,
+                       2.0 - (double)d->d1, (double)d->d2 - 1.0};
+  const double pi = 3.14159265358979323846;
+  double r[5], peak = 0.0, change = 0.0;
+  for (uint32_t i = 0U; i < 5U; i++) {
+    r[i] = c[i] / 16384.0 * (i < 3U ? (double)(1U << sh) : 1.0);
+  }
+  for (int i = 0; i <= 400; i++) {
+    double w = i < 200 ? pi * pow(10.0, -4.5 * i / 200)
+                       : 2.0 * pi * f0 * pow(4.0, (i - 300) / 100.0);
+    if (w > pi) {
+      continue;
+    }
+    double h[2][2];
+    for (int k = 0; k < 2; k++) {
+      const double *v = k == 0 ? p : r;
+      double c1 = cos(w), s1 = sin(w), c2 = cos(2.0 * w), s2 = sin(2.0 * w);
+      double br = v[0] + v[1] * c1 + v[2] * c2, bi = -v[1] * s1 - v[2] * s2;
+      double ar = 1.0 - v[3] * c1 - v[4] * c2, ai = v[3] * s1 + v[4] * s2;
+      double m = ar * ar + ai * ai;
+      h[k][0] = (br * ar + bi * ai) / m;
+      h[k][1] = (bi * ar - br * ai) / m;
+    }
+    peak = fmax(peak, hypot(h[0][0], h[0][1]));
+    change = fmax(change, hypot(h[1][0] - h[0][0], h[1][1] - h[0][1]));
+  }
+  return change / peak;
+}
+
+static void check_gain_random(void) {
+  uint32_t good = 0U, bad = 0U;
+  for (uint32_t i = 0U; i < 6000U; i++) {
+    FD_BiquadDesign d;
+    fm_q15 c[5];
+    uint32_t sh;
+    double f0 = pow(10.0, -4.3 + 3.9 * (test_rng_u32(&rng) % 4096U) / 4096.0);
+    double q = pow(10.0, -0.5 + 1.8 * (test_rng_u32(&rng) % 4096U) / 4096.0);
+    FD_BiquadType type = (FD_BiquadType)(test_rng_u32(&rng) % 8U);
+    ASSERT_EQ(fd_biquad_design(&d, type, (float)f0, (float)q, 6.0f), FD_OK);
+    FD_Status st = fd_biquad_quantize_q15(&d, 1U, c, &sh);
+    if (st == FD_OK) {
+      good++;
+      ASSERT_EQ(response_change(&d, c, sh, f0) < 0.22, 1);
+    } else if (st == FD_ERR_GAIN) {
+      bad++;
+      ASSERT_EQ(response_change(&d, c, sh, f0) > 0.08, 1);
+    }
+  }
+  ASSERT_EQ(good > 1000U && bad > 500U, 1);
+}
+
+void test_fd_biquad_gain(void) {
+  static const struct {
+    FD_BiquadType type;
+    float hz, q;
+    FD_Status q15;
+  } cases[] = {
+      {FD_BQ_LOWPASS, 1000.0f, 0.7071f, FD_OK},
+      {FD_BQ_LOWPASS, 480.0f, 0.7071f, FD_OK},
+      {FD_BQ_LOWPASS, 96.0f, 0.7071f, FD_ERR_GAIN},
+      {FD_BQ_LOWPASS, 48.0f, 0.7071f, FD_ERR_GAIN},
+      {FD_BQ_HIGHPASS, 50.0f, 0.7071f, FD_ERR_GAIN},
+      {FD_BQ_NOTCH, 50.0f, 5.0f, FD_ERR_GAIN},
+      {FD_BQ_BANDPASS, 200.0f, 0.7071f, FD_OK},
+      {FD_BQ_PEAK, 200.0f, 5.0f, FD_ERR_GAIN},
+      {FD_BQ_ALLPASS, 480.0f, 5.0f, FD_ERR_GAIN},
+      {FD_BQ_LOWPASS, 20.0f, 0.7071f, FD_ERR_UNSTABLE},
+  };
+  for (uint32_t i = 0U; i < COUNT(cases); i++) {
+    FD_BiquadDesign d[2];
+    fm_q15 c15[10] = {0};
+    fm_q31 c31[10];
+    uint32_t sh;
+    ASSERT_EQ(fd_biquad_design(&d[0], cases[i].type, cases[i].hz / 48000.0f,
+                               cases[i].q, 12.0f),
+              FD_OK);
+    ASSERT_EQ(fd_biquad_quantize_q15(d, 1U, c15, &sh), cases[i].q15);
+    ASSERT_EQ(c15[3] != 0, 1);
+    ASSERT_EQ(fd_biquad_quantize_q31(d, 1U, c31, &sh), FD_OK);
+    ASSERT_EQ(fd_biquad_design(&d[1], FD_BQ_LOWPASS, 0.1f, 1.0f, 0.0f), FD_OK);
+    ASSERT_EQ(fd_biquad_quantize_q15(d, 2U, c15, &sh), cases[i].q15);
+  }
+  /* these change by over 50% near one of their two pole frequencies */
+  FD_BiquadDesign d;
+  fm_q15 c15[5];
+  uint32_t sh;
+  ASSERT_EQ(fd_biquad_design(&d, FD_BQ_LOWSHELF, 0.000422f, 8.3f, -1.0f),
+            FD_OK);
+  ASSERT_EQ(fd_biquad_quantize_q15(&d, 1U, c15, &sh), FD_ERR_GAIN);
+  ASSERT_EQ(fd_biquad_design(&d, FD_BQ_PEAK, 0.00295f, 9.54f, 11.0f), FD_OK);
+  ASSERT_EQ(fd_biquad_quantize_q15(&d, 1U, c15, &sh), FD_ERR_GAIN);
+  d.b0 = NAN;
+  ASSERT_EQ(fd_biquad_quantize_q15(&d, 1U, c15, &sh), FD_ERR_GAIN);
+  check_gain_random();
+}
+
 /* exact boundaries: saturation at +-2^31, ties, the shift in the gain sum */
 void test_fd_biquad_edges(void) {
   fm_q31 st[FD_BIQUAD_STATE_LEN(1U)], y[2];

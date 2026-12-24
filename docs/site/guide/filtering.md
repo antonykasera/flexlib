@@ -71,6 +71,13 @@ coefficients. The coefficient order and signs match CMSIS-DSP.
 q15 and `float` samples. {c:func}`fd_biquad_init_ef_q31` adds first-order
 error feedback to a q31 cascade and moves its rounding noise away from DC.
 
+Low corners need q31. At a 48 kHz sample rate, a lowpass at 100 Hz has a
+coefficient of 0.00004, and one step of Q2.14 is 0.00006.
+{c:func}`fd_biquad_quantize_q15` returns an error when rounding makes a section
+unstable or changes its response by more than about 10%. Most lowpass and
+highpass corners below 0.004 cycles per sample (192 Hz here) give one of these
+errors. Check the status before you run the filter.
+
 ## Spikes and slow drift
 
 An average treats a spike as data and smears it over the next few readings.

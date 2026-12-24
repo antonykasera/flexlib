@@ -171,11 +171,14 @@ FD_Status fd_biquad_butter(FD_BiquadDesign *s, uint32_t order, FD_Band band,
  * @param bshift shift for fd_biquad_init_q31() out
  * @retval FD_ERR_UNSTABLE rounding put a pole on or past the unit circle; c
  *                         is written
+ * @retval FD_ERR_GAIN     rounding changes the response of a section by more
+ *                         than about 10% of its peak; c is written
  * @retval FD_ERR_RANGE    a b needs a shift past 15, or d1, d2 out of range
  */
 FD_Status fd_biquad_quantize_q31(const FD_BiquadDesign *s, uint32_t nsec,
                                  fm_q31 *c, uint32_t *bshift);
-/** q15 form of fd_biquad_quantize_q31(): Q2.14. */
+/** q15 form of fd_biquad_quantize_q31(), Q2.14. Most lowpass and highpass
+ * corners below 0.004 cycles per sample give an error. */
 FD_Status fd_biquad_quantize_q15(const FD_BiquadDesign *s, uint32_t nsec,
                                  fm_q15 *c, uint32_t *bshift);
 
