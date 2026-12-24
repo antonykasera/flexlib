@@ -479,6 +479,7 @@ FIR_LOCAL void move31(fm_q31 *d, const fm_q31 *s, uint32_t n) {
 
 /* room for up to n new samples, stored; returns how many */
 FIR_LOCAL uint32_t take15(FD_FirQ15 *f, const fm_q15 *x, uint32_t n) {
+  FX_ASSERT(f->state != NULL);
   if (f->w == f->len) {
     move15(f->state, f->state + f->w - (f->ntaps - 1U), f->ntaps - 1U);
     f->w = f->ntaps - 1U;
@@ -489,6 +490,7 @@ FIR_LOCAL uint32_t take15(FD_FirQ15 *f, const fm_q15 *x, uint32_t n) {
 }
 
 FIR_LOCAL uint32_t take31(FD_FirQ31 *f, const fm_q31 *x, uint32_t n) {
+  FX_ASSERT(f->state != NULL);
   if (f->w == f->len) {
     move31(f->state, f->state + f->w - (f->ntaps - 1U), f->ntaps - 1U);
     f->w = f->ntaps - 1U;

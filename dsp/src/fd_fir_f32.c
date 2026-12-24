@@ -171,6 +171,7 @@ static void taps(const Flt *h, const float *s, float *y, uint32_t t,
 }
 
 void fd_fir_f32(FD_FirF32 *f, const float *x, float *y, uint32_t n) {
+  FX_ASSERT(f->xs != NULL);
   FD_FirQ31 *q = &f->fir;
   const uint32_t t = q->ntaps;
   while (n != 0U) {
@@ -260,6 +261,7 @@ static FX_COLD uint32_t spoil(float *y, uint32_t m, uint32_t p) {
 }
 
 void fd_fir_f32(FD_FirF32 *f, const float *x, float *y, uint32_t n) {
+  FX_ASSERT(f->xs != NULL);
   FD_FirQ31 *q = &f->fir;
   const uint32_t t = q->ntaps;
   while (n != 0U) {

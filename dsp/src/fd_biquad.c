@@ -472,6 +472,7 @@ static Sec15 *pick15(const fm_q15 *c, uint32_t s) {
 /* state: section k's input history is section k - 1's output history, which
  * the block overwrites; each section takes the copy saved before it ran */
 void fd_biquad_q31(FD_BiquadQ31 *f, const fm_q31 *x, fm_q31 *y, uint32_t n) {
+  FX_ASSERT(f->state != NULL);
   fm_q31 *res = f->state + 2U * (f->nsec + 1U);
   int32_t xh[2] = {f->state[0], f->state[1]};
   for (uint32_t k = 0U; k < f->nsec; k++) {
@@ -528,6 +529,7 @@ __attribute__((noinline)) static void bq15_mixed(FD_BiquadQ15 *f,
 }
 
 void fd_biquad_q15(FD_BiquadQ15 *f, const fm_q15 *x, fm_q15 *y, uint32_t n) {
+  FX_ASSERT(f->state != NULL);
   if (f->wide != 0U) {
     bq15_mixed(f, x, y, n);
   } else {

@@ -7,6 +7,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+#include "fd_biquad.h"
 #include "fd_resample.h"
 #include "test_assert.h"
 #include <math.h>
@@ -479,4 +480,32 @@ void test_fd_resample_cic_comp(void) {
   ASSERT_TRUE(worst < 0.1);
   ASSERT_NEAR(resp(h, 33U, 0.0), 1.0, 1e-5);
   ASSERT_TRUE(resp(h, 33U, 0.4) < 0.02);
+}
+
+void test_fd_before_init(void) {
+  static FD_FirQ15 f15;
+  static FD_FirQ31 f31;
+  static FD_FirF32 f32;
+  static FD_FirDecimQ15 d15;
+  static FD_FirInterpQ31 p31;
+  static FD_ResampleQ15 r15;
+  static FD_HalfbandDecimQ31 hd;
+  static FD_HalfbandInterpQ15 hi;
+  static FD_BiquadQ15 b15;
+  static FD_BiquadQ31 b31;
+  static FD_BiquadF32 bf;
+  fm_q15 x = 0, y[4];
+  fm_q31 X = 0, Y[4];
+  float xf = 0.0f, yf;
+  ASSERT_TRAPS(fd_fir_q15(&f15, &x, y, 1U));
+  ASSERT_TRAPS(fd_fir_q31(&f31, &X, Y, 1U));
+  ASSERT_TRAPS(fd_fir_f32(&f32, &xf, &yf, 1U));
+  ASSERT_TRAPS(fd_fir_decim_q15(&d15, &x, y, 1U));
+  ASSERT_TRAPS(fd_fir_interp_q31(&p31, &X, Y, 1U));
+  ASSERT_TRAPS(fd_resample_q15(&r15, &x, y, 1U));
+  ASSERT_TRAPS(fd_halfband_decim_q31(&hd, &X, Y, 1U));
+  ASSERT_TRAPS(fd_halfband_interp_q15(&hi, &x, y, 1U));
+  ASSERT_TRAPS(fd_biquad_q15(&b15, &x, y, 1U));
+  ASSERT_TRAPS(fd_biquad_q31(&b31, &X, Y, 1U));
+  ASSERT_TRAPS(fd_biquad_f32(&bf, &xf, &yf, 1U));
 }

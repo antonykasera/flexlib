@@ -87,6 +87,7 @@ static FX_COLD void spoil(float *y, uint32_t n) {
 }
 
 void fd_biquad_f32(FD_BiquadF32 *f, const float *x, float *y, uint32_t n) {
+  FX_ASSERT(f->state != NULL);
   const Flt *c = (const Flt *)(const void *)f->cu;
   Flt *h = (Flt *)(void *)f->state;
   const uint32_t l = f->nsec - 1U;
@@ -158,6 +159,7 @@ void fd_biquad_reset_f32(FD_BiquadF32 *f) {
 }
 
 void fd_biquad_f32(FD_BiquadF32 *f, const float *x, float *y, uint32_t n) {
+  FX_ASSERT(f->state != NULL);
   const uint32_t ns = f->nsec;
   int32_t *st = f->state;
   for (uint32_t i = 0U; i < n; i++) {
