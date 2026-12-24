@@ -144,8 +144,8 @@ void test_fm_quat(void) {
   stats_init(&em, "fm_quat_mul, beyond 0.5 ULP", "2^-32 sum");
   stats_init(&en, "fm_quat_normalize, any magnitude", "ulp");
   stats_init(&er, "fm_quat_rotate, unit q", "2^-24 |v|");
-  stats_init(&ei, "fm_quat_integrate, unit q, 2000 dps, dt <= 20 ms",
-             "2^-24");
+  stats_init(&ei, "fm_quat_integrate, unit q, 2000 dps, dt <= 2 s",
+             "2^-24 max(1, half angle)");
   uint64_t st = 701U;
   for (int t = 0; t < 200000; t++) {
     FM_Quat a = rand_quat(&st, 20U);
@@ -216,6 +216,9 @@ void test_fm_quat(void) {
       w[i] = (float)((int32_t)test_rng_u32(&st)) * 0x1p-31f * 35.0f;
     }
     float dt = (float)(test_rng_u32(&st) % 200U + 1U) * 1e-4f;
+    if (t % 4 == 0) {
+      dt *= 100.0f; /* half angles up to 60 rad */
+    }
     ld lw[3] = {(ld)w[0], (ld)w[1], (ld)w[2]};
     ld wm = sqrtl(lw[0] * lw[0] + lw[1] * lw[1] + lw[2] * lw[2]);
     ld th = wm * (ld)dt / 2.0L;
@@ -228,7 +231,9 @@ void test_fm_quat(void) {
     fm_quat_integrate(&r, &u, w, dt);
     comps(&r, c);
     for (int i = 0; i < 4; i++) {
-      stats_add(&ei, (double)th, (double)(((ld)c[i] - out[i] / on) * 0x1p24L));
+      ld bound = th > 1.0L ? th : 1.0L;
+      stats_add(&ei, (double)th,
+                (double)(((ld)c[i] - out[i] / on) / bound * 0x1p24L));
     }
   }
   ASSERT_STATS_MAX(&em, 1.0);

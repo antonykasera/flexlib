@@ -31,8 +31,8 @@ void fm_quat_normalize(FM_Quat *r, const FM_Quat *q);
 /** $r = q v q*$ for a unit q, within $2^-22 |v|$. */
 void fm_quat_rotate(float r[3], const FM_Quat *q, const float v[3]);
 
-/** Rotate q by the body rates w (rad/s) over dt: the exact rotation,
- * renormalised; within 2^-22 for a unit q. */
+/** Rotate q by the body rates w (rad/s) over dt, renormalised. For a unit q the
+ * error is within $2^-22$, or $2^-23 |w| dt$ when $|w| dt$ is above 2. */
 void fm_quat_integrate(FM_Quat *r, const FM_Quat *q, const float w[3],
                        float dt);
 
