@@ -45,6 +45,24 @@ Other headers follow the same pattern, with a macro for each buffer size.
 The coefficients and buffers must outlive the objects that use them. Static
 arrays, as in the example, meet that.
 
+## Stack
+
+No function allocates arrays that grow with the input. The table lists the
+function with the highest stack use in a library. The figures include the
+functions it calls.
+
+| Library | Cortex-M3 (bytes) | Cortex-M4 (bytes) | Function |
+|---|---|---|---|
+| flexutils | {stack}`fu_snprintf @ cortex-m3` | {stack}`fu_snprintf @ cortex-m4` | {c:func}`fu_snprintf` |
+| flexmath | {stack}`fm_mat4_mul_f32 @ cortex-m3` | {stack}`fm_mat4_mul_f32 @ cortex-m4` | {c:func}`fm_mat4_mul_f32` |
+| flexdsp | {stack}`fd_biquad_quantize_q15 @ cortex-m3` | {stack}`fd_biquad_quantize_q15 @ cortex-m4` | {c:func}`fd_biquad_quantize_q15` |
+| flexnn | {stack}`fnn_dwpw_s8 @ cortex-m3` | {stack}`fnn_dwpw_s8 @ cortex-m4` | {c:func}`fnn_dwpw_s8` |
+
+These figures are for GCC 16 at `-O2`. They leave out your interrupt handlers
+and callbacks, and the compiler's runtime functions, such as software float and
+64-bit division. `docs/results/stack.md` in the repository lists the figures per
+function.
+
 ## In-place calls
 
 Whether an output may share memory with an input depends on the function.

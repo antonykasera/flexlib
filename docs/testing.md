@@ -15,6 +15,7 @@ failing runner prints it.
 
 | command | what it does |
 | --- | --- |
+| `make stack` | writes the stack use of the public functions to `docs/results/stack.md` |
 | `make` | host tests, cross builds, lint, asm-audit, cxx-check, contract-check, pdsc-check (`make help` lists the targets) |
 | `make host-test [HOST_CC=clang]` | host tests with ASan and UBSan |
 | `make exhaustive` | all 2^32 inputs of the 32-bit functions where feasible (~14 min) |

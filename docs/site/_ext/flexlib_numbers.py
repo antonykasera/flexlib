@@ -8,6 +8,7 @@ before it over the cycles column. A key that matches no row, or more than
 one, fails the build. {bm}`build` is the rest of a line of the bench conditions.
 The board is the STM32F103 unless a bench-board directive earlier in the
 page names another, and a key ending in `@ h562` reads that board's files.
+{stack}`function @ cortex-m4` is the stack use of a function on that core.
 
 The bench-rows directive lists the rows of one header's functions, and of
 the cases whose names start with a line of its content (a line ending in $
@@ -32,6 +33,7 @@ BOARDS = {
     "h562": (ROOT / "docs/results/h562.md", ROOT / "docs/accuracy-fpu.md",
              "Cold: calls start from an invalidated instruction cache."),
 }
+STACK = ROOT / "docs/results/stack.md"
 
 _cache = {}
 
@@ -100,6 +102,13 @@ def accuracy(key, path):
     return hits
 
 
+def stack(key, path):
+    name, core = (s.strip() for s in key.split("@"))
+    header, rows = _data(path)[0]
+    col = header.index(f"{core} (bytes)")
+    return [r[col] for r in rows if r[0] == name]
+
+
 def number(text):
     """A cell as the page shows it: 4.04e+04 as 40400, 1.27e+07 as 1.27 10^7."""
     m = re.fullmatch(r"([+-]?[\d.]+)e([+-]\d+)", text)
@@ -121,7 +130,7 @@ def _role(lookup, which):
             text = key.strip()
         else:
             where = board(env)
-        path = BOARDS[where][which]
+        path = STACK if which is None else BOARDS[where][which]
         env.note_dependency(str(path))
         hits = lookup(text, path)
         if len(hits) != 1:
@@ -376,6 +385,7 @@ def setup(app):
     app.add_role("cy", _role(bench, 0))
     app.add_role("acc", _role(accuracy, 1))
     app.add_role("bm", _role(bench_meta, 0))
+    app.add_role("stack", _role(stack, None))
     app.add_directive("bench-board", BenchBoard)
     app.add_directive("bench-rows", BenchRows)
     app.add_directive("accuracy-rows", AccuracyRows)

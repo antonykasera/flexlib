@@ -38,6 +38,7 @@ include mk/host.mk
 include mk/accuracy.mk
 include mk/cross.mk
 include mk/lint.mk
+include mk/stack.mk
 include mk/docs.mk
 include mk/api.mk
 include mk/cxx.mk
@@ -57,6 +58,7 @@ help:
 	@echo "make accuracy        flexmath, flexdsp and CMSIS-DSP errors -> docs/accuracy.md"
 	@echo "make cross           -Werror builds for Cortex-M0+, M3, M4, M7, M33"
 	@echo "make lint            -Wpedantic on all sources, each header on its own"
+	@echo "make stack           stack use of the public functions -> docs/results/stack.md"
 	@echo "make asm-audit       the M3 / M4 disassembly against test/asm/audit*.txt"
 	@echo "make cxx-check       the headers as C++11 and C++20, and a C++ link"
 	@echo "make contract-check  the M7 / M33 code unchanged by -ffp-contract=fast"
