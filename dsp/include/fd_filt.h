@@ -2,7 +2,10 @@
  * @file fd_filt.h
  * @brief Small filters: DC blocker, one-pole smoother, moving average, medians
  *
- * Outputs are rounded once (0.5 LSB) and saturated; `y` may equal `x`.
+ * Outputs are saturated, and `y` may equal `x`. The moving average is rounded
+ * once (0.5 LSB). The DC blocker and the smoother carry their rounding error to
+ * the next sample. Without saturation, their outputs are within 1 LSB of the
+ * exact response, and a constant input settles to the exact final value.
  *
  * Copyright (c) 2026 Antony Kasera
  * SPDX-License-Identifier: Apache-2.0
@@ -27,13 +30,13 @@ extern "C" {
 /** DC blocker state; opaque. */
 typedef struct {
   /** @privatesection */
-  fm_q15 a, x1, y1;
+  fm_q15 a, x1, y1, e;
 } FD_DcBlockQ15;
 
 /** DC blocker state; opaque. */
 typedef struct {
   /** @privatesection */
-  fm_q31 a, x1, y1;
+  fm_q31 a, x1, y1, e;
 } FD_DcBlockQ31;
 
 /** Set up with pole $a$, from zero history. */
@@ -60,13 +63,13 @@ void fd_dcblock_q31(FD_DcBlockQ31 *d, const fm_q31 *x, fm_q31 *y, uint32_t n);
 /** One-pole state; opaque. */
 typedef struct {
   /** @privatesection */
-  fm_q15 a, y;
+  fm_q15 a, y, e;
 } FD_OnePoleQ15;
 
 /** One-pole state; opaque. */
 typedef struct {
   /** @privatesection */
-  fm_q31 a, y;
+  fm_q31 a, y, e;
 } FD_OnePoleQ31;
 
 /** Set up with coefficient $a >= 0$ and output y0. */

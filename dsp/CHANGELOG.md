@@ -1,5 +1,9 @@
 # flexdsp changelog
 
+## Unreleased
+
+- The one-pole smoother and the DC blocker settle to the exact final value for a constant input, which changes their q15 and q31 outputs. `fd_onepole_q31` takes 18% more cycles on a Cortex-M3.
+
 ## 0.12.0 (2026-12-23)
 
 - An interpolator's state passed to `fd_halfband_decim_*` compiled and read outside its buffer. The decimator and interpolator now take `FD_HalfbandDecimQ15` and `FD_HalfbandInterpQ15` (and the q31 forms) with their own resets, and code using `FD_HalfbandQ15`, `FD_HalfbandQ31` or `fd_halfband_reset_*` must be updated.

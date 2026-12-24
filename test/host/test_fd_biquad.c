@@ -498,16 +498,16 @@ void test_fd_filt(void) {
     fd_dcblock_q15(&d, x, y, NX / 2U);
     fd_dcblock_q15(&d, x + NX / 2U, y + NX / 2U, NX / 2U);
     fd_dcblock_q31(&D, X, Y, NX);
-    i128 x1 = 0, y1 = 0, X1 = 0, Y1 = 0;
+    i128 x1 = 0, y1 = 0, X1 = 0, Y1 = 0, e = 16384, E = 1 << 30;
     for (uint32_t i = 0U; i < NX; i++) {
-      i128 v = ((i128)(x[i] - x1) * 32768 + (i128)a * y1 + 16384) >> 15;
-      y1 = clamp(v, -32768, 32767);
+      i128 v = (i128)(x[i] - x1) * 32768 + (i128)a * y1 + e;
+      e = v & 32767;
+      y1 = clamp(v >> 15, -32768, 32767);
       x1 = x[i];
       ASSERT_EQ(y[i], (int64_t)y1);
-      i128 V = (((i128)X[i] - X1) * ((i128)1 << 31) + (i128)A * Y1 +
-                ((i128)1 << 30)) >>
-               31;
-      Y1 = clamp(V, INT32_MIN, INT32_MAX);
+      i128 V = ((i128)X[i] - X1) * ((i128)1 << 31) + (i128)A * Y1 + E;
+      E = V & INT32_MAX;
+      Y1 = clamp(V >> 31, INT32_MIN, INT32_MAX);
       X1 = X[i];
       ASSERT_EQ(Y[i], (int64_t)Y1);
     }
@@ -519,9 +519,15 @@ void test_fd_filt(void) {
     fd_onepole_q15(&p, x, y, NX);
     fd_onepole_q31(&P, X, Y, NX);
     i128 v = x[0], V = X[0];
+    e = 16384;
+    E = 1 << 30;
     for (uint32_t i = 0U; i < NX; i++) {
-      v += ((i128)a * (x[i] - v) + 16384) >> 15;
-      V += ((i128)A * (X[i] - V) + ((i128)1 << 30)) >> 31;
+      e += (i128)a * (x[i] - v);
+      v += e >> 15;
+      e &= 32767;
+      E += (i128)A * (X[i] - V);
+      V += E >> 31;
+      E &= INT32_MAX;
       ASSERT_EQ(y[i], (int64_t)v);
       ASSERT_EQ(Y[i], (int64_t)V);
     }
@@ -585,6 +591,47 @@ void test_fd_filt(void) {
     ASSERT_EQ(fd_median5(v[0], v[1], v[2], v[3], v[4]), s5[2]);
   }
   ASSERT_EQ(fd_median3(INT32_MIN, INT32_MAX, 0), 0);
+}
+
+void test_fd_filt_slow(void) {
+  static const fm_q15 as[] = {1, 10, 41, 1000, 32767};
+  static const fm_q15 levels[] = {32767, 10000, 1, -1, -10000, -32768};
+  for (uint32_t k = 0U; k < COUNT(as); k++) {
+    const double a = as[k] / 32768.0;
+    for (uint32_t l = 0U; l < COUNT(levels); l++) {
+      const fm_q15 x = levels[l];
+      const fm_q31 X = x * 65536;
+      const uint32_t n = as[k] < 10 ? 600000U : 100000U;
+      FD_OnePoleQ15 p;
+      FD_DcBlockQ15 d;
+      FD_OnePoleQ31 P;
+      FD_DcBlockQ31 D;
+      fd_onepole_init_q15(&p, as[k], 0);
+      fd_dcblock_init_q15(&d, (fm_q15)(32767 - as[k]));
+      fd_onepole_init_q31(&P, as[k] * 65536, 0);
+      fd_dcblock_init_q31(&D, (32767 - as[k]) * 65536);
+      double yp = 0.0, yd = 0.0, x1 = 0.0, worst = 0.0;
+      fm_q15 y = 0, z = 0;
+      fm_q31 Y = 0, Z = 0;
+      for (uint32_t i = 0U; i < n; i++) {
+        fd_onepole_q15(&p, &x, &y, 1U);
+        fd_dcblock_q15(&d, &x, &z, 1U);
+        fd_onepole_q31(&P, &X, &Y, 1U);
+        fd_dcblock_q31(&D, &X, &Z, 1U);
+        yp += a * (x - yp);
+        yd = x - x1 + (32767 - as[k]) / 32768.0 * yd;
+        x1 = x;
+        worst = fmax(worst, fmax(fabs(y - yp), fabs(z - yd)));
+        worst = fmax(worst, fabs(Y / 65536.0 - yp));
+        worst = fmax(worst, fabs(Z / 65536.0 - yd));
+      }
+      ASSERT_EQ(worst <= 1.0, 1);
+      ASSERT_EQ(y, x);
+      ASSERT_EQ(z, 0);
+      ASSERT_EQ(abs(Y - X) <= 1000, 1);
+      ASSERT_EQ(abs(Z) <= 1000, 1);
+    }
+  }
 }
 
 /* exact boundaries: saturation at +-2^31, ties, the shift in the gain sum */

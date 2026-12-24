@@ -9,8 +9,10 @@
 #include "fd_filt.h"
 #include "fm_float.h"
 
-/* x - x1 is an integer, and adding the rounded a y1 rounds the exact value
- * once. */
+/* e carries the rounding error of a product to the next sample. It starts at
+ * half an LSB, which rounds to nearest. */
+#define HALF_Q15 0x4000
+#define HALF_Q31 0x40000000
 
 void fd_dcblock_init_q15(FD_DcBlockQ15 *d, fm_q15 a) {
   d->a = a;
@@ -20,6 +22,7 @@ void fd_dcblock_init_q15(FD_DcBlockQ15 *d, fm_q15 a) {
 void fd_dcblock_reset_q15(FD_DcBlockQ15 *d) {
   d->x1 = 0;
   d->y1 = 0;
+  d->e = HALF_Q15;
 }
 
 void fd_dcblock_init_q31(FD_DcBlockQ31 *d, fm_q31 a) {
@@ -30,31 +33,37 @@ void fd_dcblock_init_q31(FD_DcBlockQ31 *d, fm_q31 a) {
 void fd_dcblock_reset_q31(FD_DcBlockQ31 *d) {
   d->x1 = 0;
   d->y1 = 0;
+  d->e = HALF_Q31;
 }
 
 void fd_dcblock_q15(FD_DcBlockQ15 *d, const fm_q15 *x, fm_q15 *y, uint32_t n) {
   const int32_t a = d->a;
-  int32_t x1 = d->x1, y1 = d->y1;
+  int32_t x1 = d->x1, y1 = d->y1, e = d->e;
   for (uint32_t i = 0U; i < n; i++) {
     int32_t x0 = x[i];
-    y1 = fm_sat_q15(x0 - x1 + ((a * y1 + 0x4000) >> 15));
+    int32_t p = a * y1 + e;
+    y1 = fm_sat_q15(x0 - x1 + (p >> 15));
+    e = p & 0x7FFF;
     x1 = x0;
     y[i] = (fm_q15)y1;
   }
+  d->e = (fm_q15)e;
   d->x1 = (fm_q15)x1;
   d->y1 = (fm_q15)y1;
 }
 
 void fd_dcblock_q31(FD_DcBlockQ31 *d, const fm_q31 *x, fm_q31 *y, uint32_t n) {
   const int32_t a = d->a;
-  int32_t x1 = d->x1, y1 = d->y1;
+  int32_t x1 = d->x1, y1 = d->y1, e = d->e;
   for (uint32_t i = 0U; i < n; i++) {
     int32_t x0 = x[i];
-    int64_t v = (int64_t)x0 - x1 + (fx_smlal(0x40000000, a, y1) >> 31);
-    y1 = fm_sat_q31(v);
+    int64_t p = fx_smlal(e, a, y1);
+    y1 = fm_sat_q31((int64_t)x0 - x1 + (p >> 31));
+    e = (int32_t)((uint32_t)p & 0x7FFFFFFFU);
     x1 = x0;
     y[i] = y1;
   }
+  d->e = e;
   d->x1 = x1;
   d->y1 = y1;
 }
@@ -67,7 +76,10 @@ void fd_onepole_init_q15(FD_OnePoleQ15 *p, fm_q15 a, fm_q15 y0) {
   fd_onepole_reset_q15(p, y0);
 }
 
-void fd_onepole_reset_q15(FD_OnePoleQ15 *p, fm_q15 y0) { p->y = y0; }
+void fd_onepole_reset_q15(FD_OnePoleQ15 *p, fm_q15 y0) {
+  p->y = y0;
+  p->e = HALF_Q15;
+}
 
 void fd_onepole_init_q31(FD_OnePoleQ31 *p, fm_q31 a, fm_q31 y0) {
   FX_ASSERT(a >= 0);
@@ -75,26 +87,34 @@ void fd_onepole_init_q31(FD_OnePoleQ31 *p, fm_q31 a, fm_q31 y0) {
   fd_onepole_reset_q31(p, y0);
 }
 
-void fd_onepole_reset_q31(FD_OnePoleQ31 *p, fm_q31 y0) { p->y = y0; }
+void fd_onepole_reset_q31(FD_OnePoleQ31 *p, fm_q31 y0) {
+  p->y = y0;
+  p->e = HALF_Q31;
+}
 
 void fd_onepole_q15(FD_OnePoleQ15 *p, const fm_q15 *x, fm_q15 *y, uint32_t n) {
   const int32_t a = p->a;
-  int32_t v = p->y;
+  int32_t v = p->y, e = p->e;
   for (uint32_t i = 0U; i < n; i++) {
-    v += (a * (x[i] - v) + 0x4000) >> 15; /* |a (x - y)| < 2^31 - 2^16 */
+    int32_t d = a * (x[i] - v) + e; /* |a (x - y)| < 2^31 - 2^16 */
+    v += d >> 15;
+    e = d & 0x7FFF;
     y[i] = (fm_q15)v;
   }
+  p->e = (fm_q15)e;
   p->y = (fm_q15)v;
 }
 
 void fd_onepole_q31(FD_OnePoleQ31 *p, const fm_q31 *x, fm_q31 *y, uint32_t n) {
   const int32_t a = p->a;
-  int32_t v = p->y;
+  int32_t v = p->y, e = p->e;
   for (uint32_t i = 0U; i < n; i++) {
-    int64_t d = fx_smull(a, x[i]) - fx_smull(a, v) + 0x40000000;
+    int64_t d = fx_smlal(e, a, x[i]) - fx_smull(a, v);
     v = (int32_t)(v + (d >> 31)); /* the step alone can pass 2^31 */
+    e = (int32_t)((uint32_t)d & 0x7FFFFFFFU);
     y[i] = v;
   }
+  p->e = e;
   p->y = v;
 }
 

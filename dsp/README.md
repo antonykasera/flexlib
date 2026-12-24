@@ -223,8 +223,8 @@ report sections made unstable by rounding.
 
 | Function | Cycles (64 samples) | Notes |
 | --- | --: | --- |
-| `fd_dcblock_q15` / `_q31` | 1064 / 2027 | `y = x - x1 + a y1` |
-| `fd_onepole_q15` / `_q31` | 796 / 1404 | `y += a (x - y)`, with `fd_onepole_coef` for a -3 dB corner |
+| `fd_dcblock_q15` / `_q31` | 1198 / 1902 | `y = x - x1 + a y1`, settles to 0 |
+| `fd_onepole_q15` / `_q31` | 804 / 1661 | `y += a (x - y)`, settles to `x`, with `fd_onepole_coef` for a -3 dB corner |
 | `fd_movavg_q15`, n = 32 / 30 | 1264 / 2429 | Exact running sum, shift for powers of two |
 | `fd_movavg_q31`, n = 32 | 2309 | |
 | `fd_median5` | 30 | Branchless, also `fd_median3` |
